@@ -147,6 +147,14 @@ body.ana .evb{display:block}
 .planilla{order:1;background:var(--panel);border-radius:16px;box-shadow:var(--sh);overflow:hidden;flex:none}
 .tools{order:2}#panel{order:3}
 body.ana #panel{order:1}body.ana .planilla{order:2}body.ana .tools{display:none}
+/* pegar la partida: sin tablero ni planilla, todo el espacio para el texto */
+body.anain .app{grid-template-rows:auto minmax(0,1fr) auto}body.anain .stage,body.anain .planilla{display:none}body.anain #panel{flex:1 0 auto}
+body.kb .tabs{display:none}body.kb .app{grid-template-rows:auto minmax(0,1fr)}
+/* revisión: la planilla arriba y los botones ▶ siempre abajo, en el mismo sitio */
+body.anadone .dock{overflow:hidden}body.anadone .planilla{order:0}body.anadone #panel{order:1;flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:8px}
+.anab{flex:1 1 auto;min-height:0;overflow-y:auto;display:grid;gap:9px;align-content:start;scrollbar-width:none;-webkit-overflow-scrolling:touch}.anab::-webkit-scrollbar{display:none}
+body.anadone #panel>.nav{flex:none}
+.anab .ah,.anab .why,.anab .cons,.anab .lines{animation:fadeup .28s cubic-bezier(.2,.8,.2,1) both}.anab .why{animation-delay:.04s}.anab .cons{animation-delay:.08s}.anab .lines{animation-delay:.12s}
 .ph{display:flex;align-items:center;gap:2px;padding:2px 4px 2px 14px;border-bottom:1px solid var(--line)}
 .ph b{flex:1;font-size:14px;font-weight:800;color:var(--soft)}
 .ph button{width:42px;height:38px;border-radius:10px;font-size:16px;color:var(--ink)}
@@ -192,7 +200,7 @@ body.ana .ph{display:none}
 .bar{height:6px;border-radius:9px;background:var(--panel2);overflow:hidden}
 .bar div{height:100%;background:var(--acc);transition:width .2s}
 input.name{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);flex:2}
-textarea.pgn{width:100%;min-height:90px;font:14px/1.4 ui-monospace,Menlo,monospace;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);-webkit-user-select:text;user-select:text}
+textarea.pgn{width:100%;min-height:120px;font:16px/1.4 ui-monospace,Menlo,monospace;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);-webkit-user-select:text;user-select:text}
 .gl{display:grid;gap:6px}
 /* análisis */
 .ah{display:flex;align-items:center;gap:10px}
@@ -290,7 +298,7 @@ details.sum{font-size:14px}details.sum summary{font-weight:700;color:var(--soft)
 .burst{position:absolute;left:0;top:0;width:12.5%;height:12.5%;transform:translate(calc(var(--x)*100%),calc(var(--y)*100%));z-index:12;pointer-events:none}
 .burst .bb{position:absolute;left:50%;top:50%;width:78%;height:78%;translate:-50% -50%;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 6px 18px rgba(0,0,0,.35);animation:bbpop 1.7s cubic-bezier(.2,1.6,.4,1) forwards}
 .burst .bb svg{width:60%;height:60%}.burst .bb b{font-weight:900}
-.burst.bri .bb{background:#1baca6}.burst.gran .bb{background:#5c8bb0}
+.burst.bri .bb{background:#1baca6}.burst.gran .bb{background:#5c8bb0}.burst.trick .bb{background:#a466d8}.burst.trick .ring{border-color:#e0c4ff}
 @keyframes bbpop{0%{scale:0;rotate:-120deg}22%{scale:1.7;rotate:0deg}40%{scale:1.3}82%{scale:1.3;opacity:1}100%{scale:1.1;opacity:0}}
 .burst .ring{position:absolute;left:50%;top:50%;width:100%;height:100%;translate:-50% -50%;border-radius:50%;border:4px solid #fff;animation:ring .9s ease-out forwards}
 .burst .ring.r2{animation-delay:.18s;border-width:3px}
@@ -303,7 +311,12 @@ details.sum{font-size:14px}details.sum summary{font-weight:700;color:var(--soft)
 .board.flash-gran::after{background:radial-gradient(circle at 50% 50%,rgba(92,139,176,.35),transparent 70%)}
 @keyframes flash{from{opacity:1}to{opacity:0}}
 .blabel{position:absolute;left:50%;top:14%;translate:-50% 0;z-index:13;pointer-events:none;font-weight:900;font-size:clamp(20px,7vw,34px);color:#fff;padding:6px 16px;border-radius:99px;letter-spacing:-.01em;animation:lbl 1.8s cubic-bezier(.2,1.4,.4,1) forwards;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.blabel.bri{background:linear-gradient(135deg,#1baca6,#26d0c8)}.blabel.gran{background:linear-gradient(135deg,#5c8bb0,#7fb0d6)}
+.blabel.bri{background:linear-gradient(135deg,#1baca6,#26d0c8)}.blabel.gran{background:linear-gradient(135deg,#5c8bb0,#7fb0d6)}.blabel.trick{background:linear-gradient(135deg,#8e4fc8,#b884ea)}
+.board.flash-trick::after{content:"";position:absolute;inset:0;z-index:11;pointer-events:none;animation:flash 1.1s ease-out forwards;background:radial-gradient(circle at 50% 50%,rgba(164,102,216,.35),transparent 70%)}
+.sqb{position:absolute;left:0;top:0;width:12.5%;height:12.5%;transform:translate(calc(var(--x)*100%),calc(var(--y)*100%));z-index:9;pointer-events:none}
+.sqb span{position:absolute;right:-9%;top:-9%;width:44%;height:44%;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:clamp(9px,2.4vw,13px);font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,.35);animation:sqpop .38s cubic-bezier(.3,1.8,.5,1) both}
+.sqb span svg{width:70%;height:70%}
+@keyframes sqpop{from{scale:0;rotate:-90deg}}
 .blabel{white-space:nowrap}
 @keyframes lbl{0%{scale:.4;opacity:0}18%{scale:1.12;opacity:1}30%{scale:1}80%{opacity:1}100%{opacity:0;translate:-50% -12px}}
 .accs{cursor:pointer;align-items:stretch}.accs em{font-style:normal;font-size:12px;font-weight:800;color:var(--acc2);align-self:center;white-space:nowrap}
@@ -487,7 +500,16 @@ const snd=type=>{if(!sound)return;try{({
   bad:()=>{tone(0,330,.09,.14,"triangle");tone(.11,247,.09,.2,"triangle")},
   tap:()=>tock(0,2800,.12,.02),
   brilliant:()=>{[1047,1319,1568,2093,2637,3136].forEach((f,i)=>tone(i*.055,f,.07,.5));tone(.32,523,.1,1.1);tone(.32,784,.08,1.1);tone(.32,1047,.07,1.1);[0,.12,.24].forEach(t=>tock(t+.4,6000,.08,.03))},
-  great:()=>{tone(0,784,.12,.35,"triangle");tone(.1,1175,.11,.45,"triangle");tone(.2,1568,.09,.6)}
+  great:()=>{tone(0,784,.12,.35,"triangle");tone(.1,1175,.11,.45,"triangle");tone(.2,1568,.09,.6)},
+  trick:()=>{[0,.07,.14,.21].forEach((t,i)=>tone(t,i%2?740:988,.08,.1,"triangle"));tone(.3,1319,.08,.35);tone(.3,659,.05,.35,"triangle")},
+  best:()=>{tone(0,1047,.06,.16);tone(.06,1568,.05,.24)},
+  good:()=>tone(0,880,.045,.14),
+  book:()=>{tock(0,900,.22,.06);tock(.06,1500,.14,.05)},
+  inacc:()=>{tone(0,523,.06,.12,"triangle");tone(.09,466,.06,.18,"triangle")},
+  miss:()=>{tone(0,622,.07,.1,"triangle");tone(.08,415,.08,.25,"triangle")},
+  blunder:()=>{tock(0,300,.9,.12);tone(.02,196,.11,.3,"triangle");tone(.16,147,.12,.45,"triangle")},
+  review:()=>[392,523,659,784,1047].forEach((f,i)=>tone(i*.07,f,.07,.22)),
+  whoosh:()=>{tock(0,3200,.25,.12);tock(.05,1800,.15,.1)}
 })[type]()}catch(e){}};
 const moveSnd=(prev,m)=>{const n=play(prev,m),u=prev.b[m.f].toUpperCase();snd(inCheck(n)?(legal(n).length?"check":"mate"):u==="K"&&Math.abs(m.t-m.f)===2?"castle":u==="P"&&(m.t<8||m.t>55)?"promo":prev.b[m.t]!=="."||(u==="P"&&m.t===prev.ep)?"cap":"move")};
 const beep=cap=>snd(cap?"cap":"move");
@@ -517,7 +539,7 @@ const status=()=>{const L=legal(pos),chk=inCheck(pos),side=pos.w?"blancas":"negr
   if(!L.length)return chk?"Jaque mate · ganan "+(pos.w?"negras":"blancas"):"Tablas por ahogado";return(chk?"Jaque · juegan ":"Juegan ")+side};
 const human=()=>S.mode!=="ana"&&S.mode!=="plan"&&!(S.mode==="pz"&&(!S.pz||S.pz.done||busy||pos.w!==S.pz.white))&&!(S.mode==="tr"&&(S.trDone||busy))&&(browsing()||!(S.rival!=="none"&&S.rival===(pos.w?"w":"b")))&&!S.demo&&!(S.mode==="ex"&&exDone());
 const exDone=()=>S.mode==="ex"&&hist.length>0&&!legal(pos).length&&inCheck(pos);
-const drawAll=()=>{marks();$("tdot").className="dot"+(pos.w?"":" b");$("ttext").textContent=status();
+const drawAll=()=>{marks();try{sqBadge()}catch(e){}$("tdot").className="dot"+(pos.w?"":" b");$("ttext").textContent=status();
   $("title").textContent=S.mode==="open"&&opNow()?opNow().n:S.mode==="ex"?"Mate en 1":S.rec?"Grabando línea":S.mode==="ana"?"Análisis":S.mode==="tr"?"Corrige tu error":S.mode==="plan"?"Mi plan":S.mode==="pz"?"Ejercicios":"Ajedrez";document.body.classList.toggle("ana",S.mode==="ana");document.body.classList.toggle("plan",S.mode==="plan");
   sheetDraw();anaMarks();
   $("bUndo").disabled=!hist.length||S.demo||["ana","tr","plan","pz"].includes(S.mode);$("bHint").disabled=!(S.mode==="open"||S.mode==="ex"||S.mode==="tr"||S.mode==="pz"||S.rival!=="none")||S.demo||S.mode==="ana";
@@ -537,7 +559,7 @@ const sheetDraw=()=>{const P0=fromFen(S.start),first=P0.w;
   const c=el.querySelector(".cur");if(c){const top=c.offsetTop-el.offsetTop;if(top<el.scrollTop||top>el.scrollTop+el.clientHeight-40)el.scrollTop=top-60}else if(!cur)el.scrollTop=0;
   $("nFirst").disabled=$("nPrev").disabled=!cur;$("nNext").disabled=$("nLast").disabled=!browsing()};
 const goTo=k=>{if(S.demo||busy)return;if(br){br=null;rebuild();fullDraw()}k=Math.max(0,Math.min(S.all.length,k));if(k===S.moves.length)return;
-  if(k===S.moves.length+1){const u=S.all[k-1],L=legal(pos),m=L.find(x=>uci(x)===u.slice(0,4));if(m){if(u[4])m.p=u[4];const prev=pos,cap=pos.b[m.t]!==".";hist.push({pos,san:san(pos,m,L),m});pos=play(pos,m);last=m;S.moves.push(u);sel=-1;hintSq=-1;animMove(prev,m);moveSnd(prev,m);drawAll();if(S.mode==="ana"&&S.ana&&S.ana.state==="done"){const c=S.ana.cls[k-1];if(c&&(c.c==="bri"||c.c==="gran"))setTimeout(()=>burst(c.c,m.t),200)}if(!browsing())setTimeout(auto,200);return}}
+  if(k===S.moves.length+1){const u=S.all[k-1],L=legal(pos),m=L.find(x=>uci(x)===u.slice(0,4));if(m){if(u[4])m.p=u[4];const prev=pos,cap=pos.b[m.t]!==".";hist.push({pos,san:san(pos,m,L),m});pos=play(pos,m);last=m;S.moves.push(u);sel=-1;hintSq=-1;animMove(prev,m);moveSnd(prev,m);drawAll();if(S.mode==="ana"&&S.ana&&S.ana.state==="done"){const c=S.ana.cls[k-1];if(c){if(["bri","gran","trick"].includes(c.c))setTimeout(()=>burst(c.c,m.t),200);else{const cs={mejor:"best",exc:"good",bue:"good",teo:"book",imp:"inacc",err:"bad",miss:"miss",grave:"blunder"}[c.c];if(cs)setTimeout(()=>snd(cs),170)}}}if(!browsing())setTimeout(auto,200);return}}
   S.moves=S.all.slice(0,k);sel=-1;hintSq=-1;rebuild();S.moves=S.all.slice(0,hist.length);fullDraw();drawAll();if(!browsing())setTimeout(auto,200)};
 $("moves").onclick=e=>{const b=e.target.closest("button[data-k]");if(b)goTo(+b.dataset.k)};
 $("nFirst").onclick=()=>goTo(0);$("nPrev").onclick=()=>goTo(S.moves.length-1);$("nNext").onclick=()=>goTo(S.moves.length+1);$("nLast").onclick=()=>goTo(S.all.length);
@@ -592,7 +614,9 @@ const demo=()=>{stopDemo();S.demo=true;S.start=START;S.moves=[];S.all=[];rebuild
 const loadEx=i=>{stopDemo();S.mode="ex";S.rec=false;S.ex=(i+PUZ.length)%PUZ.length;S.rival="none";S.flip=!fromFen(PUZ[S.ex]).w;newGame(PUZ[S.ex])};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const seg=(id,opts,val)=>`<div class="seg" id="${id}">${opts.map(([v,t])=>`<button data-v="${v}" class="${String(v)===String(val)?"on":""}">${t}</button>`).join("")}</div>`;
-function panel(){const p=$("panel");let h="";
+function anaLayout(){const A=S.ana,a=S.mode==="ana",inp=a&&(!A||A.state==="input"||A.state==="error"||(pendingG&&A.state!=="run")),done=a&&!inp&&A&&A.state==="done",B=document.body,was=B.classList.contains("anain");
+  B.classList.toggle("anain",inp);B.classList.toggle("anadone",!!done);if(!a)B.classList.remove("kb");if(was&&!inp)requestAnimationFrame(()=>{try{fullDraw()}catch(e){}})}
+function panel(){anaLayout();const p=$("panel");let h="";
   if(S.rec){h=`<h2>Grabando tu línea</h2><p>Mueve las blancas y las negras como quieras practicarlas. Llevas ${hist.length} jugadas.</p>
     <div class="row"><input class="name" id="recName" maxlength="40" placeholder="Nombre de la línea" value=""><button class="btn" id="recSave">Guardar</button></div><button class="btn q" id="recCancel">Cancelar</button>`}
   else if(S.mode==="open"&&opNow()){const o=opNow(),n=line().length,k=Math.min(hist.length,n),cut=n<o.m.length;
@@ -713,8 +737,8 @@ const consensus=(a,b)=>{if(!b||!b.lines.length)return a;
   return{best:lines[0].pv[0],lines,cons:{ag:ua.slice(0,4)===ub.slice(0,4),sf:ua,lz:ub},sfR:a,lzR:b}};
 const catOf=(l,best)=>best||l<0.5?"mejor":l<2?"exc":l<5?"bue":l<10?"imp":l<20?"err":"grave";
 // ---------- análisis de partidas ----------
-const CLS={teo:["Teoría","T","#a88865"],bri:["Brillante","!!","#1baca6"],gran:["Gran jugada","!","#5c8bb0"],mejor:["La mejor","★","#81b64c"],exc:["Excelente","✓","#81b64c"],bue:["Buena","✓","#95b776"],imp:["Imprecisión","?!","#f7c045"],miss:["Omisión","✕","#ff7769"],err:["Error","?","#ffa459"],grave:["Error grave","??","#fa412d"]};
-const ORDER=["teo","bri","gran","mejor","exc","bue","imp","err","miss","grave"];
+const CLS={teo:["Teoría","T","#a88865"],bri:["Brillante","!!","#1baca6"],gran:["Gran jugada","!","#5c8bb0"],trick:["Engañosa","!?","#a466d8"],mejor:["La mejor","★","#81b64c"],exc:["Excelente","✓","#81b64c"],bue:["Buena","✓","#95b776"],imp:["Imprecisión","?!","#f7c045"],miss:["Omisión","✕","#ff7769"],err:["Error","?","#ffa459"],grave:["Error grave","??","#fa412d"]};
+const ORDER=["teo","bri","gran","trick","mejor","exc","bue","imp","err","miss","grave"];
 const BAD=["imp","err","miss","grave"];
 // iconos redondos de cada categoría
 const ICO={mejor:'<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>',
@@ -769,32 +793,47 @@ const nonPawn=P=>{let s=0;for(const ch of P.b)if("NBRQnbrq".includes(ch))s+=VAL[
 const phaseOf=(P,i)=>i<20?"op":nonPawn(P)<=2600?"end":"mid";
 let anaRun=null,br=null,anaP=null;
 const anaPositions=A=>{if(anaP&&anaP.key===A.moves.join())return anaP.P;const P=[fromFen(A.start)];for(const u of A.moves){const p=P[P.length-1],m=legal(p).find(x=>uci(x)===u.slice(0,4));if(!m)break;if(u[4])m.p=u[4].toUpperCase();P.push(play(p,m))}anaP={key:A.moves.join(),P};return P};
+// califica una jugada con la evaluación de un motor (o del consenso). Engañosa: no es la más precisa pero deja al rival con una sola respuesta buena
+const judgeMove=(p,m,r,n,prevC,inBook)=>{const best=r.lines[0],bW=winPct(best),aW=n.term?(n.mate?100:50):100-winPct(n.lines[0]),l=Math.max(0,bW-aW);
+  const isBest=uci(m)===(best.pv[0]||"").slice(0,4),gap=r.lines[1]?bW-winPct(r.lines[1]):0;
+  const moved=VAL[p.b[m.f].toUpperCase()]||0,capt=p.b[m.t]!=="."?VAL[p.b[m.t].toUpperCase()]:0,reply=!n.term&&n.lines[0]?n.lines[0].pv[0]:"";
+  const sac=p.b[m.f].toUpperCase()!=="P"&&p.b[m.f].toUpperCase()!=="K"&&moved-capt>=200&&reply.slice(2,4)===sqName(m.t);
+  let c;if(inBook)c="teo";else if(isBest||l<0.5)c=sac&&aW>=40&&l<2?"bri":gap>=20&&aW>=30?"gran":"mejor";else if(l<2)c="exc";else if(l<5)c="bue";else if(l<10)c="imp";else if(l<20)c="err";else c="grave";
+  const rm=!n.term&&n.lines[0]&&n.lines[0].mate>0?n.lines[0].mate:0,bm=best.mate>0?best.mate:0;
+  if(rm&&!isBest&&!(best.mate!=null&&best.mate<0))c="grave";
+  if(!isBest&&bm&&!(n.term&&n.mate)&&!(n.lines[0]&&n.lines[0].mate<0)&&c!=="grave")c=l>=10?"err":"imp";
+  if(["err","grave"].includes(prevC)&&!isBest&&l>=5&&["imp","err"].includes(c))c="miss";
+  if(!inBook&&!isBest&&["exc","bue"].includes(c)&&!n.term&&n.lines[1]&&n.lines[0].mate==null&&n.lines[1].mate==null){const o0=winPct(n.lines[0]),o1=winPct(n.lines[1]);
+    if(o0-o1>=20&&aW>=20&&aW<=85&&reply.slice(2,4)!==sqName(m.t)&&!inCheck(play(p,m)))c="trick"}
+  return{c,l,bW,aW,isBest,sac,rm,bm}};
+const ANAVER="v10",NODES={12:[400000,150000],14:[1200000,400000],17:[4000000,1500000]};
 const analyzeGame=async(g,depth)=>{const tok={};anaRun=tok;await loadODB();if(anaRun!==tok)return;const P=anaPositions(g),ms=[],cons=(S.eng||"cons")==="cons";let nCons=0;
+  const ck=[ANAVER,cons?"cons":"sf",depth,g.start,g.moves.join(" ")].join("|"),hit=store.get("ajedrez-cache",[]).find(x=>x.k===ck);
+  if(hit){finishAna(g,hit.d,true);return}
+  // mismo número de nodos y tablas limpias: la misma partida da siempre el mismo análisis
+  const nd=NODES[depth]||NODES[14];sfChain=sfChain.then(async()=>{if(await sfStart())sfSend("ucinewgame")});if(cons)lzChain=lzChain.then(async()=>{if(await lzStart())lzSend("ucinewgame")});
   for(let i=0;i<P.length-1;i++){const u=g.moves[i],m=legal(P[i]).find(x=>uci(x)===u.slice(0,4));if(u[4])m.p=u[4].toUpperCase();ms.push(m)}
   const res=[];for(let i=0;i<P.length;i++){if(anaRun!==tok)return;
     if(!legal(P[i]).length){res.push({term:true,mate:inCheck(P[i])});}
-    else{const fen=toFen(P[i]),mt=depth>=17?4000:depth>=14?1800:900;let r;if(cons){const[a,b]=await Promise.all([sfRun(fen,"go depth "+depth+" movetime "+mt),lzRun(fen,"go depth "+(depth-3)+" movetime "+Math.round(mt*.6))]);r=a&&a.lines.length?consensus(a,b):a;if(r&&r.cons)nCons++}else r=await sfRun(fen,"go depth "+depth+" movetime "+mt);if(anaRun!==tok)return;if(!r||!r.lines.length){S.ana.state="error";S.ana.err=sfErr||"El motor no devolvió resultado";drawAll();return}res.push(r)}
+    else{const fen=toFen(P[i]),sg="go depth "+depth+" nodes "+nd[0];let r;if(cons){const[a,b]=await Promise.all([sfRun(fen,sg,2,90000),lzRun(fen,"go depth "+(depth-3)+" nodes "+nd[1],2,90000)]);r=a&&a.lines.length?consensus(a,b):a;if(r&&r.cons)nCons++}else r=await sfRun(fen,sg,2,90000);if(anaRun!==tok)return;if(!r||!r.lines.length){S.ana.state="error";S.ana.err=sfErr||"El motor no devolvió resultado";drawAll();return}res.push(r)}
     S.ana.prog=(i+1)/P.length;if(i%2===0||i===P.length-1)panel()}
   const book=bookLen(g.moves),cls=[],evals=[],loss=[];
   for(let i=0;i<P.length;i++){const r=res[i];evals.push(r.term?(r.mate?{dead:true,win:P[i].w?"b":"w"}:{cp:0,draw:true}):whiteEval(P[i],r.lines[0]))}
-  for(let i=0;i<ms.length;i++){const m=ms[i],p=P[i],r=res[i],n=res[i+1],best=r.lines[0],bW=winPct(best);
-    const aW=n.term?(n.mate?100:50):100-winPct(n.lines[0]),l=Math.max(0,bW-aW);loss.push(l);
-    const isBest=uci(m)===(best.pv[0]||"").slice(0,4),gap=r.lines[1]?bW-winPct(r.lines[1]):0;
-    const moved=VAL[p.b[m.f].toUpperCase()]||0,capt=p.b[m.t]!=="."?VAL[p.b[m.t].toUpperCase()]:0,reply=!n.term&&n.lines[0]?n.lines[0].pv[0]:"";
-    const sac=p.b[m.f].toUpperCase()!=="P"&&p.b[m.f].toUpperCase()!=="K"&&moved-capt>=200&&reply.slice(2,4)===sqName(m.t);
-    let c;if(i<book)c="teo";else if(isBest||l<0.5)c=sac&&aW>=40&&l<2?"bri":gap>=20&&aW>=30?"gran":"mejor";else if(l<2)c="exc";else if(l<5)c="bue";else if(l<10)c="imp";else if(l<20)c="err";else c="grave";
-    const rm=!n.term&&n.lines[0]&&n.lines[0].mate>0?n.lines[0].mate:0,bm=best.mate>0?best.mate:0;
-    if(rm&&!isBest&&!(best.mate!=null&&best.mate<0))c="grave";
-    if(!isBest&&bm&&!(n.term&&n.mate)&&!(n.lines[0]&&n.lines[0].mate<0)&&c!=="grave")c=l>=10?"err":"imp";
-    if(i>0&&cls[i-1]&&["err","grave"].includes(cls[i-1].c)&&!isBest&&l>=5&&["imp","err"].includes(c))c="miss";
-    let ce=null;if(r.cons&&!n.term&&n.cons&&i>=book){const el=(x,y)=>{const bw=winPct(x.lines[0]),aw=100-winPct(y.lines[0]);return Math.max(0,bw-aw)};
-      ce={ag:r.cons.ag,sf:r.cons.sf,lz:r.cons.lz,sc:catOf(el(r.sfR,n.sfR),uci(m)===(r.sfR.lines[0].pv[0]||"").slice(0,4)),lc:catOf(el(r.lzR,n.lzR),uci(m)===(r.lzR.lines[0].pv[0]||"").slice(0,4))}}
-    else if(r.cons&&i>=book)ce={ag:r.cons.ag,sf:r.cons.sf,lz:r.cons.lz};
+  for(let i=0;i<ms.length;i++){const m=ms[i],p=P[i],r=res[i],n=res[i+1],best=r.lines[0],prevC=i>0&&cls[i-1]?cls[i-1].c:null;
+    const J=judgeMove(p,m,r,n,prevC,i<book),{l,bW,aW,isBest,rm,bm}=J;let c=J.c;loss.push(l);
+    let ce=null;if(r.cons&&i>=book){ce={ag:r.cons.ag,sf:r.cons.sf,lz:r.cons.lz};const nS=n.term?n:n.sfR,nL=n.term?n:n.lzR;
+      if(nS&&nL&&r.sfR&&r.lzR){const a=judgeMove(p,m,r.sfR,nS,prevC,false),b=judgeMove(p,m,r.lzR,nL,prevC,false);ce.sc=a.c;ce.lc=b.c;
+        // si un motor ve brillante (o engañosa) y ninguno la considera un fallo, el consenso la respeta
+        if(c!=="bri"&&(a.c==="bri"||b.c==="bri")&&J.sac&&a.l<2&&b.l<2&&aW>=40)c="bri";
+        else if(!["bri","gran","trick"].includes(c)&&(a.c==="trick"||b.c==="trick")&&a.l<5&&b.l<5&&l<5&&!isBest)c="trick"}}
     const bmv=best.pv[0]?legal(p).find(x=>uci(x)===best.pv[0].slice(0,4)):null;
     cls.push({c,l,bm,rm,bW,best:best.pv[0],bestSan:bmv?san(p,best.pv[0][4]?{...bmv,p:best.pv[0][4].toUpperCase()}:bmv):"",bpv:best.pv.slice(0,12),rpv:n.term?[]:(n.lines[0]?n.lines[0].pv.slice(0,12):[]),mate:!!(n.term&&n.mate),ce})}
   const acc=w=>{const a=loss.filter((x,i)=>P[i].w===w).map(l=>Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*l)-3.1669)));return a.length?Math.round(a.reduce((s,x)=>s+x,0)/a.length*10)/10:null};
-  const user=(store.get("ajedrez-usuario","")||"").toLowerCase(),me=g.me||((g.H.White||"").toLowerCase()===user&&user?"w":(g.H.Black||"").toLowerCase()===user&&user?"b":"w");
-  const cc=cls.filter(x=>x.ce);Object.assign(S.ana,{opening:openingOf(g.start,g.moves),state:"done",cls,evals,accW:acc(true),accB:acc(false),prog:1,me,cons:cons?(nCons?{n:cc.length,ag:cc.filter(x=>x.ce.ag).length}:{fail:true}):null});recordGame(S.ana);snd("ok");S.ana.showRev=true;drawAll();revOpen();drawAll()};
+  const cc=cls.filter(x=>x.ce),d={opening:openingOf(g.start,g.moves),cls,evals,accW:acc(true),accB:acc(false),cons:cons?(nCons?{n:cc.length,ag:cc.filter(x=>x.ce.ag).length}:{fail:true}):null};
+  if(!cons||nCons){const c=store.get("ajedrez-cache",[]).filter(x=>x.k!==ck);c.push({k:ck,d});store.set("ajedrez-cache",c.slice(-12))}
+  finishAna(g,d,false)};
+const finishAna=(g,d,cached)=>{const user=(store.get("ajedrez-usuario","")||"").toLowerCase(),me=g.me||((g.H.White||"").toLowerCase()===user&&user?"w":(g.H.Black||"").toLowerCase()===user&&user?"b":"w");
+  Object.assign(S.ana,d,{state:"done",prog:1,me,cached});recordGame(S.ana);snd("review");S.ana.showRev=true;drawAll();revOpen();drawAll()};
 const recordGame=A=>{if(!A.id)A.id="g"+Date.now();const P=anaPositions(A),w=A.me!=="b",pr=progress().filter(g=>g.id!==A.id);
   const sum={id:A.id,date:Date.now(),white:A.H.White||"Blancas",black:A.H.Black||"Negras",me:A.me,acc:w?A.accW:A.accB,cnt:{},ph:{op:[0,0],mid:[0,0],end:[0,0]},miss:0,allow:0,hang:0,n:0,op:null,pz:[]};
   let bl=0;for(const o of OPS){let k=0;while(k<o.m.length&&k<A.moves.length&&o.m[k]===A.moves[k].slice(0,4))k++;if(k>bl){bl=k;sum.op=o.n}}if(A.opening)sum.opName=famEs(A.opening[1]);
@@ -803,7 +842,7 @@ const recordGame=A=>{if(!A.id)A.id="g"+Date.now();const P=anaPositions(A),w=A.me
     if(["err","grave","miss"].includes(c.c)){const r=lineMoves(P[i+1],c.rpv,6);if(material(r.end,w)-material(P[i],w)<=-200)sum.hang++}
     if(["err","grave","miss"].includes(c.c)||(c.c==="imp"&&c.l>=7))if(c.best)sum.pz.push({id:A.id+"-"+i,fen:toFen(P[i]),best:c.best,bW:c.bW,played:sans[i]?sans[i].s:"",line:c.bpv.slice(0,6),vs:w?sum.black:sum.white})});
   pr.push(sum);store.set("ajedrez-progreso",pr.slice(-60));store.set("ajedrez-analisis",A)};
-const startAnalysis=(g,depth=S.depth||14)=>{stopDemo();anaRun=null;br=null;S.mode="ana";S.rec=false;S.rival="none";S.ana={H:g.H||{},start:g.start,moves:g.moves,state:"run",prog:0,cls:[],evals:[],me:g.me||null};
+const startAnalysis=(g,depth=S.depth||14)=>{stopDemo();snd("whoosh");anaRun=null;br=null;S.mode="ana";S.rec=false;S.rival="none";S.ana={H:g.H||{},start:g.start,moves:g.moves,state:"run",prog:0,cls:[],evals:[],me:g.me||null};
   S.start=g.start;S.moves=[];S.all=g.moves.slice();sel=-1;hintSq=-1;rebuild();
   S.flip=false;fullDraw();drawAll();analyzeGame(S.ana,depth)};
 const drawArrow=(f,t,color)=>{const c=i=>{const d=disp(i);return[(d&7)+.5,(d>>3)+.5]},[x1,y1]=c(f),[x2,y2]=c(t),a=Math.atan2(y2-y1,x2-x1),hx=x2-Math.cos(a)*.32,hy=y2-Math.sin(a)*.32;
@@ -841,6 +880,7 @@ const explain=(k)=>{const A=S.ana,c=A.cls[k-1],P=anaPositions(A),p=P[k-1],w=p.w,
     else t=`La evaluación pasa de ${ev(e0)} a ${ev(e1)}. El rival sigue con ${rs||"una mejor posición"}.`;
     if(!c.bm&&c.bestSan&&!t.includes(c.bestSan))t+=` Lo mejor era <b>${c.bestSan}</b> (flecha verde).`;if(c.c==="miss")t="Tu rival acababa de equivocarse y <b>no lo aprovechaste</b>. "+t;return t}
   if(c.bm&&!c.rm)return`Va directo al mate: <b>mate en ${c.bm}</b> con ${bs}.`;
+  if(c.c==="trick")return`<b>Jugada tramposa.</b> No es la más precisa, pero al rival solo lo salva <b>${rl.list[0]?rl.list[0].s:"una jugada"}</b>: casi cualquier otra le cuesta caro. Sigue: ${rs}.`;
   if(c.c==="bri")return`Entrega material a propósito y es lo mejor: ${rs}. La posición queda en ${ev(e1)}.`;
   if(sp>=80)return`Gana <b>${matText(sp)}</b>: ${rs}.`;
   if(c.c==="gran")return`Era casi la única jugada que mantenía la posición (${ev(e1)}). La idea: ${rs}.`;
@@ -864,7 +904,7 @@ const goText=async t=>{if(!t||!t.trim()){toast("Pega primero el enlace o la part
     try{const r=await gameFromLink(t);const g=parsePgn(r.g.pgn),stored=(store.get("ajedrez-usuario","")||"").toLowerCase(),w=(g.H.White||"").toLowerCase(),b=(g.H.Black||"").toLowerCase();
       g.me=stored&&stored===w?"w":stored&&stored===b?"b":null;if(!g.me){pendingG=g;panel();return}startAnalysis(g)}catch(e){toast(e.message,2800)}return}
   try{startAnalysis(parsePgn(t))}catch(e){toast(e.message,2600)}};
-const SHORT={teo:"Teoría",bri:"¡Brillante!",gran:"Gran jugada",mejor:"La mejor",exc:"Excelente",bue:"Buena",imp:"Imprecisión",miss:"Omisión: oportunidad perdida",err:"Error",grave:"Error grave"};
+const SHORT={teo:"Teoría",bri:"¡Brillante!",gran:"Gran jugada",trick:"Engañosa: difícil de responder",mejor:"La mejor",exc:"Excelente",bue:"Buena",imp:"Imprecisión",miss:"Omisión: oportunidad perdida",err:"Error",grave:"Error grave"};
 const SANu=(p,u)=>{if(!u)return"";const r=lineMoves(p,[u],1).list[0];return r?r.s:u};
 const consHtml=(c,p)=>{const e=c&&c.ce;if(!e)return"";const nm=x=>CLS[x]?CLS[x][0]:"";
   const top=e.ag?`<b class="ok">Coinciden</b> los dos motores en la mejor jugada: ${SANu(p,e.sf)}.`:`<b class="no">Discrepaban:</b> Stockfish prefería ${SANu(p,e.sf)} y Lozza ${SANu(p,e.lz)}. Quedó ${esc(c.bestSan||SANu(p,c.best))}, la de mejor puntaje combinado.`;
@@ -875,16 +915,16 @@ function anaPanel(){const A=S.ana;
     return`<h2>¿Cuál eres tú?</h2><p>Así la app sabe qué jugadas evaluar para tu plan. Solo lo pregunta una vez.</p><div class="row"><button class="btn" data-me="w">${W} (blancas)</button><button class="btn" data-me="b">${B} (negras)</button></div>`}
   if(!A||A.state==="input"||A.state==="error"){const users=store.get("ajedrez-usuario","");
     return`<h2>Analizar una partida</h2>${A&&A.state==="error"?`<p style="color:var(--warn)">No se pudo analizar: ${esc(A.err||"error del motor")}. Toca Analizar para reintentar.</p>`:""}
-    <div class="lab">Trae tus partidas de chess.com</div>
+    <div class="lab">Pega el enlace de la partida (chess.com: Compartir → Copiar enlace) o su PGN</div>
+    <textarea class="pgn" id="pgnIn" placeholder='https://www.chess.com/game/live/… o 1. e4 e5 2. Nf3 …'></textarea>
+    <div class="row"><button class="btn q" id="aPaste" style="flex:1">Pegar y analizar</button><button class="btn" id="aGo" style="flex:1">Analizar</button></div>
+    <div class="lab">Motores</div>${seg("eSeg",[["cons","Consenso (2 motores)"],["sf","Solo Stockfish"]],S.eng||"cons")}
+    <div class="lab">Profundidad del análisis</div>${seg("dSeg",[[12,"Rápido"],[14,"Normal"],[17,"Profundo"]],S.depth||14)}
+    <div class="lab">O búscala en tus partidas de chess.com</div>
     <div class="row"><input class="name" id="cUser" placeholder="Usuario chess.com" value="${esc(users)}" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="btn" id="cFind" style="flex:1">Buscar</button></div>
     ${chessList?`<div class="gl" id="gList">${chessList.length?chessList.map((g,i)=>{const me=(users||"").toLowerCase(),w=g.white||{},b=g.black||{},youW=(w.username||"").toLowerCase()===me,res=(youW?w.result:b.result)||"",won=res==="win",d=g.end_time?new Date(g.end_time*1000).toLocaleDateString("es-CO",{day:"numeric",month:"short"}):"";
       return`<button class="op" data-gi="${i}"><div><b>${esc(w.username||"?")} – ${esc(b.username||"?")}</b><small>${esc(d)} · ${esc(g.time_class||"")} · ${won?"ganaste":res==="checkmated"||res==="resigned"||res==="timeout"||res==="abandoned"?"perdiste":"tablas"}</small></div></button>`}).join(""):"<p>No hay partidas recientes.</p>"}</div>`:""}
-    <div class="lab">O pega el enlace de la partida (chess.com: Compartir → Copiar enlace) o su PGN</div>
-    <textarea class="pgn" id="pgnIn" placeholder='https://www.chess.com/game/live/… o 1. e4 e5 2. Nf3 …'></textarea>
-    <button class="btn q" id="aPaste">Pegar del portapapeles</button>
-    <div class="lab">Motores</div>${seg("eSeg",[["cons","Consenso (2 motores)"],["sf","Solo Stockfish"]],S.eng||"cons")}
-    <div class="lab">Profundidad del análisis</div>${seg("dSeg",[[12,"Rápido"],[14,"Normal"],[17,"Profundo"]],S.depth||14)}
-    <button class="btn" id="aGo">Analizar</button>`}
+`}
   const W=esc(A.H.White||"Blancas"),B=esc(A.H.Black||"Negras");
   if(A.state==="run")return`<h2>Analizando…</h2><p>${W} – ${B}</p><div class="bar"><div style="width:${Math.round((A.prog||0)*100)}%"></div></div><p>Posición ${Math.round((A.prog||0)*(A.moves.length+1))} de ${A.moves.length+1}. ${(S.eng||"cons")==="cons"?"Stockfish y Lozza evalúan cada jugada y se ponen de acuerdo. ":""}Se calcula en tu teléfono, sin límite.</p><button class="btn q" id="aStop">Cancelar</button>`;
   const k=S.moves.length,c=k>0?A.cls[k-1]:null,P=anaPositions(A),P0=P[0],e=A.evals[k]||{cp:0},ramas=S.ramas!==false;
@@ -896,18 +936,19 @@ function anaPanel(){const A=S.ana;
     if(ramas&&c.bpv&&c.c!=="teo"&&!c.mate){const n=branchLen();
       if(BAD.concat(["bue","exc"]).includes(c.c)){h+=`<div class="lines">${chips("bad","Tu jugada","bad",k-1,lineMoves(P[k-1],[A.moves[k-1]].concat(c.rpv.slice(0,n-1)),n).list,P0)}${chips("best","Lo mejor","good",k-1,lineMoves(P[k-1],c.bpv,n).list,P0)}</div>`}
       else h+=`<div class="lines">${chips("idea","La idea","good",k,lineMoves(P[k],c.rpv,n).list,P0)}</div>`}}
-  h+=`<div class="nav"><button id="aFirst" aria-label="Inicio">⏮</button><button id="aPrev" aria-label="Anterior">◀</button><button id="aNext" class="main" aria-label="Siguiente">▶</button><button id="aLast" aria-label="Final">⏭</button><button id="aErr" aria-label="Siguiente error" style="color:var(--warn)">⚑</button><button id="aRamas" class="tg2${ramas?" on":""}">Ramas</button></div>`;
   const cnt=(w,key)=>A.cls.filter((x,i)=>x.c===key&&P[i]&&P[i].w===w).length;
   const rows=ORDER.filter(x=>cnt(true,x)+cnt(false,x)>0).map(x=>`<span><span class="bd" style="background:${CLS[x][2]};margin:0 6px 0 0">${CLS[x][1]}</span>${CLS[x][0]}</span><span class="r">${cnt(true,x)}</span><span class="r">${cnt(false,x)}</span>`).join("");
   h+=`<details class="sum"><summary>Resumen de la partida</summary><div class="sumg"><span></span><span class="r">Bl.</span><span class="r">Ne.</span>${rows}</div>
     <div class="lab" style="margin-top:8px">Yo jugué con</div>${seg("meSeg",[["w","Blancas"],["b","Negras"]],A.me||"w")}
     <div class="row" style="margin-top:8px"><button class="btn q" id="aPlay">Jugar desde aquí</button><button class="btn q" id="aNew">Otra partida</button></div><p style="font-size:13px;margin-top:6px">⚑ salta a tu siguiente error · Ramas muestra u oculta las líneas.</p></details>`;
+  h=`<div class="anab">${h}</div><div class="nav"><button id="aFirst" aria-label="Inicio">⏮</button><button id="aPrev" aria-label="Anterior">◀</button><button id="aNext" class="main" aria-label="Siguiente">▶</button><button id="aLast" aria-label="Final">⏭</button><button id="aErr" aria-label="Siguiente error" style="color:var(--warn)">⚑</button><button id="aRamas" class="tg2${ramas?" on":""}">Ramas</button></div>`;
   return h}
 function anaBind(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on("aBoard",()=>{if(!S.all.length)return;const me=S.rival==="b"?"w":S.rival==="w"?"b":null,sf=S.mode==="open"||S.level===3?"Stockfish":"Máquina",H=me?{White:me==="w"?"Tú":sf,Black:me==="b"?"Tú":sf}:{White:"Blancas",Black:"Negras"};if(S.mode==="open"&&opNow())H.Opening=opNow().n;startAnalysis({H,start:S.start,moves:S.all.slice(),me})});
   if(S.mode!=="ana")return;
   $("panel").querySelectorAll("[data-me]").forEach(b=>b.onclick=()=>{const g=pendingG;pendingG=null;g.me=b.dataset.me;store.set("ajedrez-usuario",g.me==="w"?g.H.White:g.H.Black);startAnalysis(g)});
   on("aGo",()=>goText($("pgnIn").value));
+  ["pgnIn","cUser"].forEach(id=>{const e=$(id);if(e){e.onfocus=()=>document.body.classList.add("kb");e.onblur=()=>setTimeout(()=>{if(!document.activeElement||!["pgnIn","cUser"].includes(document.activeElement.id))document.body.classList.remove("kb")},150)}});
   on("aPaste",async()=>{try{const t=await navigator.clipboard.readText();$("pgnIn").value=t;if(t.trim())goText(t)}catch(e){toast("Mantén presionado el cuadro y elige Pegar",2200)}});
   const d=$("dSeg");if(d)d.onclick=ev=>{const b=ev.target.closest("button");if(b){S.depth=+b.dataset.v;panel()}};
   const eg=$("eSeg");if(eg)eg.onclick=ev=>{const b=ev.target.closest("button");if(b){S.eng=b.dataset.v;panel()}};
@@ -919,13 +960,13 @@ function anaBind(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on("aRev",revOpen);
   on("aPrev",()=>step(-1));on("aNext",()=>step(1));on("aFirst",()=>{if(br)brSet(0,false);else goTo(0)});on("aLast",()=>{if(br)brSet(99,false);else goTo(S.all.length)});
   on("aRamas",()=>{S.ramas=S.ramas===false;if(br&&!S.ramas)brExit();else panel()});on("brX",brExit);
-  const pn=$("panel");pn.querySelectorAll("[data-br]").forEach(b=>b.onclick=()=>brEnter(b.dataset.br,+b.dataset.s));
+  const pn=$("panel");pn.querySelectorAll("[data-br]").forEach(b=>b.onclick=()=>{snd("whoosh");brEnter(b.dataset.br,+b.dataset.s)});
   on("aErr",()=>{if(br)brExit();const A=S.ana,P=anaPositions(A),w=A.me!=="b";const i=A.cls.findIndex((x,j)=>j>=S.moves.length&&P[j].w===w&&BAD.includes(x.c));if(i<0){toast("No hay más errores tuyos");return}goTo(i+1)});
   on("aNew",()=>{anaRun=null;br=null;sfSend("stop");S.ana={state:"input"};chessList=null;S.start=START;S.all=[];S.moves=[];rebuild();fullDraw();drawAll()});
   on("aPlay",()=>{const f=toFen(pos).split(" ").slice(0,3).join(" ");br=null;S.mode="free";S.rival=pos.w?"b":"w";S.flip=!pos.w;newGame(f)});
   const ms=$("meSeg");if(ms)ms.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;S.ana.me=b.dataset.v;recordGame(S.ana);panel()}}
-$("bAna").onclick=()=>{stopDemo();br=null;S.mode="ana";S.rec=false;S.rival="none";
-  if(S.ana&&S.ana.moves){S.start=S.ana.start;S.all=S.ana.moves.slice();S.moves=[];rebuild();if(S.ana.state==="run")analyzeGame(S.ana,S.depth||14)}
+$("bAna").onclick=()=>{const again=S.mode==="ana"&&S.ana&&S.ana.state==="done";stopDemo();br=null;S.mode="ana";S.rec=false;S.rival="none";
+  if(!again&&S.ana&&S.ana.moves){S.start=S.ana.start;S.all=S.ana.moves.slice();S.moves=[];rebuild();if(S.ana.state==="run")analyzeGame(S.ana,S.depth||14)}
   else{S.ana={state:"input"};S.start=START;S.all=[];S.moves=[];rebuild()}S.flip=false;fullDraw();drawAll()};
 
 // ---------- ejercicios reales: Lichess (base de millones de problemas, se renueva) y problema diario de chess.com ----------
@@ -980,19 +1021,23 @@ function pzBind(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on("pzNext",loadPuzzle);on("pzSol",pzSolve);
   on("pzHint",()=>{const p=S.pz;if(!p||p.done)return;hintSq=uMove(p.sol[p.step]).f;marks();if(!p.failed&&p.rating){p.failed=true;pzRate(false,p.rating)}toast("Mueve la pieza marcada")})}
 // ---------- celebración de jugadas brillantes y geniales en el análisis ----------
-const burst=(kind,sq)=>{const d=disp(sq),el=document.createElement("div"),cols=kind==="bri"?["#1baca6","#7ff0e6","#ffffff","#ffd84a"]:["#5c8bb0","#a9d1f2","#ffffff","#81b64c"];
+let sqbK=null;
+const sqBadge=()=>{const A=S.ana,k=S.moves.length,on=S.mode==="ana"&&A&&A.state==="done"&&k>0&&!br&&last,key=on?k+"|"+S.flip:null;if(key===sqbK)return;sqbK=key;
+  board.querySelectorAll(".sqb").forEach(e=>e.remove());if(!on)return;const c=A.cls[k-1];if(!c)return;const d=disp(last.t),el=document.createElement("div");
+  el.className="sqb";el.style.setProperty("--x",d&7);el.style.setProperty("--y",d>>3);el.innerHTML=`<span style="background:${CLS[c.c][2]}">${ico(c.c)}</span>`;board.appendChild(el)};
+const burst=(kind,sq)=>{const d=disp(sq),el=document.createElement("div"),cols=kind==="bri"?["#1baca6","#7ff0e6","#ffffff","#ffd84a"]:kind==="trick"?["#a466d8","#e0c4ff","#ffffff","#f7c045"]:["#5c8bb0","#a9d1f2","#ffffff","#81b64c"];
   el.className="burst "+kind;el.style.setProperty("--x",d&7);el.style.setProperty("--y",d>>3);
   let parts="";for(let i=0;i<(kind==="bri"?26:16);i++)parts+=`<i style="--a:${Math.round(Math.random()*360)}deg;--d:${Math.round(40+Math.random()*(kind==="bri"?120:80))}px;--c:${cols[i%cols.length]};animation-delay:${(Math.random()*.08).toFixed(2)}s"></i>`;
   el.innerHTML=`<span class="ring"></span><span class="ring r2"></span>${parts}<span class="bb">${ico(kind)}</span>`;board.appendChild(el);
-  board.classList.remove("flash-bri","flash-gran");void board.offsetWidth;board.classList.add("flash-"+kind);snd(kind==="bri"?"brilliant":"great");
-  const lbl=document.createElement("div");lbl.className="blabel "+kind;lbl.textContent=kind==="bri"?"¡Brillante!":"¡Gran jugada!";board.appendChild(lbl);
+  board.classList.remove("flash-bri","flash-gran","flash-trick");void board.offsetWidth;board.classList.add("flash-"+kind);snd(kind==="bri"?"brilliant":kind==="trick"?"trick":"great");
+  const lbl=document.createElement("div");lbl.className="blabel "+kind;lbl.textContent=kind==="bri"?"¡Brillante!":kind==="trick"?"¡Engañosa!":"¡Gran jugada!";board.appendChild(lbl);
   setTimeout(()=>{el.remove();lbl.remove()},1900)};
 // ---------- pantalla de revisión (resumen al terminar el análisis) ----------
 const PERF=[[50,200],[60,300],[75,600],[85,900],[90,1200],[93,1500],[95,1800],[97,2200],[99,2600],[100,2800]];
 const perf=a=>{if(a==null)return null;for(let i=1;i<PERF.length;i++)if(a<=PERF[i][0]){const[x0,y0]=PERF[i-1],[x1,y1]=PERF[i];return Math.round((y0+(y1-y0)*(a-x0)/(x1-x0))/50)*50}return 2800};
 const accOf=l=>Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*l)-3.1669));
-const REVORD=["bri","gran","mejor","exc","bue","teo","imp","err","miss","grave"];
-const REVN={bri:"Brillante",gran:"Gran jugada",mejor:"Mejor",exc:"Excelentes",bue:"Buenas",teo:"Teoría",imp:"Imprecisión",err:"Error",miss:"Omisión",grave:"Error grave"};
+const REVORD=["bri","gran","trick","mejor","exc","bue","teo","imp","err","miss","grave"];
+const REVN={bri:"Brillante",gran:"Gran jugada",trick:"Engañosa",mejor:"Mejor",exc:"Excelentes",bue:"Buenas",teo:"Teoría",imp:"Imprecisión",err:"Error",miss:"Omisión",grave:"Error grave"};
 const evalGraph=A=>{const P=anaPositions(A),n=A.evals.length-1||1,W=320,H=86;
   const y=e=>{const w=e.dead?(e.win==="w"?100:0):e.mate!=null?(e.mate>0?100:0):winPct({cp:e.cp});return H-(w/100)*H};
   const pts=A.evals.map((e,i)=>[(i/n)*W,y(e)]);
@@ -1001,6 +1046,8 @@ const evalGraph=A=>{const P=anaPositions(A),n=A.evals.length-1||1,W=320,H=86;
   return`<svg class="rg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><rect width="${W}" height="${H}" fill="#403d39"/><path d="${area}" fill="#f2f1ec"/><line x1="0" y1="${H/2}" x2="${W}" y2="${H/2}" stroke="#8b8987" stroke-width=".6" stroke-dasharray="3 3"/>${dots}</svg>`};
 const phaseIcon=(A,w,ph)=>{const P=anaPositions(A),a=[];A.cls.forEach((c,i)=>{if(P[i].w===w&&phaseOf(P[i],i)===ph)a.push(accOf(c.l))});if(!a.length)return'<span class="ri na">–</span>';
   const m=a.reduce((s,x)=>s+x,0)/a.length,c=m>=92?"mejor":m>=82?"exc":m>=70?"bue":m>=55?"imp":"err";return`<span class="ri" style="background:${CLS[c][2]}" title="${Math.round(m)}%">${ico(c)}</span>`};
+const percep=A=>{const n=(f,k)=>A.cls.filter(c=>c.ce&&f(c)===k).length,row=(k,lab)=>{const a=n(c=>c.ce.sc,k),b=n(c=>c.ce.lc,k),z=A.cls.filter(c=>c.c===k).length;return a||b||z?`<br>${lab}: Stockfish ${a} · Lozza ${b} · consenso ${z}`:""};
+  return row("bri","Brillantes")+row("trick","Engañosas")+row("gran","Grandes jugadas")+(A.cached?"<br>Mismo análisis que la vez anterior (guardado).":"")};
 function revHtml(){const A=S.ana,P=anaPositions(A),wTurn=i=>P[i].w;
   const cnt=(w,k)=>A.cls.filter((c,i)=>c.c===k&&wTurn(i)===w).length,W=esc(A.H.White||"Blancas"),B=esc(A.H.Black||"Negras");
   const me=A.me||"w",res=A.H.Result||"",pw=perf(A.accW),pb=perf(A.accB);
@@ -1014,7 +1061,7 @@ function revHtml(){const A=S.ana,P=anaPositions(A),wTurn=i=>P[i].w;
   <div class="rr big"><span class="rl">Precisión</span><span class="acw" data-v="${A.accW??0}">${A.accW??"–"}</span><span></span><span class="acb" data-v="${A.accB??0}">${A.accB??"–"}</span></div>
   <div class="rr"><span class="rl">Rendimiento<small>estimado</small></span><span class="rn">${pw??"–"}</span><span></span><span class="rn">${pb??"–"}</span></div>
   ${evalGraph(A)}
-  ${A.opening?`<p class="ropen"><b>${esc(A.opening[0])}</b> ${esc(famEs(A.opening[1]))}</p>`:""}<p class="rcoach">${coach}</p>${A.cons&&A.cons.n?`<p class="rcons">Motores: Stockfish + Lozza · coincidieron en la mejor jugada en ${Math.round(A.cons.ag/A.cons.n*100)}% de las posiciones; donde no, se tomó la que ambos puntúan mejor.</p>`:A.cons&&A.cons.fail?`<p class="rcons">Lozza no pudo arrancar en este navegador; este análisis es solo de Stockfish.</p>`:""}
+  ${A.opening?`<p class="ropen"><b>${esc(A.opening[0])}</b> ${esc(famEs(A.opening[1]))}</p>`:""}<p class="rcoach">${coach}</p>${A.cons&&A.cons.n?`<p class="rcons">Motores: Stockfish + Lozza · coincidieron en la mejor jugada en ${Math.round(A.cons.ag/A.cons.n*100)}% de las posiciones; donde no, se tomó la que ambos puntúan mejor.${percep(A)}</p>`:A.cons&&A.cons.fail?`<p class="rcons">Lozza no pudo arrancar en este navegador; este análisis es solo de Stockfish.</p>`:""}
   <div class="rsep"></div>${rows}<div class="rsep"></div>${phases}
   </div><div class="rf"><button class="btn" id="rvGo">Empezar revisión</button></div></div>`}
 const countUp=el=>{const v=+el.dataset.v;if(!v)return;const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/700),e=1-Math.pow(1-k,3);el.textContent=(v*e).toFixed(1);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
