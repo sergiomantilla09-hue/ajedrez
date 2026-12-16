@@ -5,3 +5,7 @@ App web de ajedrez para estudiar: tablero, planilla de notación, aperturas con 
 Ábrela en Safari y usa **Compartir → Agregar a pantalla de inicio**.
 
 El motor es Stockfish 19 (versión lite para navegador de stockfish.js), con licencia GPLv3: ver `COPYING-stockfish.txt`.
+
+## Motores
+- Stockfish 19 (GPL-3.0, ver COPYING-stockfish.txt)
+- Lozza 9.0 de Colin Jenkins (uso libre, ver COPYING-lozza.txt), segundo motor para el análisis por consenso
