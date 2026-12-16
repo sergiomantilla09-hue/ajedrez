@@ -9,3 +9,4 @@ El motor es Stockfish 19 (versión lite para navegador de stockfish.js), con lic
 ## Motores
 - Stockfish 19 (GPL-3.0, ver COPYING-stockfish.txt)
 - Lozza 9.0 de Colin Jenkins (uso libre, ver COPYING-lozza.txt), segundo motor para el análisis por consenso
+- WintrChess de WintrCat (GPL-3.0, ver COPYING-wintrchess.txt): reglas de jugada brillante y gran jugada. Fuente del puente en wintr-fuente.ts; wintr.js incluye chess.js (BSD-2).

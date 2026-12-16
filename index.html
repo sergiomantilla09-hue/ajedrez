@@ -331,6 +331,7 @@ details.sum{font-size:14px}details.sum summary{font-weight:700;color:var(--soft)
 </div></div>
 
 </div>
+<script src="wintr.js"></script>
 <script>
 {
 // ---------- motor ----------
@@ -798,7 +799,10 @@ const judgeMove=(p,m,r,n,prevC,inBook)=>{const best=r.lines[0],bW=winPct(best),a
   const isBest=uci(m)===(best.pv[0]||"").slice(0,4),gap=r.lines[1]?bW-winPct(r.lines[1]):0;
   const moved=VAL[p.b[m.f].toUpperCase()]||0,capt=p.b[m.t]!=="."?VAL[p.b[m.t].toUpperCase()]:0,reply=!n.term&&n.lines[0]?n.lines[0].pv[0]:"";
   const sac=p.b[m.f].toUpperCase()!=="P"&&p.b[m.f].toUpperCase()!=="K"&&moved-capt>=200&&reply.slice(2,4)===sqName(m.t);
-  let c;if(inBook)c="teo";else if(isBest||l<0.5)c=sac&&aW>=40&&l<2?"bri":gap>=20&&aW>=30?"gran":"mejor";else if(l<2)c="exc";else if(l<5)c="bue";else if(l<10)c="imp";else if(l<20)c="err";else c="grave";
+  // brillante y gran jugada: reglas de WintrChess (piezas que quedan en peligro, amenazas mayores, piezas atrapadas) si están cargadas
+  let wb=null,wg=null;if(!inBook&&(isBest||l<1)&&window.Wintr&&!n.term){try{const ev=(P,x)=>{const e=whiteEval(P,x);return e.mate!=null?{type:"mate",value:e.mate}:{type:"centipawn",value:e.cp}},q=play(p,m),fen=toFen(p),u=uci(m)+(m.p?m.p.toLowerCase():"");
+    const a=ev(p,best),b=ev(q,n.lines[0]),s2=r.lines[1]?ev(p,r.lines[1]):undefined;wb=Wintr.brilliant(fen,u,a,b,s2);wg=isBest&&!wb&&Wintr.critical(fen,u,a,b,s2)}catch(e){wb=wg=null}}
+  let c;if(inBook)c="teo";else if(isBest||l<0.5)c=wb!=null?(wb?"bri":wg?"gran":"mejor"):sac&&aW>=40&&l<2?"bri":gap>=20&&aW>=30?"gran":"mejor";else if(wb)c="bri";else if(l<2)c="exc";else if(l<5)c="bue";else if(l<10)c="imp";else if(l<20)c="err";else c="grave";
   const rm=!n.term&&n.lines[0]&&n.lines[0].mate>0?n.lines[0].mate:0,bm=best.mate>0?best.mate:0;
   if(rm&&!isBest&&!(best.mate!=null&&best.mate<0))c="grave";
   if(!isBest&&bm&&!(n.term&&n.mate)&&!(n.lines[0]&&n.lines[0].mate<0)&&c!=="grave")c=l>=10?"err":"imp";
@@ -806,7 +810,7 @@ const judgeMove=(p,m,r,n,prevC,inBook)=>{const best=r.lines[0],bW=winPct(best),a
   if(!inBook&&!isBest&&["exc","bue"].includes(c)&&!n.term&&n.lines[1]&&n.lines[0].mate==null&&n.lines[1].mate==null){const o0=winPct(n.lines[0]),o1=winPct(n.lines[1]);
     if(o0-o1>=20&&aW>=20&&aW<=85&&reply.slice(2,4)!==sqName(m.t)&&!inCheck(play(p,m)))c="trick"}
   return{c,l,bW,aW,isBest,sac,rm,bm}};
-const ANAVER="v10",NODES={12:[400000,150000],14:[1200000,400000],17:[4000000,1500000]};
+const ANAVER="v11",NODES={12:[400000,150000],14:[1200000,400000],17:[4000000,1500000]};
 const analyzeGame=async(g,depth)=>{const tok={};anaRun=tok;await loadODB();if(anaRun!==tok)return;const P=anaPositions(g),ms=[],cons=(S.eng||"cons")==="cons";let nCons=0;
   const ck=[ANAVER,cons?"cons":"sf",depth,g.start,g.moves.join(" ")].join("|"),hit=store.get("ajedrez-cache",[]).find(x=>x.k===ck);
   if(hit){finishAna(g,hit.d,true);return}
@@ -824,7 +828,7 @@ const analyzeGame=async(g,depth)=>{const tok={};anaRun=tok;await loadODB();if(an
     let ce=null;if(r.cons&&i>=book){ce={ag:r.cons.ag,sf:r.cons.sf,lz:r.cons.lz};const nS=n.term?n:n.sfR,nL=n.term?n:n.lzR;
       if(nS&&nL&&r.sfR&&r.lzR){const a=judgeMove(p,m,r.sfR,nS,prevC,false),b=judgeMove(p,m,r.lzR,nL,prevC,false);ce.sc=a.c;ce.lc=b.c;
         // si un motor ve brillante (o engañosa) y ninguno la considera un fallo, el consenso la respeta
-        if(c!=="bri"&&(a.c==="bri"||b.c==="bri")&&J.sac&&a.l<2&&b.l<2&&aW>=40)c="bri";
+        if(c!=="bri"&&(a.c==="bri"||b.c==="bri")&&a.l<2&&b.l<2)c="bri";
         else if(!["bri","gran","trick"].includes(c)&&(a.c==="trick"||b.c==="trick")&&a.l<5&&b.l<5&&l<5&&!isBest)c="trick"}}
     const bmv=best.pv[0]?legal(p).find(x=>uci(x)===best.pv[0].slice(0,4)):null;
     cls.push({c,l,bm,rm,bW,best:best.pv[0],bestSan:bmv?san(p,best.pv[0][4]?{...bmv,p:best.pv[0][4].toUpperCase()}:bmv):"",bpv:best.pv.slice(0,12),rpv:n.term?[]:(n.lines[0]?n.lines[0].pv.slice(0,12):[]),mate:!!(n.term&&n.mate),ce})}
