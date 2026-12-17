@@ -308,7 +308,7 @@ body.strip .pl .n{background:none;padding:5px 2px 5px 8px;flex:none}body.strip .
 /* jugar con la voz */
 .vmcard{display:none;flex:none;flex-direction:column;gap:8px;padding:10px 12px;border-radius:18px;background:var(--panel);box-shadow:var(--sh)}
 .vmcard.on{display:flex}.vmtop{display:flex;align-items:center;gap:8px}.vmtop small{flex:1;font-size:13px;font-weight:700;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vmtop button{width:30px;height:30px;border-radius:50%;background:var(--panel2);font-size:13px}
+.vmtop button{width:30px;height:30px;border-radius:50%;background:var(--panel2);font-size:13px;flex:none}
 .vmdot{width:10px;height:10px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 0 0 rgba(255,77,77,.6);animation:vmp 1.4s infinite}@keyframes vmp{70%{box-shadow:0 0 0 10px rgba(255,77,77,0)}100%{box-shadow:0 0 0 0 rgba(255,77,77,0)}}
 .vmmove,.vmbtns,.vmhelp{display:none}.vmcard.prop .vmmove{display:flex}.vmcard.prop .vmbtns{display:flex}.vmcard.prop .vmhelp{display:block}
 .vmmove{align-items:center;gap:14px;padding:14px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#81b64c,#3f7d2a);box-shadow:0 8px 22px rgba(63,125,42,.45);animation:up .3s cubic-bezier(.2,.85,.25,1)}
@@ -588,7 +588,7 @@ details.sum{font-size:14px}details.sum summary{font-weight:700;color:var(--soft)
   <p style="margin:0;color:var(--soft);font-size:13.5px">El rival comete el error típico y tú aprendes a castigarlo.</p>
   <button class="btn" id="bSurpC">🎲 Sorpresa: castiga una al azar</button>
   <div class="list grid" id="casList"></div></div></div>
-<div class="vmcard" id="vmCard"><div class="vmtop"><span class="vmdot"></span><small id="vmHear">Te escucho… di tu jugada</small><button id="vmOff" aria-label="Apagar la voz">✕</button></div><div class="vmmove" id="vmMove"><div class="vmring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="vmbg"/><circle cx="22" cy="22" r="19" class="vmfg" id="vmFg"/></svg><b id="vmN">3</b></div><div class="vmtxt"><b id="vmSay"></b><small id="vmSan"></small></div></div><div class="vmbtns" id="vmBtns"><button class="btn q" id="vmNo">No, para</button><button class="btn" id="vmYes">Jugar ya</button></div><small class="vmhelp" id="vmHelp">Di "no" o "para" para cancelar</small></div>
+<div class="vmcard" id="vmCard"><div class="vmtop"><span class="vmdot"></span><small id="vmHear">Te escucho… di tu jugada</small><button id="vmTalk" aria-label="Leer en voz alta">🔈</button><button id="vmOff" aria-label="Apagar la voz">✕</button></div><div class="vmmove" id="vmMove"><div class="vmring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="vmbg"/><circle cx="22" cy="22" r="19" class="vmfg" id="vmFg"/></svg><b id="vmN">3</b></div><div class="vmtxt"><b id="vmSay"></b><small id="vmSan"></small></div></div><div class="vmbtns" id="vmBtns"><button class="btn q" id="vmNo">No, para</button><button class="btn" id="vmYes">Jugar ya</button></div><small class="vmhelp" id="vmHelp">Di «no» o «para» para cancelar · «dale» para jugar ya</small></div>
 <div class="tourbar" id="tourBar"><div class="tbh"><b id="tbH"></b><span class="tbd" id="tbDots"></span></div><p id="tbT"></p><small id="tbMsg"></small>
 <div class="tbc"><button id="tbPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v14L8 12zM5 5v14"/></svg></button><button id="tbPause" class="main" aria-label="Pausa"></button><button id="tbNext" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14l11-7zM19 5v14"/></svg></button><button id="tbCard" aria-label="Ver la tarjeta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9z"/><path d="M15 5h3v16H6V5h3"/><path d="M9 12h6M9 16h4"/></svg></button><button id="tbClose" aria-label="Cerrar">✕</button></div></div>
 <div class="lpw" id="lpw"><div class="lpc"><div class="lph"><b>📋 Qué plantea esta línea</b><button class="close" id="lpClose" aria-label="Cerrar">✕</button></div><div class="lpb" id="lpb"></div><button class="btn" id="lpOk">Entendido, a jugar</button></div></div>
@@ -745,7 +745,7 @@ const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const fresh=()=>({start:START,moves:[],all:[],depth:14,ana:null,mode:"free",rival:"none",level:2,op:null,color:"w",demo:false,ex:0,errs:0,flip:false,rec:false});
 const PRE={key:null,guide:null,mom:{}};
-const VM={on:false,rec:null,prop:null,t:null,n:0};
+const VM={on:false,rec:null,prop:null,t:null,n:0,talk:true,mute:false,lastSay:""},VM_SECS=5;
 let S=Object.assign(fresh(),window.claude?.hot?.data?.S||store.get("ajedrez-v1",{}));if(S.ana&&S.ana.state==="run")S.ana={state:"input"};
 let mine=store.get("ajedrez-lineas",[]),solved=store.get("ajedrez-resueltos",[]),sound=store.get("ajedrez-sonido",true);
 let pos,hist,sel=-1,last=null,ids=[],els={},nid=0,busy=false,demoT=null,hintSq=-1,drag=null;
@@ -860,7 +860,7 @@ const goTo=k=>{if(S.demo||busy)return;if(br){br=null;rebuild();fullDraw()}k=Math
 $("moves").onclick=e=>{const b=e.target.closest("button[data-k]");if(b)goTo(+b.dataset.k)};
 $("nFirst").onclick=()=>goTo(0);$("nPrev").onclick=()=>goTo(S.moves.length-1);$("nNext").onclick=()=>goTo(S.moves.length+1);$("nLast").onclick=()=>goTo(S.all.length);
 // ---------- jugar ----------
-const doMove=(m,anim=true)=>{const L=legal(pos),prev=pos,cap=pos.b[m.t]!=="."||(pos.b[m.f].toUpperCase()==="P"&&m.t===pos.ep);
+const doMove=(m,anim=true)=>{try{if(VM.on&&S.rival!=="none"&&S.rival===(pos.w?"w":"b")){const t="Tu rival juega "+hablable(san(pos,m,legal(pos)));VM.lastSay=t;setTimeout(()=>{vmSay(t);vmSpeak(t)},350)}}catch(e){}const L=legal(pos),prev=pos,cap=pos.b[m.t]!=="."||(pos.b[m.f].toUpperCase()==="P"&&m.t===pos.ep);
   hist.push({pos,san:san(pos,m,L),m});pos=play(pos,m);last=m;sel=-1;hintSq=-1;S.moves.push(uci(m)+(m.p||""));S.all=S.moves.slice();
   if(anim)animMove(prev,m);else fullDraw();moveSnd(prev,m);drawAll();
   const L2=legal(pos);if(!L2.length)setTimeout(()=>toast(inCheck(pos)?"¡Jaque mate!":"Tablas"),250);
@@ -1368,10 +1368,18 @@ function pzGuide(){const p=S.pz;if(!p||!p.done)return;const P0=fromFen(S.start),
 
 {const d=$("dock");d.prepend($("lpw"));d.prepend($("tourBar"))}
 // ---------- jugar con la voz: dices la jugada, se confirma con una cuenta regresiva ----------
-const NUMW={uno:1,un:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8},LETW={a:"a",ah:"a",be:"b",b:"b",ve:"b",v:"b",ce:"c",se:"c",c:"c",de:"d",d:"d",e:"e",he:"e",efe:"f",f:"f",ge:"g",g:"g",je:"g",hache:"h",ache:"h",h:"h"};
+const NUMW={uno:1,un:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8},LETW={a:"a",ah:"a",ha:"a",be:"b",b:"b",ve:"b",v:"b",ce:"c",se:"c",c:"c",de:"d",d:"d",e:"e",he:"e",eh:"e",y:"e",efe:"f",fe:"f",f:"f",ge:"g",g:"g",je:"g",hache:"h",ache:"h",h:"h"};
 const PCW={rey:"K",dama:"Q",reina:"Q",torre:"R",alfil:"B",caballo:"N",peon:"P"},PCN={K:"Rey",Q:"Dama",R:"Torre",B:"Alfil",N:"Caballo",P:"Peón"};
-const vmNorm=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.,;:!?¿¡]/g," ")
-  .replace(/\b([a-h])\s*-?\s*([1-8])\b/g," $1$2 ").replace(/\s+/g," ").trim();
+// normaliza lo que entiende el dictado en Latinoamérica: "y cuatro"→e4, "be larga"→b, "se"→c, "je"→g, "reina"→dama, "se come"→toma
+const VM_PH=[[/\b(be|ve)\s+(larga|grande|alta|de burro|de bueno)\b/g,"be"],[/\b(ve|uve)\s+(corta|chica|pequena|de vaca)\b/g,"ve"],[/\bce\s+de\s+casa\b/g,"ce"],[/\bde\s+de\s+dedo\b/g,"de"],
+  [/\bal\s+fil\b/g,"alfil"],[/\balfin\b/g,"alfil"],[/\bcaballit[oa]s?\b/g,"caballo"],[/\bpion(es)?\b/g,"peon"],[/\bpeones\b/g,"peon"],[/\breina\b/g,"dama"],[/\bdamas\b/g,"dama"],[/\btorres\b/g,"torre"],[/\balfiles\b/g,"alfil"],[/\bcaballos\b/g,"caballo"],
+  [/\bse (la |lo )?come\b/g,"toma"],[/\b(captura|capturo|capturar|comer|como|cruz|por)\b/g,"toma"],[/\bpromociona|promueve|corono|coronar|coronamos\b/g,"corona"],
+  [/\benroque (chico|pequeno)\b/g,"enroque corto"],[/\benroque (grande)\b/g,"enroque largo"],[/\b(me enroco|enroco|enrocar|enrocamos)\b/g,"enroque"],
+  [/\b(primera|primero)\b/g,"uno"],[/\b(segunda|segundo)\b/g,"dos"],[/\b(tercera|tercero)\b/g,"tres"],[/\b(cuarta|cuarto)\b/g,"cuatro"],[/\b(quinta|quinto)\b/g,"cinco"],[/\b(sexta|sexto)\b/g,"seis"],[/\b(septima|septimo)\b/g,"siete"],[/\b(octava|octavo)\b/g,"ocho"]];
+const vmNorm=t=>{let x=String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.,;:!?¿¡"«»]/g," ");VM_PH.forEach(([a,b])=>x=x.replace(a,b));
+  // letra + número escritos juntos o separados ("e 4", "y4", "efe3")
+  x=x.replace(/\b(efe|hache|ache|be|ve|ce|se|de|ge|je|y|e|a|ha|b|c|d|f|g|h)\s*-?\s*([1-8])\b/g,(m,l,n)=>" "+({efe:"f",hache:"h",ache:"h",be:"b",ve:"b",ce:"c",se:"c",de:"d",ge:"g",je:"g",y:"e",e:"e",a:"a",ha:"a"}[l]||l)+n+" ");
+  return x.replace(/\s+/g," ").trim()};
 // convierte lo que escuchó en una jugada legal (o dice por qué no)
 function vmParse(text){const raw=vmNorm(text);if(!raw)return null;const w=raw.split(" ");const L=legal(pos);
   if(/\benroque largo\b|\benroca largo\b/.test(raw)){const m=L.find(x=>pos.b[x.f].toUpperCase()==="K"&&x.t-x.f===-2);return m?{m,txt:"Enroque largo"}:{err:"No puedes enrocar largo ahora"}}
@@ -1384,7 +1392,8 @@ function vmParse(text){const raw=vmNorm(text);if(!raw)return null;const w=raw.sp
     if(/^(toma|come|captura|por|x)$/.test(t))cap=true;
     if(/^(corona|promociona|promueve|corono)$/.test(t)){const q=w.slice(i+1).find(x=>PCW[x]);prom=q?PCW[q]:"Q"}
     else if(PCW[t]&&!piece)piece=PCW[t];
-    else if(LETW[t]&&!sq.length&&(/^(toma|come|captura|por|x)$/.test(nx||"")))fromFile=LETW[t]}
+    else if(LETW[t]&&!sq.length&&(/^(toma|come|captura|por|x)$/.test(nx||"")))fromFile=LETW[t];
+    else if((t==="de"||t==="del")&&piece&&!sq.length){const q=nx==="la"?w[i+2]:nx;if(q&&LETW[q]&&!/^[1-8]$/.test(w[i+(nx==="la"?3:2)]||"")){fromFile=LETW[q];i+=nx==="la"?2:1}}}
   if(!sq.length)return{err:"No entendí la casilla"};
   const to=sq[sq.length-1],from=sq.length>1?sq[0]:null;
   let c=L.filter(m=>m.t===to);
@@ -1404,15 +1413,25 @@ function vmSay(t){const h=$("vmHear");if(h)h.textContent=t}
 function vmPropose(r){vmCancel(true);if(!human()||busy){vmSay("Espera tu turno");return}
   VM.prop=r;$("vmSay").textContent=r.txt;try{const L=legal(pos);$("vmSan").textContent=san(pos,r.m,L)}catch(e){$("vmSan").textContent=""}
   hlClear();$("hlay").innerHTML=HDEFS;hlAdd({ar:[[r.m.f,r.m.t,"g"]],g:[r.m.f]});snd("tap");
-  VM.n=3;$("vmN").textContent=VM.n;const fg=$("vmFg");fg.style.transition="none";fg.style.strokeDashoffset="0";void fg.getBoundingClientRect();fg.style.transition="stroke-dashoffset 3s linear";fg.style.strokeDashoffset="119.4";
+  VM.n=VM_SECS;$("vmN").textContent=VM.n;const fg=$("vmFg");fg.style.transition="none";fg.style.strokeDashoffset="0";void fg.getBoundingClientRect();fg.style.transition=`stroke-dashoffset ${VM_SECS}s linear`;fg.style.strokeDashoffset="119.4";vmSpeak(r.txt.replace(/\b([a-h])([1-8])\b/g,(m,l,n)=>LETRA[l]+" "+n));
   vmUI();VM.t=setInterval(()=>{VM.n--;if(VM.n>0){$("vmN").textContent=VM.n;return}vmGo()},1000)}
 function vmCancel(silent){clearInterval(VM.t);VM.t=null;if(VM.prop&&!silent){VM.prop=null;hlClear();vmSay("Cancelada. Di otra jugada");snd("bad")}VM.prop=null;vmUI()}
 function vmGo(){const r=VM.prop;clearInterval(VM.t);VM.t=null;VM.prop=null;hlClear();vmUI();if(!r)return;
   if(!human()||busy){vmSay("Espera tu turno");return}const m=legal(pos).find(x=>x.f===r.m.f&&x.t===r.m.t);if(!m)return;if(r.m.p)m.p=r.m.p;
   vmSay("Jugada enviada. Te escucho…");tryUser(m)}
-function vmHeard(text,final){const n=vmNorm(text);vmSay("«"+text.trim()+"»");
-  if(VM.prop){if(/\b(no|para|pare|cancela|cancelar|espera|alto|stop)\b/.test(n)){vmCancel();return}if(final&&/\b(si|dale|ya|juega|confirmo|confirma|listo)\b/.test(n)){vmGo();return}if(!final)return}
-  if(!final)return;const r=vmParse(text);if(!r)return;if(r.err){vmSay(r.err);snd("bad");return}vmPropose(r)}
+// comandos sueltos por voz
+function vmCommand(n){if(/\b(deshacer|deshaz|atras|me equivoque|retrocede|devuelve)\b/.test(n)){vmSay("Deshago la última jugada");$("bUndo").click();return true}
+  if(/\b(gira|girar|voltea|voltear|dale vuelta)\b/.test(n)){$("bFlip").click();vmSay("Tablero girado");return true}
+  if(/\b(pista|ayuda|ayudame|que juego|sugerencia)\b/.test(n)){$("bHint").click();vmSay("Mira la casilla azul");return true}
+  if(/\b(repite|repiteme|que jugo|que hizo)\b/.test(n)){if(VM.lastSay)vmSpeak(VM.lastSay);return true}
+  if(/\b(silencio|deja de escuchar|apaga|apagar|ya no|terminar)\b/.test(n)&&!VM.prop){vmToggle();return true}
+  return false}
+// lee en voz alta (voz del teléfono, rápida) y no se escucha a sí misma
+function vmSpeak(t){if(!VM.talk||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=sysBest();if(v){u.voice=v;u.lang=v.lang}else u.lang="es-MX";u.rate=1.05;
+  VM.mute=true;u.onend=u.onerror=()=>setTimeout(()=>VM.mute=false,350);speechSynthesis.speak(u);setTimeout(()=>VM.mute=false,6000)}catch(e){VM.mute=false}}
+function vmHeard(text,final){if(VM.mute)return;const n=vmNorm(text);vmSay("«"+text.trim()+"»");
+  if(VM.prop){if(/\b(no|para|pare|paralo|cancela|cancelar|cancelo|espera|esperate|espere|alto|stop|quieto|nada|mejor no|olvidalo|borra)\b/.test(n)){vmCancel();vmSpeak("Cancelada");return}if(final&&/\b(si|dale|ya|juega|juegala|confirmo|confirma|listo|de una|hagale|va|okey|ok|perfecto|correcto|eso|asi es|mandala|envia)\b/.test(n)){vmGo();return}if(!final)return}
+  if(!final)return;if(vmCommand(n))return;const r=vmParse(text);if(!r)return;if(r.err){vmSay(r.err);snd("bad");vmSpeak(r.err);return}vmPropose(r)}
 function vmStart(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast("Este navegador no permite usar el micrófono para jugar",2600);VM.on=false;vmUI();return}
   const r=new SR();r.lang="es-CO";r.continuous=true;r.interimResults=true;r.maxAlternatives=3;
   r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const res=e.results[i];let best=res[0].transcript;
@@ -1420,8 +1439,8 @@ function vmStart(){const SR=window.SpeechRecognition||window.webkitSpeechRecogni
   r.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){toast("Permite el micrófono para jugar con la voz",2600);VM.on=false;vmUI()}};
   r.onend=()=>{if(VM.on)setTimeout(()=>{try{r.start()}catch(e){}},250)};
   VM.rec=r;try{r.start()}catch(e){}}
-function vmToggle(){VM.on=!VM.on;if(VM.on){vmSay("Te escucho… di tu jugada (ej.: «caballo efe tres»)");vmStart()}else{vmCancel(true);try{VM.rec&&VM.rec.stop()}catch(e){}VM.rec=null;hlClear()}vmUI();snd(VM.on?"whoosh":"tap")}
-$("bMic").onclick=()=>vmToggle();$("vmOff").onclick=()=>{if(VM.on)vmToggle()};$("vmNo").onclick=()=>vmCancel();$("vmYes").onclick=()=>vmGo();
+function vmToggle(){VM.on=!VM.on;if(VM.on){vmSay(pick(["Te escucho. Por ejemplo: «caballo efe tres»","Te escucho. Por ejemplo: «peón e cuatro»","Te escucho. Por ejemplo: «se come en d5»","Te escucho. También: «deshacer», «pista», «gira el tablero»"]));vmStart()}else{vmCancel(true);try{VM.rec&&VM.rec.stop()}catch(e){}VM.rec=null;hlClear()}vmUI();snd(VM.on?"whoosh":"tap")}
+$("bMic").onclick=()=>vmToggle();$("vmTalk").onclick=()=>{VM.talk=!VM.talk;store.set("ajedrez-voz-hablar",VM.talk);$("vmTalk").textContent=VM.talk?"🔈":"🔇";if(!VM.talk)try{speechSynthesis.cancel()}catch(e){}};VM.talk=store.get("ajedrez-voz-hablar",true);$("vmTalk").textContent=VM.talk?"🔈":"🔇";$("vmOff").onclick=()=>{if(VM.on)vmToggle()};$("vmNo").onclick=()=>vmCancel();$("vmYes").onclick=()=>vmGo();
 
 {const d=$("dock");d.prepend($("vmCard"))}
 $("tbClose").onclick=()=>tourStop();
