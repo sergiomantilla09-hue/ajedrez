@@ -43,18 +43,24 @@ async function load(id, onProg) {
   return cur;
 }
 
-async function phonemes(text, voice) {
-  return new Promise(async (ok, bad) => {
-    try {
-      const m = await createPiperPhonemize({
-        print: l => { try { ok(JSON.parse(l).phoneme_ids); } catch (e) { bad(e); } },
-        printErr: l => bad(new Error(l)),
-        locateFile: f => f.endsWith(".wasm") ? PH + ".wasm" : f.endsWith(".data") ? PH + ".data" : f
-      });
-      m.callMain(["-l", voice, "--input", JSON.stringify([{ text }]), "--espeak_data", "/espeak-ng-data"]);
-    } catch (e) { bad(e); }
-  });
+// el fonetizador (espeak) se carga una sola vez y se reutiliza para todas las frases
+let phMod = null, phOut = null;
+function phLoad() {
+  return phMod || (phMod = createPiperPhonemize({
+    print: l => { if (phOut) phOut.push(l); },
+    printErr: () => {},
+    locateFile: f => f.endsWith(".wasm") ? PH + ".wasm" : f.endsWith(".data") ? PH + ".data" : f
+  }).catch(e => { phMod = null; throw e; }));
 }
+async function phonemesMany(texts, voice) {
+  const m = await phLoad();
+  phOut = [];
+  m.callMain(["-l", voice, "--input", JSON.stringify(texts.map(text => ({ text }))), "--espeak_data", "/espeak-ng-data"]);
+  const out = phOut; phOut = null;
+  if (out.length < texts.length) throw new Error("fonetización incompleta");
+  return out.map(l => JSON.parse(l).phoneme_ids);
+}
+async function phonemes(text, voice) { return (await phonemesMany([text], voice))[0]; }
 
 function wav(f, rate) {
   const n = f.length, b = new DataView(new ArrayBuffer(44 + n * 2));
@@ -76,8 +82,8 @@ function say(text, id = "es_MX-claude-high", onProg) {
 function pieces(text) {
   return text.replace(/\s+/g, " ").replace(/([.:;!?])\s+/g, "$1\n").split("\n").map(t => t.trim()).filter(Boolean);
 }
-async function synth(v, text) {
-  const cfg = v.cfg, ids = await phonemes(text, cfg.espeak.voice);
+async function synth(v, text, pre) {
+  const cfg = v.cfg, ids = pre || await phonemes(text, cfg.espeak.voice);
   const inp = {
     input: new ort.Tensor("int64", BigInt64Array.from(ids.map(BigInt)), [1, ids.length]),
     input_lengths: new ort.Tensor("int64", BigInt64Array.from([BigInt(ids.length)]), [1]),
@@ -89,7 +95,8 @@ async function synth(v, text) {
 async function say1(text, id, onProg) {
   const [vid, sid] = id.split("#"), v = await load(vid, onProg); v.sid = +sid || 0;
   const rate = v.cfg.audio.sample_rate, parts = [];
-  for (const t of pieces(text)) { parts.push(await synth(v, t)); parts.push(new Float32Array(Math.round(rate * (/:$/.test(t) ? .22 : .34)))); }
+  const ps = pieces(text), ids = await phonemesMany(ps, v.cfg.espeak.voice);
+  for (let j = 0; j < ps.length; j++) { parts.push(await synth(v, ps[j], ids[j])); parts.push(new Float32Array(Math.round(rate * (/:$/.test(ps[j]) ? .22 : .34)))); }
   const n = parts.reduce((a, p) => a + p.length, 0), all = new Float32Array(n);
   let o = 0; for (const p of parts) { all.set(p, o); o += p.length; }
   return wav(all, rate);
@@ -101,4 +108,6 @@ async function ready(id = "es_MX-claude-high") {
   return !!(await c.match(`${HF}/${VOICES[id]}`));
 }
 
-window.Voz = { say, load, ready, VOICES };
+async function warm(id = "es_MX-claude-high") { await load(id.split("#")[0]); await phLoad(); }
+
+window.Voz = { say, load, ready, warm, VOICES };
