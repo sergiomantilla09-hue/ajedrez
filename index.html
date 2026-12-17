@@ -184,10 +184,10 @@ body.open #panel{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:
 .hlay,.hlar{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.hlay{z-index:2}.hlar{z-index:6}
 .hlay .qz{fill:#19e3ff;opacity:.13;animation:fadein .3s}
 .hlay .qf{fill:#b583ff;opacity:.22;animation:fadein .25s}
-.hlay .qm{fill-opacity:.32;stroke-width:.09;animation:hpop .3s cubic-bezier(.3,1.7,.5,1) both,hbeat 1.1s ease-in-out .3s infinite alternate}
-.hlay .qr{fill-opacity:.45;stroke-width:.08;animation:hpop .3s cubic-bezier(.3,1.7,.5,1) both,hbeat .9s ease-in-out .3s infinite alternate}
+.hlay .qm{fill-opacity:.32;stroke-width:.09;animation:hpop .3s cubic-bezier(.3,1.7,.5,1) both}.hlay .live .qm{animation:hpop .3s cubic-bezier(.3,1.7,.5,1) both,hbeat 1.1s ease-in-out .3s infinite alternate}
+.hlay .qr{fill-opacity:.45;stroke-width:.08;animation:hpop .3s cubic-bezier(.3,1.7,.5,1) both}.hlay .live .qr{animation:hpop .3s cubic-bezier(.3,1.7,.5,1) both,hbeat .9s ease-in-out .3s infinite alternate}
 .hlay .qx{opacity:0;animation:show .2s forwards}
-.hlay .qy{fill:#ffb21a;fill-opacity:.25;stroke:#ffb21a;stroke-width:.09;stroke-dasharray:.22 .14;animation:hpop .3s cubic-bezier(.3,1.7,.5,1) both,hmarch .9s linear infinite}
+.hlay .qy{fill:#ffb21a;fill-opacity:.25;stroke:#ffb21a;stroke-width:.09;stroke-dasharray:.22 .14;animation:hpop .3s cubic-bezier(.3,1.7,.5,1) both}.hlay .live .qy{animation:hpop .3s cubic-bezier(.3,1.7,.5,1) both,hmarch .9s linear infinite}
 .hlay rect,.hlay g{transform-box:fill-box;transform-origin:center}
 @keyframes hpop{from{opacity:0;transform:scale(.2)}}
 @keyframes hbeat{from{fill-opacity:.18;stroke-opacity:.6}to{fill-opacity:.55;stroke-opacity:1}}
@@ -198,7 +198,7 @@ body.open #panel{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:
 .hlar .har{animation:fadein .2s}.hlar .hflow{stroke-dasharray:.3 .16;animation:hmarch .6s linear infinite}
 .vrow{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft);font-weight:700}.vrow .dd{flex:1}.vtry{height:42px;padding:0 12px;border-radius:12px;background:var(--acc);color:#fff;font-weight:800;font-size:13px;white-space:nowrap}
 .showme.gd2{padding:9px 12px}.showme.gd2 span{width:32px;height:32px}.showme.gd2 b{font-size:15px}
-.hlro{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:7;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.hlro{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:7}
 .hlro path{stroke-dasharray:1;stroke-dashoffset:1;animation:rdraw .5s cubic-bezier(.4,.1,.3,1) forwards}
 @keyframes rdraw{to{stroke-dashoffset:0}}
 .hlro .rnum{opacity:0;animation:show .2s forwards}
@@ -211,7 +211,7 @@ body.tour .arrows{display:none}
 .dock .lpw .lpc{max-height:none;height:100%;min-height:0;box-shadow:var(--sh);animation:fadeup .3s}
 .dock:has(.lpw.on)>*:not(.lpw),body.tour .dock>*:not(.tourbar){display:none!important}
 body.tour .dock{visibility:visible!important}
-.dock .tourbar{position:static;translate:none;width:auto;z-index:auto;flex:none;box-shadow:var(--sh)}
+.dock .tourbar{position:static;translate:none;width:auto;z-index:auto;flex:none;box-shadow:var(--sh);background:var(--panel);-webkit-backdrop-filter:none;backdrop-filter:none}
 .dock .tourbar.on{display:flex}
 #tbT{max-height:none}
 .vtip{font-size:12.5px!important;color:var(--soft)}
@@ -834,7 +834,7 @@ function panel(){anaLayout();const p=$("panel");let h="";
   const mk=S.moves.length+"/"+(br?br.kind+br.step:"");if(S.mode==="ana"&&mk!==panel.m){panel.m=mk;const ah=p.querySelector(".ah");if(ah)ah.classList.add("new")}
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on("oDemo",()=>{if(S.demo){stopDemo();drawAll()}else demo()});
-  on("oPrac",()=>startOpening(S.op));on("aGuide",()=>guideStart());on("aExp",()=>moveGuide());on("pzExp",()=>pzGuide());on("oUndo",()=>$("bUndo").click());on("oPlan",()=>{const o=opNow(),n=line().length;if(o&&hist[n-1])showLinePlan(o,play(hist[n-1].pos,hist[n-1].m))});on("oHint",()=>$("bHint").click());on("oFlip",()=>$("bFlip").click());on("oSnd",()=>$("bSound").click());{const e=$("sfSel");if(e)e.onchange=()=>{S.sfSkill=+e.value;drawAll()}}{const e=$("lenSel");if(e)e.onchange=()=>{S.fullLine=e.value==="1";startOpening(S.op)}}on("oStudy",()=>{const o=opNow();if(o)startStudy(o)});{const e=$("sfSeg");if(e)e.onclick=ev=>{const b=ev.target.closest("button");if(b){S.sfSkill=+b.dataset.v;drawAll()}}}on("oFull",()=>{S.fullLine=!S.fullLine;startOpening(S.op)});on("oList",()=>{const o=opNow();if(o&&o.cas)openCas();else openSheet()});
+  on("oPrac",()=>startOpening(S.op));on("aGuide",()=>guideStart());if($("aGuide")&&!panel.vw){panel.vw=1;vozWarm()}on("aExp",()=>moveGuide());on("pzExp",()=>pzGuide());on("oUndo",()=>$("bUndo").click());on("oPlan",()=>{const o=opNow(),n=line().length;if(o&&hist[n-1])showLinePlan(o,play(hist[n-1].pos,hist[n-1].m))});on("oHint",()=>$("bHint").click());on("oFlip",()=>$("bFlip").click());on("oSnd",()=>$("bSound").click());{const e=$("sfSel");if(e)e.onchange=()=>{S.sfSkill=+e.value;drawAll()}}{const e=$("lenSel");if(e)e.onchange=()=>{S.fullLine=e.value==="1";startOpening(S.op)}}on("oStudy",()=>{const o=opNow();if(o)startStudy(o)});{const e=$("sfSeg");if(e)e.onclick=ev=>{const b=ev.target.closest("button");if(b){S.sfSkill=+b.dataset.v;drawAll()}}}on("oFull",()=>{S.fullLine=!S.fullLine;startOpening(S.op)});on("oList",()=>{const o=opNow();if(o&&o.cas)openCas();else openSheet()});
   on("xPrev",()=>loadEx(S.ex-1));on("xNext",()=>loadEx(S.ex+1));
   on("xSol",()=>{if(exDone())return;const m=legal(pos).find(x=>{const n=play(pos,x);return inCheck(n)&&!legal(n).length});if(m){doMove(m);toast("Solución: "+hist[hist.length-1].san,1600)}});
   on("recCancel",()=>{S.rec=false;S.mode="free";newGame()});
@@ -930,7 +930,7 @@ function showLinePlan(o,P){const fam=o.cas?null:famOf(o),G=fam?GUIDE[fam]:null,R
   ${G?`<div class="lpk lpo"><b>Ojo:</b> ${esc(G[4])}</div>`:""}
   <div class="vrow"><span>Voz</span>${vozSelect()}<button class="vtry" id="vzTry">▶ Probar</button></div>
   <p class="vtip">Las voces más naturales del iPhone son las <b>Premium</b> de Apple. Descarga una en Ajustes › Accesibilidad › Contenido leído › Voces › Español (por ejemplo, Paulina o Mónica) y con "Automática" la app la usará sola.</p>`;
-  $("lpw").classList.add("on");$("lpb").scrollTop=0;
+  $("lpw").classList.add("on");$("lpb").scrollTop=0;vozWarm();
   $("lpShow").onclick=()=>tourStart();
   $("lpb").onchange=e=>{if(e.target.id==="vzSel")store.set("ajedrez-voz",e.target.value)};$("vzTry").onclick=()=>vozProbar();
   if(R.mate)return;
@@ -968,7 +968,7 @@ function hlAdd(bt){const sv=$("hlay"),sa=$("hlar");if(!sv||!bt)return;let h="",h
   (bt.zone||[]).forEach(i=>{const[x,y]=hxy(i);h+=`<rect class="qz" x="${x}" y="${y}" width="1" height="1"/>`});
   if(bt.zone&&bt.zone.length){const xs=bt.zone.map(i=>hxy(i)[0]),x0=Math.min(...xs),x1=Math.max(...xs)+1;
     h+=`<rect class="hscan" x="${x0}" y="0" width=".5" height="8" fill="url(#hgZ)"><animate attributeName="x" from="${x0-.5}" to="${x1}" dur="1.8s" repeatCount="indefinite"/></rect>`}
-  (bt.files||[]).forEach(f=>{const[x]=hxy(f);h+=`<rect class="qf" x="${x+.06}" y="0" width=".88" height="8" rx=".1"/><rect x="${x+.06}" y="0" width=".88" height="1.4" fill="url(#hgF)"><animate attributeName="y" from="-1.4" to="8" dur="1.3s" repeatCount="indefinite"/></rect>`});
+  (bt.files||[]).forEach(f=>{const[x]=hxy(f);h+=`<rect class="qf" x="${x+.06}" y="0" width=".88" height="8" rx=".1"/><rect class="hscan" x="${x+.06}" y="0" width=".88" height="1.4" fill="url(#hgF)"><animate attributeName="y" from="-1.4" to="8" dur="1.3s" repeatCount="indefinite"/></rect>`});
   const ring=(i,k,cls)=>{const[x,y]=hxy(i);return`<rect class="${cls}" x="${x+.06}" y="${y+.06}" width=".88" height=".88" rx=".14" fill="${HC[k]}" stroke="${HC[k]}"/>`};
   (bt.g||[]).forEach((i,n)=>h+=ring(i,"g","qm").replace("<rect",`<rect style="animation-delay:${n*.06}s,${n*.06}s"`));
   (bt.r||[]).forEach((i,n)=>{const[x,y]=hxy(i);h+=ring(i,"r","qr").replace("<rect",`<rect style="animation-delay:${n*.05}s,${n*.05}s"`)+`<g class="qx" style="animation-delay:${.15+n*.05}s"><path d="M${x+.32} ${y+.32}L${x+.68} ${y+.68}M${x+.68} ${y+.32}L${x+.32} ${y+.68}" stroke="#fff" stroke-width=".07" stroke-linecap="round"/></g>`});
@@ -979,8 +979,9 @@ function hlAdd(bt){const sv=$("hlay"),sa=$("hlar");if(!sv||!bt)return;let h="",h
     h2+=`<g class="har"><line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" stroke="${col}" stroke-width=".2" stroke-linecap="round" class="hflow"/><polygon points="${x2},${y2} ${ex+px},${ey+py} ${ex-px},${ey-py}" fill="${col}"/>
       <circle r=".14" fill="#fff"><animate attributeName="cx" values="${x1};${ex}" dur="1.2s" repeatCount="indefinite"/><animate attributeName="cy" values="${y1};${ey}" dur="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="1.2s" repeatCount="indefinite"/></circle>
       ${num?`<circle cx="${x1}" cy="${y1}" r=".2" fill="${col}"/><text x="${x1}" y="${y1+.09}" text-anchor="middle" font-size=".26" font-weight="800" fill="#111">${num}</text>`:""}</g>`});
+  document.querySelectorAll("#hlay .live").forEach(g=>{g.classList.remove("live");g.querySelectorAll(".hscan").forEach(x=>x.remove())});
   if(roDraw(bt))h2=h2.replace(/<g class="har">[\s\S]*?<\/g>/g,"").replace(/<line class="hray"[^>]*\/>/g,"");
-  sv.insertAdjacentHTML("beforeend",h);sa.insertAdjacentHTML("beforeend",h2)}
+  if(h)sv.insertAdjacentHTML("beforeend",`<g class="live">${h}</g>`);if(h2)sa.insertAdjacentHTML("beforeend",h2)}
 
 // trazos a mano alzada (Rough.js, MIT): como un entrenador que marca el tablero con rotulador
 const RO={g:null,n:0};
@@ -1006,7 +1007,7 @@ function hlDraw(hl){hlClear();if(!hl)return;$("hlay").innerHTML=HDEFS;hlBeats(hl
 const PIPER=[["es_MX-claude-high","Claude · México, hombre"],["es_MX-ald-medium","Ald · México, hombre"],["es_ES-davefx-medium","Davefx · España, hombre"],["es_ES-sharvard-medium#0","Sharvard · España, mujer"],["es_ES-sharvard-medium#1","Sharvard · España, hombre"]];
 const vozPref=()=>{const v=store.get("ajedrez-voz","auto");return v==="natural"?"auto":v==="sistema"?"sys:":v};
 let vozLib=null;
-const vozLoad=()=>vozLib||(vozLib=new Promise((ok,bad)=>{if(window.Voz)return ok(window.Voz);const s=document.createElement("script");s.src="voz/voz.js?v=2";s.onload=()=>window.Voz?ok(window.Voz):bad(new Error("sin voz"));s.onerror=()=>{vozLib=null;bad(new Error("No se pudo cargar la voz"))};document.head.appendChild(s)}));
+const vozLoad=()=>vozLib||(vozLib=new Promise((ok,bad)=>{if(window.Voz)return ok(window.Voz);const s=document.createElement("script");s.src="voz/voz.js?v=3";s.onload=()=>window.Voz?ok(window.Voz):bad(new Error("sin voz"));s.onerror=()=>{vozLib=null;bad(new Error("No se pudo cargar la voz"))};document.head.appendChild(s)}));
 const LETRA={a:"a",b:"be",c:"ce",d:"de",e:"e",f:"efe",g:"ge",h:"hache"},PIEZA={R:"rey",D:"dama",T:"torre",A:"alfil",C:"caballo"};
 // pasa el texto a algo que se pueda decir: notación de ajedrez en palabras y sin etiquetas
 function hablable(t){t=String(t).replace(/<[^>]+>/g,"").replace(/[📋🎯]/g,"");
@@ -1028,6 +1029,9 @@ function vozResolve(){const p=vozPref();
   const nm=p.slice(4),v=sysVoices().find(x=>x.name===nm)||sysBest();return v?{k:"sys",v}:{k:"piper",id:"es_MX-claude-high"}}
 function vozSelect(){const p=vozPref(),sv=sysVoices().sort((a,b)=>isPrem(b)-isPrem(a)),o=(v,t)=>`<option value="${esc(v)}"${v===p?" selected":""}>${esc(t)}</option>`;
   return`<select class="dd" id="vzSel" aria-label="Voz">${o("auto","Automática (la más natural que haya)")}<optgroup label="Voces neuronales (se descargan una vez)">${PIPER.map(([i,t])=>o("piper:"+i,t)).join("")}</optgroup>${sv.length?`<optgroup label="Voces del teléfono">${sv.map(v=>o("sys:"+v.name,(isPrem(v)?"⭐ ":"")+v.name+" · "+v.lang)).join("")}</optgroup>`:""}</select>`}
+
+// deja la voz lista antes de que la pidan (solo si ya se descargó alguna vez: no gasta datos sin permiso)
+function vozWarm(){const R=vozResolve();if(R.k!=="piper")return;const go=async()=>{try{const V=await vozLoad();if(await V.ready(R.id))V.warm(R.id)}catch(e){}};setTimeout(()=>(window.requestIdleCallback||setTimeout)(go),1200)}
 let vzTest=null;
 async function vozProbar(){const btn=$("vzTry");const R=vozResolve(),txt="Dominas el centro con dos peones: tus piezas se mueven mejor, y las del rival tienen menos casillas.";
   try{speechSynthesis.cancel()}catch(e){}if(vzTest){vzTest.pause();vzTest=null}
@@ -1049,6 +1053,7 @@ function tourSteps(){const{R,G,o,last,sf,moves}=LP,st=[];const zone=(R.chl&&R.ch
 const SIL="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
 function tourRun(steps,o={}){if(!steps.length)return;if(!T.el)T.el=new Audio();T.el.src=SIL;T.el.play().catch(()=>{});try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}
   T.on=true;T.i=0;T.paused=false;T.steps=steps;T.cache={};T.tok++;T.R=vozResolve();T.end=o.end||null;T.card=o.card||null;
+  if(T.R.k==="piper")setTimeout(()=>{steps.forEach((_,i)=>vozAudio(i).catch(()=>{}))},0);
   $("lpw").classList.remove("on");document.body.classList.add("tour");if(o.start)o.start();tourShow()}
 function tourStart(){if(!LP)return;tourRun(tourSteps(),{start:()=>{if(S.moves.length!==LP.ply&&S.all.length>=LP.ply)goTo(LP.ply)},
   end:()=>{if(LP&&S.all.length>LP.ply&&S.moves.length===LP.ply)goTo(S.all.length)},card:()=>{if(LP)showLinePlan(LP.o,LP.P)}})}
@@ -1074,7 +1079,7 @@ function tourShow(){const s=T.steps[T.i],bar=$("tourBar");beatsClear();if(!s){to
 async function vozAudio(i){const s=T.steps[i];if(!s)return null;if(T.cache[i])return T.cache[i];
   const V=await vozLoad();T.cache[i]=V.say(hablable(s.t),T.R.id,(got,tot)=>{const m=$("tbMsg");if(m&&T.on)m.textContent=tot?`Descargando la voz (solo la primera vez): ${Math.round(got/tot*100)} %`:`Descargando la voz: ${(got/1048576).toFixed(0)} MB`}).then(b=>URL.createObjectURL(b));
   return T.cache[i]}
-async function tourSpeak(i){const tok=++T.tok,next=()=>{if(tok!==T.tok||!T.on||T.paused)return;setTimeout(()=>{if(tok===T.tok&&T.on&&!T.paused){T.i++;tourShow()}},700)};
+async function tourSpeak(i){const tok=++T.tok,next=()=>{if(tok!==T.tok||!T.on||T.paused)return;setTimeout(()=>{if(tok===T.tok&&T.on&&!T.paused){T.i++;tourShow()}},350)};
   if(T.el){T.el.onended=T.el.onerror=T.el.onplaying=null;T.el.pause()}try{speechSynthesis.cancel()}catch(e){}if(T.paused)return;
   const txt=hablable(T.steps[i].t),go=ms=>{T.started=true;clearTimeout(T.fallback);beatsRun(ms)};
   if(T.R.k==="piper"){try{if(!(window.Voz&&await window.Voz.ready(T.R.id).catch(()=>false)))$("tbMsg").textContent="Preparando la voz…";
