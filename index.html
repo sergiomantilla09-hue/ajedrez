@@ -867,7 +867,7 @@ const doMove=(m,anim=true)=>{const L=legal(pos),prev=pos,cap=pos.b[m.t]!=="."||(
   else if(S.mode==="open"&&hist.length===line().length&&!S.demo&&!S.rec)setTimeout(()=>{snd("ok");toast("Línea completa ✓"+(S.rival!=="none"?" · sigue Stockfish":""),1700)},250);
   setTimeout(auto,S.demo?0:(S.mode==="open"&&opNow()&&opNow().cas?1100:650))};
 const bookMove=()=>{const ln=line();if(hist.length>=ln.length)return null;return legal(pos).find(x=>uci(x)===ln[hist.length])||null};
-const auto=()=>{if(S.demo||busy||browsing())return;if(S.rival==="none"||S.rival!==(pos.w?"w":"b")||!legal(pos).length)return;
+const auto=()=>{if(S.demo||busy||browsing()||(typeof T!=="undefined"&&T.on))return;if(S.rival==="none"||S.rival!==(pos.w?"w":"b")||!legal(pos).length)return;
   const bm=S.mode==="open"?bookMove():null;if(bm)return doMove(bm);
   if(S.mode==="ex")return;busy=true;$("ttext").textContent="Pensando…";
   const useSf=S.level===3||S.mode==="open";if(useSf&&sfStart()){const fen=toFen(pos),key=keyOf(pos),sk=S.mode==="open"?(S.sfSkill??8):20;sfRun(fen,"go movetime "+(sk>=20?800:500),1,20000,sk).then(r=>{busy=false;if(keyOf(pos)!==key)return;if(!r){const m=think(pos,2,8);if(m)doMove(m);return}const u=r.best||"",m=legal(pos).find(x=>uci(x)===u.slice(0,4));if(m){if(u[4])m.p=u[4].toUpperCase();doMove(m)}});return}
@@ -1062,7 +1062,7 @@ function readPlan(P,me){const W=me==="w",b=P.b,isM=c=>c!=="."&&(c===c.toUpperCas
 // ---------- tarjeta y "Muéstramelo" ----------
 let lpKey="",LP=null;
 function showLinePlan(o,P){const fam=o.cas?null:famOf(o),G=fam?GUIDE[fam]:null,R=readPlan(P,S.color),ply=o.cas?Math.min(hist.length,o.m.length):line().length;
-  const last=o.cas&&o.cas.notes[o.m.length]?o.cas.notes[o.m.length]:"";LP={o,P,R,G,last,ply,sf:null,moves:hist.slice(0,ply).map(h=>[h.m.f,h.m.t,(h.pos.w?"w":"b")===S.color?"g":"r"])};
+  const last=o.cas&&o.cas.notes[o.m.length]?o.cas.notes[o.m.length]:"";LP={o,P,R,G,last,ply,sf:null,moves:hist.slice(0,ply).map(h=>[h.m.f,h.m.t,(h.pos.w?"w":"b")===S.color?"g":"r",uci(h.m)+(h.m.p?h.m.p.toLowerCase():"")])};
   const tb=(k,lbl)=>`<button data-v="${k}" class="${k==="i"?"on":""}">${lbl}</button>`;
   $("lpb").innerHTML=`<button class="showme" id="lpShow"><span>▶</span><div><b>Muéstramelo</b><small>Te lo explico en voz alta sobre el tablero</small></div></button>
   <div class="seg sm" id="lpTabs">${tb("i","La idea")}${tb("t","El tablero")}${tb("p","Tu plan")}${tb("v","🔊")}</div>
@@ -1140,10 +1140,13 @@ function roDraw(bt){const L=$("hlro");if(!L)return;if(!RO.g&&window.rough)RO.g=r
   (bt.r||[]).forEach(i=>{const[x,y]=c(i);h+=roPaths(RO.g.ellipse(x,y,86,86,opt(HC.r,6)),HC.r,6,nx())});
   (bt.y||[]).forEach(i=>{const[x,y]=c(i);h+=roPaths(RO.g.ellipse(x,y,96,96,{...opt(HC.y,6),roughness:2}),HC.y,6,nx())});
   (bt.rays||[]).slice(0,16).forEach(([a,b2])=>{const[x1,y1]=c(a),[x2,y2]=c(b2);h+=roPaths(RO.g.line(x1,y1,x2,y2,{...opt(HC.g,4),roughness:.9}),HC.g,4,nx())});
-  (bt.ar||[]).forEach(([a,b2,col,num])=>{if(a===b2)return;const k=HC[col]||HC.g,[x1,y1]=c(a),[x2,y2]=c(b2),dx=x2-x1,dy=y2-y1,Lg=Math.hypot(dx,dy),ux=dx/Lg,uy=dy/Lg,ex=x2-ux*22,ey=y2-uy*22,mx=(x1+ex)/2-uy*Lg*.08,my=(y1+ey)/2+ux*Lg*.08;
-    const t=nx();h+=roPaths(RO.g.curve([[x1,y1],[mx,my],[ex,ey]],opt(k,11)),k,11,t);
-    const hx=ex-ux*0,hy=ey-uy*0,a1=[x2-ux*42-uy*24,y2-uy*42+ux*24],a2=[x2-ux*42+uy*24,y2-uy*42-ux*24];
-    h+=roPaths(RO.g.line(a1[0],a1[1],x2,y2,opt(k,11)),k,11,t+.35)+roPaths(RO.g.line(a2[0],a2[1],x2,y2,opt(k,11)),k,11,t+.4);
+  (bt.ar||[]).forEach(([a,b2,col,num])=>{if(a===b2)return;const k=HC[col]||HC.g,[x1,y1]=c(a),[x2,y2]=c(b2),adx=Math.abs(x2-x1),ady=Math.abs(y2-y1),knight=(adx===100&&ady===200)||(adx===200&&ady===100);
+    // caballo: flecha en L (primero el tramo largo); el resto: flecha recta
+    const corner=knight?(ady>adx?[x1,y2]:[x2,y1]):null,[sx,sy]=corner||[x1,y1],dx=x2-sx,dy=y2-sy,Lg=Math.hypot(dx,dy),ux=dx/Lg,uy=dy/Lg,ex=x2-ux*24,ey=y2-uy*24;
+    const t=nx(),o={...opt(k,11),bowing:.25,roughness:.9};
+    h+=roPaths(corner?RO.g.linearPath([[x1,y1],corner,[ex,ey]],o):RO.g.line(x1,y1,ex,ey,o),k,11,t);
+    const a1=[x2-ux*44-uy*24,y2-uy*44+ux*24],a2=[x2-ux*44+uy*24,y2-uy*44-ux*24];
+    h+=roPaths(RO.g.line(a1[0],a1[1],x2,y2,o),k,11,t+.35)+roPaths(RO.g.line(a2[0],a2[1],x2,y2,o),k,11,t+.4);
     if(num)h+=`<g class="rnum" style="animation-delay:${t.toFixed(2)}s"><circle cx="${x1}" cy="${y1}" r="20" fill="${k}"/><text x="${x1}" y="${y1+8}" text-anchor="middle" font-size="24" font-weight="800" fill="#111">${num}</text></g>`});
   L.insertAdjacentHTML("beforeend",h);return true}
 const HDEFS=`<defs><linearGradient id="hgZ" x1="0" x2="1"><stop offset="0" stop-color="#fffbe6" stop-opacity="0"/><stop offset=".5" stop-color="#fffbe6" stop-opacity=".55"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></linearGradient>
@@ -1191,13 +1194,38 @@ const T={on:false,i:0,steps:[],paused:false,cache:{},tok:0,R:null,bt:[]};
 function tourSteps(){const{R,G,o,last,sf,moves}=LP,st=[];const zone=(R.chl&&R.chl.zone)||[];
   const mine=[];for(let i=0;i<64;i++){const c=LP.P.b[i];if(c!=="."&&(c===c.toUpperCase())===(S.color==="w")&&"NBRQ".includes(c.toUpperCase())&&zone.includes(i))mine.push(i)}
   const kM=LP.P.b.indexOf(S.color==="w"?"K":"k"),kH=LP.P.b.indexOf(S.color==="w"?"k":"K");
-  st.push({h:"La idea",t:pick(["Llegaste al final de la línea. Te enseño qué plan deja esta posición. ","Bien, línea completa. Ahora lo importante: entender qué buscas desde aquí. ","Ya tienes la posición. Te explico cómo se juega a partir de aquí. "])+(G?G[1]:o.idea||"")+(last?" "+last:""),hl:{seq:(moves||[]).slice(-4)}});
+  st.push({h:"La idea",t:pick(["Llegaste al final de la línea. Te enseño qué plan deja esta posición. ","Bien, línea completa. Ahora lo importante: entender qué buscas desde aquí. ","Ya tienes la posición. Te explico cómo se juega a partir de aquí. "])+(G?G[1]:o.idea||"")+(last?" "+last:""),go:Math.max(0,LP.ply-Math.min(4,(moves||[]).length)),hl:{seq:(moves||[]).slice(-4).map(m=>m.slice(0,3)),play:(moves||[]).slice(-4).map(m=>m[3])}});
   if(G){st.push({h:"La forma de juego",t:G[2],hl:{zone,g:mine}});st.push({h:"Qué se busca",t:G[3],hl:{zone,r:[kH]}})}
   R.out.forEach(x=>st.push({h:"En el tablero",t:x.t,hl:x.hl}));
   st.push({h:"Tu plan",t:R.concl,hl:{zone,g:mine}});
   if(sf)st.push({h:"Cómo seguir",t:pick(["Y ahora, ¿cómo sigues? Lo más fuerte es esto: ","Te enseño cómo continuar: ","Desde aquí, la mejor continuación es: "])+sf.t+".",hl:{seq:sf.mv,san:sf.san,play:sf.uci}});
-  if(G)st.push({h:"Ojo",t:G[4],hl:{y:[kM]}});
+  if(G){st.push({h:"Ojo",t:G[4],hl:{y:[kM]}});lineDemos(G[4]).slice(0,2).forEach(d=>st.push(d))}
+  // trampas con nombre: si se mencionan, se juegan en el tablero justo después
+  for(let k=0;k<st.length;k++){const tr=TRAPS.find(x=>x.re.test(st[k].t));if(tr&&!st.some(x=>x.trap===tr.name)){const d=trapStep(tr);if(d){st.splice(k+1,0,d);k++}}}
+  st.forEach(x=>{if(x.go==null)x.go=LP.ply});
   return st.filter(s=>s.t&&s.t.trim())}
+// ---------- secuencias nombradas: nada queda al azar, lo que se menciona se juega ----------
+const TRAPS=[{re:/h[ií]gado frito/i,name:"Hígado frito",u:"e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5 f6d5 g5f7 e8f7 d1f3 f7e6 b1c3",from:9,
+    intro:"Mira cómo es el Hígado frito. Si las negras recapturan con el caballo: ",end:"El rey negro queda en medio del tablero y bajo ataque. Por eso, en vez de recapturar, se juega caballo a5."},
+  {re:/mate del pastor/i,name:"Mate del Pastor",u:"e2e4 e7e5 d1h5 b8c6 f1c4 g8f6 h5f7",from:2,intro:"Así es el Mate del Pastor: ",end:"El punto f7 solo lo defendía el rey."},
+  {re:/mate de l[ée]gal/i,name:"Mate de Légal",u:"e2e4 e7e5 g1f3 d7d6 f1c4 c8g4 b1c3 g7g6 f3e5 g4d1 c4f7 e8e7 c3d5",from:8,intro:"Así funciona el Mate de Légal: ",end:"Caballos y alfil cierran todas las salidas del rey."}];
+function walkU(us){let Q=fromFen(START);const out=[];for(const u of us){const L=legal(Q),m=L.find(x=>uci(x)===u.slice(0,4));if(!m)return null;if(u[4])m.p=u[4].toUpperCase();out.push({Q,m,sn:san(Q,m,L),u});Q=play(Q,m)}return out}
+function trapStep(tr){const us=tr.u.split(" "),W=walkU(us);if(!W)return null;let k=0;while(k<us.length&&k<S.all.length&&S.all[k].slice(0,4)===us[k])k++;if(k<Math.min(tr.from,3))k=Math.min(k,tr.from);
+  const from=Math.max(k,tr.from),part=W.slice(k),named=W.slice(from),myW=S.color==="w";
+  const num=(i,sn)=>(i%2===0?Math.floor(i/2)+1+". ":(i===from?Math.floor(i/2)+1+"... ":""))+sn;
+  return{h:tr.name,trap:tr.name,go:k,t:tr.intro+named.map((x,j)=>num(from+j,x.sn)).join(", ")+". "+tr.end,
+    hl:{seq:part.map(x=>[x.m.f,x.m.t,x.Q.w===myW?"g":"r"]),san:part.map((x,j)=>k+j>=from?x.sn:null),play:part.map(x=>x.u)}}}
+// jugadas escritas en un consejo (p. ej. "Tras 4.Cg5 d5 5.exd5 …"): se reconstruyen desde la línea y se juegan
+function lineDemos(text){const out=[],base=S.all.slice(0,LP?LP.ply:S.all.length),myW=S.color==="w";
+  const re=/(\d+)\.(\.\.)?\s*([RDTAC]?[a-h]?[1-8]?x?[a-h][1-8](?:=[DTAC])?[+#]?|O-O-O|O-O)((?:\s+(?:[RDTAC]?[a-h]?[1-8]?x?[a-h][1-8](?:=[DTAC])?[+#]?|O-O-O|O-O)(?![\wá-ú]))*)/g;let mt;
+  while((mt=re.exec(text))){const start=(+mt[1]-1)*2+(mt[2]?1:0);if(start>base.length)continue;
+    const toks=[mt[3]].concat(mt[4].trim()?mt[4].trim().split(/\s+/):[]);let Q=fromFen(START);
+    for(const u of base.slice(0,start)){const L=legal(Q),m=L.find(x=>uci(x)===u.slice(0,4));if(!m){Q=null;break}if(u[4])m.p=u[4].toUpperCase();Q=play(Q,m)}if(!Q)continue;
+    const seq=[],sans=[],ucis=[];for(const tk of toks){const L=legal(Q),clean=tk.replace(/[+#!?]/g,"").replace(/0/g,"O"),m=L.find(x=>san(Q,x,L).replace(/[+#]/g,"")===clean);if(!m)break;
+      seq.push([m.f,m.t,Q.w===myW?"g":"r"]);sans.push(san(Q,m,L));ucis.push(uci(m)+(m.p?m.p.toLowerCase():""));Q=play(Q,m)}
+    if(!seq.length)continue;const label=sans.map((x,j)=>((start+j)%2===0?Math.floor((start+j)/2)+1+". ":j===0?Math.floor((start+j)/2)+1+"... ":"")+x).join(" ");
+    out.push({h:"Te lo muestro",go:start,t:"Te lo muestro en el tablero: "+label+".",hl:{seq,san:sans,play:ucis}})}
+  return out}
 const SIL="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
 function tourRun(steps,o={}){if(!steps.length)return;if(!T.el)T.el=new Audio();T.el.src=SIL;T.el.play().catch(()=>{});try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}
   T.on=true;T.i=0;T.paused=false;T.steps=steps;T.cache={};T.tok++;T.R=vozResolve();T.end=o.end||null;T.card=o.card||null;
