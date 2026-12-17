@@ -229,6 +229,14 @@ body.whying .board{box-shadow:0 0 0 3px #f0803c,0 0 24px rgba(240,128,60,.45)}
 .ht.big{grid-column:1/-1;min-height:96px;background:linear-gradient(135deg,var(--c),#5f9a35);border:0}.ht.big::after{opacity:.2;background:#fff}
 .hi{width:28px;height:28px;display:block}.hi svg{width:100%;height:100%}.ht b{font-size:16px}.ht small{font-size:12.5px;opacity:.75}
 .hcont{color:#cfe3bd;font-weight:700;font-size:14px;padding:10px 16px;border-radius:99px;background:rgba(255,255,255,.06);animation:fadeup .35s .25s both}
+/* inicio: todas las tarjetas con su color e ícono en una placa de color */
+.ht{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 26%,transparent),color-mix(in srgb,var(--c) 8%,transparent));border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.ht::after{opacity:.18}
+.ht .hi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:6px;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 85%,#fff),var(--c));box-shadow:0 4px 12px color-mix(in srgb,var(--c) 45%,transparent);color:#fff}
+.ht .hi svg{width:23px;height:23px}
+.ht.big .hi{background:rgba(255,255,255,.22);box-shadow:none}
+.ht.wide{grid-column:1/-1;min-height:0;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;padding:14px 16px}
+.ht.wide .hi{grid-row:1/3;margin:0}.ht.wide b,.ht.wide small{grid-column:2}
 .logo{cursor:pointer}
 /* pegar la partida: sin tablero ni planilla, todo el espacio para el texto */
 body.anain .app{grid-template-rows:auto minmax(0,1fr) auto}body.anain .stage,body.anain .planilla{display:none}body.anain #panel{flex:1 0 auto}
@@ -432,7 +440,7 @@ details.sum{font-size:14px}details.sum summary{font-weight:700;color:var(--soft)
     <button class="ht" data-go="bOp" style="--c:#a88865"><span class="hi">📖</span><b>Aperturas</b><small>Practica tus líneas</small></button>
     <button class="ht" data-go="bEx" style="--c:#a466d8"><span class="hi">🧩</span><b>Ejercicios</b><small>Problemas que se renuevan</small></button>
     <button class="ht" data-go="cas" style="--c:#e5534b"><span class="hi">🎯</span><b>Castígalos</b><small>Aprende a castigar aperturas malas</small></button>
-    <button class="ht" data-go="bPlan" style="--c:#f7a33c"><span class="hi">📈</span><b>Mi plan</b><small>Tu nivel y qué entrenar</small></button>
+    <button class="ht wide" data-go="bPlan" style="--c:#f7a33c"><span class="hi">📈</span><b>Mi plan</b><small>Tu nivel y qué entrenar</small></button>
   </div>
   <button class="hcont" id="hCont">Seguir donde iba</button></div></div>
 <script src="wintr.js"></script>
@@ -1416,7 +1424,7 @@ const homeOpen=()=>{const h=$("home");$("hCont").textContent="Seguir donde iba �
 const homeClose=f=>{const h=$("home");h.classList.add("out");setTimeout(()=>{h.classList.remove("on","out");f&&f()},260)};
 $("home").onclick=e=>{const b=e.target.closest("[data-go]");if(b){snd("whoosh");homeClose(()=>b.dataset.go==="cas"?openCas():$(b.dataset.go).click());return}if(e.target.id==="hCont")homeClose(()=>{if(S.mode==="ana"&&S.ana&&S.ana.state==="done"&&S.ana.showRev)revOpen()})};
 document.querySelector(".top .logo").onclick=homeOpen;
-document.querySelectorAll("#home [data-go]").forEach(b=>{const v=b.dataset.go!=="cas"&&$(b.dataset.go).querySelector("svg");if(v)b.querySelector(".hi").innerHTML=v.outerHTML});
+document.querySelectorAll("#home [data-go]").forEach(b=>{const v=$(b.dataset.go==="cas"?"bCas":b.dataset.go).querySelector("svg");if(v)b.querySelector(".hi").innerHTML=v.outerHTML});
 $("casClose").onclick=()=>$("casSheet").classList.remove("on");$("casSheet").onclick=e=>{if(e.target.id==="casSheet")e.target.classList.remove("on");const b=e.target.closest("[data-cas]");if(b)startCas(+b.dataset.cas)};
 $("bCas").onclick=openCas;
 const surpShow=(n,v,go)=>{$("surpN").textContent=n;$("surpV").textContent=v;const sp=$("surp");sp.classList.remove("on");void sp.offsetWidth;sp.classList.add("on");snd("review");setTimeout(()=>{sp.classList.remove("on");go()},2300)};
