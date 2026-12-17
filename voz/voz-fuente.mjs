@@ -10,7 +10,8 @@ const VOICES = {
   "es_MX-claude-high": "es/es_MX/claude/high/es_MX-claude-high.onnx",
   "es_MX-ald-medium": "es/es_MX/ald/medium/es_MX-ald-medium.onnx",
   "es_ES-davefx-medium": "es/es_ES/davefx/medium/es_ES-davefx-medium.onnx",
-  "es_ES-sharvard-medium": "es/es_ES/sharvard/medium/es_ES-sharvard-medium.onnx"
+  "es_ES-sharvard-medium": "es/es_ES/sharvard/medium/es_ES-sharvard-medium.onnx",
+  "es_ES-mls_9972-low": "es/es_ES/mls_9972/low/es_ES-mls_9972-low.onnx"
 };
 const CACHE = "voz-piper";
 
@@ -71,20 +72,31 @@ function say(text, id = "es_MX-claude-high", onProg) {
   chain = r.catch(() => {});
   return r;
 }
-async function say1(text, id, onProg) {
-  const v = await load(id, onProg), cfg = v.cfg;
-  const ids = await phonemes(text.trim(), cfg.espeak.voice);
+// Divide en frases y las une con silencios cortos: suena menos plano que leerlo todo de un tirón.
+function pieces(text) {
+  return text.replace(/\s+/g, " ").replace(/([.:;!?])\s+/g, "$1\n").split("\n").map(t => t.trim()).filter(Boolean);
+}
+async function synth(v, text) {
+  const cfg = v.cfg, ids = await phonemes(text, cfg.espeak.voice);
   const inp = {
     input: new ort.Tensor("int64", BigInt64Array.from(ids.map(BigInt)), [1, ids.length]),
     input_lengths: new ort.Tensor("int64", BigInt64Array.from([BigInt(ids.length)]), [1]),
-    scales: new ort.Tensor("float32", Float32Array.from([cfg.inference.noise_scale, cfg.inference.length_scale, cfg.inference.noise_w]), [3])
+    scales: new ort.Tensor("float32", Float32Array.from([0.72, cfg.inference.length_scale * 1.06, 0.9]), [3])
   };
-  if (Object.keys(cfg.speaker_id_map || {}).length) inp.sid = new ort.Tensor("int64", BigInt64Array.from([0n]), [1]);
-  const out = await v.sess.run(inp);
-  return wav(out.output.data, cfg.audio.sample_rate);
+  if (Object.keys(cfg.speaker_id_map || {}).length) inp.sid = new ort.Tensor("int64", BigInt64Array.from([BigInt(v.sid || 0)]), [1]);
+  return (await v.sess.run(inp)).output.data;
+}
+async function say1(text, id, onProg) {
+  const [vid, sid] = id.split("#"), v = await load(vid, onProg); v.sid = +sid || 0;
+  const rate = v.cfg.audio.sample_rate, parts = [];
+  for (const t of pieces(text)) { parts.push(await synth(v, t)); parts.push(new Float32Array(Math.round(rate * (/:$/.test(t) ? .22 : .34)))); }
+  const n = parts.reduce((a, p) => a + p.length, 0), all = new Float32Array(n);
+  let o = 0; for (const p of parts) { all.set(p, o); o += p.length; }
+  return wav(all, rate);
 }
 
 async function ready(id = "es_MX-claude-high") {
+  id = id.split("#")[0];
   const c = await caches.open(CACHE);
   return !!(await c.match(`${HF}/${VOICES[id]}`));
 }
