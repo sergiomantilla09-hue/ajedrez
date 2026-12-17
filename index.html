@@ -45,7 +45,7 @@ button:active:not(:disabled){transform:scale(.95)}
 .board{outline:1px solid rgba(0,0,0,.1);outline-offset:-1px}
 .pc{transition:transform .19s cubic-bezier(.2,.85,.25,1),scale .15s ease,opacity .15s}
 .pc svg{filter:drop-shadow(0 1.5px 1.2px rgba(0,0,0,.28))}
-.pc.drag{scale:1.14}
+.pc.drag{scale:none}
 .pc.gone{opacity:0;scale:.55}
 .sq i{opacity:.85}
 .sq .tg,.sq .tc{animation:pop .16s cubic-bezier(.3,1.5,.5,1)}
@@ -161,7 +161,7 @@ body.ana #panel{order:1}body.ana .planilla{order:2}body.ana .tools{display:none}
 .tabs{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 12px);width:min(560px,calc(100vw - 24px));margin:0;translate:-50% 0;z-index:40;border-radius:26px;padding:8px!important;
   background:color-mix(in srgb,var(--panel) 72%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 18px 50px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.08);
   transform-origin:calc(100% - 30px) -40px;transform:translateY(40px) scale(.2);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.3,1.35,.45,1),opacity .25s}
-body.menu .tabs{transform:none;opacity:1;pointer-events:auto}
+body.menu .tabs{transform:none;opacity:1;pointer-events:auto}.tabs .mb{font-size:10.5px;letter-spacing:-.01em;padding:0 2px}
 body.menu .tabs .mb{animation:fadeup .35s cubic-bezier(.2,.8,.2,1) both}body.menu .tabs .mb:nth-child(2){animation-delay:.03s}body.menu .tabs .mb:nth-child(3){animation-delay:.06s}body.menu .tabs .mb:nth-child(4){animation-delay:.09s}body.menu .tabs .mb:nth-child(5){animation-delay:.12s}
 .scrim{position:fixed;inset:0;z-index:39;background:rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s}body.menu .scrim{opacity:1;pointer-events:auto}
 .app{grid-template-rows:auto auto minmax(0,1fr)!important;padding-bottom:calc(env(safe-area-inset-bottom) + 8px)!important}
@@ -287,7 +287,7 @@ details.sum{font-size:14px}details.sum summary{font-weight:700;color:var(--soft)
 </div>
 
 <style>
-.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px 0 calc(env(safe-area-inset-bottom) + 6px);background:var(--panel);margin:0 -12px;padding-left:10px;padding-right:10px;box-shadow:0 -1px 0 var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:6px 0 calc(env(safe-area-inset-bottom) + 6px);background:var(--panel);margin:0 -12px;padding-left:10px;padding-right:10px;box-shadow:0 -1px 0 var(--line)}
 .mb{min-height:50px;border-radius:14px;font-weight:700;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--soft)}
 .mb.on{color:var(--acc2);background:var(--panel2)}
 .mb svg{width:22px;height:22px}
@@ -297,6 +297,7 @@ details.sum{font-size:14px}details.sum summary{font-weight:700;color:var(--soft)
   <button class="mb" id="bReset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Restaurar</button>
   <button class="mb" id="bEx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Ejercicio</button>
   <button class="mb" id="bOp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>Aperturas</button>
+  <button class="mb" id="bCas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l7-7M16 5h3v3"/></svg>Castígalos</button>
   <button class="mb" id="bAna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 12l2-3 2 2 2-3"/></svg>Analizar</button>
   <button class="mb" id="bPlan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Mi plan</button>
 </nav>
@@ -377,15 +378,16 @@ details.sum{font-size:14px}details.sum summary{font-weight:700;color:var(--soft)
   <div class="shh"><h2>Aperturas</h2><button class="close" id="shClose" aria-label="Cerrar">✕</button></div>
   <div><div class="lab">Juego con</div><div class="seg" id="colorSeg"><button data-c="w">Blancas</button><button data-c="b">Negras</button></div></div>
   <input class="name" id="opQ" placeholder="Buscar apertura (ej. siciliana, eslava…)" autocomplete="off" style="flex:none;width:100%">
-  <div class="row"><button class="btn" id="bSurp">🎲 Sorpresa</button><button class="btn q" id="bCasO">🎯 Castígalos</button></div>
+  <button class="btn" id="bSurp">🎲 Sorpresa</button>
   <button class="btn q" id="bRec">＋ Grabar una línea mía</button>
   <div class="list" id="list"></div>
 </div></div>
 
 </div>
-<div class="sheet" id="casSheet"><div class="sh" style="grid-template-rows:auto auto 1fr">
+<div class="sheet" id="casSheet"><div class="sh" style="grid-template-rows:auto auto auto 1fr">
   <div class="shh"><h2>🎯 Castígalos</h2><button class="close" id="casClose" aria-label="Cerrar">✕</button></div>
   <p style="margin:0;color:var(--soft);font-size:14px">Aperturas dudosas y trampas: el rival comete el error típico y tú aprendes a castigarlo, jugada a jugada.</p>
+  <button class="btn" id="bSurpC">🎲 Sorpresa: castiga una al azar</button>
   <div class="list" id="casList"></div></div></div>
 <div class="surp" id="surp"><div class="sc"><small>¡Sorpresa!</small><b id="surpN"></b><span id="surpV"></span></div></div>
 <div class="home" id="home" aria-modal="true" role="dialog"><div class="hm">
@@ -631,7 +633,7 @@ const drawAll=()=>{marks();try{sqBadge()}catch(e){}$("tdot").className="dot"+(po
   $("title").textContent=S.mode==="open"&&opNow()?opNow().n:S.mode==="ex"?"Mate en 1":S.rec?"Grabando línea":S.mode==="ana"?"Análisis":S.mode==="tr"?"Corrige tu error":S.mode==="plan"?"Mi plan":S.mode==="pz"?"Ejercicios":"Ajedrez";document.body.classList.toggle("ana",S.mode==="ana");document.body.classList.toggle("plan",S.mode==="plan");
   sheetDraw();anaMarks();
   $("bUndo").disabled=!hist.length||S.demo||["ana","tr","plan","pz"].includes(S.mode);$("bHint").disabled=!(S.mode==="open"||S.mode==="ex"||S.mode==="tr"||S.mode==="pz"||S.rival!=="none")||S.demo||S.mode==="ana";
-  ["bReset","bEx","bOp","bAna","bPlan"].forEach((b,j)=>$(b).classList.toggle("on",["free","ex","open","ana","plan"][j]===S.mode&&!S.rec||(b==="bPlan"&&S.mode==="tr")||(b==="bEx"&&S.mode==="pz")));
+  {const cas=S.mode==="open"&&opNow()&&opNow().cas;["bReset","bEx","bOp","bAna","bPlan"].forEach((b,j)=>$(b).classList.toggle("on",["free","ex","open","ana","plan"][j]===S.mode&&!S.rec&&!(b==="bOp"&&cas)||(b==="bPlan"&&S.mode==="tr")||(b==="bEx"&&S.mode==="pz")));$("bCas").classList.toggle("on",!!cas)}
   $("sndT").textContent=sound?"Sonido":"Silencio";panel();save()};
 // ---------- planilla ----------
 // S.all guarda la partida entera; S.moves es la parte que se ve en el tablero (para repasar jugada a jugada).
@@ -688,7 +690,7 @@ board.addEventListener("pointerdown",e=>{if(!human()||busy)return;const i=sqAt(e
   else{sel=-1;marks()}});
 board.addEventListener("pointermove",e=>{if(!drag)return;const r=board.getBoundingClientRect(),s=r.width/8;
   if(!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<6)return;drag.moved=true;drag.el.classList.add("drag");
-  drag.el.style.transform=`translate(${e.clientX-r.left-s/2}px,${e.clientY-r.top-s/2}px)`});
+  drag.el.style.transform=`translate(${e.clientX-r.left-s/2}px,${e.clientY-r.top-s/2}px) scale(1.14)`});
 const endDrag=e=>{if(!drag)return;const d=drag;drag=null;d.el.classList.remove("drag");d.el.style.transform="";
   if(d.moved){const t=sqAt(e);if(t>=0&&t!==d.i&&attempt(d.i,t))return;if(t===d.i)return}
   else if(d.was){sel=-1;marks()}};
@@ -1251,7 +1253,9 @@ $("home").onclick=e=>{const b=e.target.closest("[data-go]");if(b){snd("whoosh");
 document.querySelector(".top .logo").onclick=homeOpen;
 document.querySelectorAll("#home [data-go]").forEach(b=>{const v=b.dataset.go!=="cas"&&$(b.dataset.go).querySelector("svg");if(v)b.querySelector(".hi").innerHTML=v.outerHTML});
 $("casClose").onclick=()=>$("casSheet").classList.remove("on");$("casSheet").onclick=e=>{if(e.target.id==="casSheet")e.target.classList.remove("on");const b=e.target.closest("[data-cas]");if(b)startCas(+b.dataset.cas)};
-$("bCasO").onclick=()=>{$("sheet").classList.remove("on");openCas()};
+$("bCas").onclick=openCas;
+const surpShow=(n,v,go)=>{$("surpN").textContent=n;$("surpV").textContent=v;const sp=$("surp");sp.classList.remove("on");void sp.offsetWidth;sp.classList.add("on");snd("review");setTimeout(()=>{sp.classList.remove("on");go()},2300)};
+$("bSurpC").onclick=()=>{const i=Math.floor(Math.random()*CAS.length),r=CAS[i];$("casSheet").classList.remove("on");surpShow("🎯 "+r[2],r[3]+" · juegas con "+(r[1]==="w"?"blancas":"negras"),()=>startCas(i))};
 $("bSurp").onclick=async()=>{await loadODB();let o;if(ODB&&Math.random()<.45){const i=Math.floor(Math.random()*ODB.length),r=ODB[i];o={db:i,n:famEs(r[1]).split(":")[0],v:r[1].includes(":")?r[1].split(":").slice(1).join(":").trim():"Línea principal"}}
   else{const L=allOps().filter(q=>!q.user),x=L[Math.floor(Math.random()*L.length)];o={id:x.id,n:x.n,v:x.v}}
   $("sheet").classList.remove("on");$("surpN").textContent=o.n;$("surpV").textContent=o.v+" · juegas con "+(S.color==="w"?"blancas":"negras");const sp=$("surp");sp.classList.remove("on");void sp.offsetWidth;sp.classList.add("on");snd("review");
