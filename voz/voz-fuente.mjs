@@ -97,7 +97,7 @@ async function say1(text, id, onProg) {
   const [vid, sid] = id.split("#"), v = await load(vid, onProg); v.sid = +sid || 0;
   const rate = v.cfg.audio.sample_rate, parts = [];
   const ps = pieces(text), ids = await phonemesMany(ps, v.cfg.espeak.voice);
-  for (let j = 0; j < ps.length; j++) { parts.push(await synth(v, ps[j], ids[j])); parts.push(new Float32Array(Math.round(rate * (/:$/.test(ps[j]) ? .22 : .34)))); }
+  for (let j = 0; j < ps.length; j++) { parts.push(await synth(v, ps[j], ids[j])); if (j < ps.length - 1) parts.push(new Float32Array(Math.round(rate * (/:$/.test(ps[j]) ? .22 : .34)))); }
   const n = parts.reduce((a, p) => a + p.length, 0), all = new Float32Array(n);
   let o = 0; for (const p of parts) { all.set(p, o); o += p.length; }
   return wav(all, rate);
