@@ -1,0 +1,48 @@
+# Revisor automático: recorre todas las pantallas y avisa si alguna obliga a deslizar.
+# Uso: python3 auditoria-pantallas.py 390 844 deep   (ancho, alto, "deep" incluye el análisis de una partida)
+import asyncio,subprocess,time,sys,json
+srv=subprocess.Popen(["python3","-m","http.server","8765"],cwd=".",stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
+from playwright.async_api import async_playwright
+PGN='[White "Sergio"]\n[Black "Rival"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 4. Nxe5 Qg5 5. Nxf7 Qxg2 6. Rf1 Qxe4+ 7. Be2 Nf3# 0-1'
+OVER="""(()=>{const out=[];document.querySelectorAll('*').forEach(e=>{const cs=getComputedStyle(e);if(!/(auto|scroll)/.test(cs.overflowY)&&e!==document.scrollingElement)return;const r=e.getBoundingClientRect();if(r.width<5||r.height<5||cs.display==='none'||cs.visibility==='hidden')return;
+ let p=e;while(p){const c=getComputedStyle(p);if(c.display==='none'||c.visibility==='hidden'||+c.opacity===0)return;p=p.parentElement}
+ if(e.scrollHeight>e.clientHeight+3)out.push((e.id?'#'+e.id:'')+'.'+[...e.classList].join('.')+' '+e.scrollHeight+'>'+e.clientHeight)});
+ const d=document.documentElement;if(d.scrollHeight>innerHeight+2)out.push('PAGE '+d.scrollHeight+'>'+innerHeight);return out})()"""
+async def shot(pg,name,tag):
+  await pg.wait_for_timeout(700)
+  o=await pg.evaluate(OVER); print(f'[{tag}] {name}:', 'OK' if not o else o)
+  await pg.screenshot(path=f'./auditoria/{tag}-{name}.png')
+async def main(W,H,tag,deep):
+  async with async_playwright() as p:
+    b=await p.chromium.launch(); c=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=1,color_scheme='dark')
+    pg=await c.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
+    await pg.route('**/huggingface.co/**', lambda r: r.abort())
+    await pg.goto('http://localhost:8765/index.html?a=1'); await pg.wait_for_timeout(1500)
+    await shot(pg,'01-inicio',tag)
+    await pg.evaluate("document.querySelector('#home [data-go=bReset]').click()"); await pg.wait_for_timeout(600); await shot(pg,'02-jugar',tag)
+    await pg.evaluate("$=id=>document.getElementById(id);document.getElementById('bOp').click()"); await shot(pg,'03-aperturas-lista',tag)
+    await pg.evaluate("document.querySelector('#list button.op[data-id]').click()"); await shot(pg,'04-apertura-practica',tag)
+    await pg.evaluate("document.getElementById('bCas').click()"); await shot(pg,'05-castigalos-lista',tag)
+    await pg.click('[data-cas="0"]'); await shot(pg,'06-castigalos-practica',tag)
+    await pg.evaluate("document.getElementById('bEx').click()"); await pg.wait_for_timeout(2500); await shot(pg,'07-ejercicios',tag)
+    await pg.evaluate("document.getElementById('bPlan').click()"); await shot(pg,'08-mi-plan-vacio',tag)
+    await pg.evaluate("document.getElementById('bAna').click()"); await shot(pg,'09-analizar-entrada',tag)
+    if deep:
+      await pg.evaluate("document.querySelector('#dSeg [data-v=\"12\"]').click()")
+      await pg.fill('#pgnIn',PGN); await pg.click('#aGo'); await pg.wait_for_timeout(1200)
+      if await pg.query_selector('[data-me="w"]'): await pg.click('[data-me="w"]')
+      await pg.wait_for_selector('#rev.on',timeout=150000); await pg.wait_for_timeout(1500); await shot(pg,'10-resumen',tag)
+      await pg.evaluate("document.getElementById('rvGo')&&document.getElementById('rvGo').click()"); await shot(pg,'11-analisis-inicio',tag)
+      await pg.evaluate("document.querySelectorAll('#moves button')[6].click()"); await shot(pg,'12-analisis-jugada',tag)
+      await pg.evaluate("document.getElementById('bPlan').click()"); await shot(pg,'13-mi-plan',tag)
+      await pg.evaluate("document.getElementById('bAna').click()"); await shot(pg,'14-analizar-otra-vez',tag)
+    # castígalos hasta el final → tarjeta
+    await pg.evaluate("document.getElementById('bCas').click()"); await pg.click('[data-cas="0"]'); await pg.wait_for_timeout(500)
+    await pg.click('#oDemo'); await pg.wait_for_selector('#lpw.on',timeout=60000); await pg.wait_for_timeout(3500); await shot(pg,'15-tarjeta-linea',tag)
+    await pg.click('#lpShow'); await pg.wait_for_timeout(1500); await shot(pg,'16-voz-barra',tag)
+    await pg.click('#tbClose')
+    await pg.evaluate("document.getElementById('bOp').click()"); await pg.evaluate("document.querySelector('#list button.op[data-id]').click()"); await pg.wait_for_timeout(500)
+    await pg.evaluate("document.getElementById('oStudy')&&document.getElementById('oStudy').click()"); await shot(pg,'17-estudio',tag)
+    print('errores',errs[:3]); await b.close()
+deep=len(sys.argv)>3
+asyncio.run(main(int(sys.argv[1]),int(sys.argv[2]),f'{sys.argv[1]}x{sys.argv[2]}',deep)); srv.kill()
