@@ -296,6 +296,13 @@ body.strip .pl .n{background:none;padding:5px 2px 5px 8px;flex:none}body.strip .
   .ht{min-height:0!important;padding:10px 12px!important}.ht .hi{width:32px!important;height:32px!important;margin-bottom:2px!important}.ht b{font-size:15px}.ht small{font-size:11.5px}
   .anab .lines{display:none}.pnote{display:none}.pbars{display:none!important}.gl .op{min-height:44px}
 }
+
+.hlay .qbl{fill-opacity:.1;stroke-width:.08;animation:qbl .45s ease-in-out 0s 8 alternate both}
+@keyframes qbl{from{fill-opacity:.06;stroke-opacity:.25}to{fill-opacity:.62;stroke-opacity:1}}
+.hlay .qlk{stroke:#ff3d5a;stroke-width:.07;stroke-dasharray:.14 .1;opacity:.9}
+.hlay .qwk{animation:hpop .35s cubic-bezier(.3,1.7,.5,1) both}.hlay .qwk .tgt{fill:none;stroke:#ff3d5a;stroke-width:.06;stroke-linecap:round}
+.hlay .qwk .son{fill:none;stroke:#ff3d5a;stroke-width:.05;opacity:0}.hlay .live .qwk .son{animation:son 1.3s ease-out infinite}
+@keyframes son{0%{r:.25;opacity:.9}100%{r:.75;opacity:0}}
 .vtip{font-size:12.5px!important;color:var(--soft)}
 .tourbar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 10px);translate:-50% 0;width:min(560px,calc(100vw - 20px));z-index:60;display:none;flex-direction:column;gap:6px;padding:12px 14px;border-radius:22px;
   background:color-mix(in srgb,var(--panel) 88%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 16px 44px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.07)}
@@ -959,6 +966,16 @@ function pAtt(b,i){const p=b[i],u=p.toUpperCase(),r=i>>3,c=i&7,o=[],inb=(r,c)=>r
   const dirs=u==="B"?[[1,1],[1,-1],[-1,1],[-1,-1]]:u==="R"?[[1,0],[-1,0],[0,1],[0,-1]]:u==="Q"?[[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]]:[];
   for(const[a,d]of dirs){let y=r+a,x=c+d;while(inb(y,x)){o.push(y*8+x);if(b[y*8+x]!==".")break;y+=a;x+=d}}return o}
 const fileSqs=f=>[0,1,2,3,4,5,6,7].map(r=>r*8+f);
+
+// busca una ruptura central concreta (captura o avance de peón por d/e) que abra líneas hacia el rey rival
+function openCenterDemo(P,W,kH){const Q={...P,w:W,ep:-1},L=legal(Q),mp=W?"P":"p",fl=i=>i&7;const out=[];
+  for(const m of L){if(Q.b[m.f]!==mp)continue;const ff=fl(m.f),tf=fl(m.t),cap=Q.b[m.t]!==".";if(!(cap?(tf===3||tf===4||ff===3||ff===4):(ff===3||ff===4)))continue;
+    const n=play(Q,m),safe=!attacked(n.b,m.t,!W)||attacked(n.b,m.t,W);if(!safe)continue;
+    const opens=cap?ff:tf;let sc=(cap?3:1)+(opens===fl(kH)?3:0)+(Math.abs(opens-fl(kH))<=1?1:0);out.push({m,sc,opens,n})}
+  if(!out.length)return null;out.sort((a,b)=>b.sc-a.sc);const{m,opens,n}=out[0],sn=san(Q,m,L);
+  let heavy=null;for(let i=0;i<64;i++){const c=n.b[i];if(c!=="."&&(c===c.toUpperCase())===W&&"RQ".includes(c.toUpperCase())&&fl(i)===opens){heavy=i;break}}
+  if(heavy==null)for(let i=0;i<64;i++){const c=n.b[i];if(c!=="."&&(c===c.toUpperCase())===W&&c.toUpperCase()==="R"){heavy=i;break}}
+  const fileN=FLN[opens],lift=heavy!=null&&fl(heavy)!==opens?(heavy&~7)+opens:null;return{u:uci(m),f:m.f,t:m.t,san:sn,file:opens,heavy,lift,why:`la columna ${fileN} se abre${heavy!=null?" y tu "+(n.b[heavy].toUpperCase()==="Q"?"dama":"torre")+" apunta directo a su rey":""}.`}}
 function readPlan(P,me){const W=me==="w",b=P.b,isM=c=>c!=="."&&(c===c.toUpperCase())===W,isH=c=>c!=="."&&(c===c.toUpperCase())!==W,adv=i=>W?8-(i>>3):(i>>3)+1,
   mp=W?"P":"p",hp=W?"p":"P",out=[],add=(t,hl={})=>{let sh=t.split(/(?<=\.)\s/)[0];if(sh.replace(/<[^>]+>/g,"").length>95)sh=t.split(":")[0]+".";out.push({t,hl,short:sh})};let K=0,Q=0,C=0;const fl=i=>i&7,uniq=a=>[...new Set(a)];
   if(!legal(P).length){const mt=inCheck(P),kk=kingOf(b,P.w);return{mate:true,out:[{t:mt?"La línea termina en <b>jaque mate</b>: aquí no hay plan que seguir, la partida está ganada.":"La línea termina en ahogado.",hl:{r:[kk]}}],concl:"Repite la línea hasta que te salga sola y fíjate en el momento exacto en que el rival se equivocó: ese es el error que debes reconocer en tus partidas.",chl:{}}}
@@ -983,10 +1000,12 @@ function readPlan(P,me){const W=me==="w",b=P.b,isM=c=>c!=="."&&(c===c.toUpperCas
   add(mh<hh?`Tienes ${mh?mh+" pieza"+(mh>1?"s":"")+" menor"+(mh>1?"es":"")+" sin salir":"todas tus piezas menores fuera"} y el rival ${hh} sin desarrollar: le llevas ventaja de desarrollo. Las posiciones abiertas te favorecen; busca abrir líneas antes de que se ponga al día.`
      :mh>hh?`Te quedan ${mh} pieza${mh>1?"s":""} menor${mh>1?"es":""} sin salir y al rival ${hh}: termina de desarrollar antes de lanzarte al ataque.`
      :`Desarrollo parejo: ${mh?mh+" pieza"+(mh>1?"s":"")+" menor"+(mh>1?"es":"")+" sin salir cada uno":"ambos tienen sus piezas menores fuera"}. La clave es quién coloca mejor sus piezas para el plan.`,
-    {g:myD,r:homeSq(!W),y:homeSq(W)});
+    {blink:[...homeSq(W).map(i=>[i,"y"]),...homeSq(!W).map(i=>[i,"r"])]});
   // reyes
   const kM=b.indexOf(W?"K":"k"),kH=b.indexOf(W?"k":"K"),side=k=>fl(k)>=6?"corto":fl(k)<=2?"largo":"centro",sM=side(kM),sH=side(kH);
-  if(sH==="centro"){C+=2;add(`El rey rival sigue en el centro: abrir columnas centrales (con d o e) es la forma más rápida de castigarlo.`,{r:[kH],files:[3,4]})}
+  if(sH==="centro"){C+=2;const dm=openCenterDemo(P,W,kH);
+    add(`El rey rival sigue en el centro: abrir columnas centrales (con d o e) es la forma más rápida de castigarlo.${dm?` Por ejemplo, con ${dm.san} ${dm.why}`:""}`,
+      {r:[kH],files:dm?[dm.file]:[3,4],...(dm?{seq:[[dm.f,dm.t,"g"]],san:[dm.san],play:[dm.u],ar:dm.heavy==null?[]:dm.lift!=null?[[dm.heavy,dm.lift,"g"],[dm.lift,kH,"g"]]:[[dm.heavy,kH,"g"]]}:{})})}
   if(sM==="centro"){const dest=kM+2;add(`Tu rey aún no está enrocado: enroca pronto${ch?" hacia el lado contrario a donde vas a atacar con peones":""}.`,{y:[kM],ar:[[kM,dest,"y"]]})}
   if(sM!=="centro"&&sH!=="centro"&&sM!==sH){const fs=sH==="corto"?[5,6,7]:[0,1,2],ps=[];for(let i=0;i<64;i++)if(b[i]===mp&&fs.includes(fl(i)))ps.push(i);
     add(`Enroques opuestos: es una carrera. Lanza los peones del flanco donde está su rey (${sH==="corto"?"f, g y h":"a, b y c"}) sin miedo, porque no destapas al tuyo.`,{r:[kH],g:ps,ar:ps.map(i=>[i,i+fwd*2,"g"]).filter(a=>a[1]>=0&&a[1]<64)});if(sH==="corto")K+=3;else Q+=3}
@@ -1004,8 +1023,10 @@ function readPlan(P,me){const W=me==="w",b=P.b,isM=c=>c!=="."&&(c===c.toUpperCas
   // debilidades del rival
   const hf=[0,0,0,0,0,0,0,0];for(let i=0;i<64;i++)if(b[i]===hp)hf[fl(i)]++;const dob=hf.map((n,f)=>n>1?f:-1).filter(f=>f>=0),iso=hf.map((n,f)=>n&&!(hf[f-1]||0)&&!(hf[f+1]||0)?f:-1).filter(f=>f>=0);
   const pawnsOn=fs=>{const o=[];fs.forEach(f=>fileSqs(f).forEach(i=>{if(b[i]===hp)o.push(i)}));return o};
-  if(dob.length)add(`El rival tiene peones doblados en la columna ${dob.map(f=>FLN[f]).join(", ")}: son blancos fijos para atacar a largo plazo.`,{r:pawnsOn(dob)});
-  if(iso.length)add(`Peón${iso.length>1?"es":""} aislado${iso.length>1?"s":""} del rival en la columna ${iso.map(f=>FLN[f]).join(iso.length>2?", ":" y ")}: bloquéalo${iso.length>1?"s":""} con una pieza delante y atácalo${iso.length>1?"s":""}.`,{r:pawnsOn(iso),y:pawnsOn(iso).map(i=>i-fwd).filter(i=>i>=0&&i<64)});
+  const aimAt=t=>{const o=[];for(let i=0;i<64;i++)if(isM(b[i])&&b[i].toUpperCase()!=="K"&&pAtt(b,i).includes(t))o.push([i,t]);return o};
+  if(dob.length){const ps=pawnsOn(dob),lk=[];dob.forEach(f=>{const q=fileSqs(f).filter(i=>b[i]===hp);if(q.length>1)lk.push([q[0],q[q.length-1]])});
+    add(`El rival tiene peones doblados en la columna ${dob.map(f=>FLN[f]).join(", ")}: son blancos fijos para atacar a largo plazo.`,{weak:ps,link:lk,rays:ps.flatMap(aimAt)})}
+  if(iso.length)add(`Peón${iso.length>1?"es":""} aislado${iso.length>1?"s":""} del rival en la columna ${iso.map(f=>FLN[f]).join(iso.length>2?", ":" y ")}: bloquéalo${iso.length>1?"s":""} con una pieza delante y atácalo${iso.length>1?"s":""}.`,{weak:pawnsOn(iso),y:pawnsOn(iso).map(i=>i-fwd).filter(i=>i>=0&&i<64),rays:pawnsOn(iso).flatMap(aimAt)});
   const fk=K>=Q+2&&K>=C?"rey":Q>=K+2&&Q>=C?"dama":"centro";
   const concl=fk==="rey"?`Juega en el <b>flanco de rey</b>: acerca caballos y alfiles a ese lado, lleva la dama y una torre, y prepara los avances de peones (f, g o h) cuando tus piezas estén listas.`:fk==="dama"?`Juega en el <b>flanco de dama</b>: avanza los peones a, b o c para ganar espacio y abrir columnas, y coloca las torres detrás de ellos.`:`Juega por el <b>centro</b>: termina el desarrollo, conecta las torres y prepara la ruptura central (d o e) para abrir el juego en tu favor.`;
   const zone=[];for(let i=0;i<64;i++){const f=fl(i);if(fk==="rey"?f>=4:fk==="dama"?f<=3:(f>=2&&f<=5&&adv(i)>=3&&adv(i)<=6))zone.push(i)}
@@ -1047,7 +1068,9 @@ const ANCH={r:["menos casillas","le quit","sin desarrollar","rival","débil","ai
   rays:["se mueven","miran","apunta","espacio","casillas","presiona","atacadas"],ar:["apunta","lanza","ocúpa","enroca","torre","avance","peones"]};
 function hlBeats(hl,say){if(!hl)return[];const B=[],low=(say||"").toLowerCase();
   const at=keys=>{let best=-1;for(const k of keys||[]){const i=low.indexOf(k);if(i>=0&&(best<0||i<best))best=i}return best<0?null:best};
-  if((hl.zone&&hl.zone.length)||(hl.files&&hl.files.length)||(hl.g&&hl.g.length))B.push({zone:hl.zone,files:hl.files,g:hl.g,idx:0});
+  if((hl.zone&&hl.zone.length)||(hl.g&&hl.g.length)||(hl.blink&&hl.blink.length))B.push({zone:hl.zone,g:hl.g,blink:hl.blink,idx:0});
+  if(hl.files&&hl.files.length)B.push({files:hl.files,idx:at(["columna"])??0});
+  if(hl.weak&&hl.weak.length)B.push({weak:hl.weak,link:hl.link,idx:at(["doblado","aislado","débil","blanco"])});
   if(hl.rays&&hl.rays.length)B.push({rays:hl.rays,idx:at(ANCH.rays)});
   if(hl.seq&&hl.seq.length){const sn=hl.san||[];let from=0;hl.seq.forEach((a,n)=>{let idx=null;if(sn[n]){const w=hablable(sn[n]).toLowerCase().replace(/,$/,"");const i=low.indexOf(w,from);if(i>=0){idx=i;from=i+w.length}}
     B.push({ar:[[...a,n+1]],idx,seq:1,play:hl.play?hl.play[n]:null})})}
@@ -1067,6 +1090,9 @@ function hlAdd(bt){const sv=$("hlay"),sa=$("hlar");if(!sv||!bt)return;let h="",h
   (bt.g||[]).forEach((i,n)=>h+=ring(i,"g","qm").replace("<rect",`<rect style="animation-delay:${n*.06}s,${n*.06}s"`));
   (bt.r||[]).forEach((i,n)=>{const[x,y]=hxy(i);h+=ring(i,"r","qr").replace("<rect",`<rect style="animation-delay:${n*.05}s,${n*.05}s"`)+`<g class="qx" style="animation-delay:${.15+n*.05}s"><path d="M${x+.32} ${y+.32}L${x+.68} ${y+.68}M${x+.68} ${y+.32}L${x+.32} ${y+.68}" stroke="#fff" stroke-width=".07" stroke-linecap="round"/></g>`});
   (bt.y||[]).forEach(i=>{const[x,y]=hxy(i);h+=`<rect class="qy" x="${x+.08}" y="${y+.08}" width=".84" height=".84" rx=".14"/>`});
+  (bt.blink||[]).forEach(([i,k])=>{const[x,y]=hxy(i);h+=`<rect class="qbl" x="${x+.04}" y="${y+.04}" width=".92" height=".92" rx=".16" fill="${HC[k]}" stroke="${HC[k]}"/>`});
+  (bt.link||[]).forEach(([a,b2])=>{const[x1,y1]=hcen(a),[x2,y2]=hcen(b2);h+=`<line class="qlk" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`});
+  (bt.weak||[]).forEach((i,n)=>{const[cx,cy]=hcen(i);h+=`<g class="qwk" style="animation-delay:${n*.12}s"><circle class="son" cx="${cx}" cy="${cy}" r=".3"/><circle cx="${cx}" cy="${cy}" r=".36" class="tgt"/><circle cx="${cx}" cy="${cy}" r=".2" class="tgt"/><path d="M${cx-.48} ${cy}H${cx-.22}M${cx+.22} ${cy}H${cx+.48}M${cx} ${cy-.48}V${cy-.22}M${cx} ${cy+.22}V${cy+.48}" class="tgt"/></g>`});
   (bt.rays||[]).slice(0,16).forEach(([a,b2],n)=>{const[x1,y1]=hcen(a),[x2,y2]=hcen(b2);
     h2+=`<line class="hray" style="animation-delay:${n*.07}s" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><circle class="hdot" style="animation-delay:${.2+n*.07}s" cx="${x2}" cy="${y2}" r=".13"/>`});
   (bt.ar||[]).forEach(([a,b2,c,num])=>{if(a===b2)return;const col=HC[c]||HC.g,[x1,y1]=hcen(a),[x2,y2]=hcen(b2),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,ex=x2-ux*.34,ey=y2-uy*.34,px=-uy*.24,py=ux*.24;
@@ -1159,7 +1185,7 @@ function tourStart(){if(!LP)return;tourRun(LP.steps||(LP.steps=tourSteps()),{sta
   end:()=>{if(LP&&S.all.length>LP.ply&&S.moves.length===LP.ply)goTo(S.all.length)},card:()=>{if(LP)showLinePlan(LP.o,LP.P)}})}
 
 // jugadas de una línea que se van haciendo de verdad en el tablero mientras la voz las nombra
-function tvPlay(u){const L=legal(pos),m=L.find(x=>uci(x)===u.slice(0,4));if(!m)return;if(u[4])m.p=u[4].toUpperCase();
+function tvPlay(u){let L=legal(pos),m=L.find(x=>uci(x)===u.slice(0,4));if(!m){const F={...pos,w:!pos.w,ep:-1};L=legal(F);m=L.find(x=>uci(x)===u.slice(0,4));if(!m)return;pos=F}if(u[4])m.p=u[4].toUpperCase();
   const prev=pos;pos=play(pos,m);last=m;animMove(prev,m);moveSnd(prev,m);marks();T.dirty=true}
 function tvReset(){if(T.dirty){T.dirty=false;rebuild();fullDraw();marks()}}
 function beatsClear(){T.bt.forEach(clearTimeout);T.bt=[]}
@@ -1225,6 +1251,8 @@ function momentSteps(i,n,tot){const A=S.ana,P=anaPositions(A),P0=P[0],myW=P[i].w
   st.push({h:`${tag} · ${num}${sn}`,go:i,t:pick(INTRO[c.c]||(good?INTRO.gran:INTRO.err)),hl:{ar:[[uIdx(u),uIdx2(u),good?"g":"r"]]}});
   st.push({h:`${tag} · ${num}${sn}`,go:k,t:`${num}${sn}. ${coachWhy(k,myW)}`,hl:{[good?"g":"r"]:[uIdx2(u)]}});
   if(!good&&c.rpv&&c.rpv.length&&["grave","err","miss"].includes(c.c)){const w=pvWalk(P[k],c.rpv,4,myW);if(w.seq.length)st.push({h:`${tag} · lo que viene`,go:k,t:pick(["Mira lo que viene: ","Fíjate cómo te castigan: ","Y ahora el rival aprovecha: "])+w.txt.join(", ")+".",hl:{seq:w.seq,san:w.txt,play:w.ucis}})}
+  if(!good&&["grave","err","miss"].includes(c.c)){try{const R=readPlan(P[i],myW?"w":"b"),it=R.out.find(x=>x.hl&&(x.hl.play||x.hl.weak))||R.out.find(x=>x.hl&&x.hl.blink&&/ventaja de desarrollo/.test(x.t));
+    if(it)st.push({h:`${tag} · qué había en el tablero`,go:i,t:pick(["Antes de jugar, mira esto: ","Fíjate en lo que tenía la posición: ","La pista estaba en el tablero: "])+it.t,hl:it.hl})}catch(e){}}
   if(!good&&c.bpv&&c.bpv.length){const w=pvWalk(P[i],c.bpv,4,myW);if(w.txt.length)st.push({h:`${tag} · lo correcto`,go:i,t:pick(["Ahora sí, lo que había que jugar: ","La jugada buena era esta: ","Te enseño la correcta: "])+w.txt[0]+(w.txt.length>1?". Y seguiría así: "+w.txt.slice(1).join(", ")+".":"."),hl:{seq:w.seq,san:w.txt,play:w.ucis,g:[w.seq[0][0]]}})}
   if(good&&c.rpv&&c.rpv.length){const w=pvWalk(P[k],c.rpv,4,myW);if(w.txt.length)st.push({h:`${tag} · la idea`,go:k,t:"La idea es seguir con "+w.txt.join(", ")+".",hl:{seq:w.seq,san:w.txt,play:w.ucis}})}
   return st}
