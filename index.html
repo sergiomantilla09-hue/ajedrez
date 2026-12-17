@@ -148,6 +148,20 @@ body.ana .evb{display:block}
 .tools{order:2}#panel{order:3}
 body.ana #panel{order:1}body.ana .planilla{order:2}body.ana .tools{display:none}
 /*home*/
+.whyb{width:100%;min-height:42px;border-radius:12px;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(135deg,#d9534f,#f0803c);box-shadow:0 4px 14px rgba(217,83,79,.35);animation:pulse 2s ease-in-out infinite}
+.whyb.good{background:linear-gradient(135deg,#1baca6,#5c8bb0);box-shadow:0 4px 14px rgba(27,172,166,.35)}
+@keyframes pulse{50%{transform:scale(1.025)}}
+#whyCap{position:absolute;left:50%;top:6%;translate:-50% 0;z-index:12;background:rgba(20,22,20,.86);color:#fff;font-weight:800;font-size:15px;padding:8px 14px;border-radius:99px;pointer-events:none;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+#whyCap.in{animation:capin .35s cubic-bezier(.3,1.6,.5,1)}@keyframes capin{from{opacity:0;transform:translateY(-12px) scale(.9)}}
+body.whying .board{box-shadow:0 0 0 3px #f0803c,0 0 24px rgba(240,128,60,.45)}
+.board.spin{animation:spin .45s cubic-bezier(.3,.8,.3,1)}@keyframes spin{from{transform:rotate(-180deg) scale(.85)}}
+.casn{background:var(--panel2);border-left:4px solid var(--acc);border-radius:10px;padding:9px 12px;font-size:14.5px;line-height:1.4;font-weight:600;animation:fadeup .3s both}
+.casn.err{border-color:#e5534b;background:rgba(229,83,75,.12)}.casn.fin{border-color:#1baca6;background:rgba(27,172,166,.12)}
+.cas-ic{font-size:20px}
+.surp{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(10,12,10,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.surp.on{display:grid}.surp .sc{display:grid;gap:6px;text-align:center;padding:26px 30px;border-radius:24px;background:linear-gradient(135deg,#81b64c,#3f7d2a);color:#fff;min-width:260px;max-width:86vw;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:flipin .8s cubic-bezier(.2,1.4,.4,1) both}
+.surp small{font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.85}.surp b{font-size:26px;line-height:1.15}.surp span{opacity:.9}
+@keyframes flipin{0%{transform:perspective(600px) rotateY(90deg) scale(.6);opacity:0}60%{transform:perspective(600px) rotateY(-12deg) scale(1.05);opacity:1}100%{transform:none}}
 /* pantalla de inicio */
 .home{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px);background:radial-gradient(120% 80% at 50% 0%,#2f3a2a,#161a15 70%);color:#fff;overflow-y:auto}
 .home.on{display:grid;animation:fadein .25s}.home.out{animation:homeout .28s ease-in forwards}
@@ -157,7 +171,7 @@ body.ana #panel{order:1}body.ana .planilla{order:2}body.ana .tools{display:none}
 .hm h2{font-size:26px;margin:0;letter-spacing:-.02em;animation:fadeup .35s .05s both}
 .hg{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ht{position:relative;display:grid;justify-items:start;gap:3px;text-align:left;padding:14px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);color:#fff;min-height:108px;overflow:hidden;animation:rise .4s cubic-bezier(.2,.8,.2,1) both;transition:transform .12s}
-.ht:nth-child(2){animation-delay:.05s}.ht:nth-child(3){animation-delay:.1s}.ht:nth-child(4){animation-delay:.15s}.ht:nth-child(5){animation-delay:.2s}
+.ht:nth-child(2){animation-delay:.05s}.ht:nth-child(3){animation-delay:.1s}.ht:nth-child(4){animation-delay:.15s}.ht:nth-child(5){animation-delay:.2s}.ht:nth-child(6){animation-delay:.25s}.hi{font-size:24px;line-height:28px}
 .ht:active{transform:scale(.96)}.ht::after{content:"";position:absolute;right:-30px;bottom:-30px;width:90px;height:90px;border-radius:50%;background:var(--c);opacity:.25}
 .ht.big{grid-column:1/-1;min-height:96px;background:linear-gradient(135deg,var(--c),#5f9a35);border:0}.ht.big::after{opacity:.2;background:#fff}
 .hi{width:28px;height:28px;display:block}.hi svg{width:100%;height:100%}.ht b{font-size:16px}.ht small{font-size:12.5px;opacity:.75}
@@ -234,7 +248,7 @@ textarea.pgn{width:100%;min-height:120px;font:16px/1.4 ui-monospace,Menlo,monosp
 .ln button{flex:none;font-size:13.5px;font-weight:700;padding:4px 7px;border-radius:8px;background:var(--panel2)}
 .ln button.on{background:var(--acc);color:#fff}
 .ln.bad>span{color:var(--warn)}.ln.good>span{color:var(--acc2)}
-.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:6px}
+.nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) auto;gap:5px}.nav button svg{display:block;margin:auto}
 .nav button{min-height:44px;border-radius:12px;background:var(--panel2);font-size:17px;font-weight:800}
 .nav button.main{background:var(--acc);color:#fff}
 .nav .tg2{padding:0 12px;font-size:13px}
@@ -342,11 +356,17 @@ details.sum{font-size:14px}details.sum summary{font-weight:700;color:var(--soft)
   <div class="shh"><h2>Aperturas</h2><button class="close" id="shClose" aria-label="Cerrar">✕</button></div>
   <div><div class="lab">Juego con</div><div class="seg" id="colorSeg"><button data-c="w">Blancas</button><button data-c="b">Negras</button></div></div>
   <input class="name" id="opQ" placeholder="Buscar apertura (ej. siciliana, eslava…)" autocomplete="off" style="flex:none;width:100%">
+  <div class="row"><button class="btn" id="bSurp">🎲 Sorpresa</button><button class="btn q" id="bCasO">🎯 Castígalos</button></div>
   <button class="btn q" id="bRec">＋ Grabar una línea mía</button>
   <div class="list" id="list"></div>
 </div></div>
 
 </div>
+<div class="sheet" id="casSheet"><div class="sh" style="grid-template-rows:auto auto 1fr">
+  <div class="shh"><h2>🎯 Castígalos</h2><button class="close" id="casClose" aria-label="Cerrar">✕</button></div>
+  <p style="margin:0;color:var(--soft);font-size:14px">Aperturas dudosas y trampas: el rival comete el error típico y tú aprendes a castigarlo, jugada a jugada.</p>
+  <div class="list" id="casList"></div></div></div>
+<div class="surp" id="surp"><div class="sc"><small>¡Sorpresa!</small><b id="surpN"></b><span id="surpV"></span></div></div>
 <div class="home" id="home" aria-modal="true" role="dialog"><div class="hm">
   <div class="hlogo"><svg viewBox="0 0 100 100"><path d="M31 74C31 63 40 56 46 50L32 56C27 57 22 53 24 48L27 42C32 32 40 25 47 23L50 13L57 22C69 28 75 44 72 74Z" fill="#fff" stroke="#161412" stroke-width="4" stroke-linejoin="round"/><rect x="25" y="74" width="50" height="11" rx="3" fill="#fff" stroke="#161412" stroke-width="4"/></svg></div><h2>¿Qué quieres hacer?</h2>
   <div class="hg">
@@ -354,6 +374,7 @@ details.sum{font-size:14px}details.sum summary{font-weight:700;color:var(--soft)
     <button class="ht" data-go="bReset" style="--c:#5c8bb0"><span class="hi">♟</span><b>Jugar</b><small>Tablero libre o contra la máquina</small></button>
     <button class="ht" data-go="bOp" style="--c:#a88865"><span class="hi">📖</span><b>Aperturas</b><small>Practica tus líneas</small></button>
     <button class="ht" data-go="bEx" style="--c:#a466d8"><span class="hi">🧩</span><b>Ejercicios</b><small>Problemas que se renuevan</small></button>
+    <button class="ht" data-go="cas" style="--c:#e5534b"><span class="hi">🎯</span><b>Castígalos</b><small>Aprende a castigar aperturas malas</small></button>
     <button class="ht" data-go="bPlan" style="--c:#f7a33c"><span class="hi">📈</span><b>Mi plan</b><small>Tu nivel y qué entrenar</small></button>
   </div>
   <button class="hcont" id="hCont">Seguir donde iba</button></div></div>
@@ -500,6 +521,7 @@ let S=Object.assign(fresh(),window.claude?.hot?.data?.S||store.get("ajedrez-v1",
 let mine=store.get("ajedrez-lineas",[]),solved=store.get("ajedrez-resueltos",[]),sound=store.get("ajedrez-sonido",true);
 let pos,hist,sel=-1,last=null,ids=[],els={},nid=0,busy=false,demoT=null,hintSq=-1,drag=null;
 const allOps=()=>OPS.concat(mine);
+const CAS=[["legal","w","Mate de Légal","Contra la clavada prematura",8,"e2e4 e7e5 g1f3 d7d6 f1c4 c8g4 b1c3 g7g6 f3e5 g4d1 c4f7 e8e7 c3d5","Si el rival clava tu caballo y juega lento, puedes entregar la dama y dar mate.",{"8":"¡Error del rival! 4...g6 es lento. Castígalo: tu caballo de f3 no está realmente clavado.","9":"¡Cxe5! Entregas la dama a propósito.","10":"Se comió la dama… ahora viene el mate.","11":"Axf7+: el rey solo puede ir a e7.","13":"¡Mate! Caballos y alfil cierran todas las salidas."}],["damiano","w","Defensa Damiano","Castiga 2...f6",4,"e2e4 e7e5 g1f3 f7f6 f3e5 f6e5 d1h5 e8e7 h5e5 e7f7 f1c4 d7d5 c4d5 f7g6 h2h4 h7h5 d5b7 c8b7 e5f5 g6h6 d2d4 g7g5 f5f7","2...f6 debilita al rey negro: puedes sacrificar el caballo en e5.",{"4":"¡Error del rival! 2...f6 le quita al caballo su casilla y deja el rey expuesto.","5":"¡Cxe5! Si lo toma, su rey queda a merced de tu dama.","7":"Dh5+: el jaque que lo cambia todo.","9":"Recuperas la pieza con jaque y el rey sigue paseando.","13":"El alfil entra con jaque: el rey negro no tiene refugio.","15":"h4: amenazas h5+ y encerrar al rey.","17":"Axb7 gana material y el mate se acerca.","23":"Df7: el rey negro está perdido."}],["qga","w","Gambito de Dama aceptado","Cuando defienden el peón con ...b5",6,"d2d4 d7d5 c2c4 d5c4 e2e3 b7b5 a2a4 c7c6 a4b5 c6b5 d1f3","Defender el peón de c4 con ...b5 deja débil la gran diagonal.",{"6":"¡Error del rival! 3...b5 intenta quedarse con el peón.","7":"a4: atacas la cadena por la base.","9":"Axb5 abre la columna a.","11":"¡Df3! Atacas la torre de a8 por la diagonal: ganas material."}],["englund","w","Gambito Englund","Sin caer en Af4??",2,"d2d4 e7e5 d4e5 b8c6 g1f3 d8e7 d1d5 f7f6 e5f6 g8f6 d5b3","El Englund regala un peón. Solo evita la trampa 4.Af4?? Db4+.",{"2":"El rival entrega el peón de e5.","6":"Cuidado: 4.Af4?? Db4+ gana tu peón de b2 y luego la torre. Mejor la dama al centro.","7":"Dd5: defiendes e5 y atacas.","11":"Db3: un peón más y una posición sana."}],["latvian","w","Gambito Letón","Castiga 2...f5",4,"e2e4 e7e5 g1f3 f7f5 f3e5 d8f6 d2d4 d7d6 e5c4 f5e4 b1c3 f6g6 f2f3","2...f5 abre al rey negro y tu caballo se instala en e5 con ventaja.",{"4":"¡Error del rival! 2...f5 debilita la diagonal e8-h5.","5":"Cxe5: tomas el centro con amenazas.","7":"d4: el centro es tuyo.","9":"Cc4: el caballo se retira ganando tiempo.","13":"f3: abres líneas contra el rey negro. Ventaja clara."}],["elephant","w","Gambito Elefante","Castiga 2...d5",4,"e2e4 e7e5 g1f3 d7d5 e4d5 e5e4 d1e2 g8f6 d2d3 d8d5 b1d2","Tras 2...d5 tomas el peón y el de e4 queda débil.",{"4":"El rival juega el Gambito Elefante.","5":"exd5: aceptas el peón.","7":"De2: el peón de e4 queda clavado y débil.","11":"Cbd2: ganarás el peón de e4 y sigues con ventaja."}],["blackburne","w","Trampa Blackburne-Shilling","No tomes en e5",6,"e2e4 e7e5 g1f3 b8c6 f1c4 c6d4 f3d4 e5d4 e1g1","La trampa: si tomas con Cxe5?? viene ...Dg5 con ventaja negra. Juega sencillo.",{"6":"El rival pone la trampa con 3...Cd4.","7":"Cxd4: cambias el caballo. ¡Nada de Cxe5!","9":"0-0: rey seguro, el peón de d4 queda débil y tú más desarrollado."}],["stafford","w","Gambito Stafford","El antídoto con d3",6,"e2e4 e7e5 g1f3 g8f6 f3e5 b8c6 e5c6 d7c6 d2d3 f8c5 f1e2 h7h5 b1d2","El Stafford busca trampas rápidas. Con d3 y Ae2 cierras la diagonal y te quedas con un peón más.",{"6":"El rival entrega el peón: es el Gambito Stafford.","9":"d3: cierras la puerta al alfil y a las trampas en e4.","11":"Ae2: frenas ...Cg4 y ...Dh4.","13":"Cd2: desarrollas sin miedo con un peón más."}],["pastor","b","Mate del Pastor","Defiéndete y gana tiempos",3,"e2e4 e7e5 d1h5 b8c6 f1c4 g7g6 h5f3 g8f6 g1e2 f8g7 b1c3 d7d6 d2d3 c6a5","Si el rival saca la dama temprano, defiende f7 y gana tiempos atacándola.",{"3":"La dama sale muy pronto: busca el mate en f7.","4":"Cc6 defiende e5.","6":"g6 echa a la dama.","8":"Cf6: ya no hay mate en f7 y desarrollas con tiempo.","10":"Ag7: el alfil a su diagonal y el rey listo para enrocar.","14":"Ca5: cambiarás el alfil de c4 y te quedas con la pareja de alfiles."}],["friedliver","b","Ataque con Cg5 (Hígado frito)","La respuesta correcta 5...Ca5",7,"e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5 c6a5 c4b5 c7c6 d5c6 b7c6 b5e2 h7h6 g5f3 e5e4 f3e5","Contra 4.Cg5 no recaptures en d5 con el caballo (es el Hígado frito). La defensa correcta es 5...Ca5.",{"7":"4.Cg5 ataca f7 antes de tiempo.","8":"d5: cortas la diagonal del alfil.","10":"¡Ca5! Atacas al alfil en vez de recapturar.","14":"Entregas un peón a cambio de desarrollo.","16":"h6 echa al caballo.","18":"e4: ganas espacio con tiempo.","19":"Tienes buena compensación por el peón: así se juega este gambito."}],["kieninger","b","Trampa Kieninger (Budapest)","Si toman el alfil",15,"d2d4 g8f6 c2c4 e7e5 d4e5 f6g4 g1f3 b8c6 c1f4 f8b4 b1d2 d8e7 a2a3 g4e5 a3b4 e5d3","En el Gambito Budapest, si las blancas toman tu alfil de b4 después de ...Cgxe5, hay mate.",{"10":"Ab4+ y clavas el caballo.","14":"Cgxe5: atacas y preparas la trampa.","15":"¡Error del rival! axb4?? deja libre la casilla d3.","16":"¡Cd3 mate! El peón de e2 está clavado por tu dama."}],["noah","b","Arca de Noé (Ruy López)","Atrapa el alfil de b3",15,"e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 d7d6 d2d4 b7b5 a4b3 c6d4 f3d4 e5d4 d1d4 c7c5 d4d5 c8e6 d5c6 e6d7 c6d5 c5c4","Si las blancas recuperan en d4 con la dama, la red ...c5 y ...c4 atrapa su alfil.",{"15":"¡Error del rival! Dxd4?? cae en el Arca de Noé.","16":"c5: echas a la dama.","18":"Ae6 ataca la dama y cierra la diagonal.","22":"c4: el alfil de b3 está atrapado. Ganas una pieza."}],["siberia","b","Trampa siberiana (Smith-Morra)","Castiga h3",17,"e2e4 c7c5 d2d4 c5d4 c2c3 d4c3 b1c3 b8c6 g1f3 e7e6 f1c4 d8c7 e1g1 g8f6 d1e2 f6g4 h2h3 c6d4","En el Smith-Morra, con tu dama en c7 y el caballo en g4, el golpe ...Cd4 amenaza su dama y el mate en h2.",{"16":"Cg4: amenazas h2 junto con la dama.","17":"¡Error del rival! h3?? permite el golpe.","18":"¡Cd4! Ataca la dama y amenaza Dh2 mate: las blancas pierden la dama."}]];
 const opNow=()=>allOps().find(o=>o.id===S.op)||(S.dbOp&&S.dbOp.id===S.op?S.dbOp:null);
 const line=()=>S.mode==="open"&&opNow()?opNow().m.slice(0,lineCut()):[];
 const save=()=>{store.set("ajedrez-v1",S)};
@@ -509,14 +531,21 @@ const rebuild=()=>{pos=fromFen(S.start);hist=[];last=null;
   S.moves=hist.map(h=>uci(h.m)+(h.m.p||""));};
 // ---------- sonido ----------
 let ac=null,nb=null;
-const AC=()=>{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();const n=ac.sampleRate*.25;nb=ac.createBuffer(1,n,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2)}if(ac.state==="suspended")ac.resume();return ac};
-addEventListener("pointerdown",()=>{if(sound)try{AC()}catch(e){}},{once:true,capture:true});
+const AC=()=>{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();const n=ac.sampleRate*.25;nb=ac.createBuffer(1,n,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2)}if(ac.state!=="running"){try{ac.resume()}catch(e){}}return ac};
+// iPhone: el audio solo se activa con un toque completo (al soltar el dedo) y con el interruptor de silencio la Web Audio calla,
+// salvo que la sesión de audio sea de "reproducción": se fija y se reproduce un audio mudo una vez
+const silentWav=()=>{const n=2205,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,22050,true);v.setUint32(28,44100,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);return URL.createObjectURL(new Blob([b],{type:"audio/wav"}))};
+let silEl=null;const unlockAudio=()=>{if(!sound)return;try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+  try{if(!silEl){silEl=new Audio(silentWav());silEl.setAttribute("playsinline","")}if(!unlockAudio.done){const pr=silEl.play();if(pr)pr.then(()=>{unlockAudio.done=true}).catch(()=>{})}}catch(e){}
+  try{AC()}catch(e){}};
+let gest=false;["pointerup","touchend","click","keydown"].forEach(ev=>addEventListener(ev,()=>{gest=true;if(!ac||ac.state!=="running"||!unlockAudio.done)unlockAudio()},{capture:true,passive:true}));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ac&&ac.state!=="running")try{ac.resume()}catch(e){}});
 // golpe de madera: ruido filtrado + un "tump" grave
 const tock=(t,f,g,d)=>{const a=AC(),s0=a.currentTime+t,src=a.createBufferSource(),bp=a.createBiquadFilter(),gn=a.createGain();src.buffer=nb;bp.type="bandpass";bp.frequency.value=f;bp.Q.value=1.4;
   gn.gain.setValueAtTime(g,s0);gn.gain.exponentialRampToValueAtTime(.001,s0+d);src.connect(bp).connect(gn).connect(a.destination);src.start(s0);src.stop(s0+d+.02);
   const o=a.createOscillator(),og=a.createGain();o.frequency.setValueAtTime(f/10,s0);o.frequency.exponentialRampToValueAtTime(f/18,s0+d);og.gain.setValueAtTime(g*.6,s0);og.gain.exponentialRampToValueAtTime(.001,s0+d*1.2);o.connect(og).connect(a.destination);o.start(s0);o.stop(s0+d*1.3)};
 const tone=(t,f,g,d,ty="sine")=>{const a=AC(),s0=a.currentTime+t,o=a.createOscillator(),gn=a.createGain();o.type=ty;o.frequency.value=f;gn.gain.setValueAtTime(.0001,s0);gn.gain.exponentialRampToValueAtTime(g,s0+.012);gn.gain.exponentialRampToValueAtTime(.0001,s0+d);o.connect(gn).connect(a.destination);o.start(s0);o.stop(s0+d+.02)};
-const snd=type=>{if(!sound)return;try{({
+const snd=type=>{if(!sound||!gest)return;try{({
   move:()=>tock(0,1800,.55,.055),
   cap:()=>{tock(0,1250,.8,.07);tock(.03,2300,.45,.05)},
   castle:()=>{tock(0,1800,.5,.05);tock(.1,1650,.5,.05)},
@@ -647,10 +676,10 @@ function panel(){anaLayout();const p=$("panel");let h="";
   if(S.rec){h=`<h2>Grabando tu línea</h2><p>Mueve las blancas y las negras como quieras practicarlas. Llevas ${hist.length} jugadas.</p>
     <div class="row"><input class="name" id="recName" maxlength="40" placeholder="Nombre de la línea" value=""><button class="btn" id="recSave">Guardar</button></div><button class="btn q" id="recCancel">Cancelar</button>`}
   else if(S.mode==="open"&&opNow()){const o=opNow(),n=line().length,k=Math.min(hist.length,n),cut=n<o.m.length;
-    h=`<h2>${esc(o.n)} <span style="color:var(--soft);font-weight:500">· ${esc(o.v)}</span></h2><p>${esc(o.idea||"Línea grabada por ti.")}</p>${o.eco?`<p style="font-size:12.5px">Nombre oficial: <b>${esc(o.eco)}</b> ${esc(o.off)}</p>`:""}
+    h=`${o.cas?casNote(o):""}<h2>${o.cas?"🎯 ":""}${esc(o.n)} <span style="color:var(--soft);font-weight:500">· ${esc(o.v)}</span></h2><p>${esc(o.idea||"Línea grabada por ti.")}</p>${o.eco?`<p style="font-size:12.5px">Nombre oficial: <b>${esc(o.eco)}</b> ${esc(o.off)}</p>`:""}
     <div class="bar"><div style="width:${k/n*100}%"></div></div><p>${k>=n?"Línea completa. "+(S.rival!=="none"?"Ahora juegas contra Stockfish: cuando quieras, analiza la partida.":"Sigue libre."):"Jugada "+(k+1)+" de "+n+" · juegas con "+(S.color==="w"?"blancas":"negras")}</p>
     <div class="row"><button class="btn" id="oDemo">${S.demo?"Pausar":"Demostración"}</button><button class="btn q" id="oPrac">Practicar</button></div>
-    <div class="row"><button class="btn q" id="oList">Otra apertura</button>${o.user?"":`<button class="btn q" id="oFull">${cut?"Línea completa ("+o.m.length+")":"Línea según mi nivel"}</button>`}</div>
+    <div class="row"><button class="btn q" id="oList">${o.cas?"Otro castigo":"Otra apertura"}</button>${o.user?"":`<button class="btn q" id="oFull">${cut?"Línea completa ("+o.m.length+")":"Línea según mi nivel"}</button>`}</div>
     <div class="lab">Al terminar la línea sigues contra Stockfish</div>${seg("sfSeg",[[3,"Suave"],[8,"Medio"],[14,"Fuerte"],[20,"Máximo"]],S.sfSkill??8)}
     <button class="btn q" id="aBoard"${hist.length?"":" disabled"}>Analizar esta partida</button>
     <p style="font-size:13px">Nivel ${LVLN[(OPLV[o.id]||1)-1].toLowerCase()} · practicas ${cut?n+" de "+o.m.length+" jugadas (según tu nivel)":"la línea completa"}.</p>`}
@@ -666,7 +695,7 @@ function panel(){anaLayout();const p=$("panel");let h="";
   const mk=S.moves.length+"/"+(br?br.kind+br.step:"");if(S.mode==="ana"&&mk!==panel.m){panel.m=mk;const ah=p.querySelector(".ah");if(ah)ah.classList.add("new")}
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on("oDemo",()=>{if(S.demo){stopDemo();drawAll()}else demo()});
-  on("oPrac",()=>startOpening(S.op));{const e=$("sfSeg");if(e)e.onclick=ev=>{const b=ev.target.closest("button");if(b){S.sfSkill=+b.dataset.v;drawAll()}}}on("oFull",()=>{S.fullLine=!S.fullLine;startOpening(S.op)});on("oList",openSheet);
+  on("oPrac",()=>startOpening(S.op));{const e=$("sfSeg");if(e)e.onclick=ev=>{const b=ev.target.closest("button");if(b){S.sfSkill=+b.dataset.v;drawAll()}}}on("oFull",()=>{S.fullLine=!S.fullLine;startOpening(S.op)});on("oList",()=>{const o=opNow();if(o&&o.cas)openCas();else openSheet()});
   on("xPrev",()=>loadEx(S.ex-1));on("xNext",()=>loadEx(S.ex+1));
   on("xSol",()=>{if(exDone())return;const m=legal(pos).find(x=>{const n=play(pos,x);return inCheck(n)&&!legal(n).length});if(m){doMove(m);toast("Solución: "+hist[hist.length-1].san,1600)}});
   on("recCancel",()=>{S.rec=false;S.mode="free";newGame()});
@@ -684,6 +713,13 @@ function openSheet(){const c=$("colorSeg");[...c.children].forEach(b=>b.classLis
   else enc=`<p style="font-size:13px;color:var(--soft);margin:8px 2px">Escribe en el buscador para explorar las ${ODB.length.toLocaleString("es-CO")} aperturas con nombre oficial de la base de datos de Lichess (código ECO incluido).</p>`;
   $("list").innerHTML=groups.map(([g,t])=>{const os=allOps().filter(o=>o.g===g&&fit(o));if(!os.length)return"";return`<div class="grp">${t}</div>`+os.map(o=>`<button class="op${o.id===S.op?" on":""}" data-id="${esc(o.id)}"><div><b>${esc(o.n)}</b><small>${o.user?"Tuya":LVLN[(OPLV[o.id]||1)-1]} · ${esc(o.v)} · ${o.m.length} jugadas</small></div>${o.user?`<span class="x" role="button" aria-label="Borrar" data-del="${esc(o.id)}">🗑</span>`:""}</button>`).join("")}).join("")+enc;
   $("sheet").classList.add("on")}
+const startCas=i=>{const r=CAS[i];snd("whoosh");$("casSheet").classList.remove("on");S.color=r[1];S.fullLine=false;casSeen=-1;
+  S.dbOp={id:"cas"+r[0],g:"cas",n:r[2],v:r[3],lv:2,idea:r[6],m:r[5].split(" "),cas:{err:r[4],notes:r[7]}};startOpening(S.dbOp.id)};
+let casSeen=-1;
+const casNote=o=>{const k=hist.length,ks=Object.keys(o.cas.notes).map(Number).filter(x=>x<=k);if(!ks.length)return"";const at=Math.max(...ks),t=o.cas.notes[at],isErr=at===o.cas.err;
+  if(at!==casSeen&&at===k){casSeen=at;if(isErr)setTimeout(()=>{snd("trick");toast("¡Error del rival! Castígalo",1600)},250);else if(k===o.m.length)setTimeout(()=>{celebrate();snd("brilliant")},300)}
+  return`<div class="casn${isErr?" err":""}${k===o.m.length?" fin":""}">${esc(t)}</div>`};
+function openCas(){$("casList").innerHTML=["w","b"].map(c=>`<div class="grp">Juegas con ${c==="w"?"blancas":"negras"}</div>`+CAS.map((r,i)=>({r,i})).filter(x=>x.r[1]===c).map(({r,i})=>`<button class="op" data-cas="${i}"><div><b>${esc(r[2])}</b><small>${esc(r[3])} · ${r[5].split(" ").length} jugadas</small></div><span class="cas-ic">🎯</span></button>`).join("")).join("");$("casSheet").classList.add("on")}
 const startDb=i=>{const r=ODB[i],u=r[2].split(" "),k=r[1].indexOf(":");S.dbOp={id:"db"+i,g:"db",n:famEs(r[1]).split(":")[0],v:k<0?"Línea principal":r[1].slice(k+1).trim(),lv:u.length<=8?1:u.length<=14?2:3,idea:"Línea oficial de la base de datos de Lichess. Al terminarla sigues contra Stockfish.",m:u,eco:r[0],off:r[1]};startOpening(S.dbOp.id)};
 $("list").onclick=e=>{const d=e.target.closest("[data-del]");if(d){e.stopPropagation();mine=mine.filter(o=>o.id!==d.dataset.del);store.set("ajedrez-lineas",mine);if(S.op===d.dataset.del)S.op=null;openSheet();return}
   const db=e.target.closest("[data-db]");if(db){startDb(+db.dataset.db);return}
@@ -702,7 +738,7 @@ $("bUndo").onclick=()=>{if(!hist.length||busy)return;stopDemo();let n=1;
   if(S.rival!=="none"&&hist.length>=2&&S.rival!==(pos.w?"w":"b"))n=2;else if(S.rival!=="none"&&S.rival===(pos.w?"w":"b"))n=1;
   S.moves=S.moves.slice(0,-n);sel=-1;hintSq=-1;S.errs=0;rebuild();S.all=S.moves.slice();fullDraw();drawAll();setTimeout(auto,400)};
 $("bFlip").onclick=()=>{S.flip=!S.flip;fullDraw();drawAll()};
-$("bSound").onclick=()=>{sound=!sound;store.set("ajedrez-sonido",sound);drawAll()};
+$("bSound").onclick=()=>{sound=!sound;store.set("ajedrez-sonido",sound);if(sound){unlockAudio();setTimeout(()=>snd("ok"),60)}toast(sound?"Sonido activado":"Sonido apagado",1100);drawAll()};
 $("bHint").onclick=()=>{if(busy||S.demo)return;let m=null;
   if(S.mode==="open")m=bookMove();
   if(S.mode==="pz"){const p=S.pz;if(p&&!p.done){hintSq=uMove(p.sol[p.step]).f;marks();if(!p.failed&&p.rating){p.failed=true;pzRate(false,p.rating)}toast("Mueve la pieza marcada")}return}
@@ -808,7 +844,7 @@ const progress=()=>store.get("ajedrez-progreso",[]);
 const myAccs=()=>progress().filter(g=>g.acc!=null).map(g=>g.acc);
 function lvlNow(){const a=myAccs().slice(-10);if(a.length<3)return 1;const m=a.reduce((s,x)=>s+x,0)/a.length;let k=0;LEVELS.forEach((l,i)=>{if(m>=l[0])k=i});return k+1}
 const lineLvl=()=>Math.min(3,Math.max(1,lvlNow()===1?1:lvlNow()===2?2:3));
-const lineCut=()=>{const o=opNow();if(!o||o.user||S.fullLine)return 999;return[8,14,999][lineLvl()-1]};
+const lineCut=()=>{const o=opNow();if(!o||o.user||o.cas||S.fullLine)return 999;return[8,14,999][lineLvl()-1]};
 const branchLen=()=>[4,6,10][lineLvl()-1];
 // ---------- análisis de partidas ----------
 const lineMoves=(P,ucis,n)=>{let p=P;const out=[];for(const u of (ucis||[]).slice(0,n)){const L=legal(p),m=L.find(x=>uci(x)===u.slice(0,4));if(!m)break;if(u[4])m.p=u[4].toUpperCase();out.push({p,m,s:san(p,m,L)});p=play(p,m)}return{list:out,end:p}};
@@ -897,6 +933,15 @@ const brEnter=(kind,s)=>{const k=S.moves.length,c=S.ana.cls[k-1];if(!c)return;co
   else br={kind,base:k,ucis:c.rpv.slice(0,n)};
   br.step=-1;brSet(s,false)};
 const brExit=()=>{br=null;rebuild();fullDraw();drawAll()};
+// "Ver por qué": reproduce sola la secuencia que explica la jugada y vuelve a la partida
+const WHYK={imp:"bad",err:"bad",grave:"bad",miss:"bad",bri:"good",gran:"good",trick:"good"};let whyTok=null;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const whyCap=t=>{let e=$("whyCap");if(!t){if(e)e.remove();return}if(!e){e=document.createElement("div");e.id="whyCap";board.appendChild(e)}e.textContent=t;e.classList.remove("in");void e.offsetWidth;e.classList.add("in")};
+const whyStop=()=>{if(!whyTok)return;whyTok=null;whyCap(null);document.body.classList.remove("whying")};
+const whyPlay=async()=>{const k=S.moves.length,c=S.ana.cls[k-1];if(!c)return;const tok={};whyTok=tok;document.body.classList.add("whying");
+  const bad=WHYK[c.c]==="bad",seq=bad?[["bad","Así te castigan",c.rpv],["best","Lo mejor era esto",c.bpv]]:[["next",c.c==="trick"?"La trampa: mira qué pasa":"Por qué funciona",c.rpv]];snd("whoosh");
+  for(const[kind,cap,pv]of seq){if(!pv||!pv.length)continue;if(whyTok!==tok)return;brEnter(kind,0);whyCap(cap);await sleep(900);const n=brPos(br).list.length;
+    for(let s=1;s<=n;s++){if(whyTok!==tok)return;brSet(s,true);await sleep(1050)}await sleep(1000)}
+  if(whyTok!==tok)return;whyStop();brExit();snd("tap");toast("De vuelta a la partida",1200)};
 const explain=(k)=>{const A=S.ana,c=A.cls[k-1],P=anaPositions(A),p=P[k-1],w=p.w,P0=P[0];
   if(c.c==="teo"){let nm="";for(const o of OPS)if(A.moves.slice(0,k).every((u,j)=>o.m[j]===u.slice(0,4)))nm=o.n;return"Jugada de teoría"+(nm?" de la <b>"+nm+"</b>":"")+"."}
   if(c.mate)return"<b>¡Jaque mate!</b> Fin de la partida.";
@@ -941,6 +986,7 @@ const consHtml=(c,p)=>{const e=c&&c.ce;if(!e)return"";const nm=x=>CLS[x]?CLS[x][
   const top=e.ag?`<b class="ok">Coinciden</b> los dos motores en la mejor jugada: ${SANu(p,e.sf)}.`:`<b class="no">Discrepaban:</b> Stockfish prefería ${SANu(p,e.sf)} y Lozza ${SANu(p,e.lz)}. Quedó ${esc(c.bestSan||SANu(p,c.best))}, la de mejor puntaje combinado.`;
   const v=e.sc?`<span>Stockfish: ${nm(e.sc)}</span><span>Lozza: ${nm(e.lc)}</span><span>Consenso: <b>${nm(c.c)}</b></span>`:"";
   return`<div class="cons"><p>${top}</p>${v?`<div class="cv">${v}</div>`:""}</div>`};
+document.addEventListener("pointerdown",e=>{if(whyTok&&!e.target.closest("#aWhy")&&(e.target.closest("#panel")||e.target.closest("#board")||e.target.closest(".tabs"))){whyStop();if(br)brExit()}},true);
 const recentHtml=()=>{const rc=store.get("ajedrez-recientes",[]);if(!rc.length)return"";
   return`<div class="lab">Partidas que ya analizaste</div><div class="gl">${rc.map((A,i)=>({A,i})).reverse().slice(0,5).map(({A,i})=>{const d=A.when?new Date(A.when).toLocaleDateString("es-CO",{day:"numeric",month:"short"}):"",acc=A.me==="b"?A.accB:A.accW;
     return`<button class="op" data-rc="${i}"><div><b>${esc(A.H.White||"Blancas")} – ${esc(A.H.Black||"Negras")}</b><small>${esc(d)}${acc!=null?" · tu precisión "+acc+"%":""}</small></div></button>`}).join("")}</div>`};
@@ -967,7 +1013,7 @@ function anaPanel(){const A=S.ana;
   if(br){const r=brPos(br);h+=`<div class="brb"><span>Rama · ${br.kind==="bad"?"tu jugada":br.kind==="best"?"lo mejor":"la idea"} · ${br.step}/${r.list.length}</span><button id="brX">Volver a la partida</button></div>`}
   if(!c)h+=`<div class="ah"><span class="big" style="background:var(--acc)">▶</span><div><b>Revisa la partida</b><small style="color:var(--soft)">Toca ▶ o una jugada de la planilla</small></div><span class="evc">${fmtEval(e)}</span></div>`;
   else{const C=CLS[c.c],mv=(P[k-1].w?plyIdx(P0,k-1)+". ":plyIdx(P0,k-1)+"… ")+(sans[k-1]?sans[k-1].s:"");
-    h+=`<div class="ah"><span class="big" style="background:${C[2]}">${ico(c.c)}</span><div><b>${mv}</b><small style="color:${C[2]}">${SHORT[c.c]}</small></div><span class="evc">${e.dead?(e.win==="w"?"1-0":"0-1"):fmtEval(e)}</span></div><p class="why">${explain(k)}</p>${consHtml(c,P[k-1])}`;
+    h+=`<div class="ah"><span class="big" style="background:${C[2]}">${ico(c.c)}</span><div><b>${mv}</b><small style="color:${C[2]}">${SHORT[c.c]}</small></div><span class="evc">${e.dead?(e.win==="w"?"1-0":"0-1"):fmtEval(e)}</span></div><p class="why">${explain(k)}</p>${WHYK[c.c]&&(c.rpv&&c.rpv.length||c.bpv&&c.bpv.length)?`<button class="whyb ${WHYK[c.c]}" id="aWhy">▶ Ver por qué ${WHYK[c.c]==="bad"?"es mala":"es tan buena"}</button>`:""}${consHtml(c,P[k-1])}`;
     if(ramas&&c.bpv&&c.c!=="teo"&&!c.mate){const n=branchLen();
       if(BAD.concat(["bue","exc"]).includes(c.c)){h+=`<div class="lines">${chips("bad","Tu jugada","bad",k-1,lineMoves(P[k-1],[A.moves[k-1]].concat(c.rpv.slice(0,n-1)),n).list,P0)}${chips("best","Lo mejor","good",k-1,lineMoves(P[k-1],c.bpv,n).list,P0)}</div>`}
       else h+=`<div class="lines">${chips("idea","La idea","good",k,lineMoves(P[k],c.rpv,n).list,P0)}</div>`}}
@@ -976,7 +1022,7 @@ function anaPanel(){const A=S.ana;
   h+=`<details class="sum"><summary>Resumen de la partida</summary><div class="sumg"><span></span><span class="r">Bl.</span><span class="r">Ne.</span>${rows}</div>
     <div class="lab" style="margin-top:8px">Yo jugué con</div>${seg("meSeg",[["w","Blancas"],["b","Negras"]],A.me||"w")}
     <div class="row" style="margin-top:8px"><button class="btn q" id="aPlay">Jugar desde aquí</button><button class="btn q" id="aNew">Otra partida</button></div><p style="font-size:13px;margin-top:6px">⚑ salta a tu siguiente error · Ramas muestra u oculta las líneas.</p></details>`;
-  h=`<div class="anab">${h}</div><div class="nav"><button id="aFirst" aria-label="Inicio">⏮</button><button id="aPrev" aria-label="Anterior">◀</button><button id="aNext" class="main" aria-label="Siguiente">▶</button><button id="aLast" aria-label="Final">⏭</button><button id="aErr" aria-label="Siguiente error" style="color:var(--warn)">⚑</button><button id="aRamas" class="tg2${ramas?" on":""}">Ramas</button></div>`;
+  h=`<div class="anab">${h}</div><div class="nav"><button id="aFirst" aria-label="Inicio">⏮</button><button id="aPrev" aria-label="Anterior">◀</button><button id="aNext" class="main" aria-label="Siguiente">▶</button><button id="aLast" aria-label="Final">⏭</button><button id="aErr" aria-label="Siguiente error" style="color:var(--warn)">⚑</button><button id="aFlip" aria-label="Girar tablero"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg></button><button id="aRamas" class="tg2${ramas?" on":""}">Ramas</button></div>`;
   return h}
 function anaBind(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on("aBoard",()=>{if(!S.all.length)return;const me=S.rival==="b"?"w":S.rival==="w"?"b":null,sf=S.mode==="open"||S.level===3?"Stockfish":"Máquina",H=me?{White:me==="w"?"Tú":sf,Black:me==="b"?"Tú":sf}:{White:"Blancas",Black:"Negras"};if(S.mode==="open"&&opNow())H.Opening=opNow().n;startAnalysis({H,start:S.start,moves:S.all.slice(),me})});
@@ -995,6 +1041,8 @@ function anaBind(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   const step=dk=>{if(br){const r=brPos(br);if(dk===1&&br.step>=r.list.length){brExit();goTo(S.moves.length+1);return}brSet(br.step+dk,dk===1);return}goTo(S.moves.length+dk)};
   on("aRev",revOpen);
   on("aPrev",()=>step(-1));on("aNext",()=>step(1));on("aFirst",()=>{if(br)brSet(0,false);else goTo(0)});on("aLast",()=>{if(br)brSet(99,false);else goTo(S.all.length)});
+  on("aWhy",whyPlay);
+  on("aFlip",()=>{S.flip=!S.flip;snd("tap");board.classList.remove("spin");void board.offsetWidth;board.classList.add("spin");fullDraw();drawAll()});
   on("aRamas",()=>{S.ramas=S.ramas===false;if(br&&!S.ramas)brExit();else panel()});on("brX",brExit);
   const pn=$("panel");pn.querySelectorAll("[data-br]").forEach(b=>b.onclick=()=>{snd("whoosh");brEnter(b.dataset.br,+b.dataset.s)});
   on("aErr",()=>{if(br)brExit();const A=S.ana,P=anaPositions(A),w=A.me!=="b";const i=A.cls.findIndex((x,j)=>j>=S.moves.length&&P[j].w===w&&BAD.includes(x.c));if(i<0){toast("No hay más errores tuyos");return}goTo(i+1)});
@@ -1163,9 +1211,15 @@ if(S.mode==="ana"&&S.ana&&S.ana.state==="run"&&S.ana.moves)analyzeGame(S.ana,S.d
 const MODEN={free:"el tablero",open:"tus aperturas",ex:"los ejercicios",pz:"los ejercicios",ana:"el análisis",plan:"tu plan",tr:"tus correcciones"};
 const homeOpen=()=>{const h=$("home");$("hCont").textContent="Seguir donde iba · "+(MODEN[S.mode]||"el tablero");h.classList.remove("out");h.classList.add("on");snd("tap")};
 const homeClose=f=>{const h=$("home");h.classList.add("out");setTimeout(()=>{h.classList.remove("on","out");f&&f()},260)};
-$("home").onclick=e=>{const b=e.target.closest("[data-go]");if(b){snd("whoosh");homeClose(()=>$(b.dataset.go).click());return}if(e.target.id==="hCont")homeClose(()=>{if(S.mode==="ana"&&S.ana&&S.ana.state==="done"&&S.ana.showRev)revOpen()})};
+$("home").onclick=e=>{const b=e.target.closest("[data-go]");if(b){snd("whoosh");homeClose(()=>b.dataset.go==="cas"?openCas():$(b.dataset.go).click());return}if(e.target.id==="hCont")homeClose(()=>{if(S.mode==="ana"&&S.ana&&S.ana.state==="done"&&S.ana.showRev)revOpen()})};
 document.querySelector(".top .logo").onclick=homeOpen;
-document.querySelectorAll("#home [data-go]").forEach(b=>{const v=$(b.dataset.go).querySelector("svg");if(v)b.querySelector(".hi").innerHTML=v.outerHTML});
+document.querySelectorAll("#home [data-go]").forEach(b=>{const v=b.dataset.go!=="cas"&&$(b.dataset.go).querySelector("svg");if(v)b.querySelector(".hi").innerHTML=v.outerHTML});
+$("casClose").onclick=()=>$("casSheet").classList.remove("on");$("casSheet").onclick=e=>{if(e.target.id==="casSheet")e.target.classList.remove("on");const b=e.target.closest("[data-cas]");if(b)startCas(+b.dataset.cas)};
+$("bCasO").onclick=()=>{$("sheet").classList.remove("on");openCas()};
+$("bSurp").onclick=async()=>{await loadODB();let o;if(ODB&&Math.random()<.45){const i=Math.floor(Math.random()*ODB.length),r=ODB[i];o={db:i,n:famEs(r[1]).split(":")[0],v:r[1].includes(":")?r[1].split(":").slice(1).join(":").trim():"Línea principal"}}
+  else{const L=allOps().filter(q=>!q.user),x=L[Math.floor(Math.random()*L.length)];o={id:x.id,n:x.n,v:x.v}}
+  $("sheet").classList.remove("on");$("surpN").textContent=o.n;$("surpV").textContent=o.v+" · juegas con "+(S.color==="w"?"blancas":"negras");const sp=$("surp");sp.classList.remove("on");void sp.offsetWidth;sp.classList.add("on");snd("review");
+  setTimeout(()=>{sp.classList.remove("on");if(o.db!=null)startDb(o.db);else startOpening(o.id)},2300)};
 homeOpen();
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
