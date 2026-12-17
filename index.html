@@ -148,6 +148,35 @@ body.ana .evb{display:block}
 .tools{order:2}#panel{order:3}
 body.ana #panel{order:1}body.ana .planilla{order:2}body.ana .tools,body.study .tools{display:none}
 .gd{background:var(--panel2);border-radius:12px;padding:8px 12px}.gd summary{font-weight:800;cursor:pointer}.gd p{margin:6px 0;font-size:14px;line-height:1.4}.vlist{display:grid;gap:6px;margin-top:8px}
+/* práctica de aperturas y Castígalos: todo en una pantalla, sin deslizar */
+body.open .tools,body.open .ph{display:none}
+body.open .dock{overflow:hidden}
+body.open .pl{display:flex;max-height:none;overflow-x:auto;overflow-y:hidden;gap:2px;padding:5px;scrollbar-width:none}
+body.open .pl::-webkit-scrollbar{display:none}
+body.open .pl .n{background:none;padding:5px 2px 5px 8px;flex:none}
+body.open .pl button{border:0;border-radius:9px;padding:5px 9px;flex:none}
+body.open .pl .empty{padding:6px 10px;font-size:13px}
+body.open #panel{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:7px;padding:10px 12px}
+.opb{flex:1 1 auto;min-height:0;overflow-y:auto;display:grid;gap:6px;align-content:start;scrollbar-width:none}.opb::-webkit-scrollbar{display:none}
+.oph{display:flex;align-items:baseline;gap:8px}.oph b{flex:1;font-size:15px;font-weight:800;line-height:1.25}.oph span{font-size:12.5px;font-weight:800;color:var(--soft);font-variant-numeric:tabular-nums;flex:none}
+.oid{margin:0!important;font-size:13px!important;line-height:1.35}.oid b{color:var(--ink)}
+.ost{margin:0!important;font-size:12.5px!important}
+.opb .casn{padding:7px 10px;font-size:14px}
+.casn.tip2{border-color:#f7c045}
+.icr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px;flex:none}
+.ib{height:42px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;color:var(--ink)}
+.ib svg{width:21px;height:21px}.ib:disabled{opacity:.3}
+.ib.main{background:linear-gradient(180deg,#8cc152,#76a944);color:#fff;box-shadow:0 3px 10px rgba(129,182,76,.4)}
+.ib.std{background:linear-gradient(135deg,#a88865,#c9a77d);color:#fff}
+.icr2{display:flex;gap:5px;flex:none}.icr2 .ib{width:44px;flex:none}
+.dd{flex:1;min-width:0;height:42px;border-radius:12px;border:0;background:var(--panel2);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:0 4px 0 7px}
+.lpw{position:fixed;inset:0;z-index:85;display:none;align-items:flex-end;justify-content:center;background:rgba(10,12,10,.55);padding:12px 10px calc(env(safe-area-inset-bottom) + 10px)}
+.lpw.on{display:flex;animation:fadein .2s}.lpc{width:100%;max-width:560px;max-height:86dvh;display:flex;flex-direction:column;gap:10px;background:var(--panel);border-radius:22px;padding:14px 16px;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:up .32s cubic-bezier(.2,.85,.25,1)}
+.lph{display:flex;align-items:center;gap:8px}.lph b{flex:1;font-size:18px}.lph .close{width:36px;height:36px;border-radius:50%;background:var(--panel2)}
+.lpb{overflow-y:auto;display:grid;gap:10px;-webkit-user-select:text;user-select:text}.lpb h3{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc2)}
+.lpb p{margin:0;font-size:15px;line-height:1.45}.lpb ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:14.5px;line-height:1.4}
+.lpk{background:var(--panel2);border-left:4px solid var(--acc);border-radius:10px;padding:9px 12px;font-weight:700}.lpo{border-color:#f7c045}
+.lpsf{font-variant-numeric:tabular-nums}.lpsf b{color:var(--acc2)}
 /*home*/
 /* barra de progreso viva: un peón que corre y corona en dama al llegar */
 .pbar{position:relative;height:18px;border-radius:99px;background:var(--panel2);margin:22px 0 10px;overflow:visible}
@@ -393,6 +422,7 @@ details.sum{font-size:14px}details.sum summary{font-weight:700;color:var(--soft)
   <p style="margin:0;color:var(--soft);font-size:14px">Aperturas dudosas y trampas: el rival comete el error típico y tú aprendes a castigarlo, jugada a jugada.</p>
   <button class="btn" id="bSurpC">🎲 Sorpresa: castiga una al azar</button>
   <div class="list" id="casList"></div></div></div>
+<div class="lpw" id="lpw"><div class="lpc"><div class="lph"><b>📋 Qué plantea esta línea</b><button class="close" id="lpClose" aria-label="Cerrar">✕</button></div><div class="lpb" id="lpb"></div><button class="btn" id="lpOk">Entendido, a jugar</button></div></div>
 <div class="surp" id="surp"><div class="sc"><small>¡Sorpresa!</small><b id="surpN"></b><span id="surpV"></span></div></div>
 <div class="home" id="home" aria-modal="true" role="dialog"><div class="hm">
   <div class="hlogo"><svg viewBox="0 0 100 100"><path d="M31 74C31 63 40 56 46 50L32 56C27 57 22 53 24 48L27 42C32 32 40 25 47 23L50 13L57 22C69 28 75 44 72 74Z" fill="#fff" stroke="#161412" stroke-width="4" stroke-linejoin="round"/><rect x="25" y="74" width="50" height="11" rx="3" fill="#fff" stroke="#161412" stroke-width="4"/></svg></div><h2>¿Qué quieres hacer?</h2>
@@ -634,7 +664,7 @@ const status=()=>{const L=legal(pos),chk=inCheck(pos),side=pos.w?"blancas":"negr
 const human=()=>S.mode!=="ana"&&S.mode!=="study"&&S.mode!=="plan"&&!(S.mode==="pz"&&(!S.pz||S.pz.done||busy||pos.w!==S.pz.white))&&!(S.mode==="tr"&&(S.trDone||busy))&&(browsing()||!(S.rival!=="none"&&S.rival===(pos.w?"w":"b")))&&!S.demo&&!(S.mode==="ex"&&exDone());
 const exDone=()=>S.mode==="ex"&&hist.length>0&&!legal(pos).length&&inCheck(pos);
 const drawAll=()=>{marks();try{sqBadge()}catch(e){}$("tdot").className="dot"+(pos.w?"":" b");$("ttext").textContent=status();
-  $("title").textContent=S.mode==="study"?"Estudio":S.mode==="open"&&opNow()?opNow().n:S.mode==="ex"?"Mate en 1":S.rec?"Grabando línea":S.mode==="ana"?"Análisis":S.mode==="tr"?"Corrige tu error":S.mode==="plan"?"Mi plan":S.mode==="pz"?"Ejercicios":"Ajedrez";document.body.classList.toggle("ana",S.mode==="ana"||S.mode==="study");document.body.classList.toggle("plan",S.mode==="plan");
+  $("title").textContent=S.mode==="study"?"Estudio":S.mode==="open"&&opNow()?opNow().n:S.mode==="ex"?"Mate en 1":S.rec?"Grabando línea":S.mode==="ana"?"Análisis":S.mode==="tr"?"Corrige tu error":S.mode==="plan"?"Mi plan":S.mode==="pz"?"Ejercicios":"Ajedrez";document.body.classList.toggle("ana",S.mode==="ana"||S.mode==="study");document.body.classList.toggle("plan",S.mode==="plan");document.body.classList.toggle("open",S.mode==="open"&&!S.rec&&!!opNow());
   sheetDraw();anaMarks();
   $("bUndo").disabled=!hist.length||S.demo||["ana","tr","plan","pz"].includes(S.mode);$("bHint").disabled=!(S.mode==="open"||S.mode==="ex"||S.mode==="tr"||S.mode==="pz"||S.rival!=="none")||S.demo||S.mode==="ana";
   {const cas=S.mode==="open"&&opNow()&&opNow().cas;["bReset","bEx","bOp","bAna","bPlan"].forEach((b,j)=>$(b).classList.toggle("on",["free","ex","open","ana","plan"][j]===S.mode&&!S.rec&&!(b==="bOp"&&cas)||(b==="bPlan"&&S.mode==="tr")||(b==="bEx"&&S.mode==="pz")));$("bCas").classList.toggle("on",!!cas)}
@@ -650,7 +680,7 @@ const sheetDraw=()=>{const P0=fromFen(S.start),first=P0.w;
   if(!first&&cells.length)cells.unshift('<span class="n" style="background:none;border-left:1px solid var(--line)">…</span>');
   for(let i=0;i<cells.length;i+=2)h+=`<span class="n">${i/2+1}.</span>${cells[i]}${cells[i+1]||'<span class="n" style="background:none"></span>'}`;
   const el=$("moves");el.innerHTML=h||'<div class="empty">Tus jugadas se anotan aquí: 1. e4 e5 2. Cf3…</div>';
-  const c=el.querySelector(".cur");if(c){const top=c.offsetTop-el.offsetTop;if(top<el.scrollTop||top>el.scrollTop+el.clientHeight-40)el.scrollTop=top-60}else if(!cur)el.scrollTop=0;
+  const c=el.querySelector(".cur");if(c&&document.body.classList.contains("open")){el.scrollLeft=c.offsetLeft-el.clientWidth/2+c.offsetWidth/2}else if(document.body.classList.contains("open")&&!cur)el.scrollLeft=0;else if(c){const top=c.offsetTop-el.offsetTop;if(top<el.scrollTop||top>el.scrollTop+el.clientHeight-40)el.scrollTop=top-60}else if(!cur)el.scrollTop=0;
   $("nFirst").disabled=$("nPrev").disabled=!cur;$("nNext").disabled=$("nLast").disabled=!browsing()};
 const goTo=k=>{if(S.demo||busy)return;if(br){br=null;rebuild();fullDraw()}k=Math.max(0,Math.min(S.all.length,k));if(k===S.moves.length)return;
   if(k===S.moves.length+1){const u=S.all[k-1],L=legal(pos),m=L.find(x=>uci(x)===u.slice(0,4));if(m){if(u[4])m.p=u[4];const prev=pos,cap=pos.b[m.t]!==".";hist.push({pos,san:san(pos,m,L),m});pos=play(pos,m);last=m;S.moves.push(u);sel=-1;hintSq=-1;animMove(prev,m);moveSnd(prev,m);drawAll();if(S.mode==="ana"&&S.ana&&S.ana.state==="done"){const c=S.ana.cls[k-1];if(c){if(["bri","gran","trick"].includes(c.c))setTimeout(()=>burst(c.c,m.t),200);else{const cs={mejor:"best",exc:"good",bue:"good",teo:"book",imp:"inacc",err:"bad",miss:"miss",grave:"blunder"}[c.c];if(cs)setTimeout(()=>snd(cs),170)}}}if(!browsing())setTimeout(auto,200);return}}
@@ -706,6 +736,12 @@ const startOpening=id=>{stopDemo();S.mode="open";S.op=id;S.rec=false;S.rival=S.c
 const demo=()=>{stopDemo();S.demo=true;S.start=START;S.moves=[];S.all=[];rebuild();fullDraw();drawAll();
   const step=()=>{if(!S.demo)return;const bm=bookMove();if(!bm){S.demo=false;drawAll();toast("Ahora tú: pulsa Practicar",1600);return}doMove(bm);demoT=setTimeout(step,opNow()&&opNow().cas?2200:1400)};demoT=setTimeout(step,800)};
 const loadEx=i=>{stopDemo();S.mode="ex";S.rec=false;S.ex=(i+PUZ.length)%PUZ.length;S.rival="none";S.flip=!fromFen(PUZ[S.ex]).w;newGame(PUZ[S.ex])};
+const IC=(()=>{const w=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;return{
+play:w('<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>'),pause:w('<path d="M8 5v14M16 5v14"/>'),restart:w('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'),
+undo:w('<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>'),hint:w('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.5 1 2.5h6c0-1 .4-1.9 1-2.5A6 6 0 0 0 12 3z"/>'),
+book:w('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>'),plan:w('<path d="M9 4h6v3H9z"/><path d="M15 5h3v16H6V5h3"/><path d="M9 12h6M9 16h4"/>'),ana:w('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'),
+list:w('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'),flip:w('<path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/>'),
+sound:w('<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 0 1 0 6"/>'),mute:w('<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/>')}})();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const seg=(id,opts,val)=>`<div class="seg" id="${id}">${opts.map(([v,t])=>`<button data-v="${v}" class="${String(v)===String(val)?"on":""}">${t}</button>`).join("")}</div>`;
 function anaLayout(){const A=S.ana,a=S.mode==="ana",inp=a&&(!A||A.state==="input"||A.state==="error"||(pendingG&&A.state!=="run")),done=(a&&!inp&&A&&A.state==="done")||S.mode==="study",B=document.body,was=B.classList.contains("anain");
@@ -714,14 +750,20 @@ function panel(){anaLayout();const p=$("panel");let h="";
   if(S.mode==="study"){p.innerHTML=studyPanel();studyBind();return}
   if(S.rec){h=`<h2>Grabando tu línea</h2><p>Mueve las blancas y las negras como quieras practicarlas. Llevas ${hist.length} jugadas.</p>
     <div class="row"><input class="name" id="recName" maxlength="40" placeholder="Nombre de la línea" value=""><button class="btn" id="recSave">Guardar</button></div><button class="btn q" id="recCancel">Cancelar</button>`}
-  else if(S.mode==="open"&&opNow()){const o=opNow(),n=line().length,k=Math.min(hist.length,n),cut=n<o.m.length;
-    h=`${o.cas?casNote(o):""}<h2>${o.cas?"🎯 ":""}${esc(o.n)} <span style="color:var(--soft);font-weight:500">· ${esc(o.v)}</span></h2><p>${esc(o.idea||"Línea grabada por ti.")}</p>${o.eco?`<p style="font-size:12.5px">Nombre oficial: <b>${esc(o.eco)}</b> ${esc(o.off)}</p>`:""}
-    <div class="bar"><div style="width:${k/n*100}%"></div></div><p>${k>=n?"Línea completa. "+(S.rival!=="none"?"Ahora juegas contra Stockfish: cuando quieras, analiza la partida.":"Sigue libre."):"Jugada "+(k+1)+" de "+n+" · juegas con "+(S.color==="w"?"blancas":"negras")}</p>
-    ${o.cas?"":`<button class="btn" id="oStudy" style="background:linear-gradient(135deg,#a88865,#c9a77d)">📖 Estudiar la línea con guía</button>`}<div class="row"><button class="btn" id="oDemo">${S.demo?"Pausar":"Demostración"}</button><button class="btn q" id="oPrac">Practicar</button></div>
-    <div class="row"><button class="btn q" id="oList">${o.cas?"Otro castigo":"Otra apertura"}</button>${o.user?"":`<button class="btn q" id="oFull">${cut?"Línea completa ("+o.m.length+")":"Línea según mi nivel"}</button>`}</div>
-    <div class="lab">Al terminar la línea sigues contra Stockfish</div>${seg("sfSeg",[[3,"Suave"],[8,"Medio"],[14,"Fuerte"],[20,"Máximo"]],S.sfSkill??8)}
-    <button class="btn q" id="aBoard"${hist.length?"":" disabled"}>Analizar esta partida</button>
-    <p style="font-size:13px">Nivel ${LVLN[(OPLV[o.id]||1)-1].toLowerCase()} · practicas ${cut?n+" de "+o.m.length+" jugadas (según tu nivel)":"la línea completa"}.</p>`}
+  else if(S.mode==="open"&&opNow()){const o=opNow(),n=line().length,k=Math.min(hist.length,n),cut=n<o.m.length,fam=o.cas?null:famOf(o),G=fam?GUIDE[fam]:null,note=o.cas?casNote(o):"";
+    if(k>=n&&n){const key=o.id+"|"+n+"|"+S.color;if(lpKey!==key){lpKey=key;const P=hist[n-1]?play(hist[n-1].pos,hist[n-1].m):pos;setTimeout(()=>showLinePlan(o,P),o.cas?1400:700)}}else if(k<n&&lpKey.startsWith(o.id+"|"))lpKey="";
+    const ib=(id,ic,lb,x="",dis=false)=>`<button class="ib ${x}" id="${id}" aria-label="${lb}" title="${lb}"${dis?" disabled":""}>${IC[ic]}</button>`;
+    const acts=[ib("oDemo",S.demo?"pause":"play",S.demo?"Pausar demostración":"Demostración","main"),ib("oPrac","restart","Practicar desde el inicio"),ib("oUndo","undo","Deshacer","",$("bUndo").disabled),ib("oHint","hint","Pista","",$("bHint").disabled)];
+    if(!o.cas)acts.push(ib("oStudy","book","Estudiar la línea con guía","std"));if(k>=n)acts.push(ib("oPlan","plan","Qué plantea esta línea","std"));acts.push(ib("aBoard","ana","Analizar esta partida","",!S.all.length));
+    h=`<div class="opb"><div class="oph"><b>${o.cas?"🎯 ":""}${esc(o.v)}</b><span>${k}/${n}</span></div>
+    <p class="oid"><b>Intención:</b> ${esc(o.idea||"Línea grabada por ti.")}</p>
+    ${note||(G?`<div class="casn tip2"><b>Consejo:</b> ${esc(G[4])}</div>`:"")}
+    <p class="ost">${k>=n?"Línea completa. "+(S.rival!=="none"?"Sigues contra Stockfish; cuando quieras, analiza la partida.":"Sigue libre."):"Jugada "+(k+1)+" de "+n+" · juegas con "+(S.color==="w"?"blancas":"negras")}${o.user?"":" · nivel "+LVLN[(OPLV[o.id]||1)-1].toLowerCase()}${o.eco?" · "+esc(o.eco)+" "+esc(o.off):""}</p></div>
+    <div class="bar"><div style="width:${k/n*100}%"></div></div>
+    <div class="icr" style="--n:${acts.length}">${acts.join("")}</div>
+    <div class="icr2">${ib("oList","list",o.cas?"Otro castigo":"Otra apertura")}${ib("oFlip","flip","Girar el tablero")}${ib("oSnd",sound?"sound":"mute",sound?"Silenciar":"Activar sonido")}
+    <select class="dd" id="sfSel" aria-label="Rival al terminar la línea">${[[3,"Suave"],[8,"Medio"],[14,"Fuerte"],[20,"Máximo"]].map(([v,t])=>`<option value="${v}"${v===(S.sfSkill??8)?" selected":""}>${o.user||o.cas?"Rival: ":"🤖 "}${t}</option>`).join("")}</select>
+    ${o.user||o.cas?"":`<select class="dd" id="lenSel" aria-label="Largo de la línea"><option value="0"${S.fullLine?"":" selected"}>Corta (${Math.min([8,14,999][lineLvl()-1],o.m.length)})</option><option value="1"${S.fullLine?" selected":""}>Completa (${o.m.length})</option></select>`}</div>`}
   else if(S.mode==="ex"){const done=exDone();
     h=`${seg("pzSrcSeg",[["lichess","Lichess"],["daily","Diario"],["chesscom","chess.com"],["mate1","Sin conexión"]],"mate1")}<h2>Mate en 1 · ${S.ex+1} de ${PUZ.length}</h2><p>${done?"¡Resuelto!":"Juegan "+(fromFen(PUZ[S.ex]).w?"blancas":"negras")+" y dan mate en 1."} Resueltos: ${solved.length} de ${PUZ.length}.</p>
     <div class="row"><button class="btn q" id="xPrev">Anterior</button><button class="btn q" id="xSol">Solución</button><button class="btn" id="xNext">Siguiente</button></div>`}
@@ -734,7 +776,7 @@ function panel(){anaLayout();const p=$("panel");let h="";
   const mk=S.moves.length+"/"+(br?br.kind+br.step:"");if(S.mode==="ana"&&mk!==panel.m){panel.m=mk;const ah=p.querySelector(".ah");if(ah)ah.classList.add("new")}
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on("oDemo",()=>{if(S.demo){stopDemo();drawAll()}else demo()});
-  on("oPrac",()=>startOpening(S.op));on("oStudy",()=>{const o=opNow();if(o)startStudy(o)});{const e=$("sfSeg");if(e)e.onclick=ev=>{const b=ev.target.closest("button");if(b){S.sfSkill=+b.dataset.v;drawAll()}}}on("oFull",()=>{S.fullLine=!S.fullLine;startOpening(S.op)});on("oList",()=>{const o=opNow();if(o&&o.cas)openCas();else openSheet()});
+  on("oPrac",()=>startOpening(S.op));on("oUndo",()=>$("bUndo").click());on("oPlan",()=>{const o=opNow(),n=line().length;if(o&&hist[n-1])showLinePlan(o,play(hist[n-1].pos,hist[n-1].m))});on("oHint",()=>$("bHint").click());on("oFlip",()=>$("bFlip").click());on("oSnd",()=>$("bSound").click());{const e=$("sfSel");if(e)e.onchange=()=>{S.sfSkill=+e.value;drawAll()}}{const e=$("lenSel");if(e)e.onchange=()=>{S.fullLine=e.value==="1";startOpening(S.op)}}on("oStudy",()=>{const o=opNow();if(o)startStudy(o)});{const e=$("sfSeg");if(e)e.onclick=ev=>{const b=ev.target.closest("button");if(b){S.sfSkill=+b.dataset.v;drawAll()}}}on("oFull",()=>{S.fullLine=!S.fullLine;startOpening(S.op)});on("oList",()=>{const o=opNow();if(o&&o.cas)openCas();else openSheet()});
   on("xPrev",()=>loadEx(S.ex-1));on("xNext",()=>loadEx(S.ex+1));
   on("xSol",()=>{if(exDone())return;const m=legal(pos).find(x=>{const n=play(pos,x);return inCheck(n)&&!legal(n).length});if(m){doMove(m);toast("Solución: "+hist[hist.length-1].san,1600)}});
   on("recCancel",()=>{S.rec=false;S.mode="free";newGame()});
@@ -754,6 +796,63 @@ function openSheet(){const c=$("colorSeg");[...c.children].forEach(b=>b.classLis
   $("sheet").classList.add("on")}
 const startCas=i=>{const r=CAS[i];snd("whoosh");$("casSheet").classList.remove("on");S.color=r[1];S.fullLine=false;casSeen=-1;
   S.dbOp={id:"cas"+r[0],g:"cas",n:r[2],v:r[3],lv:2,idea:r[6],m:r[5].split(" "),cas:{err:r[4],notes:r[7]}};startOpening(S.dbOp.id)};
+// ---------- qué plantea la línea: se lee la posición al terminar ----------
+const FL="abcdefgh",sqN=i=>FL[i&7]+(8-(i>>3)),FLK=f=>f>=4,FLN=["a","b","c","d","e","f","g","h"];
+function pAtt(b,i){const p=b[i],u=p.toUpperCase(),r=i>>3,c=i&7,o=[],inb=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
+  if(u==="N"){for(const[a,d]of[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]])if(inb(r+a,c+d))o.push((r+a)*8+c+d);return o}
+  const dirs=u==="B"?[[1,1],[1,-1],[-1,1],[-1,-1]]:u==="R"?[[1,0],[-1,0],[0,1],[0,-1]]:u==="Q"?[[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]]:[];
+  for(const[a,d]of dirs){let y=r+a,x=c+d;while(inb(y,x)){o.push(y*8+x);if(b[y*8+x]!==".")break;y+=a;x+=d}}return o}
+function readPlan(P,me){if(!legal(P).length)return{mate:true,out:[inCheck(P)?"La línea termina en <b>jaque mate</b>: aquí no hay plan que seguir, la partida está ganada.":"La línea termina en ahogado."],concl:"Repite la línea hasta que te salga sola y fíjate en el momento exacto en que el rival se equivocó: ese es el error que debes reconocer en tus partidas."};const W=me==="w",b=P.b,isM=c=>c!=="."&&(c===c.toUpperCase())===W,isH=c=>c!=="."&&(c===c.toUpperCase())!==W,adv=i=>W?8-(i>>3):(i>>3)+1,
+  mp=W?"P":"p",hp=W?"p":"P",out=[];let K=0,Q=0,C=0;const fl=i=>i&7;
+  // cadena de peones: hacia donde apunta la cabeza es donde se ataca (Nimzowitsch)
+  const fwd=W?-8:8;let ch=null;for(let i=0;i<64;i++)if(b[i]===mp)for(const d of[-1,1]){const sq=[i];let j=i;for(;;){const n=j+fwd+d;if(n<0||n>63||Math.abs(fl(n)-fl(j))!==1||b[n]!==mp)break;sq.push(n);j=n}
+    if(sq.length>=2&&adv(j)>=4&&(!ch||sq.length>ch.sq.length))ch={sq,d}}
+  if(ch){const ks=ch.d>0,head=ch.sq[ch.sq.length-1],base=ch.sq[0];if(ks)K+=3;else Q+=3;
+    out.push(`Tu cadena de peones <b>${ch.sq.map(sqN).join("-")}</b> apunta al <b>flanco de ${ks?"rey":"dama"}</b>: ese es tu lado para atacar, porque ahí tienes más espacio. El rival buscará golpear la base (${sqN(base)}), así que mantenla defendida.`)}
+  // espacio
+  let spK=0,spQ=0;for(let i=0;i<64;i++)if(b[i]===mp&&adv(i)>=5){if(FLK(fl(i)))spK++;else spQ++}
+  if(spK&&!ch){K+=2;out.push(`Tienes un peón avanzado en el flanco de rey: te da espacio para llevar ahí tus piezas.`)}if(spQ&&!ch){Q+=2;out.push(`Tienes un peón avanzado en el flanco de dama: ese espacio es tu base de juego.`)}
+  // centro
+  const cen=[27,28,35,36].filter(i=>b[i]===mp).length,hcen=[27,28,35,36].filter(i=>b[i]===hp).length;
+  if(cen>=2)out.push(`Dominas el centro con dos peones: tus piezas se mueven mejor y las del rival tienen menos casillas.`),C+=1;else if(hcen>cen)out.push(`El rival tiene más presencia en el centro: tu juego pasa por presionar esos peones, no por ignorarlos.`),C+=2;
+  // desarrollo
+  const home=w=>[[w?57:1,"N"],[w?62:6,"N"],[w?58:2,"B"],[w?61:5,"B"]].filter(([i,t])=>b[i]===(w?t:t.toLowerCase())).length,dm=4-home(W),dh=4-home(!W);
+  out.push(dm>dh?`Llevas ${dm} de 4 piezas menores desarrolladas y el rival ${dh}: tienes ventaja de desarrollo. Las posiciones abiertas te favorecen; busca abrir líneas antes de que se ponga al día.`:dm<dh?`Tienes ${dm} de 4 piezas menores fuera y el rival ${dh}: termina de desarrollar antes de lanzarte al ataque.`:`Desarrollo parejo (${dm} de 4 piezas menores cada uno): la clave es quién coloca mejor sus piezas para el plan.`);
+  // reyes
+  const kM=b.indexOf(W?"K":"k"),kH=b.indexOf(W?"k":"K"),side=k=>fl(k)>=6?"corto":fl(k)<=2?"largo":"centro",sM=side(kM),sH=side(kH);
+  if(sH==="centro")out.push(`El rey rival sigue en el centro: abrir columnas centrales (con d o e) es la forma más rápida de castigarlo.`),C+=2;
+  if(sM==="centro")out.push(`Tu rey aún no está enrocado: enroca pronto${ch?" hacia el lado contrario a donde vas a atacar con peones":""}.`);
+  if(sM!=="centro"&&sH!=="centro"&&sM!==sH){out.push(`Enroques opuestos: es una carrera. Lanza los peones del flanco donde está su rey (${sH==="corto"?"f, g y h":"a, b y c"}) sin miedo, porque no destapas al tuyo.`);if(sH==="corto")K+=3;else Q+=3}
+  // columnas
+  const op=[],so=[];for(let f=0;f<8;f++){let a=0,h=0;for(let r=0;r<8;r++){if(b[r*8+f]===mp)a++;if(b[r*8+f]===hp)h++}if(!a&&!h)op.push(FLN[f]);else if(!a)so.push(FLN[f])}
+  if(op.length)out.push(`Columna${op.length>1?"s":""} abierta${op.length>1?"s":""}: <b>${op.join(", ")}</b>. Ocúpala${op.length>1?"s":""} con una torre antes que el rival.`);
+  if(so.length)out.push(`Columna${so.length>1?"s":""} semiabierta${so.length>1?"s":""} a tu favor: <b>${so.join(", ")}</b>. Una torre ahí presiona el peón rival de esa columna.`),so.forEach(f=>{if(FLN.indexOf(f)>=4)K++;else Q++});
+  // hacia dónde miran tus piezas
+  let aK=0,aQ=0;for(let i=0;i<64;i++)if(isM(b[i])&&"NBRQ".includes(b[i].toUpperCase()))for(const t of pAtt(b,i))if(adv(t)>=5){if(FLK(fl(t)))aK++;else aQ++}
+  if(aK>aQ+2){K+=2;out.push(`Tus piezas ya miran al flanco de rey (${aK} casillas atacadas en campo rival contra ${aQ} en el de dama).`)}else if(aQ>aK+2){Q+=2;out.push(`Tus piezas ya miran al flanco de dama (${aQ} casillas atacadas en campo rival contra ${aK} en el de rey).`)}
+  // debilidades del rival
+  const hf=[0,0,0,0,0,0,0,0];for(let i=0;i<64;i++)if(b[i]===hp)hf[fl(i)]++;const dob=hf.map((n,f)=>n>1?FLN[f]:null).filter(Boolean),iso=hf.map((n,f)=>n&&!(hf[f-1]||0)&&!(hf[f+1]||0)?FLN[f]:null).filter(Boolean);
+  if(dob.length)out.push(`El rival tiene peones doblados en la columna ${dob.join(", ")}: son blancos fijos para atacar a largo plazo.`);
+  if(iso.length)out.push(`Peón aislado rival en la columna ${iso.join(", ")}: bloquéalo con una pieza delante y atácalo.`);
+  const fk=K>=Q+2&&K>=C?"rey":Q>=K+2&&Q>=C?"dama":"centro";
+  const concl=fk==="rey"?`Juega en el <b>flanco de rey</b>: acerca caballos y alfiles a ese lado, lleva la dama y una torre, y prepara los avances de peones (f, g o h) cuando tus piezas estén listas.`:fk==="dama"?`Juega en el <b>flanco de dama</b>: avanza los peones a, b o c para ganar espacio y abrir columnas, y coloca las torres detrás de ellos.`:`Juega por el <b>centro</b>: termina el desarrollo, conecta las torres y prepara la ruptura central (d o e) para abrir el juego en tu favor.`;
+  return{out,concl,fk}}
+let lpKey="";
+function showLinePlan(o,P){const fam=o.cas?null:famOf(o),G=fam?GUIDE[fam]:null,R=readPlan(P,S.color);
+  const last=o.cas&&o.cas.notes[o.m.length]?o.cas.notes[o.m.length]:"";
+  $("lpb").innerHTML=`<p style="color:var(--soft);font-size:13px">${esc(o.n)} · ${esc(o.v)} · juegas con ${S.color==="w"?"blancas":"negras"}</p>
+  <h3>La idea de la línea</h3><p>${esc(G?G[1]:o.idea||"Línea grabada por ti.")}</p>${last?`<p>${esc(last)}</p>`:""}
+  ${G?`<h3>La forma de juego que plantea</h3><p>${esc(G[2])}</p><h3>Qué se busca</h3><p>${esc(G[3])}</p>`:""}
+  <h3>Lo que muestra el tablero ahora</h3><ul>${R.out.map(x=>`<li>${x}</li>`).join("")}</ul>
+  <h3>Tu plan desde aquí</h3><div class="lpk">${R.concl}</div>
+  ${R.mate?"":`<h3>Cómo sigue Stockfish</h3><p class="lpsf" id="lpSf">Calculando la mejor continuación…</p>`}
+  ${G?`<div class="lpk lpo"><b>Ojo:</b> ${esc(G[4])}</div>`:""}`;
+  $("lpw").classList.add("on");$("lpb").scrollTop=0;if(R.mate)return;
+  sfRun(toFen(P),"go depth 14",1,7000).then(r=>{const e=$("lpSf");if(!e)return;const L=r&&r.lines&&r.lines[0];if(!L||!L.pv){e.textContent="El motor no está disponible ahora; el plan de arriba sigue valiendo.";return}
+    let Q=P,t=[],ply=o.cas?Math.min(hist.length,o.m.length):line().length;for(const u of L.pv.slice(0,6)){const ms=legal(Q),m=ms.find(x=>uci(x)===u.slice(0,4));if(!m)break;if(u[4])m.p=u[4];const sn=san(Q,m,ms);t.push(Q.w?(Math.floor(ply/2)+1)+". "+sn:(t.length?sn:(Math.floor(ply/2)+1)+"... "+sn));Q=play(Q,m);ply++}
+    const ev=L.mate!=null?L:{cp:L.cp*(P.w?1:-1)},who=v=>v>50?"ventaja blanca":v<-50?"ventaja negra":"igualdad";
+    e.innerHTML=`<b>${t.join(" ")}</b><br><span style="color:var(--soft);font-size:13.5px">Evaluación ${L.mate!=null?"mate en "+Math.abs(L.mate):fmtEval({cp:ev.cp})+" ("+who(ev.cp)+")"}. Úsala como guía de las primeras jugadas del plan, no para memorizar.</span>`})}
+$("lpClose").onclick=$("lpOk").onclick=()=>$("lpw").classList.remove("on");
 let casSeen=-1;
 const casNote=o=>{const k=hist.length,ks=Object.keys(o.cas.notes).map(Number).filter(x=>x<=k);if(!ks.length)return"";const at=Math.max(...ks),t=o.cas.notes[at],isErr=at===o.cas.err;
   if(at!==casSeen&&at===k){casSeen=at;if(isErr)setTimeout(()=>{snd("trick");toast("¡Error del rival! Castígalo",1600)},250);else if(k===o.m.length)setTimeout(()=>{celebrate();snd("brilliant")},300)}
