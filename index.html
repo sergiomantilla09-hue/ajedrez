@@ -135,7 +135,7 @@ body.ana .evb{display:block}
   <div class="board" id="board">
     <svg class="arrows" id="arrows" viewBox="0 0 8 8"></svg>
     <div class="sqs" id="sqs"></div>
-    <svg class="hlay" id="hlay" viewBox="0 0 8 8"></svg><svg class="hlar" id="hlar" viewBox="0 0 8 8"></svg>
+    <svg class="hlay" id="hlay" viewBox="0 0 8 8"></svg><svg class="hlar" id="hlar" viewBox="0 0 8 8"></svg><svg class="hlro" id="hlro" viewBox="0 0 800 800"></svg>
     <div class="pcs" id="pcs"></div>
     <div class="promo" id="promo"></div>
     <div class="toast" id="toast"></div>
@@ -197,6 +197,12 @@ body.open #panel{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:
 @keyframes hdraw{to{stroke-dashoffset:0}}
 .hlar .har{animation:fadein .2s}.hlar .hflow{stroke-dasharray:.3 .16;animation:hmarch .6s linear infinite}
 .vrow{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft);font-weight:700}.vrow .dd{flex:1}.vtry{height:42px;padding:0 12px;border-radius:12px;background:var(--acc);color:#fff;font-weight:800;font-size:13px;white-space:nowrap}
+.showme.gd2{padding:9px 12px}.showme.gd2 span{width:32px;height:32px}.showme.gd2 b{font-size:15px}
+.hlro{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:7;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.hlro path{stroke-dasharray:1;stroke-dashoffset:1;animation:rdraw .5s cubic-bezier(.4,.1,.3,1) forwards}
+@keyframes rdraw{to{stroke-dashoffset:0}}
+.hlro .rnum{opacity:0;animation:show .2s forwards}
+body.tour .arrows{display:none}
 .vtip{font-size:12.5px!important;color:var(--soft)}
 .tourbar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 10px);translate:-50% 0;width:min(560px,calc(100vw - 20px));z-index:60;display:none;flex-direction:column;gap:6px;padding:12px 14px;border-radius:22px;
   background:color-mix(in srgb,var(--panel) 88%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 16px 44px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.07)}
@@ -476,6 +482,7 @@ details.sum{font-size:14px}details.sum summary{font-weight:700;color:var(--soft)
   </div>
   <button class="hcont" id="hCont">Seguir donde iba</button></div></div>
 <script src="wintr.js"></script>
+<script src="rough.js"></script>
 <script>
 {
 // ---------- motor ----------
@@ -816,7 +823,7 @@ function panel(){anaLayout();const p=$("panel");let h="";
   const mk=S.moves.length+"/"+(br?br.kind+br.step:"");if(S.mode==="ana"&&mk!==panel.m){panel.m=mk;const ah=p.querySelector(".ah");if(ah)ah.classList.add("new")}
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on("oDemo",()=>{if(S.demo){stopDemo();drawAll()}else demo()});
-  on("oPrac",()=>startOpening(S.op));on("oUndo",()=>$("bUndo").click());on("oPlan",()=>{const o=opNow(),n=line().length;if(o&&hist[n-1])showLinePlan(o,play(hist[n-1].pos,hist[n-1].m))});on("oHint",()=>$("bHint").click());on("oFlip",()=>$("bFlip").click());on("oSnd",()=>$("bSound").click());{const e=$("sfSel");if(e)e.onchange=()=>{S.sfSkill=+e.value;drawAll()}}{const e=$("lenSel");if(e)e.onchange=()=>{S.fullLine=e.value==="1";startOpening(S.op)}}on("oStudy",()=>{const o=opNow();if(o)startStudy(o)});{const e=$("sfSeg");if(e)e.onclick=ev=>{const b=ev.target.closest("button");if(b){S.sfSkill=+b.dataset.v;drawAll()}}}on("oFull",()=>{S.fullLine=!S.fullLine;startOpening(S.op)});on("oList",()=>{const o=opNow();if(o&&o.cas)openCas();else openSheet()});
+  on("oPrac",()=>startOpening(S.op));on("aGuide",()=>guideStart());on("oUndo",()=>$("bUndo").click());on("oPlan",()=>{const o=opNow(),n=line().length;if(o&&hist[n-1])showLinePlan(o,play(hist[n-1].pos,hist[n-1].m))});on("oHint",()=>$("bHint").click());on("oFlip",()=>$("bFlip").click());on("oSnd",()=>$("bSound").click());{const e=$("sfSel");if(e)e.onchange=()=>{S.sfSkill=+e.value;drawAll()}}{const e=$("lenSel");if(e)e.onchange=()=>{S.fullLine=e.value==="1";startOpening(S.op)}}on("oStudy",()=>{const o=opNow();if(o)startStudy(o)});{const e=$("sfSeg");if(e)e.onclick=ev=>{const b=ev.target.closest("button");if(b){S.sfSkill=+b.dataset.v;drawAll()}}}on("oFull",()=>{S.fullLine=!S.fullLine;startOpening(S.op)});on("oList",()=>{const o=opNow();if(o&&o.cas)openCas();else openSheet()});
   on("xPrev",()=>loadEx(S.ex-1));on("xNext",()=>loadEx(S.ex+1));
   on("xSol",()=>{if(exDone())return;const m=legal(pos).find(x=>{const n=play(pos,x);return inCheck(n)&&!legal(n).length});if(m){doMove(m);toast("Solución: "+hist[hist.length-1].san,1600)}});
   on("recCancel",()=>{S.rec=false;S.mode="free";newGame()});
@@ -939,7 +946,7 @@ function hlBeats(hl){if(!hl)return[];const B=[];
   if(hl.r&&hl.r.length)B.push({r:hl.r});
   if(hl.y&&hl.y.length)B.push({y:hl.y});
   return B}
-function hlClear(){const a=$("hlay"),b=$("hlar");if(a)a.innerHTML="";if(b)b.innerHTML=""}
+function hlClear(){["hlay","hlar","hlro"].forEach(i=>{const e=$(i);if(e)e.innerHTML=""});RO.n=0}
 function hlAdd(bt){const sv=$("hlay"),sa=$("hlar");if(!sv||!bt)return;let h="",h2="";
   (bt.zone||[]).forEach(i=>{const[x,y]=hxy(i);h+=`<rect class="qz" x="${x}" y="${y}" width="1" height="1"/>`});
   if(bt.zone&&bt.zone.length){const xs=bt.zone.map(i=>hxy(i)[0]),x0=Math.min(...xs),x1=Math.max(...xs)+1;
@@ -955,7 +962,24 @@ function hlAdd(bt){const sv=$("hlay"),sa=$("hlar");if(!sv||!bt)return;let h="",h
     h2+=`<g class="har"><line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" stroke="${col}" stroke-width=".2" stroke-linecap="round" class="hflow"/><polygon points="${x2},${y2} ${ex+px},${ey+py} ${ex-px},${ey-py}" fill="${col}"/>
       <circle r=".14" fill="#fff"><animate attributeName="cx" values="${x1};${ex}" dur="1.2s" repeatCount="indefinite"/><animate attributeName="cy" values="${y1};${ey}" dur="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="1.2s" repeatCount="indefinite"/></circle>
       ${num?`<circle cx="${x1}" cy="${y1}" r=".2" fill="${col}"/><text x="${x1}" y="${y1+.09}" text-anchor="middle" font-size=".26" font-weight="800" fill="#111">${num}</text>`:""}</g>`});
+  if(roDraw(bt))h2=h2.replace(/<g class="har">[\s\S]*?<\/g>/g,"").replace(/<line class="hray"[^>]*\/>/g,"");
   sv.insertAdjacentHTML("beforeend",h);sa.insertAdjacentHTML("beforeend",h2)}
+
+// trazos a mano alzada (Rough.js, MIT): como un entrenador que marca el tablero con rotulador
+const RO={g:null,n:0};
+function roPaths(dr,col,w,delay){if(!RO.g)return"";return RO.g.toPaths(dr).map(p=>`<path d="${p.d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="animation-delay:${delay.toFixed(2)}s"/>`).join("")}
+function roDraw(bt){const L=$("hlro");if(!L)return;if(!RO.g&&window.rough)RO.g=rough.generator();if(!RO.g)return false;
+  const c=i=>{const[x,y]=hcen(i);return[x*100,y*100]},opt=(col,w)=>({stroke:col,strokeWidth:w,roughness:1.3,bowing:1.4,seed:1+((RO.n*7919)%2000)});let h="",d=0;const nx=()=>{RO.n++;d+=.09;return d};
+  (bt.g||[]).forEach(i=>{const[x,y]=c(i);h+=roPaths(RO.g.ellipse(x,y,92,92,opt(HC.g,7)),HC.g,7,nx())});
+  (bt.r||[]).forEach(i=>{const[x,y]=c(i);h+=roPaths(RO.g.ellipse(x,y,86,86,opt(HC.r,6)),HC.r,6,nx())});
+  (bt.y||[]).forEach(i=>{const[x,y]=c(i);h+=roPaths(RO.g.ellipse(x,y,96,96,{...opt(HC.y,6),roughness:2}),HC.y,6,nx())});
+  (bt.rays||[]).slice(0,16).forEach(([a,b2])=>{const[x1,y1]=c(a),[x2,y2]=c(b2);h+=roPaths(RO.g.line(x1,y1,x2,y2,{...opt(HC.g,4),roughness:.9}),HC.g,4,nx())});
+  (bt.ar||[]).forEach(([a,b2,col,num])=>{if(a===b2)return;const k=HC[col]||HC.g,[x1,y1]=c(a),[x2,y2]=c(b2),dx=x2-x1,dy=y2-y1,Lg=Math.hypot(dx,dy),ux=dx/Lg,uy=dy/Lg,ex=x2-ux*22,ey=y2-uy*22,mx=(x1+ex)/2-uy*Lg*.08,my=(y1+ey)/2+ux*Lg*.08;
+    const t=nx();h+=roPaths(RO.g.curve([[x1,y1],[mx,my],[ex,ey]],opt(k,11)),k,11,t);
+    const hx=ex-ux*0,hy=ey-uy*0,a1=[x2-ux*42-uy*24,y2-uy*42+ux*24],a2=[x2-ux*42+uy*24,y2-uy*42-ux*24];
+    h+=roPaths(RO.g.line(a1[0],a1[1],x2,y2,opt(k,11)),k,11,t+.35)+roPaths(RO.g.line(a2[0],a2[1],x2,y2,opt(k,11)),k,11,t+.4);
+    if(num)h+=`<g class="rnum" style="animation-delay:${t.toFixed(2)}s"><circle cx="${x1}" cy="${y1}" r="20" fill="${k}"/><text x="${x1}" y="${y1+8}" text-anchor="middle" font-size="24" font-weight="800" fill="#111">${num}</text></g>`});
+  L.insertAdjacentHTML("beforeend",h);return true}
 const HDEFS=`<defs><linearGradient id="hgZ" x1="0" x2="1"><stop offset="0" stop-color="#19e3ff" stop-opacity="0"/><stop offset=".5" stop-color="#19e3ff" stop-opacity=".45"/><stop offset="1" stop-color="#19e3ff" stop-opacity="0"/></linearGradient>
   <linearGradient id="hgF" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b583ff" stop-opacity="0"/><stop offset=".5" stop-color="#d9c2ff" stop-opacity=".8"/><stop offset="1" stop-color="#b583ff" stop-opacity="0"/></linearGradient></defs>`;
 function hlDraw(hl){hlClear();if(!hl)return;$("hlay").innerHTML=HDEFS;hlBeats(hl).forEach(hlAdd)}
@@ -1006,20 +1030,21 @@ function tourSteps(){const{R,G,o,last,sf,moves}=LP,st=[];const zone=(R.chl&&R.ch
   if(G)st.push({h:"Ojo",t:G[4],hl:{y:[kM]}});
   return st.filter(s=>s.t&&s.t.trim())}
 const SIL="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
-function tourStart(){if(!LP)return;if(!T.el)T.el=new Audio();T.el.src=SIL;T.el.play().catch(()=>{});try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}
-  T.on=true;T.i=0;T.paused=false;T.steps=tourSteps();T.cache={};T.tok++;T.R=vozResolve();
-  $("lpw").classList.remove("on");document.body.classList.add("tour");
-  if(S.moves.length!==LP.ply&&S.all.length>=LP.ply)goTo(LP.ply);
-  tourShow()}
+function tourRun(steps,o={}){if(!steps.length)return;if(!T.el)T.el=new Audio();T.el.src=SIL;T.el.play().catch(()=>{});try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}
+  T.on=true;T.i=0;T.paused=false;T.steps=steps;T.cache={};T.tok++;T.R=vozResolve();T.end=o.end||null;T.card=o.card||null;
+  $("lpw").classList.remove("on");document.body.classList.add("tour");if(o.start)o.start();tourShow()}
+function tourStart(){if(!LP)return;tourRun(tourSteps(),{start:()=>{if(S.moves.length!==LP.ply&&S.all.length>=LP.ply)goTo(LP.ply)},
+  end:()=>{if(LP&&S.all.length>LP.ply&&S.moves.length===LP.ply)goTo(S.all.length)},card:()=>{if(LP)showLinePlan(LP.o,LP.P)}})}
 function beatsClear(){T.bt.forEach(clearTimeout);T.bt=[]}
 function tourStop(){T.on=false;T.tok++;beatsClear();if(T.el)T.el.pause();try{speechSynthesis.cancel()}catch(e){}hlDraw(null);document.body.classList.remove("tour");$("tourBar").classList.remove("on");
-  if(LP&&S.all.length>LP.ply&&S.moves.length===LP.ply)goTo(S.all.length)}
+  const e=T.end;T.end=null;if(e)e()}
 // los golpes visuales: el primero sale al instante; el resto se reparte a lo largo de lo que dura la frase
 function beatsRun(durMs){beatsClear();const s=T.steps[T.i];if(!s)return;const B=s.beats;if(!B||B.length<2)return;const span=Math.max(1200,durMs*.7),gap=span/(B.length-1);
   for(let k=1;k<B.length;k++)T.bt.push(setTimeout(()=>{if(T.on&&T.steps[T.i]===s)hlAdd(B[k])},Math.min(gap*k,durMs-300)))}
 function tourShow(){const s=T.steps[T.i],bar=$("tourBar");beatsClear();if(!s){tourStop();toast("Fin de la explicación",1300);return}
   bar.classList.add("on");$("tbH").textContent=s.h+" · "+(T.i+1)+"/"+T.steps.length;const tx=$("tbT");tx.innerHTML=s.t;tx.classList.remove("in");void tx.offsetWidth;tx.classList.add("in");$("tbMsg").textContent="";
   $("tbDots").innerHTML=T.steps.map((_,k)=>`<i class="${k<T.i?"done":k===T.i?"cur":""}"></i>`).join("");$("tbPause").innerHTML=T.paused?IC.play:IC.pause;
+  if(s.go!=null&&S.moves.length!==s.go){if(br){br=null;rebuild();fullDraw()}goTo(s.go)}
   s.beats=hlBeats(s.hl);hlClear();$("hlay").innerHTML=HDEFS;if(s.beats[0])hlAdd(s.beats[0]);
   T.fallback=setTimeout(()=>{if(T.on&&T.steps[T.i]===s&&!T.started)beatsRun(hablable(s.t).length*65)},2500);T.started=false;
   tourSpeak(T.i)}
@@ -1036,11 +1061,34 @@ async function tourSpeak(i){const tok=++T.tok,next=()=>{if(tok!==T.tok||!T.on||T
   if(T.R.k==="sys"&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(txt),v=T.R.v;if(v){u.voice=v;u.lang=v.lang}else u.lang="es-ES";u.rate=1;
     const t0=Date.now(),min=Math.max(2500,txt.length*55),fin=()=>{const d=Date.now()-t0;d<min*.4?setTimeout(next,min-d):next()};u.onstart=()=>go(txt.length*62);u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);return}
   go(txt.length*65);setTimeout(next,Math.max(3500,txt.length*65))}
+// ---------- análisis guiado: la voz recorre tus momentos clave de la partida ----------
+const uIdx=u=>(8-+u[1])*8+(u.charCodeAt(0)-97),uIdx2=u=>(8-+u[3])*8+(u.charCodeAt(2)-97);
+function pvWalk(P,pv,n,myW){let Q=P,txt=[],seq=[];for(const u of (pv||[]).slice(0,n)){const L=legal(Q),m=L.find(x=>uci(x)===u.slice(0,4));if(!m)break;if(u[4])m.p=u[4].toUpperCase();
+  txt.push(san(Q,m,L));seq.push([m.f,m.t,Q.w===myW?"g":"r"]);Q=play(Q,m)}return{txt,seq}}
+function guideMoments(){const A=S.ana,P=anaPositions(A),myW=(A.me||"w")==="w",out=[];
+  A.cls.forEach((c,i)=>{if(!c||!P[i]||P[i].w!==myW)return;const w={grave:5,err:4,miss:4,bri:3,gran:2,imp:1}[c.c];if(w)out.push({i,w})});
+  const pick=out.sort((a,b)=>b.w-a.w||a.i-b.i).slice(0,7).sort((a,b)=>a.i-b.i);return pick}
+function guideSteps(){const A=S.ana,P=anaPositions(A),P0=P[0],myW=(A.me||"w")==="w",M=guideMoments(),st=[];
+  const me=myW?A.H.White:A.H.Black,riv=myW?A.H.Black:A.H.White,accM=myW?A.accW:A.accB,accR=myW?A.accB:A.accW;
+  const cnt=k=>A.cls.filter((c,i)=>c&&c.c===k&&P[i]&&P[i].w===myW).length,bad=cnt("grave")+cnt("err")+cnt("miss");
+  st.push({h:"Tu partida",go:0,t:`Jugaste con ${myW?"blancas":"negras"} contra ${riv||"tu rival"}. Tu precisión fue ${accM??"–"} %, la de tu rival ${accR??"–"} %. ${M.length?`Vamos a repasar ${M.length===1?"el momento clave":"los "+M.length+" momentos clave"} de la partida.`:"No hubo errores serios: ¡bien jugado!"}`,hl:{}});
+  M.forEach(({i},n)=>{const k=i+1,c=A.cls[i],C=SHORT[c.c],u=A.moves[i],num=plyIdx(P0,i)+(P[i].w?". ":"... "),sn=sans[i]?sans[i].s:"",good=["bri","gran"].includes(c.c);
+    const why=String(explain(k)).replace(/<[^>]+>/g,"").replace(/\s*\((flecha|flechas)[^)]*\)/gi,"");
+    st.push({h:`Momento ${n+1} de ${M.length} · ${num}${sn}`,go:k,t:`${num}${sn}. ${C}. ${why}`,hl:{ar:[[uIdx(u),uIdx2(u),good?"g":"r"]],[good?"g":"r"]:[uIdx2(u)]}});
+    if(!good&&c.rpv&&c.rpv.length&&["grave","err","miss"].includes(c.c)){const w=pvWalk(P[k],c.rpv,4,myW);if(w.seq.length)st.push({h:`Momento ${n+1} · así te castigan`,go:k,t:`Después de tu jugada, el rival puede seguir con ${w.txt.join(", ")}.`,hl:{seq:w.seq}})}
+    if(!good&&c.bpv&&c.bpv.length){const w=pvWalk(P[i],c.bpv,4,myW);if(w.txt.length)st.push({h:`Momento ${n+1} · lo mejor`,go:i,t:`Lo mejor era ${w.txt[0]}. La continuación sería ${w.txt.join(", ")}.`,hl:{seq:w.seq,g:[w.seq[0][0]]}})}
+    if(good&&c.rpv&&c.rpv.length){const w=pvWalk(P[k],c.rpv,4,myW);if(w.txt.length)st.push({h:`Momento ${n+1} · la idea`,go:k,t:`La idea es seguir con ${w.txt.join(", ")}.`,hl:{seq:w.seq}})}});
+  const last=A.moves.length;let fin=`Resumen: ${cnt("grave")} errores graves, ${cnt("err")} errores, ${cnt("miss")} oportunidades perdidas y ${cnt("imp")} imprecisiones.`;
+  fin+=bad?` Antes de cada jugada, revisa qué amenaza tu rival y qué piezas tuyas quedan sin defensa: ahí se fueron la mayoría de tus errores.`:` Sigue así: juega con calma en los momentos de tensión.`;
+  st.push({h:"Para la próxima",go:last,t:fin,hl:{}});return st}
+function guideStart(){const A=S.ana;if(!A||A.state!=="done")return;const k0=S.moves.length;stopDemo&&stopDemo();
+  tourRun(guideSteps(),{end:()=>{if(S.mode==="ana"&&S.moves.length!==k0)goTo(k0)}})}
+
 $("tbClose").onclick=()=>tourStop();
 $("tbNext").onclick=()=>{if(!T.on)return;T.paused=false;T.i++;tourShow()};
 $("tbPrev").onclick=()=>{if(!T.on)return;T.paused=false;T.i=Math.max(0,T.i-1);tourShow()};
 $("tbPause").onclick=()=>{if(!T.on)return;T.paused=!T.paused;$("tbPause").innerHTML=T.paused?IC.play:IC.pause;if(T.paused){T.tok++;if(T.el)T.el.pause();try{speechSynthesis.cancel()}catch(e){}}else tourShow()};
-$("tbCard").onclick=()=>{tourStop();if(LP)showLinePlan(LP.o,LP.P)};
+$("tbCard").onclick=()=>{const c=T.card;tourStop();if(c)c()};
 
 let casSeen=-1;
 const casNote=o=>{const k=hist.length,ks=Object.keys(o.cas.notes).map(Number).filter(x=>x<=k);if(!ks.length)return"";const at=Math.max(...ks),t=o.cas.notes[at],isErr=at===o.cas.err;
@@ -1400,7 +1448,8 @@ function anaPanel(){const A=S.ana;
   <div class="pbar"><div class="pf" style="width:${pc}%"></div><span class="pk" style="left:${pc}%">${svgOf(pc>=99?"Q":"P")}</span><b class="pn">${pc}%</b></div>
   <div class="tip"><small>💡 Consejo</small><p id="tipT">${esc(TIPS[tipI%TIPS.length])}</p></div><button class="btn q" id="aStop">Cancelar</button>`}
   const k=S.moves.length,c=k>0?A.cls[k-1]:null,P=anaPositions(A),P0=P[0],e=A.evals[k]||{cp:0},ramas=S.ramas!==false;
-  let h=`<div class="accs" id="aRev" role="button"><span><i>${W}</i><b>${A.accW??"–"}%</b></span><span><i>${B}</i><b>${A.accB??"–"}%</b></span><em>Resumen ›</em></div>`;
+  const gm=guideMoments().length;
+  let h=`<button class="showme gd2" id="aGuide"><span>🎧</span><div><b>Análisis guiado</b><small>${gm?"Te explico en voz alta tus "+(gm===1?"momento clave":gm+" momentos clave"):"Te cuento cómo fue tu partida"}</small></div></button><div class="accs" id="aRev" role="button"><span><i>${W}</i><b>${A.accW??"–"}%</b></span><span><i>${B}</i><b>${A.accB??"–"}%</b></span><em>Resumen ›</em></div>`;
   if(br){const r=brPos(br);h+=`<div class="brb"><span>Rama · ${br.kind==="bad"?"tu jugada":br.kind==="best"?"lo mejor":"la idea"} · ${br.step}/${r.list.length}</span><button id="brX">Volver a la partida</button></div>`}
   if(!c)h+=`<div class="ah"><span class="big" style="background:var(--acc)">▶</span><div><b>Revisa la partida</b><small style="color:var(--soft)">Toca ▶ o una jugada de la planilla</small></div><span class="evc">${fmtEval(e)}</span></div>`;
   else{const C=CLS[c.c],mv=(P[k-1].w?plyIdx(P0,k-1)+". ":plyIdx(P0,k-1)+"… ")+(sans[k-1]?sans[k-1].s:"");
