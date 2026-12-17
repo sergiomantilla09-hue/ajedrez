@@ -204,6 +204,16 @@ body.open #panel{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:
 .hlro .rnum{opacity:0;animation:show .2s forwards}
 body.tour .arrows{display:none}
 .mexp{width:100%;min-height:40px;border-radius:12px;font-weight:800;font-size:14.5px;color:#fff;background:linear-gradient(135deg,#3f8a52,#2a6c7d);box-shadow:0 4px 12px rgba(42,108,125,.35)}
+
+/* la tarjeta del plan y la barra de la voz viven en el espacio de la planilla: el tablero siempre queda libre */
+.dock .lpw{position:static;inset:auto;z-index:auto;background:none;padding:0;align-items:stretch;flex:1 1 0;min-height:0}
+.dock .lpw.on{display:flex}
+.dock .lpw .lpc{max-height:none;height:100%;min-height:0;box-shadow:var(--sh);animation:fadeup .3s}
+.dock:has(.lpw.on)>*:not(.lpw),body.tour .dock>*:not(.tourbar){display:none!important}
+body.tour .dock{visibility:visible!important}
+.dock .tourbar{position:static;translate:none;width:auto;z-index:auto;flex:none;box-shadow:var(--sh)}
+.dock .tourbar.on{display:flex}
+#tbT{max-height:none}
 .vtip{font-size:12.5px!important;color:var(--soft)}
 .tourbar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 10px);translate:-50% 0;width:min(560px,calc(100vw - 20px));z-index:60;display:none;flex-direction:column;gap:6px;padding:12px 14px;border-radius:22px;
   background:color-mix(in srgb,var(--panel) 88%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 16px 44px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.07)}
@@ -213,7 +223,7 @@ body.tour .arrows{display:none}
 #tbT{margin:0;font-size:15.5px;line-height:1.42;font-weight:600;max-height:30vh;overflow-y:auto}#tbT.in{animation:fadeup .35s}#tbMsg{color:var(--soft);font-size:12px;min-height:0}#tbMsg:empty{display:none}
 .tbc{display:grid;grid-template-columns:1fr 1.4fr 1fr 1fr 1fr;gap:6px}.tbc button{height:42px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;font-weight:800}
 .tbc button svg{width:20px;height:20px}.tbc .main{background:linear-gradient(180deg,#8cc152,#76a944);color:#fff}
-body.tour .dock{visibility:hidden}
+
 /*home*/
 /* barra de progreso viva: un peón que corre y corona en dama al llegar */
 .pbar{position:relative;height:18px;border-radius:99px;background:var(--panel2);margin:22px 0 10px;overflow:visible}
@@ -929,7 +939,7 @@ function showLinePlan(o,P){const fam=o.cas?null:famOf(o),G=fam?GUIDE[fam]:null,R
       t.push(Q.w?(Math.floor(k/2)+1)+". "+sn:(t.length?sn:(Math.floor(k/2)+1)+"... "+sn));mv.push([m.f,m.t,(Q.w?"w":"b")===S.color?"g":"r"]);Q=play(Q,m);k++}
     const side=x=>x?"las blancas":"las negras";let ev;
     if(L.mate!=null)ev=`mate en ${Math.abs(L.mate)} para ${side((L.mate>0)===P.w)}`;else{const cp=L.cp*(P.w?1:-1);ev=fmtEval({cp})+" ("+(cp>50?"ventaja blanca":cp<-50?"ventaja negra":"igualdad")+")"}
-    LP.sf={t:t.join(" "),mv:mv.slice(0,4),ev};
+    LP.sf={t:t.join(" "),mv:mv.slice(0,4),san:t.slice(0,4).map(x=>x.replace(/^\d+\.+\s*/,"")),ev};
     if(e)e.innerHTML=`<b>${t.join(" ")}</b><br><span style="color:var(--soft);font-size:13.5px">Úsala como guía de las primeras jugadas del plan, no para memorizar.</span>`})}
 $("lpClose").onclick=$("lpOk").onclick=()=>$("lpw").classList.remove("on");
 
@@ -939,14 +949,20 @@ $("lpClose").onclick=$("lpOk").onclick=()=>$("lpw").classList.remove("on");
 const HC={g:"#19e3ff",r:"#ff3d5a",y:"#ffb21a",b:"#b583ff"};
 const hxy=i=>{const r=i>>3,c=i&7;return S.flip?[7-c,7-r]:[c,r]},hcen=i=>{const[x,y]=hxy(i);return[x+.5,y+.5]};
 // convierte las señales de un punto en "golpes" que aparecen uno tras otro mientras habla la voz
-function hlBeats(hl){if(!hl)return[];const B=[];
-  const ctx={zone:hl.zone,files:hl.files,g:hl.g};if((hl.zone&&hl.zone.length)||(hl.files&&hl.files.length)||(hl.g&&hl.g.length))B.push(ctx);
-  if(hl.rays&&hl.rays.length)B.push({rays:hl.rays});
-  if(hl.seq&&hl.seq.length)hl.seq.forEach((a,n)=>B.push({ar:[[...a,n+1]]}));
-  if(hl.ar&&hl.ar.length)B.push({ar:hl.ar});
-  if(hl.r&&hl.r.length)B.push({r:hl.r});
-  if(hl.y&&hl.y.length)B.push({y:hl.y});
-  return B}
+const ANCH={r:["menos casillas","le quit","sin desarrollar","rival","débil","aislado","doblado","su rey","castig"],y:["base","enroca","cuida","rey aún","ojo","antes de"],
+  rays:["se mueven","miran","apunta","espacio","casillas","presiona","atacadas"],ar:["apunta","lanza","ocúpa","enroca","torre","avance","peones"]};
+function hlBeats(hl,say){if(!hl)return[];const B=[],low=(say||"").toLowerCase();
+  const at=keys=>{let best=-1;for(const k of keys||[]){const i=low.indexOf(k);if(i>=0&&(best<0||i<best))best=i}return best<0?null:best};
+  if((hl.zone&&hl.zone.length)||(hl.files&&hl.files.length)||(hl.g&&hl.g.length))B.push({zone:hl.zone,files:hl.files,g:hl.g,idx:0});
+  if(hl.rays&&hl.rays.length)B.push({rays:hl.rays,idx:at(ANCH.rays)});
+  if(hl.seq&&hl.seq.length){const sn=hl.san||[];let from=0;hl.seq.forEach((a,n)=>{let idx=null;if(sn[n]){const w=hablable(sn[n]).toLowerCase().replace(/,$/,"");const i=low.indexOf(w,from);if(i>=0){idx=i;from=i+w.length}}
+    B.push({ar:[[...a,n+1]],idx,seq:1})})}
+  if(hl.ar&&hl.ar.length)B.push({ar:hl.ar,idx:at(ANCH.ar)});
+  if(hl.r&&hl.r.length)B.push({r:hl.r,idx:at(ANCH.r)});
+  if(hl.y&&hl.y.length)B.push({y:hl.y,idx:at(ANCH.y)});
+  // se dibuja en el orden en que se nombra; lo que no se nombra conserva su lugar relativo
+  const known=B.filter(b=>b.idx!=null).sort((a,b)=>a.idx-b.idx);let q=0;const out=B.map(b=>b.idx!=null?known[q++]:b);
+  if(!out.length||out[0].idx!==0)out.unshift({idx:0});return out}
 function hlClear(){["hlay","hlar","hlro"].forEach(i=>{const e=$(i);if(e)e.innerHTML=""});RO.n=0}
 function hlAdd(bt){const sv=$("hlay"),sa=$("hlar");if(!sv||!bt)return;let h="",h2="";
   (bt.zone||[]).forEach(i=>{const[x,y]=hxy(i);h+=`<rect class="qz" x="${x}" y="${y}" width="1" height="1"/>`});
@@ -1027,7 +1043,7 @@ function tourSteps(){const{R,G,o,last,sf,moves}=LP,st=[];const zone=(R.chl&&R.ch
   if(G){st.push({h:"La forma de juego",t:G[2],hl:{zone,g:mine}});st.push({h:"Qué se busca",t:G[3],hl:{zone,r:[kH]}})}
   R.out.forEach(x=>st.push({h:"En el tablero",t:x.t,hl:x.hl}));
   st.push({h:"Tu plan",t:R.concl,hl:{zone,g:mine}});
-  if(sf)st.push({h:"Cómo seguir",t:pick(["Y ahora, ¿cómo sigues? Lo más fuerte es esto: ","Te enseño cómo continuar: ","Desde aquí, la mejor continuación es: "])+sf.t+".",hl:{seq:sf.mv}});
+  if(sf)st.push({h:"Cómo seguir",t:pick(["Y ahora, ¿cómo sigues? Lo más fuerte es esto: ","Te enseño cómo continuar: ","Desde aquí, la mejor continuación es: "])+sf.t+".",hl:{seq:sf.mv,san:sf.san}});
   if(G)st.push({h:"Ojo",t:G[4],hl:{y:[kM]}});
   return st.filter(s=>s.t&&s.t.trim())}
 const SIL="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
@@ -1040,14 +1056,20 @@ function beatsClear(){T.bt.forEach(clearTimeout);T.bt=[]}
 function tourStop(){T.on=false;T.tok++;beatsClear();if(T.el)T.el.pause();try{speechSynthesis.cancel()}catch(e){}hlDraw(null);document.body.classList.remove("tour");$("tourBar").classList.remove("on");
   const e=T.end;T.end=null;if(e)e()}
 // los golpes visuales: el primero sale al instante; el resto se reparte a lo largo de lo que dura la frase
-function beatsRun(durMs){beatsClear();const s=T.steps[T.i];if(!s)return;const B=s.beats;if(!B||B.length<2)return;const span=Math.max(1200,durMs*.7),gap=span/(B.length-1);
-  for(let k=1;k<B.length;k++)T.bt.push(setTimeout(()=>{if(T.on&&T.steps[T.i]===s)hlAdd(B[k])},Math.min(gap*k,durMs-300)))}
+// cada dibujo sale cuando la voz llega a la palabra que lo nombra; los que no se nombran se reparten en los huecos
+function beatsPlan(B,len){const out=[];let prev=0;B.forEach((b,k)=>{if(k===0){out.push(0);return}let f=b.idx!=null?b.idx/Math.max(1,len):null;
+    if(f==null){let nx=null;for(let j=k+1;j<B.length;j++)if(B[j].idx!=null){nx=B[j].idx/len;break}f=nx!=null?(prev+nx)/2:Math.min(.9,prev+.18)}
+    f=Math.max(prev,f);out.push(f);prev=f});return out}
+function beatsRun(durMs){beatsClear();const s=T.steps[T.i];if(!s)return;const B=s.beats;if(!B||B.length<2)return;const fr=beatsPlan(B,s.say.length);
+  for(let k=1;k<B.length;k++){if(B[k].shown)continue;T.bt.push(setTimeout(()=>{if(T.on&&T.steps[T.i]===s&&!B[k].shown){B[k].shown=1;hlAdd(B[k])}},Math.max(0,fr[k]*durMs-150)))}}
+// con la voz del teléfono se sabe la palabra exacta que va diciendo
+function beatsAtChar(ci){const s=T.steps[T.i];if(!s||!s.beats)return;const fr=beatsPlan(s.beats,s.say.length);s.beats.forEach((b,k)=>{if(k&&!b.shown&&fr[k]*s.say.length<=ci+3){b.shown=1;hlAdd(b)}})}
 function tourShow(){const s=T.steps[T.i],bar=$("tourBar");beatsClear();if(!s){tourStop();toast("Fin de la explicación",1300);return}
   bar.classList.add("on");$("tbH").textContent=s.h+" · "+(T.i+1)+"/"+T.steps.length;const tx=$("tbT");tx.innerHTML=s.t;tx.classList.remove("in");void tx.offsetWidth;tx.classList.add("in");$("tbMsg").textContent="";
   $("tbDots").innerHTML=T.steps.map((_,k)=>`<i class="${k<T.i?"done":k===T.i?"cur":""}"></i>`).join("");$("tbPause").innerHTML=T.paused?IC.play:IC.pause;
   if(s.go!=null&&S.moves.length!==s.go){if(br){br=null;rebuild();fullDraw()}goTo(s.go)}
-  s.beats=hlBeats(s.hl);hlClear();$("hlay").innerHTML=HDEFS;if(s.beats[0])hlAdd(s.beats[0]);
-  T.fallback=setTimeout(()=>{if(T.on&&T.steps[T.i]===s&&!T.started)beatsRun(hablable(s.t).length*65)},2500);T.started=false;
+  s.say=hablable(s.t);s.beats=hlBeats(s.hl,s.say);hlClear();$("hlay").innerHTML=HDEFS;if(s.beats[0]){s.beats[0].shown=1;hlAdd(s.beats[0])}
+  T.fallback=setTimeout(()=>{if(T.on&&T.steps[T.i]===s&&!T.started)beatsRun(s.say.length*65)},4000);T.started=false;
   tourSpeak(T.i)}
 async function vozAudio(i){const s=T.steps[i];if(!s)return null;if(T.cache[i])return T.cache[i];
   const V=await vozLoad();T.cache[i]=V.say(hablable(s.t),T.R.id,(got,tot)=>{const m=$("tbMsg");if(m&&T.on)m.textContent=tot?`Descargando la voz (solo la primera vez): ${Math.round(got/tot*100)} %`:`Descargando la voz: ${(got/1048576).toFixed(0)} MB`}).then(b=>URL.createObjectURL(b));
@@ -1060,7 +1082,7 @@ async function tourSpeak(i){const tok=++T.tok,next=()=>{if(tok!==T.tok||!T.on||T
       const a=T.el;a.src=url;a.onended=next;a.onerror=next;a.onplaying=()=>go((a.duration||txt.length*.065)*1000);await a.play();return}
     catch(e){if(tok!==T.tok)return;const b=sysBest();if(b){T.R={k:"sys",v:b};$("tbMsg").textContent="La voz neuronal no cargó; uso la del teléfono."}else T.R={k:"none"}}}
   if(T.R.k==="sys"&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(txt),v=T.R.v;if(v){u.voice=v;u.lang=v.lang}else u.lang="es-ES";u.rate=1;
-    const t0=Date.now(),min=Math.max(2500,txt.length*55),fin=()=>{const d=Date.now()-t0;d<min*.4?setTimeout(next,min-d):next()};u.onstart=()=>go(txt.length*62);u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);return}
+    const t0=Date.now(),min=Math.max(2500,txt.length*55),fin=()=>{const d=Date.now()-t0;d<min*.4?setTimeout(next,min-d):next()};u.onstart=()=>go(txt.length*62);u.onboundary=e=>{if(e.charIndex!=null)beatsAtChar(e.charIndex)};u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);return}
   go(txt.length*65);setTimeout(next,Math.max(3500,txt.length*65))}
 // ---------- análisis guiado: la voz recorre tus momentos clave de la partida ----------
 const uIdx=u=>(8-+u[1])*8+(u.charCodeAt(0)-97),uIdx2=u=>(8-+u[3])*8+(u.charCodeAt(2)-97);
@@ -1088,9 +1110,9 @@ function momentSteps(i,n,tot){const A=S.ana,P=anaPositions(A),P0=P[0],myW=P[i].w
   const tag=tot?`Momento ${n+1} de ${tot}`:"Esta jugada";
   st.push({h:`${tag} · ${num}${sn}`,go:i,t:pick(INTRO[c.c]||(good?INTRO.gran:INTRO.err)),hl:{ar:[[uIdx(u),uIdx2(u),good?"g":"r"]]}});
   st.push({h:`${tag} · ${num}${sn}`,go:k,t:`${num}${sn}. ${coachWhy(k,myW)}`,hl:{[good?"g":"r"]:[uIdx2(u)]}});
-  if(!good&&c.rpv&&c.rpv.length&&["grave","err","miss"].includes(c.c)){const w=pvWalk(P[k],c.rpv,4,myW);if(w.seq.length)st.push({h:`${tag} · lo que viene`,go:k,t:pick(["Mira lo que viene: ","Fíjate cómo te castigan: ","Y ahora el rival aprovecha: "])+w.txt.join(", ")+".",hl:{seq:w.seq}})}
-  if(!good&&c.bpv&&c.bpv.length){const w=pvWalk(P[i],c.bpv,4,myW);if(w.txt.length)st.push({h:`${tag} · lo correcto`,go:i,t:pick(["Ahora sí, lo que había que jugar: ","La jugada buena era esta: ","Te enseño la correcta: "])+w.txt[0]+(w.txt.length>1?". Y seguiría así: "+w.txt.slice(1).join(", ")+".":"."),hl:{seq:w.seq,g:[w.seq[0][0]]}})}
-  if(good&&c.rpv&&c.rpv.length){const w=pvWalk(P[k],c.rpv,4,myW);if(w.txt.length)st.push({h:`${tag} · la idea`,go:k,t:"La idea es seguir con "+w.txt.join(", ")+".",hl:{seq:w.seq}})}
+  if(!good&&c.rpv&&c.rpv.length&&["grave","err","miss"].includes(c.c)){const w=pvWalk(P[k],c.rpv,4,myW);if(w.seq.length)st.push({h:`${tag} · lo que viene`,go:k,t:pick(["Mira lo que viene: ","Fíjate cómo te castigan: ","Y ahora el rival aprovecha: "])+w.txt.join(", ")+".",hl:{seq:w.seq,san:w.txt}})}
+  if(!good&&c.bpv&&c.bpv.length){const w=pvWalk(P[i],c.bpv,4,myW);if(w.txt.length)st.push({h:`${tag} · lo correcto`,go:i,t:pick(["Ahora sí, lo que había que jugar: ","La jugada buena era esta: ","Te enseño la correcta: "])+w.txt[0]+(w.txt.length>1?". Y seguiría así: "+w.txt.slice(1).join(", ")+".":"."),hl:{seq:w.seq,san:w.txt,g:[w.seq[0][0]]}})}
+  if(good&&c.rpv&&c.rpv.length){const w=pvWalk(P[k],c.rpv,4,myW);if(w.txt.length)st.push({h:`${tag} · la idea`,go:k,t:"La idea es seguir con "+w.txt.join(", ")+".",hl:{seq:w.seq,san:w.txt}})}
   return st}
 function guideSteps(){const A=S.ana,P=anaPositions(A),myW=(A.me||"w")==="w",M=guideMoments(),st=[];
   const riv=myW?A.H.Black:A.H.White,accM=myW?A.accW:A.accB,accR=myW?A.accB:A.accW;
@@ -1120,10 +1142,11 @@ function pzGuide(){const p=S.pz;if(!p||!p.done)return;const P0=fromFen(S.start),
   st.push({h:"El ejercicio",go:n0,t:`${pick(["Te enseño la idea de este ejercicio.","Vamos a ver por qué funciona.","Mira la clave de este ejercicio."])} Juegan ${myW?"blancas":"negras"}${th.length?", y el tema es "+TH_WHY[th[0]]:""}.`,hl:{}});
   if(th[1])st.push({h:"La idea",go:n0,t:"Además hay "+TH_WHY[th[1]]+".",hl:{}});
   const mine=w.seq.map((x,j)=>[x,j]).filter(([x])=>x[2]==="g");
-  st.push({h:"La solución",go:n0,t:(w.txt.length===1?"La jugada es ":"La solución completa es: ")+w.txt.join(", ")+".",hl:{seq:w.seq,g:mine.length?[mine[0][0][0]]:[]}});
+  st.push({h:"La solución",go:n0,t:(w.txt.length===1?"La jugada es ":"La solución completa es: ")+w.txt.join(", ")+".",hl:{seq:w.seq,san:w.txt,g:mine.length?[mine[0][0][0]]:[]}});
   st.push({h:"Para recordarlo",go:all.length,t:pick(["Cuando veas una posición parecida, busca primero los jaques, las capturas y las amenazas.","Guárdate el patrón: en tus partidas aparece más de lo que crees.","La próxima vez que lo veas, ya sabes qué buscar."]),hl:{}});
   tourRun(st,{end:()=>{if(S.mode==="pz"&&S.moves.length!==all.length)goTo(all.length)}})}
 
+{const d=$("dock");d.prepend($("lpw"));d.prepend($("tourBar"))}
 $("tbClose").onclick=()=>tourStop();
 $("tbNext").onclick=()=>{if(!T.on)return;T.paused=false;T.i++;tourShow()};
 $("tbPrev").onclick=()=>{if(!T.on)return;T.paused=false;T.i=Math.max(0,T.i-1);tourShow()};
