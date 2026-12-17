@@ -17,6 +17,7 @@ const CACHE = "voz-piper";
 
 ort.env.wasm.numThreads = 1; // GitHub Pages no permite hilos compartidos
 ort.env.wasm.wasmPaths = ORT;
+ort.env.wasm.proxy = false;
 
 async function getBuf(url, onProg) {
   const c = await caches.open(CACHE);
@@ -110,4 +111,13 @@ async function ready(id = "es_MX-claude-high") {
 
 async function warm(id = "es_MX-claude-high") { await load(id.split("#")[0]); await phLoad(); }
 
-window.Voz = { say, load, ready, warm, VOICES };
+// --- proceso aparte: la app nunca se traba mientras se genera la voz ---
+self.onmessage = async e => {
+  const { id, op, text, voice } = e.data;
+  const prog = (got, tot) => self.postMessage({ id, prog: [got, tot] });
+  try {
+    if (op === "say") { const b = await say(text, voice, prog); const buf = await b.arrayBuffer(); self.postMessage({ id, ok: buf }, [buf]); }
+    else if (op === "ready") self.postMessage({ id, ok: await ready(voice) });
+    else if (op === "warm") { await warm(voice); self.postMessage({ id, ok: true }); }
+  } catch (err) { self.postMessage({ id, err: String(err && err.message || err) }); }
+};
