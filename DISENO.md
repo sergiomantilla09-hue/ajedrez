@@ -24,6 +24,13 @@ cabe en la pantalla del teléfono, sin deslizar hacia abajo.
   - Pantallas sin tablero (Mi plan, Analizar) repartidas en dos columnas.
   - Junto al tablero, panel más ancho y planilla completa.
 
+- **Gráficas y figuras nunca se estiran.** Se dibujan con el tamaño real de la pantalla
+  (no con una imagen fija que se deforma): los círculos siguen redondos, las letras no se
+  ensanchan y una partida corta se ve tan bien como una larga (curva suave, puntos por jugada).
+  Se prueba siempre con una partida corta (8–10 jugadas) y una larga (40+).
+- El espacio que sobra se llena con información útil (p. ej. "Momentos clave" con lo que
+  pasó en cada uno), no con aire ni estirando lo que ya hay.
+
 ## 2. El tablero siempre se ve completo
 Tarjetas, barras de voz y explicaciones van en el espacio de la planilla (debajo del
 tablero en el celular, a su derecha en el computador), nunca encima del tablero.
@@ -48,9 +55,33 @@ las dos piezas.
 - Flechas rectas para jugadas rectas y en L para los caballos.
 - Lenguaje visual fijo: parpadeo conjunto para lo que hay que mirar, dianas para las
   debilidades, luz cálida para columnas y zonas, jugadas reales para las ideas.
-- La voz se parte por jugadas: cada trozo de audio arranca justo cuando se mueve la pieza.
+- **La voz guía, la pieza sigue.** Ninguna pieza se mueve antes de que la voz la nombre:
+  el audio se corta justo donde empieza el nombre de la jugada, la pieza se mueve un instante
+  después de que ese trozo empieza a sonar, y si se nombran varias seguidas van una tras otra.
+  Una jugada que no se nombra en el texto va pegada a la anterior; nunca se adelanta.
+  Con la voz del teléfono, las piezas siguen la palabra que va diciendo; si el teléfono no
+  avisa, se reparten con un poco de retraso, nunca adelantadas.
+  Se comprueba con una prueba que registra cuándo suena cada trozo y cuándo se mueve cada pieza.
 - Las explicaciones de una misma partida se preparan en segundo plano, en un proceso
   aparte para no trabar la app.
+
+## 4b. La pantalla nunca se queda tildada
+- **Si algo se está pensando, se dice:** aviso arriba con "Pensando…" (o lo que se prepara),
+  una frase de ajedrez y los segundos que lleva (con lo que suele tardar). El aviso no
+  bloquea nada: se puede seguir tocando la app.
+- **Nada espera para siempre.** Todo lo que depende de algo externo tiene tope de tiempo:
+  la voz natural (7 s; si no llega se sigue con la del teléfono y la natural se termina de
+  descargar por detrás), la reproducción de cada audio, el motor (12 s por jugada), los
+  pedidos a chess.com (12 s) y la página misma (si la red tarda más de 3 s, abre la guardada).
+- **El trabajo pesado va aparte** (procesos en segundo plano): la voz, el motor y las reglas de
+  brillante/gran jugada. Lo que sí corre en la pantalla se hace por partes, dejándola respirar.
+  Se mide con una prueba de "tareas largas": ninguna debe pasar de 150 ms.
+- **Ninguna capa queda escondida encima:** al salir de una explicación (ir al inicio, abrir el
+  resumen, empezar otra partida) se cierra del todo; si el teléfono pasa a segundo plano, se
+  pausa; un vigilante cierra explicaciones a medias y libera cálculos de más de 45 s. La
+  prueba de capas revisa que ningún elemento invisible reciba los toques.
+- Cada vez que se cambia algo de la voz o de archivos auxiliares, se les sube la versión
+  (`?v=`) para que el teléfono no mezcle archivos viejos con nuevos.
 
 ## 5. Sorpresas sin repetir
 "Sorpresa" no repite una opción hasta haberlas mostrado todas.
@@ -67,3 +98,11 @@ Cada acción tiene su color propio para reconocerla de un vistazo.
 ## 8. Aprender de los errores
 Cada error que el usuario encuentra se convierte en una regla de este documento, para que
 no vuelva a pasar en ninguna otra pantalla o explicación.
+
+Errores encontrados y lo que se aprendió:
+- Gráfica estirada en computador y partidas cortas → regla 1b (dibujar en tamaño real).
+- Pantalla "tildada" → la voz natural esperaba sin límite y el cálculo de brillantes congelaba
+  casi 1 s al terminar el análisis → regla 4b.
+- La voz natural no arrancaba: el proceso de la voz buscaba su archivo en la carpeta
+  equivocada → los archivos auxiliares se prueban de verdad en el navegador, no solo que existan.
+- Piezas que se movían antes de que la voz las nombrara → regla 4 (la voz guía).

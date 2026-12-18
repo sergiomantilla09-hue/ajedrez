@@ -1,9 +1,29 @@
 // Guarda la app en el teléfono para que funcione sin internet.
-const CACHE = "ajedrez-v34";
+// La página principal se pide a internet con un tope de 3 s (si la red está lenta, sale la guardada al instante);
+// los demás archivos salen de lo guardado y se actualizan por detrás. Así la app nunca se queda esperando a la red.
+const CACHE = "ajedrez-v35";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./openings.json", "./stockfish-19-lite-single.js","./lozza.js","./wintr.js","./rough.js", "./stockfish-19-lite-single.wasm"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && !k.startsWith("voz-")).map(k => caches.delete(k))))); self.clients.claim(); });
+const guardar = (req, r) => { if (r && r.ok && new URL(req.url).origin === location.origin) { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); } return r; };
 self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET") return;
-  e.respondWith(fetch(e.request).then(r => { if (r.ok && new URL(e.request.url).origin === location.origin) { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); } return r; }).catch(() => caches.match(e.request).then(r => r || caches.match("./index.html"))));
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return; // lo de afuera (voces, ejercicios) lo maneja la app
+  const esPagina = req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("index.html") || url.pathname.endsWith("sw.js");
+  if (esPagina) {
+    const red = fetch(req).then(r => guardar(req, r));
+    e.respondWith(new Promise(res => {
+      let listo = false;
+      const t = setTimeout(() => caches.match(req).then(c => { if (c && !listo) { listo = true; res(c); } }), 3000);
+      red.then(r => { clearTimeout(t); if (!listo) { listo = true; res(r); } })
+         .catch(() => caches.match(req).then(c => { clearTimeout(t); if (!listo) { listo = true; res(c || caches.match("./index.html")); } }));
+    }));
+    return;
+  }
+  e.respondWith(caches.match(req).then(c => {
+    const red = fetch(req).then(r => guardar(req, r)).catch(() => null);
+    return c || red.then(r => r || caches.match("./index.html"));
+  }));
 });
