@@ -259,3 +259,30 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   teletransporta; la voz no lee números de jugada; explicaciones comprobadas en el tablero;
   análisis siempre al máximo y en todos los menús; el análisis sobrevive al cambio de pantalla;
   momentos sin repetición (lo que jugaste / lo que había que jugar).
+
+---
+
+## 9. Pendientes
+Se revisa en cada sesión: lo que se termina pasa al registro de cambios.
+
+**Por probar en el iPhone (Sergio):**
+- Las voces naturales: oír las muestras, descargar una y confirmar que suena bien en las
+  explicaciones (aquí solo se pudo probar con una voz parecida, no con las reales).
+- Los sonidos nuevos de jugada, captura y enroque.
+- El análisis de la partida que empezaba desde una posición editada (la del video): que ahora
+  se jueguen "Axc6, Cc3, Dd7, Cxd5" con borde naranja.
+- Los "cuelgues": avisar en qué pantalla y qué se tocó justo antes, con captura o video.
+
+**Por hacer:**
+- Probar Kokoro (voz más natural, más pesada) en el iPhone; si aguanta, ofrecerla en la hoja de
+  voces. Si no, evaluar una voz en la nube (con costo y conexión).
+- Reconocer más trampas por su nombre (hoy: Hígado frito, Mate del Pastor, Mate de Légal) y
+  jugadas escritas sin número ("si el caballo va a d5").
+- Copia de seguridad de las partidas guardadas (hoy viven solo en el teléfono).
+- "Analizar" dentro de Estudio, si hace falta.
+- Instalar la app de Claude en GitHub para subir los cambios sin depender de Chrome.
+
+**Límites conocidos:**
+- En Safari con sus barras, lo que va debajo del tablero puede deslizar; con la app instalada
+  desde el ícono de inicio todo cabe.
+- El análisis al máximo puede tardar unos minutos en una partida larga en el teléfono.
