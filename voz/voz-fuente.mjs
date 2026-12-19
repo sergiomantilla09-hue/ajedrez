@@ -4,6 +4,7 @@ import * as ort from "onnxruntime-web/wasm";
 import { createPiperPhonemize } from "./node_modules/@diffusionstudio/vits-web/dist/piper-DeOu3H9E.js";
 
 const HF = "https://huggingface.co/diffusionstudio/piper-voices/resolve/main";
+const HFO = "https://huggingface.co/rhasspy/piper-voices/resolve/main"; // repositorio oficial de Piper
 const ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/";
 const PH = "https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize";
 const VOICES = {
@@ -11,34 +12,63 @@ const VOICES = {
   "es_MX-ald-medium": "es/es_MX/ald/medium/es_MX-ald-medium.onnx",
   "es_ES-davefx-medium": "es/es_ES/davefx/medium/es_ES-davefx-medium.onnx",
   "es_ES-sharvard-medium": "es/es_ES/sharvard/medium/es_ES-sharvard-medium.onnx",
-  "es_ES-mls_9972-low": "es/es_ES/mls_9972/low/es_ES-mls_9972-low.onnx"
+  "es_ES-mls_9972-low": "es/es_ES/mls_9972/low/es_ES-mls_9972-low.onnx",
+  "es_AR-daniela-high": HFO + "/es/es_AR/daniela/high/es_AR-daniela-high.onnx"
 };
+const url = id => { const p = VOICES[id]; if (!p) throw new Error("Voz desconocida: " + id); return p.startsWith("http") ? p : `${HF}/${p}`; };
 const CACHE = "voz-piper";
 
 ort.env.wasm.numThreads = 1; // GitHub Pages no permite hilos compartidos
 ort.env.wasm.wasmPaths = ORT;
 ort.env.wasm.proxy = false;
 
-async function getBuf(url, onProg) {
+// Descarga con paciencia pero sin quedarse colgada: si la red deja de mandar datos 25 s,
+// se corta y se reintenta (hasta 4 veces). Solo se guarda si llegó completa.
+async function fetchAll(u, onProg) {
+  let last;
+  for (let intento = 0; intento < 4; intento++) {
+    const ctl = new AbortController(); let quieto = setTimeout(() => ctl.abort(), 25000);
+    try {
+      const res = await fetch(u, { signal: ctl.signal });
+      if (!res.ok) throw new Error("No se pudo descargar la voz (" + res.status + ")");
+      const total = +res.headers.get("content-length") || 0, rd = res.body.getReader(), parts = [];
+      let got = 0;
+      for (;;) {
+        const { done, value } = await rd.read(); if (done) break;
+        clearTimeout(quieto); quieto = setTimeout(() => ctl.abort(), 25000);
+        parts.push(value); got += value.length; onProg && onProg(got, total);
+      }
+      clearTimeout(quieto);
+      if (total && got < total) throw new Error("La descarga quedó incompleta");
+      return new Blob(parts);
+    } catch (e) { clearTimeout(quieto); last = e; await new Promise(r => setTimeout(r, 1500 * (intento + 1))); }
+  }
+  throw last || new Error("No se pudo descargar la voz");
+}
+async function getBuf(u, onProg) {
   const c = await caches.open(CACHE);
-  const hit = await c.match(url);
+  const hit = await c.match(u);
   if (hit) return hit.arrayBuffer();
-  const res = await fetch(url);
-  if (!res.ok) throw new Error("No se pudo descargar la voz (" + res.status + ")");
-  const total = +res.headers.get("content-length") || 0, rd = res.body.getReader(), parts = [];
-  let got = 0;
-  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; onProg && onProg(got, total); }
-  const blob = new Blob(parts);
-  try { await c.put(url, new Response(blob)); } catch (e) {}
+  const blob = await fetchAll(u, onProg);
+  try { await c.put(u, new Response(blob)); } catch (e) {}
   return blob.arrayBuffer();
 }
 
+// los motores (onnxruntime y el fonetizador) también se guardan en el teléfono:
+// así no se vuelven a bajar cada vez que se abre la app (eran ~25 MB por vez)
+const urlDe = async (u, type, onProg) => URL.createObjectURL(new Blob([await getBuf(u, onProg)], { type }));
+let ortListo = null;
+const ortPrep = () => ortListo || (ortListo = urlDe(ORT + "ort-wasm-simd.wasm", "application/wasm")
+  .then(simd => { ort.env.wasm.wasmPaths = { "ort-wasm-simd.wasm": simd, "ort-wasm.wasm": ORT + "ort-wasm.wasm" }; })
+  .catch(e => { ortListo = null; throw e; }));
 let cur = null; // {id, cfg, sess}
 async function load(id, onProg) {
   if (cur && cur.id === id) return cur;
-  const p = VOICES[id];
-  const cfg = JSON.parse(new TextDecoder().decode(await getBuf(`${HF}/${p}.json`)));
-  const model = await getBuf(`${HF}/${p}`, onProg);
+  const u = url(id);
+  const cfg = JSON.parse(new TextDecoder().decode(await getBuf(`${u}.json`)));
+  const model = await getBuf(u, onProg);
+  if (cur) { try { await cur.sess.release(); } catch (e) {} cur = null; } // libera la voz anterior: el iPhone tiene poca memoria
+  await ortPrep();
   const sess = await ort.InferenceSession.create(model, { executionProviders: ["wasm"] });
   cur = { id, cfg, sess };
   return cur;
@@ -47,11 +77,12 @@ async function load(id, onProg) {
 // el fonetizador (espeak) se carga una sola vez y se reutiliza para todas las frases
 let phMod = null, phOut = null;
 function phLoad() {
-  return phMod || (phMod = createPiperPhonemize({
-    print: l => { if (phOut) phOut.push(l); },
-    printErr: () => {},
-    locateFile: f => f.endsWith(".wasm") ? PH + ".wasm" : f.endsWith(".data") ? PH + ".data" : f
-  }).catch(e => { phMod = null; throw e; }));
+  return phMod || (phMod = Promise.all([urlDe(PH + ".wasm", "application/wasm"), urlDe(PH + ".data", "application/octet-stream")])
+    .then(([w, d]) => createPiperPhonemize({
+      print: l => { if (phOut) phOut.push(l); },
+      printErr: () => {},
+      locateFile: f => f.endsWith(".wasm") ? w : f.endsWith(".data") ? d : f
+    })).catch(e => { phMod = null; throw e; }));
 }
 async function phonemesMany(texts, voice) {
   const m = await phLoad();
@@ -106,8 +137,15 @@ async function say1(text, id, onProg) {
 async function ready(id = "es_MX-claude-high") {
   id = id.split("#")[0];
   const c = await caches.open(CACHE);
-  return !!(await c.match(`${HF}/${VOICES[id]}`));
+  return !!(await c.match(url(id))) && !!(await c.match(url(id) + ".json"));
 }
+// solo descarga y guarda (sin cargarla en memoria): para el botón "Descargar"
+async function download(id, onProg) {
+  id = id.split("#")[0];
+  await Promise.all([getBuf(url(id) + ".json"), getBuf(ORT + "ort-wasm-simd.wasm"), getBuf(PH + ".wasm"), getBuf(PH + ".data")]);
+  await getBuf(url(id), onProg); return true;
+}
+async function forget(id) { id = id.split("#")[0]; const c = await caches.open(CACHE); await c.delete(url(id)); await c.delete(url(id) + ".json"); if (cur && cur.id === id) { try { await cur.sess.release(); } catch (e) {} cur = null; } return true; }
 
 async function warm(id = "es_MX-claude-high") { await load(id.split("#")[0]); await phLoad(); }
 
@@ -119,5 +157,7 @@ self.onmessage = async e => {
     if (op === "say") { const b = await say(text, voice, prog); const buf = await b.arrayBuffer(); self.postMessage({ id, ok: buf }, [buf]); }
     else if (op === "ready") self.postMessage({ id, ok: await ready(voice) });
     else if (op === "warm") { await warm(voice); self.postMessage({ id, ok: true }); }
+    else if (op === "download") self.postMessage({ id, ok: await download(voice, prog) });
+    else if (op === "forget") self.postMessage({ id, ok: await forget(voice) });
   } catch (err) { self.postMessage({ id, err: String(err && err.message || err) }); }
 };
