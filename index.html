@@ -449,7 +449,11 @@ body.menu .tabs .mb{animation:fadeup .35s cubic-bezier(.2,.8,.2,1) both}body.men
 #whyCap{position:absolute;left:50%;top:6%;translate:-50% 0;z-index:12;background:rgba(20,22,20,.86);color:#fff;font-weight:800;font-size:15px;padding:8px 14px;border-radius:99px;pointer-events:none;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 #whyCap.card{top:auto;bottom:4%;white-space:normal;width:88%;border-radius:16px;padding:10px 14px;display:grid;gap:3px;text-align:left;font-weight:600;font-size:14px;line-height:1.35}#whyCap.card b{font-size:15px}#whyCap.card.bad{border-left:5px solid #f0803c}#whyCap.card.good{border-left:5px solid #1baca6}
 #whyCap.in{animation:capin .35s cubic-bezier(.3,1.6,.5,1)}@keyframes capin{from{opacity:0;transform:translateY(-12px) scale(.9)}}
-body.whying .board{box-shadow:0 0 0 3px #f0803c,0 0 24px rgba(240,128,60,.45)}
+body.whying .board,body.whatif .board{box-shadow:0 0 0 3px #f0803c,0 0 24px rgba(240,128,60,.45)}
+.alttag{position:absolute;left:50%;top:3px;translate:-50% 0;z-index:30;padding:2px 10px;border-radius:99px;background:rgba(240,128,60,.93);color:#1b1208;font-size:11px;font-weight:900;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none;opacity:0;transition:opacity .25s}
+body.whatif .alttag{opacity:1}
+/* durante las explicaciones las piezas se mueven despacio, para seguirlas con la vista */
+body.tour .pc{transition:transform .6s cubic-bezier(.35,.1,.25,1)}
 .board.spin{animation:spin .45s cubic-bezier(.3,.8,.3,1)}@keyframes spin{from{transform:rotate(-180deg) scale(.85)}}
 .casn{background:var(--panel2);border-left:4px solid var(--acc);border-radius:10px;padding:9px 12px;font-size:14.5px;line-height:1.4;font-weight:600;animation:fadeup .3s both}
 .casn.err{border-color:#e5534b;background:rgba(229,83,75,.12)}.casn.fin{border-color:#1baca6;background:rgba(27,172,166,.12)}
@@ -1064,7 +1068,7 @@ function editBind(){const pal=document.querySelector(".edpal");if(pal)pal.onclic
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on("edClear",()=>{editSet(pos.b.replace(/[^Kk]/g,"."));panel()});on("edInit",()=>{S.edW=true;editSet(fromFen(START).b);panel()});
   on("edFlip",()=>{S.flip=!S.flip;fullDraw();edMark();drawAll()});
-  on("edFen",()=>{const f=edFen(pos.b,S.edW);try{navigator.clipboard&&navigator.clipboard.writeText(f)}catch(e){}
+  on("edFen",()=>{const f=edFen(pos.b,S.edW);try{navigator.clipboard&&navigator.clipboard.writeText(f).catch(()=>{})}catch(e){}
     const x=prompt("Esta es la posición en FEN (ya quedó copiada).\nSi quieres cargar otra, pégala aquí:",f);if(!x||x.trim()===f)return;
     try{const P=fromFen(x.trim());if(P.b.length!==64||/[^.KQRBNPkqrbnp]/.test(P.b))throw 0;S.edW=P.w;editSet(P.b);panel()}catch(e){toast("Esa posición no se entiende",1600)}});
   on("edGo",()=>{const pr=edProblems(pos.b,S.edW);if(pr.length)return toast(pr[0],1800);const f=edFen(pos.b,S.edW);S.mode="free";S.rival="none";newGame(f);toast("¡A jugar! Si quieres, elige abajo a la máquina como rival",2000)})}
@@ -1406,22 +1410,23 @@ function trapStep(tr){const us=tr.u.split(" "),W=walkU(us);if(!W)return null;let
   return{h:tr.name,trap:tr.name,go:k,t:tr.intro+named.map((x,j)=>num(from+j,x.sn)).join(", ")+". "+tr.end,
     hl:{seq:part.map(x=>[x.m.f,x.m.t,x.Q.w===myW?"g":"r"]),san:part.map((x,j)=>k+j>=from?x.sn:null),play:part.map(x=>x.u)}}}
 // jugadas escritas en un texto (p. ej. "12.d3 Cxf2 13.Rxf2 De6"): se reconstruyen desde la partida o la línea y se juegan
-function seqGroups(text,base,myW){const out=[];text=String(text).replace(/…/g,"...");
+function seqGroups(text,base,myW,startFen=START){const out=[];text=String(text).replace(/…/g,"...");const P0=fromFen(startFen),off=P0.w?0:-1;
   const re=/(\d+)\.(\.\.)?\s*([RDTAC]?[a-h]?[1-8]?x?[a-h][1-8](?:=[DTAC])?[+#]?|O-O-O|O-O)((?:\s+(?:\d+\.(?:\.\.)?\s*)?(?:[RDTAC]?[a-h]?[1-8]?x?[a-h][1-8](?:=[DTAC])?[+#]?|O-O-O|O-O)(?![\wá-ú]))*)/g;let mt;
-  while((mt=re.exec(text))){const start=(+mt[1]-1)*2+(mt[2]?1:0);if(start>base.length)continue;
-    const toks=[mt[3]].concat(mt[4].trim()?mt[4].trim().replace(/\d+\.(\.\.)?\s*/g,"").split(/\s+/).filter(Boolean):[]);let Q=fromFen(START);
+  while((mt=re.exec(text))){const start=(+mt[1]-1)*2+(mt[2]?1:0)+off;if(start<0||start>base.length)continue;
+    const toks=[mt[3]].concat(mt[4].trim()?mt[4].trim().replace(/\d+\.(\.\.)?\s*/g,"").split(/\s+/).filter(Boolean):[]);let Q=fromFen(startFen);
     for(const u of base.slice(0,start)){const L=legal(Q),m=L.find(x=>uci(x)===u.slice(0,4));if(!m){Q=null;break}if(u[4])m.p=u[4].toUpperCase();Q=play(Q,m)}if(!Q)continue;
     const seq=[],sans=[],ucis=[];for(const tk of toks){const L=legal(Q),clean=tk.replace(/[+#!?]/g,"").replace(/0/g,"O"),m=L.find(x=>san(Q,x,L).replace(/[+#]/g,"")===clean);if(!m)break;
       seq.push([m.f,m.t,Q.w===myW?"g":"r"]);sans.push(san(Q,m,L));ucis.push(uci(m)+(m.p?m.p.toLowerCase():""));Q=play(Q,m)}
     if(seq.length)out.push({start,seq,sans,ucis})}
   return out}
+window.__seqGroups=(t,b,w,f)=>seqGroups(t,b,w,f);
 function lineDemos(text){const base=S.all.slice(0,LP?LP.ply:S.all.length),myW=S.color==="w";
   return seqGroups(text,base,myW).map(g=>{const label=g.sans.map((x,j)=>((g.start+j)%2===0?Math.floor((g.start+j)/2)+1+". ":j===0?Math.floor((g.start+j)/2)+1+"... ":"")+x).join(" ");
     return{h:"Te lo muestro",go:g.start,t:"Te lo muestro en el tablero: "+label+".",hl:{seq:g.seq,san:g.sans,play:g.ucis}}})}
 // red de seguridad: si un paso nombra jugadas y todavía no las muestra, se juegan en el tablero
 function autoDemo(st){if(st._auto)return;st._auto=1;if(!st.hl)st.hl={};if(st.hl.play||st.noAuto)return;
-  const base=S.mode==="ana"&&S.ana&&S.ana.moves?S.ana.moves:S.all,myW=S.mode==="ana"&&S.ana?(S.ana.me||"w")==="w":S.color==="w";
-  const G=seqGroups(st.t.replace(/<[^>]+>/g,""),base,myW).filter(g=>g.seq.length>=2||g.start!==st.go-1);if(!G.length)return;
+  const isA=S.mode==="ana"&&S.ana&&S.ana.moves,base=isA?S.ana.moves:S.all,myW=isA?(S.ana.me||"w")==="w":S.color==="w";
+  const G=seqGroups(st.t.replace(/<[^>]+>/g,""),base,myW,isA?S.ana.start||START:S.start||START).filter(g=>g.seq.length>=2||g.start!==st.go-1);if(!G.length)return;
   const g=G.sort((a,b)=>b.seq.length-a.seq.length)[0];st.go=g.start;st.hl={...st.hl,seq:g.seq,san:g.sans,play:g.ucis};delete st.say;delete st.beats;delete st.parts}
 const SIL="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
 function tourRun(steps,o={}){if(!steps.length)return;if(!T.el)T.el=new Audio();T.el.src=SIL;T.el.play().catch(()=>{});try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}
@@ -1443,9 +1448,12 @@ function tourStart(){if(!LP)return;tourRun(LP.steps||(LP.steps=tourSteps()),{sta
   end:()=>{if(LP&&S.all.length>LP.ply&&S.moves.length===LP.ply)goTo(S.all.length)},card:()=>{if(LP)showLinePlan(LP.o,LP.P)}})}
 
 // jugadas de una línea que se van haciendo de verdad en el tablero mientras la voz las nombra
-function tvPlay(u){let L=legal(pos),m=L.find(x=>uci(x)===u.slice(0,4));if(!m){const F={...pos,w:!pos.w,ep:-1};L=legal(F);m=L.find(x=>uci(x)===u.slice(0,4));if(!m)return;pos=F}if(u[4])m.p=u[4].toUpperCase();
+// ¿la jugada que se muestra es la de la partida o una variante? Las variantes se marcan con borde naranja
+function tvAlt(on){document.body.classList.toggle("whatif",!!on);let b=$("altTag");if(!b){b=document.createElement("div");b.id="altTag";b.className="alttag";b.textContent="Variante · esto no pasó en la partida";board.appendChild(b)}}
+function tvPlay(u){const base=S.mode==="ana"&&S.ana&&S.ana.moves?S.ana.moves:S.all,ix=hist.length+(T.np||0);if(!T.alt&&(base[ix]||"").slice(0,4)!==u.slice(0,4)){T.alt=true;tvAlt(true)}T.np=(T.np||0)+1;
+  let L=legal(pos),m=L.find(x=>uci(x)===u.slice(0,4));if(!m){const F={...pos,w:!pos.w,ep:-1};L=legal(F);m=L.find(x=>uci(x)===u.slice(0,4));if(!m)return;pos=F}if(u[4])m.p=u[4].toUpperCase();
   const prev=pos;pos=play(pos,m);last=m;animMove(prev,m);moveSnd(prev,m);marks();T.dirty=true}
-function tvReset(){if(T.dirty){T.dirty=false;rebuild();fullDraw();marks()}}
+function tvReset(){T.np=0;if(T.alt){T.alt=false;tvAlt(false)}if(T.dirty){T.dirty=false;rebuild();fullDraw();marks()}}
 function beatsClear(){T.bt.forEach(clearTimeout);T.bt=[]}
 function tourStop(){if(!T.on&&!document.body.classList.contains("tour"))return;T.on=false;T.tok++;beatsClear();clearInterval(T.cd);$("cdown").classList.remove("on");tvReset();if(T.el)T.el.pause();try{speechSynthesis.cancel()}catch(e){}hlDraw(null);document.body.classList.remove("tour");$("tourBar").classList.remove("on");
   const e=T.end;T.end=null;if(e)e()}
@@ -1537,7 +1545,7 @@ function coachWhy(k,myW){const A=S.ana,e0=A.evals[k-1],e1=A.evals[k];
 function momentSteps(i,n,tot){const A=S.ana,P=anaPositions(A),P0=P[0],myW=P[i].w,k=i+1,c=A.cls[i],u=A.moves[i],num=plyIdx(P0,i)+(P[i].w?". ":"... "),sn=sans[i]?sans[i].s:"",good=["bri","gran","exc","mejor","bue","trick"].includes(c.c),st=[];
   const tag=tot?`Momento ${n+1} de ${tot}`:"Esta jugada";
   st.push({h:`${tag} · ${num}${sn}`,go:i,noAuto:1,t:pick(INTRO[c.c]||(good?INTRO.gran:INTRO.err)),hl:{ar:[[uIdx(u),uIdx2(u),good?"g":"r"]]}});
-  {const why=coachWhy(k,myW),G=seqGroups(why,A.moves,myW);const g=G.sort((a,b)=>b.seq.length-a.seq.length)[0];
+  {const why=coachWhy(k,myW),G=seqGroups(why.replace(/<[^>]+>/g,""),A.moves,myW,A.start||START);const g=G.sort((a,b)=>b.seq.length-a.seq.length)[0];
     st.push({h:`${tag} · ${num}${sn}`,go:g?g.start:k,noAuto:1,t:`${num}${sn}. ${why}`,hl:g?{seq:g.seq,san:g.sans,play:g.ucis}:{[good?"g":"r"]:[uIdx2(u)]}})}
   if(!good&&c.rpv&&c.rpv.length&&["grave","err","miss"].includes(c.c)){const w=pvWalk(P[k],c.rpv,4,myW);if(w.seq.length)st.push({h:`${tag} · lo que viene`,go:k,t:pick(["Mira lo que viene: ","Fíjate cómo te castigan: ","Y ahora el rival aprovecha: "])+w.txt.join(", ")+".",hl:{seq:w.seq,san:w.txt,play:w.ucis}})}
   if(!good&&["grave","err","miss"].includes(c.c)){try{const R=readPlan(P[i],myW?"w":"b"),it=R.out.find(x=>x.hl&&(x.hl.play||x.hl.weak))||R.out.find(x=>x.hl&&x.hl.blink&&/ventaja de desarrollo/.test(x.t));
@@ -1548,7 +1556,7 @@ function momentSteps(i,n,tot){const A=S.ana,P=anaPositions(A),P0=P[0],myW=P[i].w
 function guideSteps(){const A=S.ana,P=anaPositions(A),myW=(A.me||"w")==="w",M=guideMoments(),st=[];
   const riv=myW?A.H.Black:A.H.White,accM=myW?A.accW:A.accB,accR=myW?A.accB:A.accW;
   const cnt=k=>A.cls.filter((c,i)=>c&&c.c===k&&P[i]&&P[i].w===myW).length,bad=cnt("grave")+cnt("err")+cnt("miss");
-  st.push({h:"Tu partida",go:0,t:`${pick(["Vamos a repasar tu partida.","Siéntate, que vamos a revisar esta partida juntos.","Repasemos cómo jugaste."])} Jugaste con ${myW?"blancas":"negras"} contra ${riv||"tu rival"}: tu precisión fue ${accM??"–"} por ciento y la de tu rival ${accR??"–"}. ${M.length?`Hay ${M.length===1?"un momento clave":M.length+" momentos clave"} que vale la pena entender.`:"No hubo errores serios: ¡bien jugado!"}`,hl:{}});
+  st.push({h:"Tu partida",go:0,t:`${pick(["Vamos a repasar tu partida.","Siéntate, que vamos a revisar esta partida juntos.","Repasemos cómo jugaste."])} Jugaste con ${myW?"blancas":"negras"} contra ${riv&&!/^(blancas|negras)$/i.test(riv)?riv:"tu rival"}: tu precisión fue ${accM??"–"} por ciento y la de tu rival ${accR??"–"}. ${M.length?`Hay ${M.length===1?"un momento clave":M.length+" momentos clave"} que vale la pena entender.`:"No hubo errores serios: ¡bien jugado!"}`,hl:{}});
   M.forEach(({i},n)=>st.push(...momentSteps(i,n,M.length)));
   const pl=(n,a,b)=>n===1?"1 "+a:n+" "+b;let fin=`Para cerrar: ${pl(cnt("grave"),"error grave","errores graves")}, ${pl(cnt("err"),"error","errores")}, ${pl(cnt("miss"),"oportunidad perdida","oportunidades perdidas")} y ${pl(cnt("imp"),"imprecisión","imprecisiones")}.`;
   fin+=bad?` Antes de cada jugada, pregúntate qué amenaza tu rival y qué piezas tuyas quedan sin defensa: ahí se fueron la mayoría de tus errores.`:` Sigue así: juega con calma en los momentos de tensión.`;
@@ -1981,22 +1989,22 @@ const explain=(k)=>{const A=S.ana,c=A.cls[k-1],P=anaPositions(A),p=P[k-1],w=p.w,
   if(c.c==="teo"){let nm="";for(const o of OPS)if(A.moves.slice(0,k).every((u,j)=>o.m[j]===u.slice(0,4)))nm=o.n;return"Jugada de teoría"+(nm?" de la <b>"+nm+"</b>":"")+"."}
   if(c.mate)return"<b>¡Jaque mate!</b> Fin de la partida.";
   const n=6,rl=lineMoves(P[k],c.rpv,n),bl=lineMoves(p,c.bpv,n),sp=material(rl.end,w)-material(p,w),sb=material(bl.end,w)-material(p,w);
-  const ev=x=>x.dead?(x.win==="w"?"ganan blancas":"ganan negras"):fmtEval(x),e0=A.evals[k-1],e1=A.evals[k];
+  const ev=x=>evalWords(x,w),quien=w?"las blancas":"las negras",e0=A.evals[k-1],e1=A.evals[k];
   const rs=seqText(rl.list.slice(0,4),k,P0),bs=seqText(bl.list.slice(0,4),k-1,P0);
   if(BAD.includes(c.c)){let t;
     if(c.rm)t=`Permite <b>mate en ${c.rm}</b>: ${rs}.`;
     else if(c.bm)t=`Había <b>mate en ${c.bm}</b> empezando con <b>${c.bestSan}</b>: ${bs}.`;
     else if(sp<=-80&&sb>sp+80)t=`Pierdes <b>${matText(-sp)}</b>: tras ${rs} el rival se queda con material.`;
     else if(sb>=80)t=`Con <b>${c.bestSan}</b> ganabas <b>${matText(sb)}</b>: ${bs}.`;
-    else t=`La evaluación pasa de ${ev(e0)} a ${ev(e1)}. El rival sigue con ${rs||"una mejor posición"}.`;
+    else t=`Con esto ${quien} pasan de estar ${ev(e0)} a estar ${ev(e1)}. El rival sigue con ${rs||"una mejor posición"}.`;
     if(!c.bm&&c.bestSan&&!t.includes(c.bestSan))t+=` Lo mejor era <b>${c.bestSan}</b> (flecha verde).`;if(c.c==="miss")t="Tu rival acababa de equivocarse y <b>no lo aprovechaste</b>. "+t;return t}
   if(c.bm&&!c.rm)return`Va directo al mate: <b>mate en ${c.bm}</b> con ${bs}.`;
   if(c.c==="trick")return`<b>Jugada tramposa.</b> No es la más precisa, pero al rival solo lo salva <b>${rl.list[0]?rl.list[0].s:"una jugada"}</b>: casi cualquier otra le cuesta caro. Sigue: ${rs}.`;
-  if(c.c==="bri")return`Entrega material a propósito y es lo mejor: ${rs}. La posición queda en ${ev(e1)}.`;
+  if(c.c==="bri")return`Entrega material a propósito y es lo mejor: ${rs}. Así ${quien} quedan ${ev(e1)}.`;
   if(sp>=80)return`Gana <b>${matText(sp)}</b>: ${rs}.`;
-  if(c.c==="gran")return`Era casi la única jugada que mantenía la posición (${ev(e1)}). La idea: ${rs}.`;
+  if(c.c==="gran")return`Era casi la única jugada que mantenía la posición: ${quien} siguen ${ev(e1)}. La idea: ${rs}.`;
   if(c.c==="bue"&&c.bestSan)return`Sirve, aunque <b>${c.bestSan}</b> era un poco más precisa. Sigue: ${rs}.`;
-  return`Mantiene la posición en ${ev(e1)}. La idea: ${rs}.`};
+  return`Buena jugada: ${quien} siguen ${ev(e1)}. La idea: ${rs}.`};
 const chips=(kind,label,cls,b0,list,P0)=>!list.length?"":`<div class="ln ${cls}"><span>${label}</span>${list.map((x,q)=>{const j=b0+q,w=x.p.w;return`<button data-br="${kind}" data-s="${q+1}" class="${br&&br.kind===kind&&br.step===q+1?"on":""}">${w?plyIdx(P0,j)+". ":q===0?plyIdx(P0,j)+"… ":""}${x.s}</button>`}).join("")}</div>`;
 const fetchGames=async user=>{const u=encodeURIComponent(user.trim().toLowerCase());const a=await (await fetchT(`https://api.chess.com/pub/player/${u}/games/archives`)).json();
   if(!a.archives||!a.archives.length)throw new Error("No encontré partidas de ese usuario");let games=[];
