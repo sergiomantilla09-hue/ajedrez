@@ -383,7 +383,14 @@ body.vmon .pl{display:flex;max-height:none;overflow-x:auto;overflow-y:hidden;gap
 .edpal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .edp{aspect-ratio:1;max-height:46px;border:0;border-radius:11px;background:rgba(255,255,255,.07);display:grid;place-items:center;padding:3px;cursor:pointer;color:#fff;font-size:18px;line-height:1}
 .edp svg{width:100%;height:100%}.edp.on{background:#81b64c;box-shadow:0 0 0 2px #cfe8b0 inset}.edp.ed2{font-size:17px;gap:0;align-content:center}.edp small{font-size:9.5px;font-weight:800;color:inherit;opacity:.85}
-.edtools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.edtools .btn{min-height:40px;font-size:13px;padding:6px 4px}
+.edtools{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.edtools .btn{min-height:44px;font-size:16px;padding:4px 2px;display:grid;place-items:center;gap:0;line-height:1.1}.edtools small,.frow4 small{font-size:10.5px;font-weight:800}
+.frow4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.frow4 .btn{min-height:52px;font-size:18px;padding:5px 2px;display:grid;place-items:center;gap:1px;line-height:1.1;text-align:center}
+.gsv{background:linear-gradient(180deg,#81b64c,#6a9a3c)!important;color:#fff!important}.gls{background:linear-gradient(180deg,#a88865,#8c6f4f)!important;color:#fff!important}
+#gdSheet .sh{height:auto!important;max-width:560px!important;grid-template-rows:auto minmax(0,1fr) auto!important}
+.gdl{display:grid;gap:6px;align-content:start}.gdr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.gdo{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:10px;text-align:left;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.06)}
+.gdi{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(129,182,76,.2);font-size:19px}.gdn{display:grid;min-width:0}.gdn b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gdn small{font-size:12px;color:var(--soft);font-weight:600}
+.gdx{width:44px;border-radius:14px;background:rgba(229,83,75,.14);font-size:17px}.gdpg{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;text-align:center;font-weight:800;color:var(--soft)}.gde{margin:6px 0 10px;color:var(--soft);font-size:14.5px;line-height:1.5}
 .edmsg{margin:0;font-size:13px;font-weight:800;color:#9fd06a}.edmsg.bad{color:#f7c045}.edrow .seg{width:100%}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.frow .btn{font-size:14px;padding:10px 6px}
 .edb{background:linear-gradient(180deg,#5c8bb0,#4a7699)!important;color:#fff!important}
@@ -677,6 +684,7 @@ details.sum{font-size:14px}details.sum summary{font-weight:700;color:var(--soft)
   <p style="margin:0;color:var(--soft);font-size:13.5px">El rival comete el error típico y tú aprendes a castigarlo.</p>
   <button class="btn" id="bSurpC">🎲 Sorpresa: castiga una al azar</button>
   <div class="list grid" id="casList"></div></div></div>
+<div class="sheet" id="gdSheet"><div class="sh gdsh"></div></div>
 <div class="sheet" id="vzSheet"><div class="sh vzsh"></div></div>
 <div class="vmcard" id="vmCard"><div class="vmtop"><span class="vmdot"></span><small id="vmHear">Te escucho… di tu jugada</small><button id="vmTalk" aria-label="Leer en voz alta">🔈</button><button id="vmOff" aria-label="Apagar la voz">✕</button></div><div class="vmmove" id="vmMove"><div class="vmring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="vmbg"/><circle cx="22" cy="22" r="19" class="vmfg" id="vmFg"/></svg><b id="vmN">3</b></div><div class="vmtxt"><b id="vmSay"></b><small id="vmSan"></small></div></div><div class="vmbtns" id="vmBtns"><button class="btn q" id="vmNo">No, para</button><button class="btn" id="vmYes">Jugar ya</button></div><small class="vmhelp" id="vmHelp">Di «no» o «para» para cancelar · «dale» para jugar ya</small></div>
 <div class="tourbar" id="tourBar"><div class="tbh"><b id="tbH"></b><span class="tbd" id="tbDots"></span></div><p id="tbT"></p><small id="tbMsg"></small>
@@ -1059,7 +1067,7 @@ function editPanel(){const b=pos.b,pr=edProblems(b,S.edW),pc=p=>`<button class="
   <div class="edpal"><button class="edp ed2${EDT.tool==="m"?" on":""}" data-t="m">✋<small>Mover</small></button>${"KQRBNP".split("").map(pc).join("")}
   <button class="edp ed2${EDT.tool==="x"?" on":""}" data-t="x">🧽<small>Quitar</small></button>${"kqrbnp".split("").map(pc).join("")}</div>
   <div class="edrow">${seg("edTurn",[["w","Mueven blancas"],["b","Mueven negras"]],S.edW?"w":"b")}</div>
-  <div class="edtools"><button class="btn q" id="edClear">🗑 Vaciar</button><button class="btn q" id="edInit">↺ Inicial</button><button class="btn q" id="edFlip">⇅ Girar</button><button class="btn q" id="edFen">📋 FEN</button></div>
+  <div class="edtools"><button class="btn q" id="edClear">🗑<small>Vaciar</small></button><button class="btn q" id="edInit">↺<small>Inicial</small></button><button class="btn q" id="edFlip">⇅<small>Girar</small></button><button class="btn q" id="edFen">📋<small>FEN</small></button><button class="btn q gsv" id="edSave">💾<small>Guardar</small></button></div>
   <p class="edmsg${pr.length?" bad":""}">${pr.length?"⚠️ "+esc(pr[0]):EDT.tool==="x"?"Toca una pieza del tablero para quitarla":EDT.tool==="m"?(EDT.sel>=0?"Ahora toca la casilla de destino":"Toca una pieza y luego a dónde va"):"Toca casillas para poner esa pieza (otra vez la quita)"}</p>
   <button class="btn" id="edGo"${pr.length?" disabled":""}>▶ Jugar desde aquí</button>`}
 function editBind(){const pal=document.querySelector(".edpal");if(pal)pal.onclick=e=>{const b=e.target.closest("button");if(!b)return;EDT.tool=b.dataset.t;EDT.sel=-1;edMark();panel()};
@@ -1067,6 +1075,7 @@ function editBind(){const pal=document.querySelector(".edpal");if(pal)pal.onclic
   sgx("edTurn",v=>{S.edW=v==="w";editSet(pos.b);panel()});sgx("edRiv",v=>{S.edRiv=v;panel()});
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on("edClear",()=>{editSet(pos.b.replace(/[^Kk]/g,"."));panel()});on("edInit",()=>{S.edW=true;editSet(fromFen(START).b);panel()});
+  on("edSave",()=>{const pr=edProblems(pos.b,S.edW);if(pr.length)return toast("Antes de guardar: "+pr[0].toLowerCase(),2000);gdSave(true)});
   on("edFlip",()=>{S.flip=!S.flip;fullDraw();edMark();drawAll()});
   on("edFen",()=>{const f=edFen(pos.b,S.edW);try{navigator.clipboard&&navigator.clipboard.writeText(f).catch(()=>{})}catch(e){}
     const x=prompt("Esta es la posición en FEN (ya quedó copiada).\nSi quieres cargar otra, pégala aquí:",f);if(!x||x.trim()===f)return;
@@ -1079,6 +1088,26 @@ function fitBoard(){const app=document.querySelector(".app"),p=$("panel");if(!ap
   let bot=pr.bottom;p.querySelectorAll("button,.seg,input,select,.btn").forEach(e=>{const r=e.getBoundingClientRect();if(r.height>0)bot=Math.max(bot,r.bottom)});
   const ov=Math.max(p.scrollHeight-p.clientHeight,bot-lim);if(ov>2)app.style.setProperty("--bfix",Math.ceil(ov+8)+"px")}
 addEventListener("resize",()=>requestAnimationFrame(fitBoard));
+// ---------- partidas y posiciones guardadas ----------
+const GD_K="ajedrez-guardadas",gdAll=()=>store.get(GD_K,[]),gdPut=L=>store.set(GD_K,L);let gdPage=0;
+function gdSave(isPos){const ahora=new Date(),f=ahora.toLocaleDateString("es-CO",{day:"numeric",month:"short"})+" "+ahora.toLocaleTimeString("es-CO",{hour:"2-digit",minute:"2-digit"});
+  const start=isPos?edFen(pos.b,S.edW):S.start,moves=isPos?[]:S.all.slice();
+  const nombre=prompt(isPos?"¿Con qué nombre guardo esta posición?":"¿Con qué nombre guardo esta partida?",(isPos?"Posición ":"Partida ")+f);if(nombre===null)return;
+  const L=gdAll();L.unshift({id:Date.now(),n:(nombre.trim()||(isPos?"Posición ":"Partida ")+f).slice(0,60),start,moves,flip:!!S.flip,d:ahora.toISOString(),k:isPos?"pos":"game"});gdPut(L.slice(0,200));
+  snd("ok");toast("Guardada ✓ · la encuentras en 📂 Guardadas",2000)}
+function gdOpen(g){$("gdSheet").classList.remove("on");stopDemo();if(T.on)tourStop();br=null;S.mode="free";S.rec=false;S.rival="none";S.flip=!!g.flip;newGame(g.start);
+  if(g.moves&&g.moves.length){S.moves=g.moves.slice();S.all=g.moves.slice();rebuild();fullDraw();drawAll()}toast("Abierta: "+g.n,1500)}
+function gdHtml(){const L=gdAll(),per=innerHeight<720?5:7,pages=Math.max(1,Math.ceil(L.length/per));gdPage=Math.min(gdPage,pages-1);
+  const it=L.slice(gdPage*per,gdPage*per+per).map(g=>{const d=new Date(g.d),n=g.moves.length,j=Math.ceil(n/2);
+    return`<div class="gdr"><button class="gdo" data-o="${g.id}"><span class="gdi">${g.k==="pos"?"♟":"📜"}</span><span class="gdn"><b>${esc(g.n)}</b><small>${g.k==="pos"?"Posición":n?`Partida · ${j} jugada${j===1?"":"s"}`:"Partida sin jugadas"} · ${d.toLocaleDateString("es-CO",{day:"numeric",month:"short"})}</small></span></button><button class="gdx" data-x="${g.id}" aria-label="Borrar">🗑</button></div>`}).join("");
+  return`<div class="shh"><h2>📂 Guardadas</h2><button class="close" id="gdClose" aria-label="Cerrar">✕</button></div>
+  ${L.length?`<div class="gdl">${it}</div>${pages>1?`<div class="gdpg"><button class="btn q" id="gdPrev"${gdPage?"":" disabled"}>‹</button><span>${gdPage+1} / ${pages}</span><button class="btn q" id="gdNext"${gdPage<pages-1?"":" disabled"}>›</button></div>`:""}`
+  :`<p class="gde">Todavía no hay nada guardado.<br>En <b>Jugar</b> toca <b>💾 Guardar</b> para guardar la partida, o guárdala desde <b>✏️ Editar posición</b>.</p>`}`}
+function gdSheet(){const sh=$("gdSheet");sh.querySelector(".sh").innerHTML=gdHtml();sh.classList.add("on");
+  sh.onclick=e=>{if(e.target===sh||e.target.closest("#gdClose"))return sh.classList.remove("on");const b=e.target.closest("button");if(!b)return;
+    if(b.id==="gdPrev"){gdPage--;return gdSheet()}if(b.id==="gdNext"){gdPage++;return gdSheet()}
+    if(b.dataset.o){const g=gdAll().find(x=>String(x.id)===b.dataset.o);if(g)gdOpen(g);return}
+    if(b.dataset.x){const L=gdAll(),g=L.find(x=>String(x.id)===b.dataset.x);if(g&&confirm(`¿Borrar "${g.n}"?`)){gdPut(L.filter(x=>x!==g));gdSheet()}}}}
 function panel(){requestAnimationFrame(fitBoard);anaLayout();const p=$("panel");let h="";
   if(S.mode==="study"){p.innerHTML=studyPanel();studyBind();return}
   if(S.rec){h=`<h2>Grabando tu línea</h2><p>Mueve las blancas y las negras como quieras practicarlas. Llevas ${hist.length} jugadas.</p>
@@ -1102,7 +1131,7 @@ function panel(){requestAnimationFrame(fitBoard);anaLayout();const p=$("panel");
     <div class="row"><button class="btn q" id="xPrev">Anterior</button><button class="btn q" id="xSol">Solución</button><button class="btn" id="xNext">Siguiente</button></div>`}
   else{h=`<h2>Juego libre</h2>${seg("rivSeg",[["none","Yo muevo ambos"],["b","Máquina negras"],["w","Máquina blancas"]],S.rival)}
     ${S.rival!=="none"?seg("lvSeg",[[1,"Fácil"],[2,"Media"],[3,"Fuerte"]],S.level):""}
-    <div class="frow"><button class="btn edb" id="aEdit">✏️ Editar posición</button><button class="btn q" id="aBoard"${S.all.length?"":" disabled"}>🔍 Analizar partida</button></div>`}
+    <div class="frow4"><button class="btn edb" id="aEdit">✏️<small>Editar posición</small></button><button class="btn gsv" id="aSave">💾<small>Guardar</small></button><button class="btn gls" id="aSaved">📂<small>Guardadas</small></button><button class="btn q" id="aBoard"${S.all.length?"":" disabled"}>🔍<small>Analizar</small></button></div>`}
   document.body.classList.toggle("editing",S.mode==="edit");if(S.mode==="edit")h=editPanel();
   if(S.mode==="ana")h=anaPanel();if(S.mode==="plan")h=planPanel();if(S.mode==="tr")h=trPanel();if(S.mode==="pz")h=pzPanel();
   p.innerHTML=h;anaBind();if(S.mode==="plan")planBind();if(S.mode==="tr")trBind();if(S.mode==="pz"||S.mode==="ex")pzBind();
@@ -1118,7 +1147,7 @@ function panel(){requestAnimationFrame(fitBoard);anaLayout();const p=$("panel");
     mine.push({id:"u"+Date.now(),g:"Mis líneas",n:nm,v:"Mi línea · "+hist.length+" jugadas",idea:"",m:hist.map(x=>uci(x.m)),user:true});store.set("ajedrez-lineas",mine);
     S.rec=false;toast("Línea guardada",1400);startOpening(mine[mine.length-1].id)});
   const sg=(id,f)=>{const e=$(id);if(e)e.onclick=ev=>{const b=ev.target.closest("button");if(b)f(b.dataset.v)}};
-  on("aEdit",()=>editOpen(true));if(S.mode==="edit")editBind();
+  on("aEdit",()=>editOpen(true));on("aSave",()=>gdSave(false));on("aSaved",()=>gdSheet());if(S.mode==="edit")editBind();
   sg("rivSeg",v=>{S.rival=v;if(v!=="none")S.flip=v==="w";fullDraw();drawAll();setTimeout(auto,300)});
   sg("lvSeg",v=>{S.level=+v;drawAll()});}
 // cuadrícula paginada: muestra solo lo que cabe y pasa de página, nunca obliga a deslizar

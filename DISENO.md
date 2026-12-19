@@ -150,7 +150,15 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - Una partida jugada desde una posición editada se puede analizar igual que cualquier otra
   (regla 2.1).
 
-### 5.4 Jugar con la voz
+### 5.4 Guardar partidas y posiciones
+- En Jugar: **💾 Guardar** guarda la partida tal como está (posición de inicio + jugadas) y
+  pide un nombre. En el editor, **💾 Guardar** guarda la posición.
+- **📂 Guardadas** muestra la lista (nombre, tipo, número de jugadas y fecha), paginada si
+  son muchas; tocar una la abre en Jugar para seguirla o analizarla; 🗑 la borra (pide
+  confirmar).
+- Se guardan en el propio teléfono (hasta 200). Si se borran los datos de la app, se pierden.
+
+### 5.5 Jugar con la voz
 - Español de Latinoamérica: "y cuatro" = e4, "be larga", "se" = c, "reina", "se la come",
   "me enroco", "de una", "hágale"…
 - Cada jugada dicha se confirma con una tarjeta grande y 5 s de cuenta regresiva: "no" /
@@ -197,4 +205,5 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - **19-dic-2026** · Hoja de voces con muestras y descarga; editor de posición; la máquina
   piensa 1–2 s; sonidos reales de madera; nada escondido en el iPhone; análisis de partidas
   desde posiciones editadas; borde naranja para variantes; piezas más lentas en las
-  explicaciones; evaluaciones en palabras; esta hoja de ruta reorganizada.
+  explicaciones; evaluaciones en palabras; esta hoja de ruta reorganizada; guardar partidas y
+  posiciones (💾 Guardar y 📂 Guardadas).
