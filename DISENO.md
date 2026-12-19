@@ -110,7 +110,7 @@ Nada de una columna de celular en el medio de la pantalla:
 ### 2.4b Cada momento se explica una sola vez, sin repetir
 **Vale para todos los análisis**: el análisis guiado, "Explícamela" de cualquier jugada, y el
 análisis abierto desde cualquier menú (Jugar, Aperturas, Castígalos, Ejercicios, Corrige tus
-errores). Todos usan la misma forma de explicar cada jugada. En las demás explicaciones
+errores, Estudio). Todos usan la misma forma de explicar cada jugada. En las demás explicaciones
 (ejercicios, tarjetas de apertura) tampoco puede haber dos pasos que digan lo mismo.
 - **Si hay algo que mejorar**, son dos pasos y nada más:
   1. *Lo que jugaste*: la jugada (se ve hacerse en el tablero), cómo quedaste ("estabas
@@ -126,7 +126,8 @@ errores). Todos usan la misma forma de explicar cada jugada. En las demás expli
 - **El análisis usa siempre el motor a su máxima fuerza** (Stockfish, profundidad 17). Los niveles
   (fácil, media, fuerte) son solo para jugar contra la máquina, nunca para analizar. Lo mismo
   para "Cómo seguir" y la comprobación de "Corrige tus errores".
-- **🔍 Analizar está en todos los menús con tablero**: Jugar, Aperturas, Castígalos, Ejercicios
+- **🔍 Analizar está en todos los menús con tablero**: Jugar, Aperturas, Castígalos, Estudio
+  (analiza la línea completa, para aprender por qué cada jugada es buena), Ejercicios
   (Lichess, diarios, chess.com y sin conexión) y Corrige tus errores. Todos abren el mismo
   análisis completo: resumen, análisis guiado con voz, momentos clave, "Explícamela",
   variantes con borde naranja. Ningún menú tiene un análisis "de segunda".
@@ -258,7 +259,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   posiciones (💾 Guardar y 📂 Guardadas); tablero al ancho del teléfono; ninguna pieza se
   teletransporta; la voz no lee números de jugada; explicaciones comprobadas en el tablero;
   análisis siempre al máximo y en todos los menús; el análisis sobrevive al cambio de pantalla;
-  momentos sin repetición (lo que jugaste / lo que había que jugar).
+  momentos sin repetición (lo que jugaste / lo que había que jugar); 🔍 Analizar también en
+  Estudio; sección de pendientes.
 
 ---
 
@@ -279,7 +281,6 @@ Se revisa en cada sesión: lo que se termina pasa al registro de cambios.
 - Reconocer más trampas por su nombre (hoy: Hígado frito, Mate del Pastor, Mate de Légal) y
   jugadas escritas sin número ("si el caballo va a d5").
 - Copia de seguridad de las partidas guardadas (hoy viven solo en el teléfono).
-- "Analizar" dentro de Estudio, si hace falta.
 - Instalar la app de Claude en GitHub para subir los cambios sin depender de Chrome.
 
 **Límites conocidos:**
