@@ -16,6 +16,12 @@ cabe en la pantalla del teléfono, sin deslizar hacia abajo.
   "no deslizar" y aun así esconder botones): se prueba con las opciones que más ocupan
   (p. ej. Jugar contra la máquina, que agrega el selector de nivel).
 
+- **Las medidas de prueba son las reales del iPhone con la app instalada**: a la pantalla se le
+  restan la barra de arriba y la del borde inferior (un iPhone de 844 px de alto deja ~763 px).
+  Se audita en 390×763, 390×812, 390×844, 375×667 y 1440×900. (Error aprendido: el botón
+  "Editar posición" quedaba escondido abajo en el iPhone aunque la prueba en 390×844 pasaba.)
+- Si aun así algo del panel no cabe, el tablero se achica lo justo para que se vea todo.
+
 ## 1b. Celular y computador, cada uno a su medida
 - **Celular:** todo cabe sin deslizar (regla 1). Se revisa en iPhone grande y pequeño:
   textos que no se corten (nombres, etiquetas, anillos), nada encimado (leyendas sobre

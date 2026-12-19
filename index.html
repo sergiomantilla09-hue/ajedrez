@@ -23,8 +23,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 body{-webkit-user-select:none;user-select:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
-.app{--bs:max(240px,min(100vw - 24px,100dvh - 350px,620px));height:100dvh;max-width:600px;margin:0 auto;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 12px 0}
-body.ana .app{--bs:max(230px,min(100vw - 44px,100dvh - 476px,620px))}
+.app{--bs:max(220px,calc(min(100vw - 24px,100dvh - 350px,620px) - var(--bfix,0px)));height:100dvh;max-width:600px;margin:0 auto;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 12px 0}
+body.ana .app{--bs:max(220px,calc(min(100vw - 44px,100dvh - 476px,620px) - var(--bfix,0px)))}
 body.plan .stage,body.plan .planilla,body.plan .tools,body.plan .pill{display:none}
 body.plan .app{grid-template-rows:auto minmax(0,1fr) auto}
 @media (min-width:900px){
@@ -278,7 +278,7 @@ body.tour .dock{visibility:visible!important}
 #sfSel,#lenSel{background:color-mix(in srgb,#8e6bd8 12%,var(--panel2))}
 
 /* pantallas bajas (iPhone SE, mini): tablero un poco menor y todo más compacto, para que nada obligue a deslizar */
-@media (max-height:760px) and (max-width:899px){
+@media (max-height:820px) and (max-width:899px){
   .app{--bs:max(220px,min(100vw - 24px,100dvh - 405px,620px))}
   body.ana .app{--bs:max(210px,min(100vw - 44px,100dvh - 430px,620px))}
   .ib,.dd,.vtry{height:38px}.icr,.icr2{gap:4px}body.open #panel{padding:8px 10px;gap:6px}
@@ -293,7 +293,7 @@ body.tour .dock{visibility:visible!important}
 
 body.strip .ph{display:none}body.strip .pl{display:flex;max-height:none;overflow-x:auto;overflow-y:hidden;gap:2px;padding:5px;scrollbar-width:none}body.strip .pl::-webkit-scrollbar{display:none}
 body.strip .pl .n{background:none;padding:5px 2px 5px 8px;flex:none}body.strip .pl button{border:0;border-radius:9px;padding:5px 9px;flex:none}body.strip .pl .empty{padding:6px 10px;font-size:13px}
-@media (max-height:760px) and (max-width:899px){
+@media (max-height:820px) and (max-width:899px){
   .hm{gap:8px!important}.hlogo{width:44px!important;height:44px!important}.hm h2{font-size:21px!important}
   .ht{min-height:0!important;padding:10px 12px!important}.ht .hi{width:32px!important;height:32px!important;margin-bottom:2px!important}.ht b{font-size:15px}.ht small{font-size:11.5px}
   .anab .lines{display:none}.pnote{display:none}.pbars{display:none!important}.gl .op{min-height:44px}
@@ -1068,7 +1068,14 @@ function editBind(){const pal=document.querySelector(".edpal");if(pal)pal.onclic
     const x=prompt("Esta es la posición en FEN (ya quedó copiada).\nSi quieres cargar otra, pégala aquí:",f);if(!x||x.trim()===f)return;
     try{const P=fromFen(x.trim());if(P.b.length!==64||/[^.KQRBNPkqrbnp]/.test(P.b))throw 0;S.edW=P.w;editSet(P.b);panel()}catch(e){toast("Esa posición no se entiende",1600)}});
   on("edGo",()=>{const pr=edProblems(pos.b,S.edW);if(pr.length)return toast(pr[0],1800);const f=edFen(pos.b,S.edW);S.mode="free";S.rival="none";newGame(f);toast("¡A jugar! Si quieres, elige abajo a la máquina como rival",2000)})}
-function panel(){anaLayout();const p=$("panel");let h="";
+// si en una pantalla baja (iPhone con barras, Safari) algo del panel queda por debajo del borde,
+// el tablero se achica lo justo para que todo se vea: nunca hay botones escondidos
+function fitBoard(){const app=document.querySelector(".app"),p=$("panel");if(!app||!p)return;app.style.setProperty("--bfix","0px");if(innerWidth>=900)return;
+  const d=p.closest(".dock")||app,lim=Math.min(d.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(d).paddingBottom)||0),innerHeight),pr=p.getBoundingClientRect();
+  let bot=pr.bottom;p.querySelectorAll("button,.seg,input,select,.btn").forEach(e=>{const r=e.getBoundingClientRect();if(r.height>0)bot=Math.max(bot,r.bottom)});
+  const ov=Math.max(p.scrollHeight-p.clientHeight,bot-lim);if(ov>2)app.style.setProperty("--bfix",Math.ceil(ov+8)+"px")}
+addEventListener("resize",()=>requestAnimationFrame(fitBoard));
+function panel(){requestAnimationFrame(fitBoard);anaLayout();const p=$("panel");let h="";
   if(S.mode==="study"){p.innerHTML=studyPanel();studyBind();return}
   if(S.rec){h=`<h2>Grabando tu línea</h2><p>Mueve las blancas y las negras como quieras practicarlas. Llevas ${hist.length} jugadas.</p>
     <div class="row"><input class="name" id="recName" maxlength="40" placeholder="Nombre de la línea" value=""><button class="btn" id="recSave">Guardar</button></div><button class="btn q" id="recCancel">Cancelar</button>`}
