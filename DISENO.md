@@ -108,6 +108,10 @@ Nada de una columna de celular en el medio de la pantalla:
 - Las explicaciones de una partida se preparan en segundo plano.
 
 ### 2.4b Cada momento se explica una sola vez, sin repetir
+**Vale para todos los análisis**: el análisis guiado, "Explícamela" de cualquier jugada, y el
+análisis abierto desde cualquier menú (Jugar, Aperturas, Castígalos, Ejercicios, Corrige tus
+errores). Todos usan la misma forma de explicar cada jugada. En las demás explicaciones
+(ejercicios, tarjetas de apertura) tampoco puede haber dos pasos que digan lo mismo.
 - **Si hay algo que mejorar**, son dos pasos y nada más:
   1. *Lo que jugaste*: la jugada (se ve hacerse en el tablero), cómo quedaste ("estabas
      igualado y quedas un poco peor") y, si te castigan, la respuesta del rival.
@@ -207,8 +211,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 1. `auditoria-pantallas.py` en 390×763, 390×812, 390×844, 375×667 y 1440×900: todo `OK`
    (nada se desliza, ningún botón cortado).
 2. Análisis guiado de una partida normal **y** de una que empiece desde una posición editada:
-   cada jugada nombrada se juega, después de que la voz la dice, y las variantes salen con
-   borde naranja.
+   cada jugada nombrada se juega, después de que la voz la dice, las variantes salen con
+   borde naranja, y ningún paso repite a otro (regla 2.4b).
 3. Prueba de "tareas largas": nada de más de 150 ms al analizar ni al abrir explicaciones.
 4. Si se tocó la voz o los sonidos: que carguen y suenen en el navegador de prueba.
 5. Subir la versión del service worker (`sw.js`) para que el teléfono tome lo nuevo.
