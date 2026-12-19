@@ -379,6 +379,17 @@ body.vmon .pl{display:flex;max-height:none;overflow-x:auto;overflow-y:hidden;gap
   .qc{padding:8px 10px}.qc b{font-size:22px}.rphc{padding:7px}.rf2 .btn{min-height:52px}
 }
 .vtip{font-size:12.5px!important;color:var(--soft)}
+/* editor de posición */
+.edpal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.edp{aspect-ratio:1;max-height:46px;border:0;border-radius:11px;background:rgba(255,255,255,.07);display:grid;place-items:center;padding:3px;cursor:pointer;color:#fff;font-size:18px;line-height:1}
+.edp svg{width:100%;height:100%}.edp.on{background:#81b64c;box-shadow:0 0 0 2px #cfe8b0 inset}.edp.ed2{font-size:17px;gap:0;align-content:center}.edp small{font-size:9.5px;font-weight:800;color:inherit;opacity:.85}
+.edtools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.edtools .btn{min-height:40px;font-size:13px;padding:6px 4px}
+.edmsg{margin:0;font-size:13px;font-weight:800;color:#9fd06a}.edmsg.bad{color:#f7c045}.edrow .seg{width:100%}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.frow .btn{font-size:14px;padding:10px 6px}
+.edb{background:linear-gradient(180deg,#5c8bb0,#4a7699)!important;color:#fff!important}
+body.editing .planilla,body.editing .tools{display:none!important}
+.edp.bk{background:#d9d3c7}.edp.bk.on{background:#81b64c}
+.pc.esel{filter:drop-shadow(0 0 6px #ffb21a) drop-shadow(0 0 2px #ffb21a);scale:1.08}
 /* hoja de voces */
 .vzsh{grid-template-rows:auto auto minmax(0,1fr) auto auto!important;height:auto!important;max-height:96dvh;gap:8px!important}
 .vzi{margin:0;font-size:13.5px;color:var(--soft);line-height:1.35}
@@ -673,7 +684,7 @@ details.sum{font-size:14px}details.sum summary{font-weight:700;color:var(--soft)
   <div class="hlogo"><svg viewBox="0 0 100 100"><path d="M31 74C31 63 40 56 46 50L32 56C27 57 22 53 24 48L27 42C32 32 40 25 47 23L50 13L57 22C69 28 75 44 72 74Z" fill="#fff" stroke="#161412" stroke-width="4" stroke-linejoin="round"/><rect x="25" y="74" width="50" height="11" rx="3" fill="#fff" stroke="#161412" stroke-width="4"/></svg></div><h2>¿Qué quieres hacer?</h2>
   <div class="hg">
     <button class="ht big" data-go="bAna" style="--c:#81b64c"><span class="hi">🔍</span><b>Analizar una partida</b><small>Pega el enlace o el PGN</small></button>
-    <button class="ht" data-go="bReset" style="--c:#5c8bb0"><span class="hi">♟</span><b>Jugar</b><small>Tablero libre o contra la máquina</small></button>
+    <button class="ht" data-go="bReset" style="--c:#5c8bb0"><span class="hi">♟</span><b>Jugar</b><small>Libre, contra la máquina o desde una posición</small></button>
     <button class="ht" data-go="bOp" style="--c:#a88865"><span class="hi">📖</span><b>Aperturas</b><small>Practica tus líneas</small></button>
     <button class="ht" data-go="bEx" style="--c:#a466d8"><span class="hi">🧩</span><b>Ejercicios</b><small>Problemas que se renuevan</small></button>
     <button class="ht" data-go="cas" style="--c:#e5534b"><span class="hi">🎯</span><b>Castígalos</b><small>Aprende a castigar aperturas malas</small></button>
@@ -826,7 +837,7 @@ const VM={on:false,rec:null,prop:null,t:null,n:0,talk:true,mute:false,lastSay:""
 const WFR=["Mirando jaques, capturas y amenazas…","Si ves una buena jugada, busca una mejor.","Primero la idea, después la jugada.","Contando quién tiene más material…","Revisando la seguridad de los reyes…","Calculando variantes…","Un caballo en el centro vale por dos en la banda.","Las torres quieren columnas abiertas.","En la apertura: centro, desarrollo y enroque."];
 const WAIT={id:0,list:new Map(),t:null};
 function waitOn(label,o={}){const id=++WAIT.id;WAIT.list.set(id,{label,exp:o.exp||0,t0:Date.now()-(o.now?400:0),ph:Math.floor(Math.random()*WFR.length)});
-  setTimeout(()=>{if(WAIT.list.has(id))waitPaint()},o.now?0:400);if(!WAIT.t)WAIT.t=setInterval(waitPaint,1000);return id}
+  const w0=WAIT.list.get(id);if(o.after)w0.t0=Date.now()+o.after-400;setTimeout(()=>{if(WAIT.list.has(id))waitPaint()},o.now?0:o.after||400);if(!WAIT.t)WAIT.t=setInterval(waitPaint,1000);return id}
 function waitOff(id){if(id==null)return;WAIT.list.delete(id);if(!WAIT.list.size){clearInterval(WAIT.t);WAIT.t=null;const e=document.getElementById("wait");if(e)e.classList.remove("on")}else waitPaint()}
 function waitText(id,label){const w=WAIT.list.get(id);if(w){w.label=label;waitPaint()}}
 function waitPaint(){const e=document.getElementById("wait");if(!e)return;const ws=[...WAIT.list.values()];if(!ws.length){e.classList.remove("on");return}
@@ -874,13 +885,25 @@ const wood=(t,g=.6,low=1)=>{tock(t,3400,g*.55,.018);tock(t+.004,1900*low,g,.05);
 // marimba/campana: fundamental + parcial 4x que se apaga rápido; suena a "elite", no a videojuego
 const tone=(t,f,g,d,ty="sine")=>{const a=AC(),s0=a.currentTime+t,mk=(fr,gg,dd,tt)=>{const o=a.createOscillator(),gn=a.createGain();o.type=tt;o.frequency.value=fr;gn.gain.setValueAtTime(.0001,s0);gn.gain.exponentialRampToValueAtTime(gg,s0+.006);gn.gain.exponentialRampToValueAtTime(.0001,s0+dd);o.connect(gn).connect(OUT);o.start(s0);o.stop(s0+dd+.02)};
   mk(f,g,d,"sine");mk(f*4,g*.22,Math.min(d,.09),"sine");if(ty!=="sine")mk(f*2,g*.18,d*.6,"sine")};
-const snd=type=>{if(!sound||!gest)return;try{({
-  move:()=>wood(0,.62),
-  cap:()=>{wood(0,.75,.85);wood(.022,.42,1.1)},
-  castle:()=>{wood(0,.55);wood(.13,.55,.92)},
-  check:()=>{wood(0,.6);tone(.03,1318,.07,.5);tone(.03,1976,.03,.4)},
-  promo:()=>{wood(0,.6);[784,1175,1568].forEach((f,i)=>tone(.05+i*.08,f,.06,.55))},
-  mate:()=>{wood(0,.8,.8);[392,523,659,784].forEach((f,i)=>tone(.08+i*.09,f,.07,1.2))},
+// golpes reales de madera grabados (paquete "Impact Sounds" de Kenney, dominio público CC0); si aún no cargan, se usa el sintetizado
+const SFXN={w:["wood_light_000","wood_light_001","wood_light_002","wood_light_003","wood_light_004"],c:["generic_light_000","generic_light_001","generic_light_002"],m:["wood_medium_000","wood_medium_001","wood_medium_002"]};
+const SFX={};let sfxLoading=false;
+function sfxLoad(){if(sfxLoading)return;sfxLoading=true;const a=AC();Object.entries(SFXN).forEach(([k,ns])=>{SFX[k]=[];ns.forEach(n=>fetch("sonidos/"+n+".mp3").then(r=>r.arrayBuffer()).then(b=>new Promise((ok,bad)=>a.decodeAudioData(b,ok,bad))).then(buf=>SFX[k].push(buf)).catch(()=>{}))})}
+const hit=(k,t=0,g=1,rate=1)=>{const L=SFX[k];if(!L||!L.length)return false;const a=AC(),s0=a.currentTime+t,src=a.createBufferSource(),gn=a.createGain();src.buffer=L[Math.random()*L.length|0];
+  src.playbackRate.value=rate*(.97+Math.random()*.06);gn.gain.value=g;src.connect(gn).connect(OUT);src.start(s0);return true};
+// roce suave de una pieza que se desliza (para la torre del enroque)
+const slide=(t,d,g)=>{const a=AC(),s0=a.currentTime+t,src=a.createBufferSource(),bp=a.createBiquadFilter(),gn=a.createGain();src.buffer=nb;src.loop=true;bp.type="bandpass";bp.frequency.value=2600;bp.Q.value=.7;
+  gn.gain.setValueAtTime(.0001,s0);gn.gain.exponentialRampToValueAtTime(g,s0+d*.35);gn.gain.exponentialRampToValueAtTime(.0001,s0+d);src.connect(bp).connect(gn).connect(OUT);src.start(s0);src.stop(s0+d+.02)};
+const snd=type=>{if(!sound||!gest)return;try{sfxLoad();({
+  // jugada: una pieza que se apoya en el tablero
+  move:()=>{hit("w",0,.8)||wood(0,.62)},
+  // captura: el "clac" seco de pieza contra pieza y enseguida el golpe más pesado de la que se apoya
+  cap:()=>{if(!hit("c",0,.85,1.05)){wood(0,.75,.85);wood(.022,.42,1.1);return}hit("m",.045,.75,1.15)},
+  // enroque: primero se apoya el rey, la torre se desliza un instante y se apoya un poco más suave
+  castle:()=>{if(!hit("w",0,.8)){wood(0,.55);wood(.2,.5,.92);return}slide(.1,.16,.05);hit("w",.24,.6,.92)},
+  check:()=>{hit("w",0,.8)||wood(0,.6);tone(.03,1318,.07,.5);tone(.03,1976,.03,.4)},
+  promo:()=>{hit("w",0,.8)||wood(0,.6);[784,1175,1568].forEach((f,i)=>tone(.05+i*.08,f,.06,.55))},
+  mate:()=>{hit("m",0,.9)||wood(0,.8,.8);[392,523,659,784].forEach((f,i)=>tone(.08+i*.09,f,.07,1.2))},
   ok:()=>{tone(0,880,.08,.45);tone(.1,1318,.07,.6)},
   bad:()=>{tone(0,311,.09,.35);tone(.12,233,.09,.5)},
   tap:()=>tock(0,3600,.08,.015),
@@ -897,7 +920,7 @@ const snd=type=>{if(!sound||!gest)return;try{({
   whoosh:()=>{const a=AC(),s0=a.currentTime,src=a.createBufferSource(),bp=a.createBiquadFilter(),g=a.createGain();src.buffer=nb;bp.type="bandpass";bp.Q.value=.8;bp.frequency.setValueAtTime(600,s0);bp.frequency.exponentialRampToValueAtTime(3500,s0+.22);g.gain.setValueAtTime(.0001,s0);g.gain.exponentialRampToValueAtTime(.22,s0+.08);g.gain.exponentialRampToValueAtTime(.0001,s0+.25);src.connect(bp).connect(g).connect(OUT);src.start(s0);src.stop(s0+.26)},
   tick:()=>tock(0,5200,.05,.01)
 })[type]()}catch(e){}};
-const moveSnd=(prev,m)=>{const n=play(prev,m),u=prev.b[m.f].toUpperCase();snd(inCheck(n)?(legal(n).length?"check":"mate"):u==="K"&&Math.abs(m.t-m.f)===2?"castle":u==="P"&&(m.t<8||m.t>55)?"promo":prev.b[m.t]!=="."||(u==="P"&&m.t===prev.ep)?"cap":"move")};
+const moveSnd=(prev,m)=>{const n=play(prev,m),u=prev.b[m.f].toUpperCase(),cp=prev.b[m.t]!=="."||(u==="P"&&m.t===prev.ep);if(cp&&inCheck(n)&&legal(n).length){snd("cap");setTimeout(()=>{try{tone(0,1318,.07,.5);tone(0,1976,.03,.4)}catch(e){}},60);return}snd(inCheck(n)?(legal(n).length?"check":"mate"):u==="K"&&Math.abs(m.t-m.f)===2?"castle":u==="P"&&(m.t<8||m.t>55)?"promo":prev.b[m.t]!=="."||(u==="P"&&m.t===prev.ep)?"cap":"move")};
 const beep=cap=>snd(cap?"cap":"move");
 // ---------- dibujo ----------
 const disp=i=>S.flip?63-i:i;
@@ -929,7 +952,7 @@ const drawAll=()=>{marks();try{sqBadge()}catch(e){}$("tdot").className="dot"+(po
   $("title").textContent=S.mode==="study"?"Estudio":S.mode==="open"&&opNow()?opNow().n:S.mode==="ex"?"Mate en 1":S.rec?"Grabando línea":S.mode==="ana"?"Análisis":S.mode==="tr"?"Corrige tu error":S.mode==="plan"?"Mi plan":S.mode==="pz"?"Ejercicios":"Ajedrez";document.body.classList.toggle("ana",S.mode==="ana"||S.mode==="study");document.body.classList.toggle("plan",S.mode==="plan");document.body.classList.toggle("open",S.mode==="open"&&!S.rec&&!!opNow());document.body.classList.toggle("strip",["ex","pz","tr"].includes(S.mode));
   sheetDraw();anaMarks();
   $("bUndo").disabled=!hist.length||S.demo||["ana","tr","plan","pz"].includes(S.mode);$("bHint").disabled=!(S.mode==="open"||S.mode==="ex"||S.mode==="tr"||S.mode==="pz"||S.rival!=="none")||S.demo||S.mode==="ana";
-  {const cas=S.mode==="open"&&opNow()&&opNow().cas;["bReset","bEx","bOp","bAna","bPlan"].forEach((b,j)=>$(b).classList.toggle("on",["free","ex","open","ana","plan"][j]===S.mode&&!S.rec&&!(b==="bOp"&&cas)||(b==="bPlan"&&S.mode==="tr")||(b==="bEx"&&S.mode==="pz")));$("bCas").classList.toggle("on",!!cas)}
+  {const cas=S.mode==="open"&&opNow()&&opNow().cas;["bReset","bEx","bOp","bAna","bPlan"].forEach((b,j)=>$(b).classList.toggle("on",["free","ex","open","ana","plan"][j]===(S.mode==="edit"?"free":S.mode)&&!S.rec&&!(b==="bOp"&&cas)||(b==="bPlan"&&S.mode==="tr")||(b==="bEx"&&S.mode==="pz")));$("bCas").classList.toggle("on",!!cas)}
   $("sndT").textContent=sound?"Sonido":"Silencio";panel();save()};
 // ---------- planilla ----------
 // S.all guarda la partida entera; S.moves es la parte que se ve en el tablero (para repasar jugada a jugada).
@@ -959,9 +982,11 @@ const doMove=(m,anim=true)=>{try{if(VM.on&&S.rival!=="none"&&S.rival===(pos.w?"w
 const bookMove=()=>{const ln=line();if(hist.length>=ln.length)return null;return legal(pos).find(x=>uci(x)===ln[hist.length])||null};
 const auto=()=>{if(S.demo||busy||browsing()||(typeof T!=="undefined"&&T.on))return;if(S.rival==="none"||S.rival!==(pos.w?"w":"b")||!legal(pos).length)return;
   const bm=S.mode==="open"?bookMove():null;if(bm)return doMove(bm);
-  if(S.mode==="ex")return;busy=true;busyAt=Date.now();$("ttext").textContent="Pensando…";const wId=waitOn("Pensando",{exp:2});setTimeout(()=>waitOff(wId),60000);const off=()=>waitOff(wId);
-  const useSf=S.level===3||S.mode==="open";if(useSf&&sfStart()){const fen=toFen(pos),key=keyOf(pos),sk=S.mode==="open"?(S.sfSkill??8):20;sfRun(fen,"go movetime "+(sk>=20?800:500),1,12000,sk).then(r=>{busy=false;off();if(keyOf(pos)!==key)return;if(!r){const m=think(pos,2,8);if(m)doMove(m);return}const u=r.best||"",m=legal(pos).find(x=>uci(x)===u.slice(0,4));if(m){if(u[4])m.p=u[4].toUpperCase();doMove(m)}});return}
-  setTimeout(()=>{const m=think(pos,S.level>2?2:S.level,S.level===1?60:8);busy=false;off();if(m)doMove(m)},30)};
+  if(S.mode==="ex")return;busy=true;busyAt=Date.now();$("ttext").textContent="Pensando…";const wId=waitOn("Pensando",{exp:2,after:3500});setTimeout(()=>waitOff(wId),60000);const off=()=>waitOff(wId);
+  // la máquina se toma su tiempo como una persona: entre 1 y 2 s (un poco más si hay muchas opciones)
+  const t0=Date.now(),pausa=900+Math.random()*700+Math.min(500,legal(pos).length*12),jugar=(m)=>{const k=keyOf(pos);setTimeout(()=>{if(keyOf(pos)===k&&!browsing())doMove(m)},Math.max(0,t0+pausa-Date.now()))};
+  const useSf=S.level===3||S.mode==="open";if(useSf&&sfStart()){const fen=toFen(pos),key=keyOf(pos),sk=S.mode==="open"?(S.sfSkill??8):20;sfRun(fen,"go movetime "+(sk>=20?800:500),1,12000,sk).then(r=>{off();setTimeout(()=>busy=false,Math.max(0,t0+pausa-Date.now()));if(keyOf(pos)!==key)return;if(!r){const m=think(pos,2,8);if(m)jugar(m);return}const u=r.best||"",m=legal(pos).find(x=>uci(x)===u.slice(0,4));if(m){if(u[4])m.p=u[4].toUpperCase();jugar(m)}});return}
+  setTimeout(()=>{const m=think(pos,S.level>2?2:S.level,S.level===1?60:8);off();setTimeout(()=>busy=false,Math.max(0,t0+pausa-Date.now()));if(m)jugar(m)},30)};
 const tryUser=m=>{if(S.mode==="open"&&!S.rec&&hist.length<line().length){const bm=bookMove();
     if(bm&&uci(bm)!==uci(m)){S.errs++;sel=-1;board.classList.remove("shake");void board.offsetWidth;board.classList.add("shake");
       snd("bad");if(S.errs>=2){hintSq=bm.f;toast("Esa no es. Mira la casilla azul")}else toast("Esa no es la jugada de la línea");fullDraw();drawAll();return}
@@ -979,7 +1004,7 @@ const attempt=(f,t)=>{const m=legal(pos).find(x=>x.f===f&&x.t===t);if(!m)return 
 const board=$("board");
 const sqAt=e=>{const r=board.getBoundingClientRect(),c=Math.floor((e.clientX-r.left)/r.width*8),w=Math.floor((e.clientY-r.top)/r.height*8);if(c<0||c>7||w<0||w>7)return-1;return S.flip?63-(w*8+c):w*8+c};
 const ownPiece=i=>i>=0&&pos.b[i]!=="."&&isW(pos.b[i])===pos.w;
-board.addEventListener("pointerdown",e=>{if(!human()||busy)return;const i=sqAt(e);if(i<0)return;
+board.addEventListener("pointerdown",e=>{if(S.mode==="edit"){editTap(sqAt(e));return}if(!human()||busy)return;const i=sqAt(e);if(i<0)return;
   if(sel>=0&&sel!==i&&!ownPiece(i)){attempt(sel,i)||(sel=-1,marks());return}
   if(ownPiece(i)&&legal(pos).some(m=>m.f===i)){const was=sel===i;sel=i;marks();const el=els[ids[i]];
     if(el){drag={i,el,was,moved:false,x0:e.clientX,y0:e.clientY};board.setPointerCapture(e.pointerId)}}
@@ -1008,6 +1033,41 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const seg=(id,opts,val)=>`<div class="seg" id="${id}">${opts.map(([v,t])=>`<button data-v="${v}" class="${String(v)===String(val)?"on":""}">${t}</button>`).join("")}</div>`;
 function anaLayout(){const A=S.ana,a=S.mode==="ana",inp=a&&(!A||A.state==="input"||A.state==="error"||(pendingG&&A.state!=="run")),done=(a&&!inp&&A&&A.state==="done")||S.mode==="study",B=document.body,was=B.classList.contains("anain");
   B.classList.toggle("anain",inp);B.classList.toggle("anadone",!!done);if(!a)B.classList.remove("kb");B.classList.toggle("study",S.mode==="study");if(was&&!inp)requestAnimationFrame(()=>{try{fullDraw()}catch(e){}})}
+// ---------- editor de posición: poner y quitar piezas, elegir turno y jugar desde ahí ----------
+const EDT={tool:"x",sel:-1};
+const edFen=(b,w)=>{let f="";for(let r=0;r<8;r++){let e=0;for(let c=0;c<8;c++){const p=b[r*8+c];if(p==="."){e++;continue}if(e)f+=e;e=0;f+=p}if(e)f+=e;if(r<7)f+="/"}
+  const c=(b[60]==="K"&&b[63]==="R"?"K":"")+(b[60]==="K"&&b[56]==="R"?"Q":"")+(b[4]==="k"&&b[7]==="r"?"k":"")+(b[4]==="k"&&b[0]==="r"?"q":"");return f+" "+(w?"w":"b")+" "+(c||"-")+" - 0 1"};
+function edProblems(b,w){const out=[],cnt=ch=>b.split(ch).length-1;
+  if(cnt("K")!==1)out.push(cnt("K")?"Hay más de un rey blanco":"Falta el rey blanco");if(cnt("k")!==1)out.push(cnt("k")?"Hay más de un rey negro":"Falta el rey negro");
+  for(let i=0;i<8;i++)if(/[Pp]/.test(b[i])||/[Pp]/.test(b[56+i])){out.push("Un peón no puede estar en la primera ni en la última fila");break}
+  if(!out.length&&inCheck({b,w:!w,c:"",ep:-1}))out.push(`El rey ${w?"negro":"blanco"} está en jaque y no le toca: cambia el turno`);return out}
+function editSet(b){S.start=edFen(b,S.edW);pos={b,w:S.edW,c:"",ep:-1};hist=[];S.moves=[];S.all=[];last=null;sel=-1;fullDraw();edMark();save()}
+function edMark(){Object.values(els).forEach(e=>e.classList.remove("esel"));if(EDT.sel>=0&&ids[EDT.sel]&&els[ids[EDT.sel]])els[ids[EDT.sel]].classList.add("esel")}
+function editOpen(cur){stopDemo();if(T.on)tourStop();br=null;const P=cur&&pos&&pos.b?pos:fromFen(START);S.mode="edit";S.rec=false;S.rival="none";S.edW=P.w;if(!S.edRiv)S.edRiv="none";
+  EDT.tool="x";EDT.sel=-1;editSet(P.b);drawAll()}
+function editTap(i){if(i<0)return;const a=pos.b.split(""),t=EDT.tool;
+  if(t==="m"){if(EDT.sel<0){if(a[i]!=="."){EDT.sel=i;edMark();panel()}return}if(EDT.sel!==i){if(a[i]==="K"||a[i]==="k"){if(a[EDT.sel].toLowerCase()!=="k"){toast("No se puede comer a un rey",1200);return}}a[i]=a[EDT.sel];a[EDT.sel]="."}EDT.sel=-1}
+  else if(t==="x"){if(a[i]===".")return;a[i]="."}
+  else{if(a[i]===t)a[i]=".";else{if(t==="K"||t==="k"){const o=a.indexOf(t);if(o>=0)a[o]="."}a[i]=t}}
+  snd("tap");editSet(a.join(""));panel()}
+function editPanel(){const b=pos.b,pr=edProblems(b,S.edW),pc=p=>`<button class="edp${isW(p)?"":" bk"}${EDT.tool===p?" on":""}" data-t="${p}" aria-label="${p}">${svgOf(p)}</button>`;
+  return`<h2>Editar posición</h2>
+  <div class="edpal"><button class="edp ed2${EDT.tool==="m"?" on":""}" data-t="m">✋<small>Mover</small></button>${"KQRBNP".split("").map(pc).join("")}
+  <button class="edp ed2${EDT.tool==="x"?" on":""}" data-t="x">🧽<small>Quitar</small></button>${"kqrbnp".split("").map(pc).join("")}</div>
+  <div class="edrow">${seg("edTurn",[["w","Mueven blancas"],["b","Mueven negras"]],S.edW?"w":"b")}</div>
+  <div class="edtools"><button class="btn q" id="edClear">🗑 Vaciar</button><button class="btn q" id="edInit">↺ Inicial</button><button class="btn q" id="edFlip">⇅ Girar</button><button class="btn q" id="edFen">📋 FEN</button></div>
+  <p class="edmsg${pr.length?" bad":""}">${pr.length?"⚠️ "+esc(pr[0]):EDT.tool==="x"?"Toca una pieza del tablero para quitarla":EDT.tool==="m"?(EDT.sel>=0?"Ahora toca la casilla de destino":"Toca una pieza y luego a dónde va"):"Toca casillas para poner esa pieza (otra vez la quita)"}</p>
+  <button class="btn" id="edGo"${pr.length?" disabled":""}>▶ Jugar desde aquí</button>`}
+function editBind(){const pal=document.querySelector(".edpal");if(pal)pal.onclick=e=>{const b=e.target.closest("button");if(!b)return;EDT.tool=b.dataset.t;EDT.sel=-1;edMark();panel()};
+  const sgx=(id,f)=>{const e=$(id);if(e)e.onclick=ev=>{const b=ev.target.closest("button");if(b)f(b.dataset.v)}};
+  sgx("edTurn",v=>{S.edW=v==="w";editSet(pos.b);panel()});sgx("edRiv",v=>{S.edRiv=v;panel()});
+  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+  on("edClear",()=>{editSet(pos.b.replace(/[^Kk]/g,"."));panel()});on("edInit",()=>{S.edW=true;editSet(fromFen(START).b);panel()});
+  on("edFlip",()=>{S.flip=!S.flip;fullDraw();edMark();drawAll()});
+  on("edFen",()=>{const f=edFen(pos.b,S.edW);try{navigator.clipboard&&navigator.clipboard.writeText(f)}catch(e){}
+    const x=prompt("Esta es la posición en FEN (ya quedó copiada).\nSi quieres cargar otra, pégala aquí:",f);if(!x||x.trim()===f)return;
+    try{const P=fromFen(x.trim());if(P.b.length!==64||/[^.KQRBNPkqrbnp]/.test(P.b))throw 0;S.edW=P.w;editSet(P.b);panel()}catch(e){toast("Esa posición no se entiende",1600)}});
+  on("edGo",()=>{const pr=edProblems(pos.b,S.edW);if(pr.length)return toast(pr[0],1800);const f=edFen(pos.b,S.edW);S.mode="free";S.rival="none";newGame(f);toast("¡A jugar! Si quieres, elige abajo a la máquina como rival",2000)})}
 function panel(){anaLayout();const p=$("panel");let h="";
   if(S.mode==="study"){p.innerHTML=studyPanel();studyBind();return}
   if(S.rec){h=`<h2>Grabando tu línea</h2><p>Mueve las blancas y las negras como quieras practicarlas. Llevas ${hist.length} jugadas.</p>
@@ -1029,9 +1089,10 @@ function panel(){anaLayout();const p=$("panel");let h="";
   else if(S.mode==="ex"){const done=exDone();
     h=`${seg("pzSrcSeg",[["lichess","Lichess"],["daily","Diario"],["chesscom","chess.com"],["mate1","Sin conexión"]],"mate1")}<h2>Mate en 1 · ${S.ex+1} de ${PUZ.length}</h2><p>${done?"¡Resuelto!":"Juegan "+(fromFen(PUZ[S.ex]).w?"blancas":"negras")+" y dan mate en 1."} Resueltos: ${solved.length} de ${PUZ.length}.</p>
     <div class="row"><button class="btn q" id="xPrev">Anterior</button><button class="btn q" id="xSol">Solución</button><button class="btn" id="xNext">Siguiente</button></div>`}
-  else{h=`<h2>Juego libre</h2><div class="lab">Rival</div>${seg("rivSeg",[["none","Yo muevo ambos"],["b","Máquina negras"],["w","Máquina blancas"]],S.rival)}
-    ${S.rival!=="none"?`<div class="lab">Nivel de la máquina</div>${seg("lvSeg",[[1,"Fácil"],[2,"Medio"],[3,"Fuerte"]],S.level)}`:""}
-    <button class="btn q" id="aBoard"${S.all.length?"":" disabled"}>Analizar esta partida</button>`}
+  else{h=`<h2>Juego libre</h2>${seg("rivSeg",[["none","Yo muevo ambos"],["b","Máquina negras"],["w","Máquina blancas"]],S.rival)}
+    ${S.rival!=="none"?seg("lvSeg",[[1,"Fácil"],[2,"Media"],[3,"Fuerte"]],S.level):""}
+    <div class="frow"><button class="btn edb" id="aEdit">✏️ Editar posición</button><button class="btn q" id="aBoard"${S.all.length?"":" disabled"}>🔍 Analizar partida</button></div>`}
+  document.body.classList.toggle("editing",S.mode==="edit");if(S.mode==="edit")h=editPanel();
   if(S.mode==="ana")h=anaPanel();if(S.mode==="plan")h=planPanel();if(S.mode==="tr")h=trPanel();if(S.mode==="pz")h=pzPanel();
   p.innerHTML=h;anaBind();if(S.mode==="plan")planBind();if(S.mode==="tr")trBind();if(S.mode==="pz"||S.mode==="ex")pzBind();
   const key=[S.mode,S.rec,S.ana&&S.ana.state,S.op,S.ex,S.tr,pendingG?1:0].join("|");if(key!==panel.k){panel.k=key;p.classList.remove("enter");void p.offsetWidth;p.classList.add("enter")}
@@ -1046,6 +1107,7 @@ function panel(){anaLayout();const p=$("panel");let h="";
     mine.push({id:"u"+Date.now(),g:"Mis líneas",n:nm,v:"Mi línea · "+hist.length+" jugadas",idea:"",m:hist.map(x=>uci(x.m)),user:true});store.set("ajedrez-lineas",mine);
     S.rec=false;toast("Línea guardada",1400);startOpening(mine[mine.length-1].id)});
   const sg=(id,f)=>{const e=$(id);if(e)e.onclick=ev=>{const b=ev.target.closest("button");if(b)f(b.dataset.v)}};
+  on("aEdit",()=>editOpen(true));if(S.mode==="edit")editBind();
   sg("rivSeg",v=>{S.rival=v;if(v!=="none")S.flip=v==="w";fullDraw();drawAll();setTimeout(auto,300)});
   sg("lvSeg",v=>{S.level=+v;drawAll()});}
 // cuadrícula paginada: muestra solo lo que cabe y pasa de página, nunca obliga a deslizar
@@ -2201,7 +2263,7 @@ try{rebuild()}catch(e){Object.assign(S,fresh());rebuild()}
 if(S.demo)S.demo=false;
 fullDraw();drawAll();setTimeout(auto,500);
 if(S.mode==="ana"&&S.ana&&S.ana.state==="run"&&S.ana.moves)analyzeGame(S.ana,S.depth||14);
-const MODEN={free:"el tablero",open:"tus aperturas",ex:"los ejercicios",pz:"los ejercicios",ana:"el análisis",plan:"tu plan",tr:"tus correcciones"};
+const MODEN={edit:"el editor",free:"el tablero",open:"tus aperturas",ex:"los ejercicios",pz:"los ejercicios",ana:"el análisis",plan:"tu plan",tr:"tus correcciones"};
 $("hVoz").onclick=e=>{e.stopPropagation();vozSheet()};
 const homeOpen=()=>{tourStop();vzPaint();const h=$("home");$("hCont").textContent="Seguir donde iba · "+(MODEN[S.mode]||"el tablero");h.classList.remove("out");h.classList.add("on");snd("tap")};
 const homeClose=f=>{const h=$("home");h.classList.add("out");setTimeout(()=>{h.classList.remove("on","out");f&&f()},260)};

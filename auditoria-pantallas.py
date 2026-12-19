@@ -1,17 +1,18 @@
-# Revisor automático: recorre todas las pantallas y avisa si alguna obliga a deslizar.
-# Uso: python3 auditoria-pantallas.py 390 844 deep   (ancho, alto, "deep" incluye el análisis de una partida)
 import asyncio,subprocess,time,sys,json
-srv=subprocess.Popen(["python3","-m","http.server","8765"],cwd=".",stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
+srv=subprocess.Popen(["python3","-m","http.server","8765"],cwd="/home/claude/ajedrez",stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
 from playwright.async_api import async_playwright
 PGN='[White "Sergio"]\n[Black "Rival"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 4. Nxe5 Qg5 5. Nxf7 Qxg2 6. Rf1 Qxe4+ 7. Be2 Nf3# 0-1'
 OVER="""(()=>{const out=[];document.querySelectorAll('*').forEach(e=>{const cs=getComputedStyle(e);if(!/(auto|scroll)/.test(cs.overflowY)&&e!==document.scrollingElement)return;const r=e.getBoundingClientRect();if(r.width<5||r.height<5||cs.display==='none'||cs.visibility==='hidden')return;
  let p=e;while(p){const c=getComputedStyle(p);if(c.display==='none'||c.visibility==='hidden'||+c.opacity===0)return;p=p.parentElement}
  if(e.scrollHeight>e.clientHeight+3)out.push((e.id?'#'+e.id:'')+'.'+[...e.classList].join('.')+' '+e.scrollHeight+'>'+e.clientHeight)});
  const d=document.documentElement;if(d.scrollHeight>innerHeight+2)out.push('PAGE '+d.scrollHeight+'>'+innerHeight);return out})()"""
+CUT="""(()=>{const H=innerHeight,out=[];document.querySelectorAll('button,.btn,input,select').forEach(e=>{const r=e.getBoundingClientRect();if(r.height<4||r.width<4)return;
+ let k=e,op=1;while(k&&k.nodeType===1){const cs=getComputedStyle(k);if(cs.display==='none'||cs.visibility==='hidden')return;op*=+cs.opacity;k=k.parentElement}if(op<.2)return;
+ if(r.bottom>H+1&&r.top<H*1.5)out.push('cortado: '+(e.innerText||e.id||e.className).trim().slice(0,30))});return out})()"""
 async def shot(pg,name,tag):
   await pg.wait_for_timeout(700)
-  o=await pg.evaluate(OVER); print(f'[{tag}] {name}:', 'OK' if not o else o)
-  await pg.screenshot(path=f'./auditoria/{tag}-{name}.png')
+  o=await pg.evaluate(OVER)+await pg.evaluate(CUT); print(f'[{tag}] {name}:', 'OK' if not o else o)
+  await pg.screenshot(path=f'/home/claude/audit/{tag}-{name}.png')
 async def main(W,H,tag,deep):
   async with async_playwright() as p:
     b=await p.chromium.launch(); c=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=1,color_scheme='dark')

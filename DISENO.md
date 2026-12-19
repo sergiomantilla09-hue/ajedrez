@@ -12,6 +12,10 @@ cabe en la pantalla del teléfono, sin deslizar hacia abajo.
   Todas las pantallas deben salir `OK`.
 - Única excepción: la planilla de jugadas, que corre de lado dentro de su propia franja.
 
+- La auditoría revisa también que **ningún botón quede cortado** abajo (una pantalla puede
+  "no deslizar" y aun así esconder botones): se prueba con las opciones que más ocupan
+  (p. ej. Jugar contra la máquina, que agrega el selector de nivel).
+
 ## 1b. Celular y computador, cada uno a su medida
 - **Celular:** todo cabe sin deslizar (regla 1). Se revisa en iPhone grande y pequeño:
   textos que no se corten (nombres, etiquetas, anillos), nada encimado (leyendas sobre
@@ -103,6 +107,29 @@ las dos piezas.
 
 ## 6. Botones con color
 Cada acción tiene su color propio para reconocerla de un vistazo.
+
+## 6b. Editor de posición (en Jugar)
+- "✏️ Editar posición" parte de la posición que hay en el tablero.
+- Herramientas: Quitar (por defecto: tocar una pieza la borra), Mover (tocar pieza y destino) y
+  cada pieza blanca/negra para ponerla (tocar de nuevo la quita). Un solo rey por color.
+- Turno, Vaciar (deja los reyes), Inicial, Girar y FEN (copiar o pegar una posición).
+- Avisa qué falta para que la posición sea jugable (reyes, peones en primera/última fila,
+  rey en jaque sin turno) y solo deja "Jugar desde aquí" cuando es válida. Los enroques se
+  deducen solos de dónde están reyes y torres.
+- Mientras se edita se esconden la planilla y los botones de partida, para que todo quepa.
+
+## 6c. La máquina y los sonidos
+- La máquina nunca responde al instante: se toma entre 1 y 2 s (un poco más si la posición
+  tiene muchas opciones), como una persona pensando. Mientras, dice "Pensando…"; el aviso de
+  arriba solo aparece si tarda más de 3,5 s. (Las jugadas de libro en la práctica de aperturas
+  siguen siendo rápidas.)
+- Los sonidos de las piezas son golpes reales de madera grabados (paquete "Impact Sounds" de
+  Kenney, dominio público CC0, carpeta `sonidos/`), con pequeñas variaciones para que no suenen
+  siempre igual:
+  - Jugada: una pieza que se apoya.
+  - Captura: "clac" seco de pieza contra pieza y enseguida un golpe más pesado. Si además da
+    jaque, suena la captura y el aviso de jaque.
+  - Enroque: se apoya el rey, la torre se desliza un instante y se apoya un poco más suave.
 
 ## 7. Jugar con la voz
 - Español de Latinoamérica: se entienden las formas comunes del dictado ("y cuatro" = e4,
