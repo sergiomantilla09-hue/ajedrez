@@ -83,6 +83,21 @@ las dos piezas.
 - Cada vez que se cambia algo de la voz o de archivos auxiliares, se les sube la versión
   (`?v=`) para que el teléfono no mezcle archivos viejos con nuevos.
 
+## 4c. La voz del entrenador
+- **Nunca suena la voz robótica sin que se pida.** Las voces naturales (Piper, código abierto)
+  se descargan una sola vez y quedan en el teléfono; funcionan sin internet. La voz del teléfono
+  (en el iPhone las páginas web solo reciben las voces de peor calidad) existe solo como opción
+  elegida a propósito, igual que "sin voz".
+- Hoja **"Voz del entrenador"** (en el inicio y en la pestaña 🔊): muestra de cada voz para oírla
+  antes de descargar, tamaño, avance de la descarga en %, "Usar", "Borrar" y una prueba con una
+  explicación de ajedrez.
+- Si se pide una explicación y la voz elegida aún no está en el teléfono: la explicación avanza
+  con el texto, la descarga se ve en %, y la voz entra sola en el siguiente paso cuando está lista.
+- Las descargas no se quedan colgadas: si la red se detiene 25 s se corta y se reintenta
+  (hasta 4 veces); solo se guarda lo que llegó completo. Los motores de la voz (~25 MB) también
+  se guardan, para no bajarlos cada vez que se abre la app.
+- Al jugar por voz, la confirmación de jugadas usa la voz natural si ya está descargada.
+
 ## 5. Sorpresas sin repetir
 "Sorpresa" no repite una opción hasta haberlas mostrado todas.
 
@@ -106,3 +121,6 @@ Errores encontrados y lo que se aprendió:
 - La voz natural no arrancaba: el proceso de la voz buscaba su archivo en la carpeta
   equivocada → los archivos auxiliares se prueban de verdad en el navegador, no solo que existan.
 - Piezas que se movían antes de que la voz las nombrara → regla 4 (la voz guía).
+- La voz robótica salía sin avisar cuando la natural no estaba lista → regla 4c.
+- Al cambiar de paso se perdía el aviso de que la voz ya estaba lista (cada paso tiene su propio
+  número): lo que dura toda una explicación se vigila con el número de la explicación, no del paso.
