@@ -1604,16 +1604,24 @@ function coachWhy(k,myW){const A=S.ana,e0=A.evals[k-1],e1=A.evals[k];
     .replace(/La evaluación pasa de .+? a (?:[+-]?\d+\.\d+|[+-]?M\d+|ganan (?:blancas|negras))\.\s*/,()=>{const a=evalWords(e0,myW),b=evalWords(e1,myW);return a&&b&&a!==b?`Estabas ${a} y quedas ${b}. `:"La posición empeora. "})
     .replace(/El rival sigue con .*?\.(?=\s|$)\s*/,"").replace(/Lo mejor era .*?\.(?=\s|$)\s*/,"")
     .replace(/La posición queda en [^.]*\./,"").replace(/\s*\([+-]?\d+[.,]\d\)/g,"").replace(/ en [+-]\d+[.,]\d/g,"")}
-function momentSteps(i,n,tot){const A=S.ana,P=anaPositions(A),P0=P[0],myW=P[i].w,k=i+1,c=A.cls[i],u=A.moves[i],num=plyIdx(P0,i)+(P[i].w?". ":"... "),sn=sans[i]?sans[i].s:"",good=["bri","gran","exc","mejor","bue","trick"].includes(c.c),st=[];
-  const tag=tot?`Momento ${n+1} de ${tot}`:"Esta jugada";
-  st.push({h:`${tag} · ${num}${sn}`,go:i,noAuto:1,t:pick(INTRO[c.c]||(good?INTRO.gran:INTRO.err)),hl:{ar:[[uIdx(u),uIdx2(u),good?"g":"r"]]}});
-  {const why=coachWhy(k,myW),G=seqGroups(why.replace(/<[^>]+>/g,""),A.moves,myW,A.start||START);const g=G.sort((a,b)=>b.seq.length-a.seq.length)[0];
-    st.push({h:`${tag} · ${num}${sn}`,go:g?g.start:k,noAuto:1,t:`${num}${sn}. ${why}`,hl:g?{seq:g.seq,san:g.sans,play:g.ucis}:{[good?"g":"r"]:[uIdx2(u)]}})}
-  if(!good&&c.rpv&&c.rpv.length&&["grave","err","miss"].includes(c.c)){const w=pvWalk(P[k],c.rpv,4,myW);if(w.seq.length)st.push({h:`${tag} · lo que viene`,go:k,t:pick(["Mira lo que viene: ","Fíjate cómo te castigan: ","Y ahora el rival aprovecha: "])+w.txt.join(", ")+".",hl:{seq:w.seq,san:w.txt,play:w.ucis}})}
-  if(!good&&["grave","err","miss"].includes(c.c)){try{const R=readPlan(P[i],myW?"w":"b"),it=R.out.find(x=>x.hl&&(x.hl.play||x.hl.weak))||R.out.find(x=>x.hl&&x.hl.blink&&/ventaja de desarrollo/.test(x.t));
-    if(it)st.push({h:`${tag} · qué había en el tablero`,go:i,t:pick(["Antes de jugar, mira esto: ","Fíjate en lo que tenía la posición: ","La pista estaba en el tablero: "])+it.t,hl:it.hl})}catch(e){}}
-  if(!good&&c.bpv&&c.bpv.length){const w=pvWalk(P[i],c.bpv,4,myW);if(w.txt.length)st.push({h:`${tag} · lo correcto`,go:i,t:pick(["Ahora sí, lo que había que jugar: ","La jugada buena era esta: ","Te enseño la correcta: "])+w.txt[0]+(w.txt.length>1?". Y seguiría así: "+w.txt.slice(1).join(", ")+".":"."),hl:{seq:w.seq,san:w.txt,play:w.ucis,g:[w.seq[0][0]]}})}
-  if(good&&c.rpv&&c.rpv.length){const w=pvWalk(P[k],c.rpv,4,myW);if(w.txt.length)st.push({h:`${tag} · la idea`,go:k,t:"La idea es seguir con "+w.txt.join(", ")+".",hl:{seq:w.seq,san:w.txt,play:w.ucis}})}
+// Cada momento se cuenta en lo justo, sin repetir nada:
+//  · si hay algo que mejorar: 1) lo que jugaste y qué pasó (con la respuesta del rival si castiga)  2) lo que había que jugar
+//  · si la jugada es buena o brillante: un solo paso con la jugada y la idea que sigue (aunque en la partida no se jugara)
+function momentSteps(i,n,tot){const A=S.ana,P=anaPositions(A),myW=P[i].w,k=i+1,c=A.cls[i],u=A.moves[i],sn=sans[i]?sans[i].s:"",st=[];
+  const good=["bri","gran","exc","mejor","bue","trick"].includes(c.c),tag=tot?`Momento ${n+1} de ${tot}`:"Esta jugada";
+  const a=evalWords(A.evals[i],myW),b=evalWords(A.evals[k],myW),paso=a&&b?(a===b?`sigues ${b}`:`estabas ${a} y quedas ${b}`):"";
+  const intro=pick(INTRO[c.c]||(good?INTRO.gran:INTRO.err)).replace(/\s*(Te enseño[^.]*|Te muestro[^.]*|Mira bien|Mira la idea|Mira|Fíjate[^.]*|Vamos a verlo[^.]*)\.\s*$/,"").replace(/[.…]*$/,".");
+  if(good){const w=pvWalk(P[k],c.rpv,4,myW),idea=w.txt.length?` La idea: ${w.txt.join(", ")}.`:"";
+    const por={bri:"Entregas material a propósito y es lo mejor.",gran:"Era casi la única jugada que sostenía la posición.",trick:"No es la más exacta, pero le pone una trampa al rival."}[c.c]||"Es la jugada más precisa.";
+    st.push({h:`${tag} · ${sn}`,go:i,noAuto:1,t:`${intro} Jugaste ${sn}. ${por}${idea}`,hl:{seq:[[uIdx(u),uIdx2(u),"g"],...w.seq],san:[sn,...w.txt],play:[u,...w.ucis]}});return st}
+  // 1) lo que jugaste
+  const castiga=["grave","err","miss"].includes(c.c)&&c.rpv&&c.rpv.length?pvWalk(P[k],c.rpv,3,myW):{txt:[],seq:[],ucis:[]};
+  st.push({h:`${tag} · lo que jugaste`,go:i,noAuto:1,t:`${intro} Jugaste ${sn}${paso?": "+paso:""}.`+(castiga.txt.length?` El rival puede responder ${castiga.txt.join(", ")}.`:""),
+    hl:{seq:[[uIdx(u),uIdx2(u),"r"],...castiga.seq],san:[sn,...castiga.txt],play:[u,...castiga.ucis]}});
+  // 2) lo que había que jugar (solo si es distinto de lo jugado)
+  const best=pvWalk(P[i],c.bpv,4,myW);
+  if(best.txt.length&&best.ucis[0].slice(0,4)!==u.slice(0,4)){const sigue=best.txt.length>1?`, y seguiría ${best.txt.slice(1).join(", ")}`:"";
+    st.push({h:`${tag} · lo que había que jugar`,go:i,noAuto:1,t:`Lo mejor era ${best.txt[0]}${sigue}. Así ${a?`seguías ${a}`:"mantenías la posición"}.`,hl:{seq:best.seq,san:best.txt,play:best.ucis,g:[best.seq[0][0]]}})}
   return st}
 function guideSteps(){const A=S.ana,P=anaPositions(A),myW=(A.me||"w")==="w",M=guideMoments(),st=[];
   const riv=myW?A.H.Black:A.H.White,accM=myW?A.accW:A.accB,accR=myW?A.accB:A.accW;

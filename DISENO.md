@@ -107,6 +107,17 @@ Nada de una columna de celular en el medio de la pantalla:
   luz cálida para columnas y zonas.
 - Las explicaciones de una partida se preparan en segundo plano.
 
+### 2.4b Cada momento se explica una sola vez, sin repetir
+- **Si hay algo que mejorar**, son dos pasos y nada más:
+  1. *Lo que jugaste*: la jugada (se ve hacerse en el tablero), cómo quedaste ("estabas
+     igualado y quedas un poco peor") y, si te castigan, la respuesta del rival.
+  2. *Lo que había que jugar*: la mejor jugada y cómo seguiría (con borde naranja), y cómo
+     habrías seguido. Solo aparece si es distinta de lo que jugaste.
+- **Si la jugada es buena o brillante**, un solo paso: la jugada, por qué es buena y la idea
+  que sigue en el tablero (aunque en la partida no se haya jugado).
+- Nunca dos pasos que digan lo mismo con otras palabras. El propósito: aprender de los
+  errores y valorar lo que está bien hecho.
+
 ### 2.5 El análisis: siempre el más fuerte y en todos los menús
 - **El análisis usa siempre el motor a su máxima fuerza** (Stockfish, profundidad 17). Los niveles
   (fácil, media, fuerte) son solo para jugar contra la máquina, nunca para analizar. Lo mismo
@@ -221,6 +232,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - En el análisis de una partida jugada desde una posición editada, las secuencias nombradas
   no se jugaban: se contaban desde la posición inicial del ajedrez → regla 2.1.
 - Las explicaciones decían cifras del motor ("queda en +8") → regla 2.4.
+- Cada momento tenía hasta cinco pasos que repetían lo mismo ("se podía hacer mejor", "lo que
+  viene", "lo correcto"…) → regla 2.4b (lo que jugaste y lo que había que jugar).
 - "Con d4 tu dama quedaría apuntando a su rey" con la dama en d1 y el rey en e8: era falso. La
   frase se armaba sin comprobar → regla 2.1 (nada se afirma sin comprobarlo).
 - El tablero se veía muy chico: una regla de "pantallas bajas" lo achicaba → regla 1.1 (el
@@ -240,4 +253,5 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   explicaciones; evaluaciones en palabras; esta hoja de ruta reorganizada; guardar partidas y
   posiciones (💾 Guardar y 📂 Guardadas); tablero al ancho del teléfono; ninguna pieza se
   teletransporta; la voz no lee números de jugada; explicaciones comprobadas en el tablero;
-  análisis siempre al máximo y en todos los menús; el análisis sobrevive al cambio de pantalla.
+  análisis siempre al máximo y en todos los menús; el análisis sobrevive al cambio de pantalla;
+  momentos sin repetición (lo que jugaste / lo que había que jugar).
