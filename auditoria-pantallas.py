@@ -29,7 +29,7 @@ async def main(W,H,tag,deep):
     await pg.evaluate("document.getElementById('bPlan').click()"); await shot(pg,'08-mi-plan-vacio',tag)
     await pg.evaluate("document.getElementById('bAna').click()"); await shot(pg,'09-analizar-entrada',tag)
     if deep:
-      await pg.evaluate("document.querySelector('#dSeg [data-v=\"12\"]').click()")
+      await pg.evaluate("document.querySelector('#dSeg')&&0")
       await pg.fill('#pgnIn',PGN); await pg.click('#aGo'); await pg.wait_for_timeout(1200)
       if await pg.query_selector('[data-me="w"]'): await pg.click('[data-me="w"]')
       await pg.wait_for_selector('#rev.on',timeout=150000); await pg.wait_for_timeout(1500); await shot(pg,'10-resumen',tag)

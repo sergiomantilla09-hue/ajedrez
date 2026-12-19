@@ -23,8 +23,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 body{-webkit-user-select:none;user-select:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
-.app{--bs:max(220px,calc(min(100vw - 24px,100dvh - 350px,620px) - var(--bfix,0px)));height:100dvh;max-width:600px;margin:0 auto;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 12px 0}
-body.ana .app{--bs:max(220px,calc(min(100vw - 44px,100dvh - 476px,620px) - var(--bfix,0px)))}
+.app{--bs:min(100vw - 24px,620px,max(300px,100dvh - 296px));height:100dvh;max-width:600px;margin:0 auto;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 12px 0}
+body.ana .app{--bs:min(100vw - 44px,620px,max(300px,100dvh - 296px))}
 body.plan .stage,body.plan .planilla,body.plan .tools,body.plan .pill{display:none}
 body.plan .app{grid-template-rows:auto minmax(0,1fr) auto}
 @media (min-width:900px){
@@ -112,7 +112,7 @@ button:active:not(:disabled){transform:scale(.95)}
 .sq.d i{color:var(--lt)}
 .sq i.f{right:3px;bottom:1px}.sq i.r{left:3px;top:1px}
 .pcs{position:absolute;inset:0;pointer-events:none}
-.pc{position:absolute;left:0;top:0;width:12.5%;height:12.5%;transform:translate(calc(var(--x)*100%),calc(var(--y)*100%));transition:transform .26s cubic-bezier(.25,.8,.3,1);z-index:3}
+.pc{position:absolute;left:0;top:0;width:12.5%;height:12.5%;transform:translate(calc(var(--x)*100%),calc(var(--y)*100%));transition:transform .34s cubic-bezier(.45,.05,.25,1),opacity .25s ease;z-index:3}.pc.born{opacity:0}
 .pc.drag{transition:none;z-index:9;filter:drop-shadow(0 8px 8px rgba(0,0,0,.35))}
 .pc.gone{opacity:0;transition:opacity .15s}
 .pc svg{width:100%;height:100%;display:block}
@@ -279,8 +279,8 @@ body.tour .dock{visibility:visible!important}
 
 /* pantallas bajas (iPhone SE, mini): tablero un poco menor y todo más compacto, para que nada obligue a deslizar */
 @media (max-height:820px) and (max-width:899px){
-  .app{--bs:max(220px,min(100vw - 24px,100dvh - 405px,620px))}
-  body.ana .app{--bs:max(210px,min(100vw - 44px,100dvh - 430px,620px))}
+  /* el tablero conserva el ancho del teléfono: lo demás se compacta a su alrededor */
+  .lpc{padding:10px 12px;gap:7px}.lpb{gap:6px}.lpb p{margin:0}
   .ib,.dd,.vtry{height:38px}.icr,.icr2{gap:4px}body.open #panel{padding:8px 10px;gap:6px}
   .opb .casn{padding:5px 9px;font-size:13px}.oid{font-size:12.5px!important}.oph b{font-size:14px}
   .tb{min-height:36px}.card{padding:9px 11px;gap:7px}.card h2{font-size:17px}.card p{font-size:14px}
@@ -384,6 +384,7 @@ body.vmon .pl{display:flex;max-height:none;overflow-x:auto;overflow-y:hidden;gap
 .edp{aspect-ratio:1;max-height:46px;border:0;border-radius:11px;background:rgba(255,255,255,.07);display:grid;place-items:center;padding:3px;cursor:pointer;color:#fff;font-size:18px;line-height:1}
 .edp svg{width:100%;height:100%}.edp.on{background:#81b64c;box-shadow:0 0 0 2px #cfe8b0 inset}.edp.ed2{font-size:17px;gap:0;align-content:center}.edp small{font-size:9.5px;font-weight:800;color:inherit;opacity:.85}
 .edtools{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.edtools .btn{min-height:44px;font-size:16px;padding:4px 2px;display:grid;place-items:center;gap:0;line-height:1.1}.edtools small,.frow4 small{font-size:10.5px;font-weight:800}
+.anx{flex:0 0 52px!important;max-width:52px;padding:0!important;font-size:18px}.row .anx{background:linear-gradient(180deg,#5c8bb0,#4a7699);color:#fff}
 .frow4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.frow4 .btn{min-height:52px;font-size:18px;padding:5px 2px;display:grid;place-items:center;gap:1px;line-height:1.1;text-align:center}
 .gsv{background:linear-gradient(180deg,#81b64c,#6a9a3c)!important;color:#fff!important}.gls{background:linear-gradient(180deg,#a88865,#8c6f4f)!important;color:#fff!important}
 #gdSheet .sh{height:auto!important;max-width:560px!important;grid-template-rows:auto minmax(0,1fr) auto!important}
@@ -460,7 +461,7 @@ body.whying .board,body.whatif .board{box-shadow:0 0 0 3px #f0803c,0 0 24px rgba
 .alttag{position:absolute;left:50%;top:3px;translate:-50% 0;z-index:30;padding:2px 10px;border-radius:99px;background:rgba(240,128,60,.93);color:#1b1208;font-size:11px;font-weight:900;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none;opacity:0;transition:opacity .25s}
 body.whatif .alttag{opacity:1}
 /* durante las explicaciones las piezas se mueven despacio, para seguirlas con la vista */
-body.tour .pc{transition:transform .6s cubic-bezier(.35,.1,.25,1)}
+body.tour .pc{transition:transform .55s cubic-bezier(.45,.05,.25,1),opacity .3s ease}
 .board.spin{animation:spin .45s cubic-bezier(.3,.8,.3,1)}@keyframes spin{from{transform:rotate(-180deg) scale(.85)}}
 .casn{background:var(--panel2);border-left:4px solid var(--acc);border-radius:10px;padding:9px 12px;font-size:14.5px;line-height:1.4;font-weight:600;animation:fadeup .3s both}
 .casn.err{border-color:#e5534b;background:rgba(229,83,75,.12)}.casn.fin{border-color:#1baca6;background:rgba(27,172,166,.12)}
@@ -939,9 +940,19 @@ const disp=i=>S.flip?63-i:i;
 const sqs=$("sqs"),pcs=$("pcs");
 sqs.innerHTML=Array.from({length:64},(_,k)=>`<div class="sq" data-k="${k}"></div>`).join("");
 const cells=[...sqs.children];
-const place=(el,i)=>{const d=disp(i);el.style.setProperty("--x",d&7);el.style.setProperty("--y",d>>3)};
-const fullDraw=()=>{pcs.innerHTML="";els={};ids=Array(64).fill(null);
-  for(let i=0;i<64;i++){const p=pos.b[i];if(p===".")continue;const id="p"+nid++,el=document.createElement("div");el.className="pc";el.innerHTML=svgOf(p);el.dataset.p=p;place(el,i);pcs.appendChild(el);els[id]=el;ids[i]=id}};
+const place=(el,i)=>{const d=disp(i);el.dataset.sq=i;el.style.setProperty("--x",d&7);el.style.setProperty("--y",d>>3)};
+// redibuja el tablero sin "teletransportar": cada pieza que ya estaba viaja desde su casilla hasta la nueva,
+// las que sobran se desvanecen y las nuevas aparecen suavemente (también al saltar de jugada o de paso)
+const fullDraw=()=>{const old=Object.values(els).filter(e=>e.isConnected),used=new Set(),flip=pcs.dataset.flip!==String(!!S.flip);pcs.dataset.flip=String(!!S.flip);
+  els={};ids=Array(64).fill(null);const want=[];for(let i=0;i<64;i++)if(pos.b[i]!==".")want.push(i);
+  const take=(i,p)=>{let best=null,bd=99;if(flip)return null;for(const e of old){if(used.has(e)||e.dataset.p!==p||e.classList.contains("gone"))continue;const j=+e.dataset.sq,d=Math.abs((j>>3)-(i>>3))+Math.abs((j&7)-(i&7));if(d<bd){bd=d;best=e}}if(best)used.add(best);return best};
+  // primero las que no se movieron, luego las demás por cercanía
+  const order=want.slice().sort((a,b)=>(old.some(e=>+e.dataset.sq===b&&e.dataset.p===pos.b[b])?1:0)-(old.some(e=>+e.dataset.sq===a&&e.dataset.p===pos.b[a])?1:0));
+  for(const i of order){const p=pos.b[i];let el=take(i,p);const id="p"+nid++;
+    if(!el){el=document.createElement("div");el.className="pc";el.innerHTML=svgOf(p);el.dataset.p=p;place(el,i);if(old.length&&!flip){el.classList.add("born")}pcs.appendChild(el)}else place(el,i);
+    el.classList.remove("drag");els[id]=el;ids[i]=id}
+  for(const e of old)if(!used.has(e)){if(flip){e.remove();continue}e.classList.add("gone");setTimeout(()=>e.remove(),260)}
+  requestAnimationFrame(()=>pcs.querySelectorAll(".pc.born").forEach(e=>e.classList.remove("born")))};
 const animMove=(prev,m)=>{const mv=(f,t)=>{const id=ids[f];if(!id)return;ids[f]=null;ids[t]=id;place(els[id],t)};
   const kill=i=>{const id=ids[i];if(!id)return;const el=els[id];el.classList.add("gone");setTimeout(()=>el.remove(),180);delete els[id];ids[i]=null};
   const u=prev.b[m.f].toUpperCase();
@@ -997,7 +1008,7 @@ const auto=()=>{if(S.demo||busy||browsing()||(typeof T!=="undefined"&&T.on))retu
   if(S.mode==="ex")return;busy=true;busyAt=Date.now();$("ttext").textContent="Pensando…";const wId=waitOn("Pensando",{exp:2,after:3500});setTimeout(()=>waitOff(wId),60000);const off=()=>waitOff(wId);
   // la máquina se toma su tiempo como una persona: entre 1 y 2 s (un poco más si hay muchas opciones)
   const t0=Date.now(),pausa=900+Math.random()*700+Math.min(500,legal(pos).length*12),jugar=(m)=>{const k=keyOf(pos);setTimeout(()=>{if(keyOf(pos)===k&&!browsing())doMove(m)},Math.max(0,t0+pausa-Date.now()))};
-  const useSf=S.level===3||S.mode==="open";if(useSf&&sfStart()){const fen=toFen(pos),key=keyOf(pos),sk=S.mode==="open"?(S.sfSkill??8):20;sfRun(fen,"go movetime "+(sk>=20?800:500),1,12000,sk).then(r=>{off();setTimeout(()=>busy=false,Math.max(0,t0+pausa-Date.now()));if(keyOf(pos)!==key)return;if(!r){const m=think(pos,2,8);if(m)jugar(m);return}const u=r.best||"",m=legal(pos).find(x=>uci(x)===u.slice(0,4));if(m){if(u[4])m.p=u[4].toUpperCase();jugar(m)}});return}
+  const anaBg=anaRun&&S.ana&&S.ana.state==="run",useSf=(S.level===3||S.mode==="open")&&!anaBg;if(useSf&&sfStart()){const fen=toFen(pos),key=keyOf(pos),sk=S.mode==="open"?(S.sfSkill??8):20;sfRun(fen,"go movetime "+(sk>=20?800:500),1,12000,sk).then(r=>{off();setTimeout(()=>busy=false,Math.max(0,t0+pausa-Date.now()));if(keyOf(pos)!==key)return;if(!r){const m=think(pos,2,8);if(m)jugar(m);return}const u=r.best||"",m=legal(pos).find(x=>uci(x)===u.slice(0,4));if(m){if(u[4])m.p=u[4].toUpperCase();jugar(m)}});return}
   setTimeout(()=>{const m=think(pos,S.level>2?2:S.level,S.level===1?60:8);off();setTimeout(()=>busy=false,Math.max(0,t0+pausa-Date.now()));if(m)jugar(m)},30)};
 const tryUser=m=>{if(S.mode==="open"&&!S.rec&&hist.length<line().length){const bm=bookMove();
     if(bm&&uci(bm)!==uci(m)){S.errs++;sel=-1;board.classList.remove("shake");void board.offsetWidth;board.classList.add("shake");
@@ -1083,7 +1094,7 @@ function editBind(){const pal=document.querySelector(".edpal");if(pal)pal.onclic
   on("edGo",()=>{const pr=edProblems(pos.b,S.edW);if(pr.length)return toast(pr[0],1800);const f=edFen(pos.b,S.edW);S.mode="free";S.rival="none";newGame(f);toast("¡A jugar! Si quieres, elige abajo a la máquina como rival",2000)})}
 // si en una pantalla baja (iPhone con barras, Safari) algo del panel queda por debajo del borde,
 // el tablero se achica lo justo para que todo se vea: nunca hay botones escondidos
-function fitBoard(){const app=document.querySelector(".app"),p=$("panel");if(!app||!p)return;app.style.setProperty("--bfix","0px");if(innerWidth>=900)return;
+function fitBoard(){const app=document.querySelector(".app"),p=$("panel");if(!app||!p)return;app.style.setProperty("--bfix","0px");if(innerWidth>=900)return;return;
   const d=p.closest(".dock")||app,lim=Math.min(d.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(d).paddingBottom)||0),innerHeight),pr=p.getBoundingClientRect();
   let bot=pr.bottom;p.querySelectorAll("button,.seg,input,select,.btn").forEach(e=>{const r=e.getBoundingClientRect();if(r.height>0)bot=Math.max(bot,r.bottom)});
   const ov=Math.max(p.scrollHeight-p.clientHeight,bot-lim);if(ov>2)app.style.setProperty("--bfix",Math.ceil(ov+8)+"px")}
@@ -1108,6 +1119,12 @@ function gdSheet(){const sh=$("gdSheet");sh.querySelector(".sh").innerHTML=gdHtm
     if(b.id==="gdPrev"){gdPage--;return gdSheet()}if(b.id==="gdNext"){gdPage++;return gdSheet()}
     if(b.dataset.o){const g=gdAll().find(x=>String(x.id)===b.dataset.o);if(g)gdOpen(g);return}
     if(b.dataset.x){const L=gdAll(),g=L.find(x=>String(x.id)===b.dataset.x);if(g&&confirm(`¿Borrar "${g.n}"?`)){gdPut(L.filter(x=>x!==g));gdSheet()}}}}
+// ---------- "Analizar" desde cualquier menú: el mismo análisis completo (guiado, con voz, al máximo nivel) ----------
+function anaHere(){if(!S.all.length)return toast("Juega al menos una jugada para analizar",1600);const P0=fromFen(S.start||START);
+  const me=S.mode==="open"||S.mode==="study"?S.color:S.mode==="pz"&&S.pz?(S.pz.white?"w":"b"):S.mode==="ex"||S.mode==="tr"?(P0.w?"w":"b"):S.rival==="b"?"w":S.rival==="w"?"b":null;
+  const riv=S.mode==="pz"||S.mode==="ex"||S.mode==="tr"?"Ejercicio":S.rival!=="none"||S.mode==="open"?"Máquina":"Rival";
+  const H=me?{White:me==="w"?"Tú":riv,Black:me==="b"?"Tú":riv}:{White:"Blancas",Black:"Negras"};if((S.mode==="open"||S.mode==="study")&&opNow())H.Opening=opNow().n;
+  startAnalysis({H,start:S.start||START,moves:S.all.slice(),me})}
 function panel(){requestAnimationFrame(fitBoard);anaLayout();const p=$("panel");let h="";
   if(S.mode==="study"){p.innerHTML=studyPanel();studyBind();return}
   if(S.rec){h=`<h2>Grabando tu línea</h2><p>Mueve las blancas y las negras como quieras practicarlas. Llevas ${hist.length} jugadas.</p>
@@ -1128,7 +1145,7 @@ function panel(){requestAnimationFrame(fitBoard);anaLayout();const p=$("panel");
     ${o.user||o.cas?"":`<select class="dd" id="lenSel" aria-label="Largo de la línea"><option value="0"${S.fullLine?"":" selected"}>Corta (${Math.min([8,14,999][lineLvl()-1],o.m.length)})</option><option value="1"${S.fullLine?" selected":""}>Completa (${o.m.length})</option></select>`}</div>`}
   else if(S.mode==="ex"){const done=exDone();
     h=`${seg("pzSrcSeg",[["lichess","Lichess"],["daily","Diario"],["chesscom","chess.com"],["mate1","Sin conexión"]],"mate1")}<h2>Mate en 1 · ${S.ex+1} de ${PUZ.length}</h2><p>${done?"¡Resuelto!":"Juegan "+(fromFen(PUZ[S.ex]).w?"blancas":"negras")+" y dan mate en 1."} Resueltos: ${solved.length} de ${PUZ.length}.</p>
-    <div class="row"><button class="btn q" id="xPrev">Anterior</button><button class="btn q" id="xSol">Solución</button><button class="btn" id="xNext">Siguiente</button></div>`}
+    <div class="row"><button class="btn q" id="xPrev">Anterior</button><button class="btn q" id="xSol">Solución</button><button class="btn" id="xNext">Siguiente</button><button class="btn anx" id="aBoard" aria-label="Analizar"${S.all.length?"":" disabled"}>🔍</button></div>`}
   else{h=`<h2>Juego libre</h2>${seg("rivSeg",[["none","Yo muevo ambos"],["b","Máquina negras"],["w","Máquina blancas"]],S.rival)}
     ${S.rival!=="none"?seg("lvSeg",[[1,"Fácil"],[2,"Media"],[3,"Fuerte"]],S.level):""}
     <div class="frow4"><button class="btn edb" id="aEdit">✏️<small>Editar posición</small></button><button class="btn gsv" id="aSave">💾<small>Guardar</small></button><button class="btn gls" id="aSaved">📂<small>Guardadas</small></button><button class="btn q" id="aBoard"${S.all.length?"":" disabled"}>🔍<small>Analizar</small></button></div>`}
@@ -1185,16 +1202,30 @@ function pAtt(b,i){const p=b[i],u=p.toUpperCase(),r=i>>3,c=i&7,o=[],inb=(r,c)=>r
 const fileSqs=f=>[0,1,2,3,4,5,6,7].map(r=>r*8+f);
 
 // busca una ruptura central concreta (captura o avance de peón por d/e) que abra líneas hacia el rey rival
+// Ruptura central contra un rey sin enrocar. Lo que se afirma se comprueba jugando el cambio de peones
+// (la ruptura, la captura del rival y nuestra recaptura más barata) y mirando el tablero que queda:
+// solo se dice que una pieza "apunta a su rey" si de verdad tiene la línea libre hasta él.
 function openCenterDemo(P,W,kH){const Q={...P,w:W,ep:-1},L=legal(Q),mp=W?"P":"p",fl=i=>i&7;const out=[];
   for(const m of L){if(Q.b[m.f]!==mp)continue;const ff=fl(m.f),tf=fl(m.t),cap=Q.b[m.t]!==".";if(!(cap?(tf===3||tf===4||ff===3||ff===4):(ff===3||ff===4)))continue;
     const n=play(Q,m),safe=!attacked(n.b,m.t,!W)||attacked(n.b,m.t,W);if(!safe)continue;
-    // una captura abre la columna de donde sale el peón; un avance solo sirve si ataca un peón rival (prepara la ruptura)
     let opens=null,prep=false;if(cap)opens=ff;else{const hit=pAtt(n.b,m.t).filter(t=>n.b[t]===(W?"p":"P")&&(fl(t)===3||fl(t)===4||fl(m.t)===3||fl(m.t)===4));if(hit.length){opens=fl(m.t);prep=true}}
     if(opens==null)continue;let sc=(cap?3:1)+(opens===fl(kH)?3:0)+(Math.abs(opens-fl(kH))<=1?1:0);out.push({m,sc,opens,n,prep})}
-  if(!out.length)return null;out.sort((a,b)=>b.sc-a.sc);const{m,opens,n,prep}=out[0],sn=san(Q,m,L);
-  let heavy=null;for(let i=0;i<64;i++){const c=n.b[i];if(c!=="."&&(c===c.toUpperCase())===W&&"RQ".includes(c.toUpperCase())&&fl(i)===opens){heavy=i;break}}
-  if(heavy==null)for(let i=0;i<64;i++){const c=n.b[i];if(c!=="."&&(c===c.toUpperCase())===W&&c.toUpperCase()==="R"){heavy=i;break}}
-  const fileN=FLN[opens],lift=heavy!=null&&fl(heavy)!==opens?(heavy&~7)+opens:null;return{u:uci(m),f:m.f,t:m.t,san:sn,file:opens,heavy,lift,why:prep?`amenazas cambiar peones y abrir la columna ${fileN}${heavy!=null?"; tu "+(n.b[heavy].toUpperCase()==="Q"?"dama":"torre")+" quedaría apuntando a su rey":""}.`:`la columna ${fileN} se abre${heavy!=null?" y tu "+(n.b[heavy].toUpperCase()==="Q"?"dama":"torre")+" apunta directo a su rey":""}.`}}
+  if(!out.length)return null;out.sort((a,b)=>b.sc-a.sc);const{m,opens,prep}=out[0];
+  // se juega el cambio: ruptura, captura del rival en esa casilla (si la hay) y nuestra recaptura más barata
+  const VAL={P:1,N:3,B:3,R:5,Q:9,K:99},cheap=(X,sq)=>{const Lx=legal(X).filter(x=>x.t===sq);Lx.sort((a,b)=>VAL[X.b[a.f].toUpperCase()]-VAL[X.b[b.f].toUpperCase()]);return Lx[0]||null};
+  const line=[],sans=[];let X=Q;const push=mv=>{const Lx=legal(X);sans.push(san(X,mv,Lx));line.push(mv);X=play(X,mv)};
+  push(m);const r1=cheap(X,m.t);if(r1){push(r1);const r2=cheap(X,m.t);if(r2&&!(X.b[r2.f].toUpperCase()==="K"))push(r2)}
+  const b=X.b,kf=fl(kH),pawnsOn=f=>{for(let r=0;r<8;r++)if("Pp".includes(b[r*8+f]))return true;return false};
+  const clear=(f,t)=>{const fr=f>>3,fc=f&7,tr=t>>3,tc=t&7,dr=Math.sign(tr-fr),dc=Math.sign(tc-fc);if(!(fr===tr||fc===tc||Math.abs(tr-fr)===Math.abs(tc-fc)))return false;
+    let r=fr+dr,c=fc+dc;while(r!==tr||c!==tc){if(b[r*8+c]!==".")return false;r+=dr;c+=dc}return true};
+  let heavy=null;for(let i=0;i<64;i++){const c=b[i];if(c==="."||(c===c.toUpperCase())!==W)continue;const u=c.toUpperCase();
+    if(u==="R"&&((i>>3)===(kH>>3)||(i&7)===kf)&&clear(i,kH)){heavy=i;break}if(u==="Q"&&clear(i,kH)){heavy=i;break}}
+  const nom=heavy!=null?(b[heavy].toUpperCase()==="Q"?"dama":"torre"):"",seqTxt=sans.join(" ");
+  let why;if(heavy!=null)why=`después de ${seqTxt}, tu ${nom} queda con la línea libre hasta su rey.`;
+  else if(!pawnsOn(kf))why=`después de ${seqTxt}, la columna ${FLN[kf]} queda abierta frente a su rey: ahí tienen que llegar tus torres.`;
+  else if(!pawnsOn(opens)&&Math.abs(opens-kf)<=1)why=`después de ${seqTxt}, se abre la columna ${FLN[opens]}, al lado de su rey: tus torres pueden usarla.`;
+  else why=line.length>1?`después de ${seqTxt}, cambias peones en el centro con su rey todavía ahí, y ganas espacio para atacarlo.`:`con ${sans[0]} ${prep?"amenazas cambiar peones":"cambias peones"} en el centro mientras su rey sigue ahí, y ganas espacio para atacarlo.`;
+  return{u:line.map(x=>uci(x)),hp:heavy!=null?b[heavy]:null,f:m.f,t:m.t,san:sans,seq:line.map((x,j)=>[x.f,x.t,j%2?"r":"g"]),file:opens,kfile:kf,heavy,why}}
 function readPlan(P,me){const W=me==="w",b=P.b,isM=c=>c!=="."&&(c===c.toUpperCase())===W,isH=c=>c!=="."&&(c===c.toUpperCase())!==W,adv=i=>W?8-(i>>3):(i>>3)+1,
   mp=W?"P":"p",hp=W?"p":"P",out=[],add=(t,hl={})=>{let sh=t.split(/(?<=\.)\s/)[0];if(sh.replace(/<[^>]+>/g,"").length>95)sh=t.split(":")[0]+".";out.push({t,hl,short:sh})};let K=0,Q=0,C=0;const fl=i=>i&7,uniq=a=>[...new Set(a)];
   if(!legal(P).length){const mt=inCheck(P),kk=kingOf(b,P.w);return{mate:true,out:[{t:mt?"La línea termina en <b>jaque mate</b>: aquí no hay plan que seguir, la partida está ganada.":"La línea termina en ahogado.",hl:{r:[kk]}}],concl:"Repite la línea hasta que te salga sola y fíjate en el momento exacto en que el rival se equivocó: ese es el error que debes reconocer en tus partidas.",chl:{}}}
@@ -1223,8 +1254,8 @@ function readPlan(P,me){const W=me==="w",b=P.b,isM=c=>c!=="."&&(c===c.toUpperCas
   // reyes
   const kM=b.indexOf(W?"K":"k"),kH=b.indexOf(W?"k":"K"),side=k=>fl(k)>=6?"corto":fl(k)<=2?"largo":"centro",sM=side(kM),sH=side(kH);
   if(sH==="centro"){C+=2;const dm=openCenterDemo(P,W,kH);
-    add(`El rey rival sigue en el centro: abrir columnas centrales (con d o e) es la forma más rápida de castigarlo.${dm?` Por ejemplo, con ${dm.san} ${dm.why}`:""}`,
-      {r:[kH],files:dm?[dm.file]:[3,4],...(dm?{seq:[[dm.f,dm.t,"g"]],san:[dm.san],play:[dm.u],ar:dm.heavy==null?[]:dm.lift!=null?[[dm.heavy,dm.lift,"g"],[dm.lift,kH,"g"]]:[[dm.heavy,kH,"g"]]}:{})})}
+    add(`El rey rival sigue en el centro: abrir el juego en el centro es la forma más rápida de castigarlo.${dm?` Por ejemplo, ${dm.why}`:""}`,
+      {r:[kH],files:dm?[dm.heavy!=null||dm.kfile===dm.file?dm.kfile:dm.file]:[3,4],...(dm?{seq:dm.seq,san:dm.san,play:dm.u,ar:dm.heavy!=null&&b[dm.heavy]===dm.hp?[[dm.heavy,kH,"g"]]:[]}:{})})}
   if(sM==="centro"){const dest=kM+2;add(`Tu rey aún no está enrocado: enroca pronto${ch?" hacia el lado contrario a donde vas a atacar con peones":""}.`,{y:[kM],ar:[[kM,dest,"y"]]})}
   if(sM!=="centro"&&sH!=="centro"&&sM!==sH){const fs=sH==="corto"?[5,6,7]:[0,1,2],ps=[];for(let i=0;i<64;i++)if(b[i]===mp&&fs.includes(fl(i)))ps.push(i);
     add(`Enroques opuestos: es una carrera. Lanza los peones del flanco donde está su rey (${sH==="corto"?"f, g y h":"a, b y c"}) sin miedo, porque no destapas al tuyo.`,{r:[kH],g:ps,ar:ps.map(i=>[i,i+fwd*2,"g"]).filter(a=>a[1]>=0&&a[1]<64)});if(sH==="corto")K+=3;else Q+=3}
@@ -1268,7 +1299,7 @@ function showLinePlan(o,P){const fam=o.cas?null:famOf(o),G=fam?GUIDE[fam]:null,R
   $("lpShow").onclick=()=>tourStart();
   $("vzOpen").onclick=()=>vozSheet();
   LP.steps=tourSteps();if(R.mate){prefetchSteps(LP.steps);return}
-  sfRun(toFen(P),"go depth 14",1,7000).then(r=>{const e=$("lpSf"),L=r&&r.lines&&r.lines[0];if(!L||!L.pv){if(e)e.textContent="El motor no está disponible ahora; el plan de arriba sigue valiendo.";return}
+  sfRun(toFen(P),"go depth 18",1,12000).then(r=>{const e=$("lpSf"),L=r&&r.lines&&r.lines[0];if(!L||!L.pv){if(e)e.textContent="El motor no está disponible ahora; el plan de arriba sigue valiendo.";return}
     let Q=P,t=[],mv=[],uu=[],k=ply;for(const u of L.pv.slice(0,6)){const ms=legal(Q),m=ms.find(x=>uci(x)===u.slice(0,4));if(!m)break;if(u[4])m.p=u[4];const sn=san(Q,m,ms);
       t.push(Q.w?(Math.floor(k/2)+1)+". "+sn:(t.length?sn:(Math.floor(k/2)+1)+"... "+sn));mv.push([m.f,m.t,(Q.w?"w":"b")===S.color?"g":"r"]);uu.push(u);Q=play(Q,m);k++}
     const side=x=>x?"las blancas":"las negras";let ev;
@@ -1359,8 +1390,10 @@ const vozLoad=()=>vozLib||(vozLib=new Promise((ok,bad)=>{if(window.Voz)return ok
 const LETRA={a:"a",b:"be",c:"ce",d:"de",e:"e",f:"efe",g:"ge",h:"hache"},PIEZA={R:"rey",D:"dama",T:"torre",A:"alfil",C:"caballo"};
 // pasa el texto a algo que se pueda decir: notación de ajedrez en palabras y sin etiquetas
 function hablable(t){t=String(t).replace(/…/g,"...").replace(/<[^>]+>/g,"").replace(/[📋🎯]/g,"");
-  t=t.replace(/([a-h][1-8])-(?=[a-h][1-8])/g,"$1, ");t=t.replace(/\b0-0-0\b|\bO-O-O\b/g,"enroque largo").replace(/\b0-0\b|\bO-O\b/g,"enroque corto");
-  t=t.replace(/(\d+)\.\.\.\s*/g,"$1, negras: ").replace(/(\d+)\.\s*(?=[RDTAC]?[a-h]?x?[a-h][1-8])/g,"$1, blancas: ");
+  t=t.replace(/([a-h][1-8])-(?=[a-h][1-8])/g,"$1, ");
+  // los números de jugada se ven escritos pero no se leen: confunden al oído
+  t=t.replace(/\b\d+\.\.\.\s*/g,"").replace(/\b\d+\.\s*(?=[RDTAC]?[a-h]?x?[a-h][1-8]|O-O|0-0)/g,"");
+  t=t.replace(/\b0-0-0\b|\bO-O-O\b/g,"enroque largo,").replace(/\b0-0\b|\bO-O\b/g,"enroque corto,");
   t=t.replace(/\.\.\.(?=[RDTAC]?[a-h]?x?[a-h][1-8])/g,"");
   t=t.replace(/\b([RDTAC])?([a-h])?(x)?([a-h])([1-8])(=([DTAC]))?([+#])?(?![\wáéíóú])/g,(m,p,from,x,f,r,_,pr,ck)=>
     [p?PIEZA[p]:"",from?LETRA[from]:"",x?"toma en":"",LETRA[f]+" "+r,pr?"corona "+PIEZA[pr]:"",ck==="+"?", jaque":ck==="#"?", mate":""].filter(Boolean).join(" ")+",");
@@ -1448,7 +1481,7 @@ function seqGroups(text,base,myW,startFen=START){const out=[];text=String(text).
       seq.push([m.f,m.t,Q.w===myW?"g":"r"]);sans.push(san(Q,m,L));ucis.push(uci(m)+(m.p?m.p.toLowerCase():""));Q=play(Q,m)}
     if(seq.length)out.push({start,seq,sans,ucis})}
   return out}
-window.__seqGroups=(t,b,w,f)=>seqGroups(t,b,w,f);
+window.__seqGroups=(t,b,w,f)=>seqGroups(t,b,w,f);window.__plan=(f,me)=>readPlan(fromFen(f),me).out.map(x=>x.t);window.__habla=t=>hablable(t);
 function lineDemos(text){const base=S.all.slice(0,LP?LP.ply:S.all.length),myW=S.color==="w";
   return seqGroups(text,base,myW).map(g=>{const label=g.sans.map((x,j)=>((g.start+j)%2===0?Math.floor((g.start+j)/2)+1+". ":j===0?Math.floor((g.start+j)/2)+1+"... ":"")+x).join(" ");
     return{h:"Te lo muestro",go:g.start,t:"Te lo muestro en el tablero: "+label+".",hl:{seq:g.seq,san:g.sans,play:g.ucis}}})}
@@ -1801,6 +1834,7 @@ const toFen=P=>{let f="";for(let r=0;r<8;r++){let e=0;for(let c=0;c<8;c++){const
   return f+" "+(P.w?"w":"b")+" "+(P.c||"-")+" "+(P.ep>=0?sqName(P.ep):"-")+" 0 1"};
 let sfw=null,sfReady=null,sfJob=null,sfChain=Promise.resolve(),sfErr="",sfIdx=0;
 const ENG=["stockfish-19-lite-single.js","stockfish-19-asm.js"];
+let sfLast=0,lzLast=0;
 const sfSend=c=>{try{sfw&&sfw.postMessage(c)}catch(e){}};
 const sfFail=msg=>{sfErr=msg||sfErr||"El motor se detuvo";const j=sfJob;sfJob=null;try{sfw&&sfw.terminate()}catch(e){}sfw=null;sfReady=null;if(j){clearTimeout(j.t);j.done(j.lines.length?{best:(j.lines[0].pv||[])[0],lines:j.lines.filter(Boolean)}:null)}};
 // arranca Stockfish y espera a que responda; si no responde en 25 s se da por fallido (antes se quedaba esperando para siempre)
@@ -1809,7 +1843,7 @@ const sfStart=()=>{if(sfReady)return sfReady;sfErr="";
   const next=res=>{if(sfIdx<ENG.length-1){sfIdx++;sfReady=null;sfStart().then(res)}else res(false)};
   sfReady=new Promise(res=>{let ok=false;try{sfw=new Worker(ENG[sfIdx])}catch(e){sfErr="Este navegador no permite cargar el motor";next(res);return}
     const t=setTimeout(()=>{if(!ok){sfFail("El motor no respondió al arrancar");next(res)}},sfIdx?40000:15000);
-    sfw.onmessage=e=>{const l=String(e.data);if(l==="readyok"){if(!ok){ok=true;clearTimeout(t);res(true)}return}const j=sfJob;if(!j)return;
+    sfw.onmessage=e=>{sfLast=Date.now();const l=String(e.data);if(l==="readyok"){if(!ok){ok=true;clearTimeout(t);res(true)}return}const j=sfJob;if(!j)return;
       if(l.startsWith("info")&&l.includes(" pv ")){const k=+(l.match(/ multipv (\d+)/)||[0,1])[1],sc=l.match(/ score (cp|mate) (-?\d+)/),pv=l.split(" pv ")[1].trim().split(" ");if(sc)j.lines[k-1]={cp:sc[1]==="cp"?+sc[2]:null,mate:sc[1]==="mate"?+sc[2]:null,pv}}
       else if(l.startsWith("bestmove")){sfJob=null;clearTimeout(j.t);j.done({best:l.split(" ")[1],lines:j.lines.filter(Boolean)})}};
     sfw.onerror=e=>{const m="Error del motor: "+((e&&e.message)||"no se pudo cargar");if(!ok){clearTimeout(t);sfFail(m);next(res)}else sfFail(m)};
@@ -1817,7 +1851,7 @@ const sfStart=()=>{if(sfReady)return sfReady;sfErr="";
   return sfReady};
 // cada cálculo tiene un tope de tiempo: si el motor no contesta, se pide stop y luego se sigue con lo que haya
 const sfRun=(fen,go,multi=2,limit=20000,skill=20)=>sfChain=sfChain.then(async()=>{if(!await sfStart())return null;return new Promise(res=>{
-  const j={lines:[],done:res};j.t=setTimeout(()=>{sfSend("stop");j.t=setTimeout(()=>{if(sfJob===j)sfFail("El motor dejó de responder")},5000)},limit);sfJob=j;
+  const j={lines:[],done:res};j.t=setTimeout(()=>{sfSend("stop");j.t=setTimeout(()=>{if(sfJob===j)sfFail("El motor dejó de responder")},5000)},limit);sfJob=j;sfLast=Date.now();
   sfSend("setoption name Skill Level value "+skill);sfSend("setoption name MultiPV value "+multi);sfSend("position fen "+fen);sfSend(go)})});
 // ---------- Lozza: segundo motor, independiente de Stockfish (análisis por consenso) ----------
 let lzw=null,lzReady=null,lzJob=null,lzChain=Promise.resolve();
@@ -1825,14 +1859,14 @@ const lzSend=c=>{try{lzw&&lzw.postMessage(c)}catch(e){}};
 const lzFail=()=>{const j=lzJob;lzJob=null;try{lzw&&lzw.terminate()}catch(e){}lzw=null;lzReady=null;if(j){clearTimeout(j.t);j.done(j.lines.length?{best:(j.lines[0].pv||[])[0],lines:j.lines.filter(Boolean)}:null)}};
 const lzStart=()=>{if(lzReady)return lzReady;lzReady=new Promise(res=>{let ok=false;try{lzw=new Worker("lozza.js")}catch(e){lzReady=null;res(false);return}
   const t=setTimeout(()=>{if(!ok){lzFail();res(false)}},25000);
-  lzw.onmessage=e=>{const l=String(e.data).trim();if(l==="readyok"){if(!ok){ok=true;clearTimeout(t);res(true)}return}const j=lzJob;if(!j)return;
+  lzw.onmessage=e=>{lzLast=Date.now();const l=String(e.data).trim();if(l==="readyok"){if(!ok){ok=true;clearTimeout(t);res(true)}return}const j=lzJob;if(!j)return;
     if(l.startsWith("info")&&l.includes(" pv ")){const k=+(l.match(/ multipv (\d+)/)||[0,1])[1],sc=l.match(/ score (cp|mate) (-?\d+)/),pv=l.split(" pv ")[1].trim().split(" ");
       if(sc){let mt=sc[1]==="mate"?+sc[2]:null;if(mt===0)mt=1;j.lines[k-1]={cp:sc[1]==="cp"?+sc[2]:null,mate:mt,pv}}}
     else if(l.startsWith("bestmove")){lzJob=null;clearTimeout(j.t);j.done({best:l.split(" ")[1],lines:j.lines.filter(Boolean)})}};
   lzw.onerror=()=>{if(!ok){clearTimeout(t);lzFail();res(false)}else lzFail()};
   lzSend("uci");lzSend("ucinewgame");lzSend("isready")});return lzReady};
 const lzRun=(fen,go,multi=2,limit=20000)=>lzChain=lzChain.then(async()=>{if(!await lzStart())return null;return new Promise(res=>{const j={lines:[],done:res};
-  j.t=setTimeout(()=>{lzSend("stop");j.t=setTimeout(()=>{if(lzJob===j)lzFail()},4000)},limit);lzJob=j;lzSend("setoption name MultiPV value "+multi);lzSend("position fen "+fen);lzSend(go)})});
+  j.t=setTimeout(()=>{lzSend("stop");j.t=setTimeout(()=>{if(lzJob===j)lzFail()},4000)},limit);lzJob=j;lzLast=Date.now();lzSend("setoption name MultiPV value "+multi);lzSend("position fen "+fen);lzSend(go)})});
 // Consenso: cada motor evalúa la posición y se combinan sus probabilidades de ganar (Stockfish pesa más por ser el más fuerte).
 // Si no coinciden en la mejor jugada, queda la que obtiene mejor puntaje combinado: la que ambos motores, juntos, consideran mejor.
 const WSF=0.65,WLZ=0.35;
@@ -1932,16 +1966,19 @@ const judgeMove=(p,m,r,n,prevC,inBook,wr)=>{const best=r.lines[0],bW=winPct(best
   if(!inBook&&!isBest&&["exc","bue"].includes(c)&&!n.term&&n.lines[1]&&n.lines[0].mate==null&&n.lines[1].mate==null){const o0=winPct(n.lines[0]),o1=winPct(n.lines[1]);
     if(o0-o1>=20&&aW>=20&&aW<=85&&reply.slice(2,4)!==sqName(m.t)&&!inCheck(play(p,m)))c="trick"}
   return{c,l,bW,aW,isBest,sac,rm,bm}};
-const ANAVER="v11",NODES={12:[400000,150000],14:[1200000,400000],17:[4000000,1500000]};
-const analyzeGame=async(g,depth)=>{const tok={};anaRun=tok;await loadODB();if(anaRun!==tok)return;const P=anaPositions(g),ms=[],cons=(S.eng||"cons")==="cons";let nCons=0;
+const ANAVER="v12",ANADEPTH=17,NODES={12:[400000,150000],14:[1200000,400000],17:[4000000,1500000]};
+const analyzeGame=async(g,depth)=>{const tok={};anaRun=tok;await loadODB();if(anaRun!==tok)return;const P=anaPositions(g),ms=[],cons=false;let nCons=0;
   const ck=[ANAVER,cons?"cons":"sf",depth,g.start,g.moves.join(" ")].join("|"),hit=store.get("ajedrez-cache",[]).find(x=>x.k===ck);
   if(hit){finishAna(g,hit.d,true);return}
   // mismo número de nodos y tablas limpias: la misma partida da siempre el mismo análisis
   const nd=NODES[depth]||NODES[14];sfChain=sfChain.then(async()=>{if(await sfStart())sfSend("ucinewgame")});if(cons)lzChain=lzChain.then(async()=>{if(await lzStart())lzSend("ucinewgame")});
   for(let i=0;i<P.length-1;i++){const u=g.moves[i],m=legal(P[i]).find(x=>uci(x)===u.slice(0,4));if(u[4])m.p=u[4].toUpperCase();ms.push(m)}
-  const res=[];for(let i=0;i<P.length;i++){if(anaRun!==tok)return;
+  const res=[];let intento=0;for(let i=0;i<P.length;i++){if(anaRun!==tok)return;
     if(!legal(P[i]).length){res.push({term:true,mate:inCheck(P[i])});}
-    else{const fen=toFen(P[i]),sg="go depth "+depth+" nodes "+nd[0];let r;if(cons){const[a,b]=await Promise.all([sfRun(fen,sg,2,90000),lzRun(fen,"go depth "+(depth-3)+" nodes "+nd[1],2,90000)]);r=a&&a.lines.length?consensus(a,b):a;if(r&&r.cons)nCons++}else r=await sfRun(fen,sg,2,90000);if(anaRun!==tok)return;if(!r||!r.lines.length){S.ana.state="error";S.ana.err=sfErr||"El motor no devolvió resultado";drawAll();return}res.push(r)}
+    else{const fen=toFen(P[i]),sg="go depth "+depth+" nodes "+nd[0];let r;if(cons){const[a,b]=await Promise.all([sfRun(fen,sg,2,90000),lzRun(fen,"go depth "+(depth-3)+" nodes "+nd[1],2,90000)]);r=a&&a.lines.length?consensus(a,b):a;if(r&&r.cons)nCons++}else r=await sfRun(fen,sg,2,90000);if(anaRun!==tok)return;
+      // si el motor se cayó (p. ej. el teléfono pausó la app al cambiar de pantalla), se reinicia y se repite esta posición
+      if((!r||!r.lines.length)&&intento<2){intento++;sfErr="";i--;await new Promise(z=>setTimeout(z,400));continue}intento=0;
+      if(!r||!r.lines.length){S.ana.state="error";S.ana.err=sfErr||"El motor no devolvió resultado";drawAll();return}res.push(r)}
     S.ana.prog=(i+1)/P.length;if(i%2===0||i===P.length-1)panel()}
   const book=bookLen(g.moves),cls=[],evals=[],loss=[];
   for(let i=0;i<P.length;i++){const r=res[i];evals.push(r.term?(r.mate?{dead:true,win:P[i].w?"b":"w"}:{cp:0,draw:true}):whiteEval(P[i],r.lines[0]))}
@@ -1960,7 +1997,8 @@ const analyzeGame=async(g,depth)=>{const tok={};anaRun=tok;await loadODB();if(an
   if(!cons||nCons){const c=store.get("ajedrez-cache",[]).filter(x=>x.k!==ck);c.push({k:ck,d});store.set("ajedrez-cache",c.slice(-12))}
   finishAna(g,d,false)};
 const finishAna=(g,d,cached)=>{const user=(store.get("ajedrez-usuario","")||"").toLowerCase(),me=g.me||((g.H.White||"").toLowerCase()===user&&user?"w":(g.H.Black||"").toLowerCase()===user&&user?"b":"w");
-  Object.assign(S.ana,d,{state:"done",prog:1,me,cached});recordGame(S.ana);snd("review");S.ana.showRev=true;drawAll();revOpen();drawAll()};
+  Object.assign(S.ana,d,{state:"done",prog:1,me,cached});recordGame(S.ana);snd("review");S.ana.showRev=true;
+  if(S.mode!=="ana"){S.ana.bgDone=true;toast("✅ Tu análisis está listo: entra a Analizar para verlo",3200);return}drawAll();revOpen();drawAll()};
 const recordGame=A=>{if(!A.id)A.id="g"+Date.now();const P=anaPositions(A),w=A.me!=="b",pr=progress().filter(g=>g.id!==A.id);
   const sum={id:A.id,date:Date.now(),white:A.H.White||"Blancas",black:A.H.Black||"Negras",me:A.me,acc:w?A.accW:A.accB,cnt:{},ph:{op:[0,0],mid:[0,0],end:[0,0]},miss:0,allow:0,hang:0,n:0,op:null,pz:[]};
   let bl=0;for(const o of OPS){let k=0;while(k<o.m.length&&k<A.moves.length&&o.m[k]===A.moves[k].slice(0,4))k++;if(k>bl){bl=k;sum.op=o.n}}if(A.opening)sum.opName=famEs(A.opening[1]);
@@ -1970,7 +2008,7 @@ const recordGame=A=>{if(!A.id)A.id="g"+Date.now();const P=anaPositions(A),w=A.me
     if(["err","grave","miss"].includes(c.c)||(c.c==="imp"&&c.l>=7))if(c.best)sum.pz.push({id:A.id+"-"+i,fen:toFen(P[i]),best:c.best,bW:c.bW,played:sans[i]?sans[i].s:"",line:c.bpv.slice(0,6),vs:w?sum.black:sum.white})});
   pr.push(sum);store.set("ajedrez-progreso",pr.slice(-60));store.set("ajedrez-analisis",A);
   const k=A.start+"|"+A.moves.join(" "),rc=store.get("ajedrez-recientes",[]).filter(x=>x.start+"|"+x.moves.join(" ")!==k);rc.push({...A,showRev:false,when:Date.now()});store.set("ajedrez-recientes",rc.slice(-8))};
-const startAnalysis=(g,depth=S.depth||14)=>{stopDemo();snd("whoosh");anaRun=null;br=null;S.mode="ana";S.rec=false;S.rival="none";S.ana={H:g.H||{},start:g.start,moves:g.moves,state:"run",prog:0,cls:[],evals:[],me:g.me||null};
+const startAnalysis=(g,depth=ANADEPTH)=>{stopDemo();snd("whoosh");anaRun=null;br=null;S.mode="ana";S.rec=false;S.rival="none";S.ana={H:g.H||{},start:g.start,moves:g.moves,state:"run",prog:0,cls:[],evals:[],me:g.me||null};
   S.start=g.start;S.moves=[];S.all=g.moves.slice();sel=-1;hintSq=-1;rebuild();
   S.flip=false;fullDraw();drawAll();analyzeGame(S.ana,depth)};
 const drawArrow=(f,t,color)=>{const c=i=>{const d=disp(i);return[(d&7)+.5,(d>>3)+.5]},[x1,y1]=c(f),[x2,y2]=c(t),a=Math.atan2(y2-y1,x2-x1),hx=x2-Math.cos(a)*.32,hy=y2-Math.sin(a)*.32;
@@ -2071,7 +2109,7 @@ function anaPanel(){const A=S.ana;
     <div class="lab">Pega el enlace de la partida (chess.com: Compartir → Copiar enlace) o su PGN</div>
     <textarea class="pgn" id="pgnIn" placeholder='https://www.chess.com/game/live/… o 1. e4 e5 2. Nf3 …'></textarea>
     <div class="row"><button class="btn q" id="aPaste" style="flex:1">Pegar y analizar</button><button class="btn" id="aGo" style="flex:1">Analizar</button></div>
-    <div class="lab">Qué tan a fondo</div>${seg("dSeg",[[12,"Rápido"],[14,"Normal"],[17,"Profundo"]],S.depth||14)}
+    <p class="vtip">El análisis usa siempre el motor a su máxima fuerza.</p>
     ${recentHtml()}
     <div class="lab">O búscala en tus partidas de chess.com</div>
     <div class="row"><input class="name" id="cUser" placeholder="Usuario chess.com" value="${esc(users)}" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="btn" id="cFind" style="flex:1">Buscar</button></div>
@@ -2097,7 +2135,7 @@ function anaPanel(){const A=S.ana;
   h=`<div class="anab">${h}</div><div class="nav"><button id="aFirst" aria-label="Inicio">⏮</button><button id="aPrev" aria-label="Anterior">◀</button><button id="aNext" class="main" aria-label="Siguiente">▶</button><button id="aLast" aria-label="Final">⏭</button><button id="aErr" aria-label="Siguiente error" style="color:var(--warn)">⚑</button><button id="aQ" class="qb${(()=>{const c=S.ana.cls[S.moves.length-1];return c&&WHYK[c.c]&&!br?" on "+WHYK[c.c]:""})()}" aria-label="Ver por qué">?</button><button id="aPlay" aria-label="Jugar desde aquí" title="Jugar desde aquí"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M8 21h8M9 21l1-9h4l1 9"/></svg></button><button id="aFlip" aria-label="Girar tablero"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg></button><button id="aRamas" class="tg2${ramas?" on":""}">Ramas</button></div>`;
   return h}
 function anaBind(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
-  on("aBoard",()=>{if(!S.all.length)return;const me=S.rival==="b"?"w":S.rival==="w"?"b":null,sf=S.mode==="open"||S.level===3?"Stockfish":"Máquina",H=me?{White:me==="w"?"Tú":sf,Black:me==="b"?"Tú":sf}:{White:"Blancas",Black:"Negras"};if(S.mode==="open"&&opNow())H.Opening=opNow().n;startAnalysis({H,start:S.start,moves:S.all.slice(),me})});
+  on("aBoard",anaHere);
   if(S.mode!=="ana")return;
   $("panel").querySelectorAll("[data-me]").forEach(b=>b.onclick=()=>{const g=pendingG;pendingG=null;g.me=b.dataset.me;store.set("ajedrez-usuario",g.me==="w"?g.H.White:g.H.Black);startAnalysis(g)});
   on("aGo",()=>goText($("pgnIn").value));
@@ -2124,6 +2162,7 @@ function anaBind(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   const ms=$("meSeg");if(ms)ms.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;S.ana.me=b.dataset.v;recordGame(S.ana);panel()}}
 $("bAna").onclick=()=>{stopDemo();br=null;revClose&&document.querySelector(".rev.on")&&revClose();S.mode="ana";S.rec=false;S.rival="none";
   // siempre arranca limpio; un análisis en marcha en esta misma sesión sigue su curso
+  const bg=S.ana&&S.ana.bgDone&&S.ana.state==="done";if(bg){S.ana.bgDone=false;S.start=S.ana.start;S.moves=[];S.all=S.ana.moves.slice();rebuild();S.flip=S.ana.me==="b";fullDraw();drawAll();revOpen();return}
   if(!(anaRun&&S.ana&&S.ana.state==="run")){anaRun=null;S.ana={state:"input"};S.start=START;S.all=[];S.moves=[];rebuild()}S.flip=false;fullDraw();drawAll()};
 const openRecent=i=>{const A=store.get("ajedrez-recientes",[])[i];if(!A)return;snd("whoosh");br=null;S.mode="ana";S.rival="none";S.ana={...A,showRev:false};S.start=A.start;S.all=A.moves.slice();S.moves=[];sel=-1;hintSq=-1;rebuild();S.flip=A.me==="b";fullDraw();drawAll();revOpen()};
 
@@ -2171,7 +2210,7 @@ function pzPanel(){const p=S.pz,src=S.pzSrc||"lichess";
   const side=p.white?"blancas":"negras",th=(p.themes||[]).filter(t=>TH_ES[t]).slice(0,3).map(t=>TH_ES[t]).join(" · ");
   h+=`<p class="why">${p.done?(p.failed?"Resuelto con ayuda. Mira la secuencia en la planilla.":"<b>¡Resuelto!</b> Muy bien."):p.step>0?"<b>¡Bien!</b> Sigue: juegan "+side+".":"Juegan <b>"+side+"</b>: encuentra la mejor jugada."}</p>
   <p style="font-size:13px">${p.src==="chesscom"?"Problema del día de chess.com"+(p.title?": "+esc(p.title):""):"Lichess"+(p.src==="daily"?" · problema del día":"")+(p.rating?" · dificultad "+p.rating:"")}${th?" · "+th:""} · ${p.sol.length>1?Math.ceil(p.sol.length/2)+" jugadas tuyas":"1 jugada"}${p.url?` · <a href="${esc(p.url)}" target="_blank" rel="noopener" style="color:var(--acc2)">ver original</a>`:""}</p>
-  ${p.done?`<button class="mexp" id="pzExp">🎧 Explícame el ejercicio</button>`:""}<div class="row"><button class="btn q" id="pzHint"${p.done?" disabled":""}>Pista</button><button class="btn q" id="pzSol"${p.done?" disabled":""}>Solución</button><button class="btn" id="pzNext">Siguiente</button></div>`;
+  ${p.done?`<button class="mexp" id="pzExp">🎧 Explícame el ejercicio</button>`:""}<div class="row"><button class="btn q" id="pzHint"${p.done?" disabled":""}>Pista</button><button class="btn q" id="pzSol"${p.done?" disabled":""}>Solución</button><button class="btn" id="pzNext">Siguiente</button><button class="btn anx" id="aBoard" aria-label="Analizar"${S.all.length?"":" disabled"}>🔍</button></div>`;
   return h}
 function pzBind(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   const sg=$("pzSrcSeg");if(sg)sg.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;S.pzSrc=b.dataset.v;if(S.pzSrc==="mate1"){loadEx(S.ex);return}loadPuzzle()};
@@ -2289,14 +2328,14 @@ const loadTr=i=>{const L=pzList();if(!L.length){toast("No hay errores pendientes
   const p=L[S.tr];S.flip=p.fen.split(" ")[1]==="b";newGame(p.fen.split(" ").slice(0,3).join(" "))};
 const trCheck=async m=>{const L=pzList(),p=L[S.tr];if(!p)return;const u=uci(m)+(m.p?m.p.toLowerCase():"");
   if(u.slice(0,4)===p.best.slice(0,4)){trOk(m);return}busy=true;busyAt=Date.now();$("ttext").textContent="Comprobando…";const wId=waitOn("Comprobando tu jugada",{exp:2});
-  const r=await sfRun(p.fen,"go depth 12 searchmoves "+u,1,12000).catch(()=>null);busy=false;waitOff(wId);
+  const r=await sfRun(p.fen,"go depth 16 searchmoves "+u,1,15000).catch(()=>null);busy=false;waitOff(wId);
   if(r&&r.lines[0]&&winPct(r.lines[0])>=p.bW-3){trOk(m);return}
   sel=-1;board.classList.remove("shake");void board.offsetWidth;board.classList.add("shake");snd("bad");toast("No es la mejor. Prueba otra");fullDraw();drawAll()};
 const trOk=m=>{const L=pzList(),p=L[S.tr];doMove(m);S.trDone=true;const ok=store.get("ajedrez-pz-ok",[]);ok.push(p.id);store.set("ajedrez-pz-ok",ok);toast("¡Correcto!",1400);celebrate();drawAll()};
 function trPanel(){const L=pzList(),p=L[S.tr];if(!p)return`<h2>Corrige tus errores</h2><p>No quedan posiciones pendientes.</p>`;
   return`<h2>Corrige tu error</h2><p>Contra ${esc(p.vs)} jugaste <b style="color:var(--warn)">${esc(p.played)}</b>. Juegan ${p.fen.split(" ")[1]==="w"?"blancas":"negras"}: encuentra algo mejor.</p>
   <p>${S.trDone?"¡Resuelto! ":""}Quedan ${L.length - (S.trDone?1:0)} posiciones por corregir.</p>
-  <div class="row"><button class="btn q" id="tHint">Pista</button><button class="btn q" id="tSol">Solución</button><button class="btn" id="tNext">Siguiente</button></div>`}
+  <div class="row"><button class="btn q" id="tHint">Pista</button><button class="btn q" id="tSol">Solución</button><button class="btn" id="tNext">Siguiente</button><button class="btn anx" id="aBoard" aria-label="Analizar"${S.all.length?"":" disabled"}>🔍</button></div>`}
 function trBind(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};const L=pzList(),p=L[S.tr];if(!p)return;
   on("tHint",()=>{hintSq=sqOf(p.best);marks();toast("Mueve la pieza marcada")});
   on("tSol",()=>{if(S.trDone)return;const m=legal(pos).find(x=>uci(x)===p.best.slice(0,4));if(m){doMove(m);const r=lineMoves(fromFen(p.fen),p.line,6);toast("Solución: "+r.list.map(x=>x.s).join(" "),2600)}});
@@ -2306,7 +2345,7 @@ if(!Array.isArray(S.all)||S.all.length<S.moves.length||S.moves.some((u,i)=>S.all
 try{rebuild()}catch(e){Object.assign(S,fresh());rebuild()}
 if(S.demo)S.demo=false;
 fullDraw();drawAll();setTimeout(auto,500);
-if(S.mode==="ana"&&S.ana&&S.ana.state==="run"&&S.ana.moves)analyzeGame(S.ana,S.depth||14);
+if(S.mode==="ana"&&S.ana&&S.ana.state==="run"&&S.ana.moves)analyzeGame(S.ana,ANADEPTH);
 const MODEN={edit:"el editor",free:"el tablero",open:"tus aperturas",ex:"los ejercicios",pz:"los ejercicios",ana:"el análisis",plan:"tu plan",tr:"tus correcciones"};
 $("hVoz").onclick=e=>{e.stopPropagation();vozSheet()};
 const homeOpen=()=>{tourStop();vzPaint();const h=$("home");$("hCont").textContent="Seguir donde iba · "+(MODEN[S.mode]||"el tablero");h.classList.remove("out");h.classList.add("on");snd("tap")};
@@ -2335,10 +2374,13 @@ homeOpen();
 setTimeout(()=>{const R=vozResolve();if(R.k==="piper")vozCheck([R.id]).then(vzPaint);else vzPaint()},2500);
 // vigilante: nada se queda trabado. Si el teléfono se va a segundo plano, la explicación se pausa;
 // si una explicación quedó a medias sin barra visible, se cierra; si un cálculo no termina, se libera la pantalla.
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&T.on&&!T.paused)$("tbPause").click()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&T.on&&!T.paused)$("tbPause").click();
+  if(!document.hidden){const t=Date.now()-9000;if(sfJob)sfLast=Math.min(sfLast,t);if(lzJob)lzLast=Math.min(lzLast,t)}});
 setInterval(()=>{const tb=$("tourBar").classList.contains("on"),cd=$("cdown").classList.contains("on");
   if(T.on&&!tb&&!cd){T.zomb=(T.zomb||0)+1;if(T.zomb>=2){T.zomb=0;tourStop()}}else T.zomb=0;
   if(!T.on&&document.body.classList.contains("tour"))document.body.classList.remove("tour");
+  if(!document.hidden){if(sfJob&&Date.now()-sfLast>15000)sfFail("El motor dejó de responder");if(lzJob&&Date.now()-lzLast>15000)lzFail()}
+  if(anaRun&&S.ana&&S.ana.state==="run"&&S.mode!=="ana"&&!S.ana.bgNote){S.ana.bgNote=true;toast("El análisis sigue por detrás; te aviso cuando esté listo",2600)}
   if(busy&&busyAt&&Date.now()-busyAt>45000){busy=false;busyAt=0;$("ttext").textContent="";toast("El cálculo tardó demasiado; puedes seguir jugando",2200);drawAll()}},1500);
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 }

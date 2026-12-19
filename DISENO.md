@@ -21,7 +21,11 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
 - **Ningún botón queda cortado abajo.** Una pantalla puede "no deslizar" y aun así esconder
   botones: la auditoría lo revisa con las opciones que más ocupan (p. ej. Jugar contra la
   máquina, que agrega el selector de nivel).
-- Si aun así algo del panel no cabe, **el tablero se achica lo justo** para que se vea todo.
+- **Prioridad: el tablero ocupa el ancho del teléfono.** Lo demás (planilla, paneles, botones)
+  se compacta a su alrededor; nunca se achica el tablero para hacer espacio.
+- Excepción: en Safari con sus barras (pantallas de menos de ~700 px de alto) lo que está debajo
+  del tablero puede deslizar dentro de su franja. Con la app instalada (icono en la pantalla de
+  inicio) todo cabe sin deslizar.
 - Medidas de prueba (las reales del iPhone con la app instalada, que pierde ~80 px en las
   barras de arriba y abajo): **390×763, 390×812, 390×844, 375×667 y 1440×900**.
   Se corre `auditoria-pantallas.py` en todas; todas deben salir `OK`.
@@ -70,12 +74,22 @@ Nada de una columna de celular en el medio de la pantalla:
 - Las trampas con nombre (Hígado frito, Mate del Pastor, Mate de Légal…) tienen su secuencia
   guardada y se juegan cuando se mencionan.
 
+- **Nada se afirma sin comprobarlo en el tablero.** Por ejemplo, "tu dama apunta a su rey" solo
+  se dice si, después de jugar el cambio de peones, la dama tiene la línea libre hasta el rey;
+  "la columna e queda abierta" solo si de verdad no quedan peones en ella. Si no se cumple, se
+  dice algo más modesto y cierto. Las flechas solo salen de piezas que ya están en su casilla.
+
 ### 2.2 Despacio y con la voz
 - **La voz guía, la pieza sigue.** Ninguna pieza se mueve antes de que la voz la nombre: el
   audio se corta donde empieza el nombre de la jugada y la pieza se mueve un instante después.
   Si se nombran varias seguidas, van una tras otra, al ritmo de la voz.
-- Durante las explicaciones las piezas se mueven más despacio (0,6 s) para seguirlas con la
-  vista, con su sonido y sus efectos (flechas, marcas, capturas).
+- **Ninguna pieza se teletransporta.** Cada cambio del tablero (una jugada, saltar de jugada,
+  pasar de paso, volver a la partida) muestra el recorrido de cada pieza desde su casilla hasta
+  la nueva; las que salen se desvanecen y las que llegan aparecen suave.
+- Tiempos parejos y naturales: 0,34 s al jugar y 0,55 s durante las explicaciones, siempre con
+  la misma curva de movimiento, con su sonido y sus efectos.
+- **La voz no lee los números de jugada** ("12." o "12..."): se ven escritos, pero al oído
+  confunden. Se dice solo la jugada: "caballo toma en efe 7".
 - Con la voz del teléfono, las piezas siguen la palabra que va diciendo; si el teléfono no
   avisa, se reparten con un poco de retraso, nunca adelantadas.
 
@@ -92,6 +106,18 @@ Nada de una columna de celular en el medio de la pantalla:
   las reproduce); parpadeo conjunto para lo que hay que mirar; dianas para las debilidades;
   luz cálida para columnas y zonas.
 - Las explicaciones de una partida se preparan en segundo plano.
+
+### 2.5 El análisis: siempre el más fuerte y en todos los menús
+- **El análisis usa siempre el motor a su máxima fuerza** (Stockfish, profundidad 17). Los niveles
+  (fácil, media, fuerte) son solo para jugar contra la máquina, nunca para analizar. Lo mismo
+  para "Cómo seguir" y la comprobación de "Corrige tus errores".
+- **🔍 Analizar está en todos los menús con tablero**: Jugar, Aperturas, Castígalos, Ejercicios
+  (Lichess, diarios, chess.com y sin conexión) y Corrige tus errores. Todos abren el mismo
+  análisis completo: resumen, análisis guiado con voz, momentos clave, "Explícamela",
+  variantes con borde naranja. Ningún menú tiene un análisis "de segunda".
+- El análisis no se pierde si cambias de pantalla o de app: sigue por detrás, avisa cuando
+  está listo y se abre al volver a Analizar. Si el teléfono congela el motor, se reinicia solo y
+  repite la posición donde iba.
 
 ---
 
@@ -195,6 +221,12 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - En el análisis de una partida jugada desde una posición editada, las secuencias nombradas
   no se jugaban: se contaban desde la posición inicial del ajedrez → regla 2.1.
 - Las explicaciones decían cifras del motor ("queda en +8") → regla 2.4.
+- "Con d4 tu dama quedaría apuntando a su rey" con la dama en d1 y el rey en e8: era falso. La
+  frase se armaba sin comprobar → regla 2.1 (nada se afirma sin comprobarlo).
+- El tablero se veía muy chico: una regla de "pantallas bajas" lo achicaba → regla 1.1 (el
+  tablero ocupa el ancho del teléfono).
+- El análisis se quedaba bloqueado al cambiar de pantalla: el teléfono congelaba el motor y la
+  app lo esperaba hasta 90 s por posición → regla 2.5 (se reinicia y sigue).
 
 ---
 
@@ -206,4 +238,6 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   piensa 1–2 s; sonidos reales de madera; nada escondido en el iPhone; análisis de partidas
   desde posiciones editadas; borde naranja para variantes; piezas más lentas en las
   explicaciones; evaluaciones en palabras; esta hoja de ruta reorganizada; guardar partidas y
-  posiciones (💾 Guardar y 📂 Guardadas).
+  posiciones (💾 Guardar y 📂 Guardadas); tablero al ancho del teléfono; ninguna pieza se
+  teletransporta; la voz no lee números de jugada; explicaciones comprobadas en el tablero;
+  análisis siempre al máximo y en todos los menús; el análisis sobrevive al cambio de pantalla.
