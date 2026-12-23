@@ -690,41 +690,24 @@ html:has(#home.on),html:has(#home.on) body{background:#161a15}
 .hbg span:nth-of-type(1){left:8%;animation-delay:0s}.hbg span:nth-of-type(2){left:28%;animation-delay:-6s;font-size:34px}.hbg span:nth-of-type(3){left:50%;animation-delay:-12s}
 .hbg span:nth-of-type(4){left:68%;animation-delay:-3s;font-size:30px}.hbg span:nth-of-type(5){left:84%;animation-delay:-9s;font-size:38px}.hbg span:nth-of-type(6){left:40%;animation-delay:-15s;font-size:52px}
 @keyframes pfloat{0%{transform:translateY(0) rotate(-10deg);opacity:0}10%{opacity:.07}90%{opacity:.07}100%{transform:translateY(-130vh) rotate(20deg);opacity:0}}
-/* mascota */
+/* mascota: caballo Staunton que salta en L y se come piezas */
 .hero{--hz:132px;position:relative;width:calc(var(--hz)*1.7);height:var(--hz);animation:badge .6s cubic-bezier(.3,1.7,.5,1)}
-.hero .mq{position:absolute;left:50%;bottom:calc(var(--hz)*.13);width:calc(var(--hz)*.86);height:calc(var(--hz)*.86);margin-left:calc(var(--hz)*-.43);animation:mqhop 10s cubic-bezier(.45,0,.3,1) infinite;perspective:600px;transform-origin:50% 100%}
-.hero .mqf{width:100%;height:100%;animation:mqface 10s ease-in-out infinite;transform-origin:50% 100%;perspective:500px}
-.hero .mqs{width:100%;height:100%;animation:mqspin 10s cubic-bezier(.4,0,.4,1) infinite;transform-origin:50% 50%}
-.hero .mqb{width:100%;height:100%;animation:mqbob 2.4s ease-in-out infinite;transform-origin:50% 100%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45)) drop-shadow(0 0 14px rgba(233,168,58,.25))}
-.hero svg{width:100%;height:100%;overflow:visible}
-.mqmane{transform-box:fill-box;transform-origin:15% 90%;animation:mqmane 2.4s ease-in-out infinite}
-.mqeye{transform-box:fill-box;transform-origin:50% 55%;animation:mqblink 4.6s infinite}
-@keyframes mqbob{50%{transform:translateY(-4%) scale(1.01,.99)}}
-@keyframes mqmane{50%{transform:rotate(-6deg) scale(1.03)}}
-@keyframes mqblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-/* salto en L, siempre mirando hacia donde salta: se da la vuelta en el suelo y gira en el aire */
-@keyframes mqhop{0%,14%{transform:none}
-  17%{transform:scale(1.08,.88)}
-  21%{transform:translate(0,-34%) scale(.97,1.05)}
-  25%{transform:translate(-30%,-40%)}
-  29%{transform:translate(-46%,0) scale(1.1,.86)}
-  32%,53%{transform:translate(-46%,0)}
-  56%{transform:translate(-46%,0) scale(1.08,.88)}
-  60%{transform:translate(-46%,-34%) scale(.97,1.05)}
-  64%{transform:translate(-16%,-40%)}
-  68%{transform:translate(0,0) scale(1.1,.86)}
-  71%,100%{transform:none}}
-@keyframes mqface{0%,45%{transform:scaleX(1) translateY(0)}47.5%{transform:scaleX(0) translateY(-10%)}50%,84%{transform:scaleX(-1) translateY(0)}86.5%{transform:scaleX(0) translateY(-10%)}89%,100%{transform:scaleX(1) translateY(0)}}
-@keyframes mqspin{0%,20%{transform:rotateY(0)}28%{transform:rotateY(360deg)}28.01%,59%{transform:rotateY(0)}67%{transform:rotateY(360deg)}67.01%,100%{transform:rotateY(0)}}
-.hsh{position:absolute;left:50%;bottom:calc(var(--hz)*.08);width:calc(var(--hz)*.6);height:calc(var(--hz)*.09);margin-left:calc(var(--hz)*-.3);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);animation:mqshadow 10s cubic-bezier(.45,0,.3,1) infinite}
-@keyframes mqshadow{0%,14%{transform:none}21%,25%{transform:translateX(-20%) scale(.55);opacity:.5}29%,56%{transform:translateX(-66%)}60%,64%{transform:translateX(-40%) scale(.55);opacity:.5}68%,100%{transform:none}}
-/* casillas bajo la mascota: se iluminan donde cae */
-.hsq{position:absolute;left:50%;bottom:0;display:flex;gap:0;transform:translateX(-50%) perspective(260px) rotateX(58deg);transform-origin:50% 100%;border-radius:6px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.hsq i{display:block;width:calc(var(--hz)*.34);height:calc(var(--hz)*.34);background:#eeeed2}
+.hsq{position:absolute;left:0;right:0;bottom:0;height:calc(var(--hz)*.15);display:flex;border-radius:5px;overflow:hidden;box-shadow:0 12px 26px rgba(0,0,0,.45);transform:perspective(300px) rotateX(38deg);transform-origin:50% 100%}
+.hsq i{flex:1;background:#eeeed2;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18);transition:background .25s}
 .hsq i:nth-child(even){background:#769656}
-.hsq i:nth-child(2){animation:sqglow 10s infinite}.hsq i:nth-child(3){animation:sqglow 10s -3.9s infinite}
-@media (max-height:720px) and (max-width:899px){.hero{--hz:52px!important}.spk{display:none}.hm{gap:6px!important}}
-@keyframes sqglow{0%,27%,45%,100%{box-shadow:none}29%,36%{box-shadow:inset 0 0 0 99px rgba(255,214,107,.55)}}
+.hsq i.hit{background:#f6d66b!important}
+.hstage{position:absolute;inset:0}
+.kpos{position:absolute;left:0;bottom:calc(var(--hz)*.1);width:calc(var(--hz)*.44);height:calc(var(--hz)*.53);margin-left:calc(var(--hz)*-.22);transform-origin:50% 100%;will-change:transform;z-index:2}
+.knf{width:100%;height:100%;transform-origin:50% 100%;animation:kbreath 2.8s ease-in-out infinite}
+.knf svg,.hv svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+@keyframes kbreath{50%{translate:0 -2%}}
+.ksh{position:absolute;left:0;bottom:calc(var(--hz)*.085);width:calc(var(--hz)*.36);height:calc(var(--hz)*.07);margin-left:calc(var(--hz)*-.18);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);will-change:transform}
+.hv{position:absolute;bottom:calc(var(--hz)*.1);transform-origin:50% 100%;z-index:1}
+.hv.p{width:calc(var(--hz)*.17);height:calc(var(--hz)*.227);margin-left:calc(var(--hz)*-.085)}
+.hv.b{width:calc(var(--hz)*.18);height:calc(var(--hz)*.3);margin-left:calc(var(--hz)*-.09)}
+.hv.r{width:calc(var(--hz)*.19);height:calc(var(--hz)*.27);margin-left:calc(var(--hz)*-.095)}
+@media (max-height:720px) and (max-width:899px){.hero{--hz:58px!important}.spk{display:none}.hm{gap:6px!important}}
+.hbit{position:absolute;width:6px;height:6px;border-radius:50%;background:#f6d66b;box-shadow:0 0 8px #f6d66b;pointer-events:none;z-index:3}
 .spk{position:absolute;color:#ffd36b;font-size:calc(var(--hz)*.13);line-height:1;text-shadow:0 0 10px rgba(255,211,107,.9);animation:twinkle 2.6s ease-in-out infinite;pointer-events:none}
 .spk.s1{left:14%;top:10%}.spk.s2{right:12%;top:22%;animation-delay:-.9s;color:#d6b4ff;text-shadow:0 0 10px rgba(214,180,255,.9)}.spk.s3{left:24%;bottom:38%;animation-delay:-1.7s;font-size:calc(var(--hz)*.1)}.spk.s4{right:24%;top:-2%;animation-delay:-2.2s;font-size:calc(var(--hz)*.09);color:#b8e27f}
 @keyframes twinkle{0%,100%{transform:scale(.3) rotate(0);opacity:0}50%{transform:scale(1) rotate(45deg);opacity:1}}
@@ -768,25 +751,23 @@ html:has(#home.on),html:has(#home.on) body{background:#161a15}
 <div class="wait" id="wait" aria-live="polite"><i class="wspin"></i><div><b id="waitT">Pensando…</b><small id="waitP"></small></div><span id="waitS"></span></div>
 <div class="surp" id="surp"><div class="sc"><small>¡Sorpresa!</small><b id="surpN"></b><span id="surpV"></span></div></div>
 <div class="home" id="home" aria-modal="true" role="dialog"><div class="hbg" aria-hidden="true"><b></b><b></b><b></b><span>♞</span><span>♛</span><span>♜</span><span>♝</span><span>♟</span><span>♚</span></div><div class="hm">
-  <div class="hero" aria-hidden="true"><div class="hsq"><i></i><i></i><i></i><i></i><i></i></div><div class="hsh"></div>
-  <div class="mq"><div class="mqf"><div class="mqs"><div class="mqb"><svg viewBox="0 0 120 120">
-  <defs><linearGradient id="mqG" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#a6d86f"/><stop offset=".45" stop-color="#5f9a35"/><stop offset="1" stop-color="#2c5a1a"/></linearGradient>
-  <linearGradient id="mqM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#e9a83a"/><stop offset="1" stop-color="#a8661a"/></linearGradient>
-  <linearGradient id="mqB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4232"/><stop offset="1" stop-color="#1b2016"/></linearGradient></defs>
-  <g class="mqmane"><path d="M54 22L59 11L64 21L72 13L74 25L83 20L83 32L92 30L88 41L97 43L90 51L97 58L88 63Z" fill="url(#mqM)" stroke="#0f170b" stroke-width="3" stroke-linejoin="round"/></g>
-  <path d="M38 92L41 79C39 75 37 73 33 72L23 69C18 67 16 62 19 58L23 52C25 48 27 44 31 40L42 28L46 15L55 23C71 24 87 38 89 60C90 72 88 83 87 92Z" fill="url(#mqG)" stroke="#0f170b" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M33 72C40 69 45 63 47 55" fill="none" stroke="#1f3f12" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>
-  <path d="M44 27L49 21" stroke="#e6f6cf" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
-  <path d="M63 33C74 40 80 51 81 66" fill="none" stroke="#e6f6cf" stroke-width="2.4" stroke-linecap="round" opacity=".35"/>
-  <path d="M24 58L28 56" stroke="#0f170b" stroke-width="2.6" stroke-linecap="round"/>
-  <g class="mqeye"><path d="M42 40Q50 33 58 38Q50 43 42 40Z" fill="#fff" stroke="#0f170b" stroke-width="2"/><circle cx="50.5" cy="38.6" r="2.6" fill="#0f170b"/><circle cx="49.6" cy="37.7" r=".8" fill="#fff"/></g>
-  <path d="M40 34.5L58 31.5" stroke="#0f170b" stroke-width="3.2" stroke-linecap="round"/>
-  <rect x="34" y="90" width="58" height="8" rx="3" fill="url(#mqB)" stroke="#0f170b" stroke-width="3"/>
-  <path d="M37 94H89" stroke="#e9a83a" stroke-width="1.8" stroke-linecap="round"/>
-  <rect x="27" y="97" width="72" height="14" rx="5" fill="url(#mqB)" stroke="#0f170b" stroke-width="3"/>
-  <path d="M32 101H94" stroke="#ffffff" stroke-opacity=".14" stroke-width="2" stroke-linecap="round"/>
-  </svg></div></div></div></div>
-  <span class="spk s1">✦</span><span class="spk s2">✦</span><span class="spk s3">✧</span><span class="spk s4">✦</span></div><h2>¿Qué quieres hacer?</h2>
+  <div class="hero" aria-hidden="true"><div class="hsq"><i></i><i></i><i></i><i></i><i></i></div><div class="hstage"><div class="ksh"></div><div class="kpos"><div class="knf"><svg viewBox="0 0 100 120"><defs>
+<linearGradient id="kI" x1="0" y1="0" x2="1" y2=".9"><stop offset="0" stop-color="#fffdf6"/><stop offset=".55" stop-color="#ece3cf"/><stop offset="1" stop-color="#c9b896"/></linearGradient>
+<linearGradient id="kE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ecdc"/><stop offset="1" stop-color="#bfae8a"/></linearGradient></defs>
+<path d="M34 94C35 84 39 76 44 69C40 67 37 64 35 61L22 63C16 64 12 60 13 55L17 47C23 39 31 31 39 24L44 9L50 19L55 8L59 21C69 28 78 41 79 58C80 71 77 83 76 94Z" fill="url(#kI)" stroke="#231d14" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M59 25C63 27 65 30 66 34M64 35C68 38 70 42 70 46M68 47C71 51 72 55 73 59M71 61C73 65 73 70 73 74M71 76C72 80 71 85 71 89" fill="none" stroke="#8c7a58" stroke-width="2" stroke-linecap="round"/>
+<path d="M57 24C66 34 70 50 70 66C70 76 69 86 68 92" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M37 31Q41 28 46 30Q42 33 37 31Z" fill="#231d14"/>
+<path d="M35 27Q41 24 47 26" fill="none" stroke="#8c7a58" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="18.5" cy="52" rx="2" ry="1.4" fill="#231d14"/>
+<path d="M14 58L21 57.5" stroke="#231d14" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M35 61C39 57 41 52 41 47" fill="none" stroke="#8c7a58" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="30" y="92" width="54" height="7" rx="3" fill="url(#kE)" stroke="#231d14" stroke-width="2.4"/>
+<path d="M22 112C23 105 28 100 33 99H81C86 100 91 105 92 112Z" fill="url(#kE)" stroke="#231d14" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="18" y="110" width="78" height="7" rx="3.5" fill="url(#kE)" stroke="#231d14" stroke-width="2.4"/>
+</svg></div></div></div>
+  <span class="spk s1">✦</span><span class="spk s2">✦</span><span class="spk s3">✧</span><span class="spk s4">✦</span>
+  <template id="hvP"><svg viewBox="0 0 60 80"><defs><linearGradient id="dE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a5a4a"/><stop offset=".5" stop-color="#3a2f26"/><stop offset="1" stop-color="#1a1410"/></linearGradient></defs><circle cx="30" cy="18" r="11" fill="url(#dE)" stroke="#0d0a07" stroke-width="2.4" stroke-linejoin="round"/><path d="M22 30H38L36 34H24Z" fill="url(#dE)" stroke="#0d0a07" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 34C24 46 19 54 16 62H44C41 54 36 46 36 34Z" fill="url(#dE)" stroke="#0d0a07" stroke-width="2.4" stroke-linejoin="round"/><path d="M11 72C12 66 16 62 20 61H40C44 62 48 66 49 72Z" fill="url(#dE)" stroke="#0d0a07" stroke-width="2.4" stroke-linejoin="round"/><rect x="8" y="71" width="44" height="6" rx="3" fill="url(#dE)" stroke="#0d0a07" stroke-width="2.4" stroke-linejoin="round"/><path d="M25 13Q28 10 32 10" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/></svg></template><template id="hvB"><svg viewBox="0 0 60 100"><defs><linearGradient id="dE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a5a4a"/><stop offset=".5" stop-color="#3a2f26"/><stop offset="1" stop-color="#1a1410"/></linearGradient></defs><circle cx="30" cy="8" r="4" fill="url(#dE)" stroke="#0d0a07" stroke-width="2.4" stroke-linejoin="round"/><path d="M30 12C20 22 17 32 20 40C22 45 26 47 30 47C34 47 38 45 40 40C43 32 40 22 30 12Z" fill="url(#dE)" stroke="#0d0a07" stroke-width="2.4" stroke-linejoin="round"/><path d="M33 22L27 34" stroke="#0d0a07" stroke-width="2.6" stroke-linecap="round"/><path d="M19 48H41L39 53H21Z" fill="url(#dE)" stroke="#0d0a07" stroke-width="2.4" stroke-linejoin="round"/><path d="M23 53C23 66 18 76 15 84H45C42 76 37 66 37 53Z" fill="url(#dE)" stroke="#0d0a07" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 93C11 87 15 84 19 83H41C45 84 49 87 50 93Z" fill="url(#dE)" stroke="#0d0a07" stroke-width="2.4" stroke-linejoin="round"/><rect x="7" y="92" width="46" height="6" rx="3" fill="url(#dE)" stroke="#0d0a07" stroke-width="2.4" stroke-linejoin="round"/></svg></template><template id="hvR"><svg viewBox="0 0 64 90"><defs><linearGradient id="dE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a5a4a"/><stop offset=".5" stop-color="#3a2f26"/><stop offset="1" stop-color="#1a1410"/></linearGradient></defs><path d="M12 8H20V14H27V8H37V14H44V8H52V24H12Z" fill="url(#dE)" stroke="#0d0a07" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 24H50L46 30H18Z" fill="url(#dE)" stroke="#0d0a07" stroke-width="2.4" stroke-linejoin="round"/><path d="M19 30H45L47 70H17Z" fill="url(#dE)" stroke="#0d0a07" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 82C13 76 16 72 20 71H44C48 72 51 76 52 82Z" fill="url(#dE)" stroke="#0d0a07" stroke-width="2.4" stroke-linejoin="round"/><rect x="8" y="81" width="48" height="7" rx="3.5" fill="url(#dE)" stroke="#0d0a07" stroke-width="2.4" stroke-linejoin="round"/></svg></template></div><h2>¿Qué quieres hacer?</h2>
   <div class="hg">
     <button class="ht big" data-go="bAna" style="--c:#81b64c"><span class="hi">🔍</span><b>Analizar una partida</b><small>Pega el enlace o el PGN</small></button>
     <button class="ht" data-go="bReset" style="--c:#5c8bb0"><span class="hi">♟</span><b>Jugar</b><small>Libre, contra la máquina o desde una posición</small></button>
@@ -796,6 +777,33 @@ html:has(#home.on),html:has(#home.on) body{background:#161a15}
     <button class="ht wide" data-go="bPlan" style="--c:#f7a33c"><span class="hi">📈</span><b>Mi plan</b><small>Tu nivel y qué entrenar</small></button>
   </div>
   <div class="hfoot"><button class="hcont" id="hCont">Seguir donde iba</button><button class="hvoz" id="hVoz">🔊 <span id="hVozN">Voz</span></button></div></div></div>
+<script>
+// mascota: el caballo salta en L y se come una pieza (casi siempre un peón; a veces alfil o torre)
+(()=>{const H=document.querySelector(".hero"),home=document.getElementById("home");if(!H)return;
+const kp=H.querySelector(".kpos"),kf=H.querySelector(".knf"),sh=H.querySelector(".ksh"),st=H.querySelector(".hstage"),sq=[...H.querySelectorAll(".hsq i")];
+const quiet=matchMedia("(prefers-reduced-motion: reduce)").matches;let pos=2,face=1;const W=()=>H.clientWidth,X=i=>(i+.5)*W()/5,hz=()=>H.clientHeight;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));const place=()=>{kp.style.transform=`translateX(${X(pos)}px)`;sh.style.transform=`translateX(${X(pos)}px)`;kf.style.transform=`scaleX(${face})`};place();try{new ResizeObserver(place).observe(H)}catch(e){addEventListener("resize",place)}
+async function run(){for(;;){
+  if(!home.classList.contains("on")||document.hidden||quiet){await wait(900);continue}
+  place();
+  const to=pos===2?(Math.random()<.5?0:4):2,dir=to>pos?1:-1,r=Math.random(),k=r<.14?"R":r<.3?"B":"P";
+  const v=document.createElement("div");v.className="hv "+k.toLowerCase().replace("p","p");v.innerHTML=document.getElementById("hv"+k).innerHTML;v.style.left=X(to)+"px";st.appendChild(v);
+  v.animate([{transform:"translateY(40%) scale(.2)",opacity:0},{transform:"translateY(-8%) scale(1.08)",opacity:1,offset:.7},{transform:"none",opacity:1}],{duration:520,easing:"cubic-bezier(.3,1.5,.5,1)"});
+  await wait(750);
+  const want=dir<0?1:-1;if(want!==face){await kf.animate([{transform:`scaleX(${face})`},{transform:"scaleX(0) translateY(-5%)"},{transform:`scaleX(${want})`}],{duration:380,easing:"ease-in-out"}).finished;face=want;kf.style.transform=`scaleX(${face})`;await wait(220)}
+  const x0=X(pos),x1=X(to),h=hz(),T=1000;
+  kp.animate([{transform:`translateX(${x0}px)`},{transform:`translateX(${x0}px) scale(1.08,.86)`,offset:.16},{transform:`translate(${x0+dir*4}px,${-h*.36}px) scale(.96,1.06) rotate(${-dir*3}deg)`,offset:.46},{transform:`translate(${x1}px,${-h*.4}px) rotate(${dir*9}deg)`,offset:.76},{transform:`translate(${x1}px,0) scale(1.12,.84)`,offset:.9},{transform:`translateX(${x1}px)`}],{duration:T,easing:"ease-in-out",fill:"forwards"});
+  sh.animate([{transform:`translateX(${x0}px)`},{transform:`translateX(${x0}px) scale(.5)`,opacity:.5,offset:.46},{transform:`translateX(${x1}px) scale(.45)`,opacity:.45,offset:.76},{transform:`translateX(${x1}px)`}],{duration:T,easing:"ease-in-out",fill:"forwards"});
+  await wait(T*.86);
+  // ¡captura!: la pieza se aplasta y sale volando; chispas y la casilla se ilumina
+  v.animate([{transform:"none",opacity:1},{transform:"scale(1.25,.45)",opacity:1,offset:.12},{transform:`translate(${dir*W()*.28}px,${-h*.55}px) rotate(${dir*420}deg) scale(.6)`,opacity:0}],{duration:760,easing:"cubic-bezier(.2,.6,.3,1)",fill:"forwards"});
+  sq[to].classList.add("hit");setTimeout(()=>sq[to].classList.remove("hit"),520);
+  for(let n=0;n<9;n++){const b=document.createElement("i");b.className="hbit";b.style.left=x1+"px";b.style.bottom=h*.14+"px";st.appendChild(b);const a=Math.PI*(n/8),d=30+Math.random()*30;
+    b.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:`translate(${Math.cos(a)*d*(n%2?1:-1)}px,${-Math.sin(a)*d}px) scale(.2)`,opacity:0}],{duration:560+Math.random()*200,easing:"cubic-bezier(.2,.7,.3,1)"}).finished.then(()=>b.remove())}
+  await wait(T*.14);pos=to;place();kp.getAnimations().forEach(x=>x.cancel());sh.getAnimations().forEach(x=>x.cancel());setTimeout(()=>v.remove(),800);
+  await wait(1500)}}
+setTimeout(run,900)})();
+</script>
 <script src="wintr.js"></script>
 <script src="rough.js"></script>
 <script>

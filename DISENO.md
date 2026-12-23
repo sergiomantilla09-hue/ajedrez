@@ -66,15 +66,17 @@ Nada de una columna de celular en el medio de la pantalla:
 
 ---
 
-- **El inicio tiene vida.** La mascota es un caballo propio, de aire adulto (no infantil):
-  verde profundo, crin dorada en puntas, ojo almendrado con ceja firme, base oscura con
-  filo dorado. Respira, parpadea y mueve la crin. Salta en L (dos arriba, una al lado)
-  **siempre mirando hacia donde salta**: en el suelo se da la vuelta antes de saltar, y en el
-  aire da un giro completo. Las casillas se iluminan donde cae. Detrás se mueven manchas de
-  color y piezas que suben despacio; las medias lunas de las tarjetas se mueven, un brillo las
-  cruza y el título tiene un destello. Solo se anima con transform/opacity (fluido en el
-  iPhone), se pausa al salir del inicio y se apaga si el teléfono pide "reducir movimiento".
-- El ícono de la app (icon-180/192/512.png) es la misma mascota sobre fondo verde oscuro.
+- **El inicio tiene vida.** La mascota es un **caballo Staunton** (la pieza clásica de
+  torneo), color marfil, delgado y elegante: nada de caricatura, ni ojos grandes, ni panza.
+  Respira despacio. Cada pocos segundos aparece una pieza negra en otra casilla (casi siempre
+  un peón; a veces un alfil o una torre); el caballo **se voltea para mirarla**, salta en L
+  (arriba y al lado) y **se la come**: la pieza se aplasta y sale volando, saltan chispas y la
+  casilla se ilumina. Nunca salta de espaldas. Detrás se mueven manchas de color y piezas que
+  suben despacio; las medias lunas de las tarjetas se mueven, un brillo las cruza y el título
+  tiene un destello. Solo se anima con transform/opacity (fluido en el iPhone), se pausa
+  fuera del inicio y se apaga si el teléfono pide "reducir movimiento".
+- El ícono de la app (icon-180/192/512.png) es el mismo caballo marfil sobre fondo verde con
+  casillas abajo.
 - La mascota no copia a nadie (ni Duolingo ni otras): es una pieza de caballo con cara.
 
 ## 2. Explicaciones y análisis (el entrenador)
@@ -300,6 +302,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   tablero ocupa el ancho del teléfono).
 - El análisis se quedaba bloqueado al cambiar de pantalla: el teléfono congelaba el motor y la
   app lo esperaba hasta 90 s por posición → regla 2.5 (se reinicia y sigue).
+- Primeras mascotas: una infantil y otra "gordita, parecía tiburón", con saltos sin sentido.
+  Lo que gusta: pieza Staunton real, y que el salto tenga propósito (comerse una pieza).
 - En el iPhone salía una franja blanca abajo del inicio: la capa no llegaba al borde → el
   inicio mide 100lvh y el fondo de la página se pone oscuro mientras está abierto.
 - En Ejercicios había que deslizar para llegar a "Siguiente": la fuente, los temas y el nivel
@@ -320,6 +324,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   análisis siempre al máximo y en todos los menús; el análisis sobrevive al cambio de pantalla;
   momentos sin repetición (lo que jugaste / lo que había que jugar); 🔍 Analizar también en
   Estudio; sección de pendientes.
+- **23-dic-2026** · Mascota rehecha como caballo Staunton que se come peones, alfiles y
+  torres; ícono nuevo con ese caballo.
 - **23-dic-2026** · Mascota más adulta; se voltea antes de cada salto y gira en el aire;
   nuevo ícono de la app con la mascota.
 - **23-dic-2026** · Inicio animado: mascota caballo que salta en L, fondo en movimiento,
