@@ -218,6 +218,40 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 
 ---
 
+## 5b. Ejercicios
+
+### 5b.1 Fuentes (botón ⚙)
+- **Clásicos**: combinaciones de partidas célebres que traen los libros clásicos (la Ópera de
+  Morphy, la Inmortal y la Siempreviva de Anderssen, Steinitz–von Bardeleben, Lasker–Bauer,
+  Rotlewi–Rubinstein, Botvinnik–Capablanca, la partida del siglo de Fischer…) y estudios
+  (Saavedra, Réti). Están dentro de la app: funcionan sin internet.
+- Lichess (miles, con dificultad real), Diario, chess.com y Mate en 1 sin conexión.
+- No se copian libros de ejercicios modernos (Polgar, Reinfeld…): tienen derechos de autor.
+  Se usan partidas y estudios célebres, que son de dominio público.
+
+### 5b.2 Cómo entra un ejercicio clásico
+- Se saca de la partida con Stockfish: **solo es ejercicio si la jugada de la partida es la
+  única buena** (la segunda mejor no gana) y cada jugada tuya de la solución también lo es.
+  Si hay dos caminos buenos, ahí termina el ejercicio. Las partidas se comprueban jugada por
+  jugada antes de usarlas (scripts en la carpeta `clasicos/` del repositorio).
+- Dificultad estimada: más jugadas tuyas, sacrificio y jugada tranquila (sin jaque ni
+  captura) la suben; mate en una la baja. Niveles: **Básico** (<1200), **Intermedio**
+  (1200–1599), **Difícil** (1600–1999), **Experto** (2000+).
+- En **Automático** salen ejercicios cerca de tu nivel (±150; se abre solo si ya los hiciste
+  todos), primero los que no has visto. Así no salen fáciles de relleno.
+
+### 5b.3 Tu nivel (elo de ejercicios)
+- **Cada ejercicio cuenta una sola vez, con el primer intento.** Un error, pedir Pista o ver
+  la Solución = ejercicio perdido, aunque después lo termines. Equivocarse varias veces no
+  resta más de una vez, pero nunca suma.
+- Lo que sube o baja depende de la dificultad (fórmula Elo): resolver uno difícil suma mucho;
+  resolver uno fácil suma casi nada; fallar uno fácil resta mucho.
+- Los primeros 20 ejercicios mueven el nivel más rápido (K 40) para encontrar tu nivel;
+  después K 24. Nunca baja de 400. El cambio se ve al terminar: "¡Resuelto! (+28)".
+- La voz anuncia "Juegan blancas/negras" al empezar (sección 3).
+
+---
+
 ## 6. Lista de comprobación antes de publicar
 1. `auditoria-pantallas.py` en 390×763, 390×812, 390×844, 375×667 y 1440×900: todo `OK`
    (nada se desliza, ningún botón cortado).
@@ -273,6 +307,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   análisis siempre al máximo y en todos los menús; el análisis sobrevive al cambio de pantalla;
   momentos sin repetición (lo que jugaste / lo que había que jugar); 🔍 Analizar también en
   Estudio; sección de pendientes.
+- **23-dic-2026** · Ejercicios Clásicos (27, de partidas célebres y estudios, por niveles,
+  elegidos cerca de tu nivel); elo de ejercicios revisado (un intento, K 40 al comienzo).
 - **23-dic-2026** · Ejercicios sin deslizar (botones arriba, fuente y tema en ⚙, Explícamelo
   en lugar de Pista y Solución al resolver); la voz anuncia "Juegan blancas/negras" al empezar
   cada ejercicio; arriba dice "¡Resuelto!" al terminar.
@@ -295,6 +331,8 @@ Se revisa en cada sesión: lo que se termina pasa al registro de cambios.
   voces. Si no, evaluar una voz en la nube (con costo y conexión).
 - Reconocer más trampas por su nombre (hoy: Hígado frito, Mate del Pastor, Mate de Légal) y
   jugadas escritas sin número ("si el caballo va a d5").
+- Más ejercicios Clásicos (hoy 27; pocos en Básico y Experto): sumar más partidas célebres y
+  estudios, siempre comprobados con el motor.
 - Copia de seguridad de las partidas guardadas (hoy viven solo en el teléfono).
 
 **Límites conocidos:**
