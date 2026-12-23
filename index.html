@@ -392,6 +392,10 @@ body.vmon .pl{display:flex;max-height:none;overflow-x:auto;overflow-y:hidden;gap
 .gsv{background:linear-gradient(180deg,#81b64c,#6a9a3c)!important;color:#fff!important}.gls{background:linear-gradient(180deg,#a88865,#8c6f4f)!important;color:#fff!important}
 #pzLv,#pzTh{flex-wrap:wrap;overflow:visible}
 #pzSheet .sh{height:auto!important;max-width:560px!important;display:block!important}
+.lvb{background:var(--panel2);color:var(--ink);border-radius:99px;padding:5px 11px;font-size:13px;font-weight:700}.lvb b{color:inherit}
+.lvbox{text-align:center;margin:8px 0 12px}.lvbox b{display:block;font-size:46px;line-height:1.05;font-weight:900;color:var(--acc)}.lvbox span{font-size:14px;color:var(--soft)}
+.lvst{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:9px}.lvst .btn{padding:0 4px;font-size:16px}#lvOk:disabled{opacity:.45}
+.lvsep{height:1px;background:var(--panel2);margin:15px 0 12px}.lvp{margin:0 0 10px;font-size:13.5px;line-height:1.4;color:var(--soft)}.lvp b{color:var(--ink)}.lvsv{background:#7a5bd0}#pzSheet .row .btn{font-size:14.5px;padding:0 8px}
 #gdSheet .sh{height:auto!important;max-width:560px!important;grid-template-rows:auto minmax(0,1fr) auto!important}
 .gdl{display:grid;gap:6px;align-content:start}.gdr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
 .gdo{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:10px;text-align:left;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.06)}
@@ -943,7 +947,7 @@ const svgOf=p=>{const u=p.toUpperCase(),w=isW(p),eye=u==="N"?`<circle cx="44" cy
   return`<svg viewBox="0 0 100 100"><g fill="${w?"#fbfaf6":"#2e2b28"}" stroke="#161412" stroke-width="3.4" stroke-linejoin="round">${ART[u]}</g><path d="${DET[u]}" fill="none" stroke="${w?"#161412":"#ece9e2"}" stroke-width="3" stroke-linecap="round"/>${eye}</svg>`};
 // ---------- estado ----------
 const $=id=>document.getElementById(id);
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},lock:false,set(k,v){if(store.lock)return;const t=JSON.stringify(v);try{localStorage.setItem(k,t)}catch(e){try{localStorage.removeItem("ajedrez-cache");localStorage.setItem(k,t)}catch(e2){}}}};
 const fresh=()=>({start:START,moves:[],all:[],depth:14,ana:null,mode:"free",rival:"none",level:2,op:null,color:"w",demo:false,ex:0,errs:0,flip:false,rec:false});
 const PRE={key:null,guide:null,mom:{}};
 const VM={on:false,rec:null,prop:null,t:null,n:0,talk:true,mute:false,lastSay:""},VM_SECS=5;
@@ -2301,25 +2305,39 @@ const openRecent=i=>{const A=store.get("ajedrez-recientes",[])[i];if(!A)return;s
 const THEMES=[["mix","Mezcla"],["mateIn2","Mate en 2"],["mateIn3","Mate en 3"],["fork","Doble ataque"],["pin","Clavada"],["skewer","Enfilada"],["hangingPiece","Pieza colgada"],["discoveredAttack","Descubierta"],["sacrifice","Sacrificio"],["deflection","Desviación"],["kingsideAttack","Ataque al rey"],["defensiveMove","Defensa"],["endgame","Finales"],["opening","Apertura"],["middlegame","Medio juego"],["advancedPawn","Peón avanzado"],["mateIn1","Mate en 1"]];
 const TH_ES={mate:"Mate",mateIn1:"Mate en 1",mateIn2:"Mate en 2",mateIn3:"Mate en 3",mateIn4:"Mate en 4",fork:"Doble ataque",pin:"Clavada",skewer:"Enfilada",hangingPiece:"Pieza colgada",discoveredAttack:"Descubierta",sacrifice:"Sacrificio",deflection:"Desviación",attraction:"Atracción",kingsideAttack:"Ataque al rey",queensideAttack:"Ataque en el flanco de dama",defensiveMove:"Defensa",endgame:"Final",opening:"Apertura",middlegame:"Medio juego",advancedPawn:"Peón avanzado",crushing:"Ventaja decisiva",advantage:"Ventaja",equality:"Igualdad",short:"Corto",long:"Largo",veryLong:"Muy largo",oneMove:"Una jugada",trappedPiece:"Pieza atrapada",quietMove:"Jugada tranquila",intermezzo:"Intermedia",xRayAttack:"Rayos X",zugzwang:"Zugzwang",backRankMate:"Mate del pasillo",smotheredMate:"Mate de la coz",promotion:"Coronación",capturingDefender:"Eliminar al defensor",exposedKing:"Rey expuesto",doubleCheck:"Jaque doble",rookEndgame:"Final de torres",pawnEndgame:"Final de peones",bishopEndgame:"Final de alfiles",knightEndgame:"Final de caballos",queenEndgame:"Final de damas",master:"Partida de maestro",clearance:"Despeje",interference:"Interferencia"};
 const pzR=()=>store.get("ajedrez-pz-rating",1200);
-const pzDiff=()=>{const r=pzR();return r<1050?"easiest":r<1300?"easier":r<1650?"normal":r<1950?"harder":"hardest"};
+// Lichess entrega por franjas (dificultad aproximada de cada una). Se busca un poco por encima de tu nivel.
+const PZBAND=[["easiest",900],["easier",1200],["normal",1500],["harder",1800],["hardest",2100]],PZUP=100,PZLO=20,PZHI=220;
+const pzBands=()=>{const t=pzR()+PZUP;return PZBAND.slice().sort((a,b)=>Math.abs(a[1]-t)-Math.abs(b[1]-t))};
 // Elo de ejercicios: cada ejercicio cuenta UNA vez, con el primer intento. Equivocarse, pedir pista o ver la solución = perdido.
 // Lo esperado depende de la dificultad: ganar uno fácil suma casi nada; perder uno fácil resta mucho; ganar uno difícil suma mucho.
 // Los primeros 20 ejercicios mueven más (K 40) para encontrar tu nivel rápido; después K 24. Nunca baja de 400.
 const PZLV=[["auto","Automático"],["bas","Básico",0,1200],["int","Intermedio",1200,1600],["dif","Difícil",1600,2000],["exp","Experto",2000,9999]];
 const pzLvName=r=>(PZLV.slice(1).find(x=>r>=x[2]&&r<x[3])||PZLV[1])[1];
-const pzRate=(win,pr)=>{const R=pzR(),n=store.get("ajedrez-pz-hist",[]).length,K=n<20?40:24,E=1/(1+Math.pow(10,((pr||1500)-R)/400)),N=Math.max(400,Math.round(R+K*((win?1:0)-E)));store.set("ajedrez-pz-rating",N);const h=store.get("ajedrez-pz-hist",[]);h.push({w:win?1:0,r:pr||0,t:Date.now(),th:(S.pz&&S.pz.themes||[]).slice(0,4)});store.set("ajedrez-pz-hist",h.slice(-300));return N-R};
+const pzRate=(win,pr)=>{const R=pzR(),n=store.get("ajedrez-pz-hist",[]).length,K=n<20&&!store.get("ajedrez-pz-fijo",false)?40:24,E=1/(1+Math.pow(10,((pr||1500)-R)/400)),N=Math.max(400,Math.round(R+K*((win?1:0)-E)));store.set("ajedrez-pz-rating",N);const h=store.get("ajedrez-pz-hist",[]);h.push({w:win?1:0,r:pr||0,t:Date.now(),th:(S.pz&&S.pz.themes||[]).slice(0,4)});store.set("ajedrez-pz-hist",h.slice(-300));return N-R};
 let pzLoading=false;
 const getJSON=async(u,ms=12000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{headers:{Accept:"application/json"},signal:c.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(t)}};
 // Ejercicios: la fuente no se elige ni se muestra. Salen solos, cerca de tu nivel y sin repetirse:
 // a veces un clásico (si hay uno sin hacer cerca de tu nivel), casi siempre uno de Lichess; sin internet, clásicos y luego mate en 1.
 const pzSeen=()=>store.get("ajedrez-pz-visto",{}),pzMark=id=>{const v=pzSeen();v[id]=Date.now();const k=Object.keys(v);if(k.length>3000)k.sort((a,b)=>v[a]-v[b]).slice(0,k.length-3000).forEach(x=>delete v[x]);store.set("ajedrez-pz-visto",v)};
-const clasNear=w=>{const R=pzR(),v=pzSeen(),c=CLAS.filter(x=>!v[x[0]]&&Math.abs(x[7]-R)<=w);return c.length?c[Math.floor(Math.random()*c.length)]:null};
+const clasNear=(lo,hi)=>{const R=pzR(),v=pzSeen(),c=CLAS.filter(x=>!v[x[0]]&&x[7]>=R+lo&&x[7]<=R+hi);return c.length?c[Math.floor(Math.random()*c.length)]:null};
+// Reserva de ejercicios de Lichess guardada en el teléfono: se elige el más cercano a "tu nivel + 100", y sirve también sin internet
+const pzPool=()=>{const v=pzSeen();return store.get("ajedrez-pz-reserva",[]).filter(j=>!v["li"+j.puzzle.id])};
+const pzBest=(P,lo=-9999,hi=9999)=>{const R=pzR();return P.filter(j=>j.puzzle.rating>=R+lo&&j.puzzle.rating<=R+hi).sort((a,b)=>Math.abs(a.puzzle.rating-R-PZUP)-Math.abs(b.puzzle.rating-R-PZUP))[0]||null};
+const pzFetch=async()=>{let P=pzPool(),j=pzBest(P,PZLO,PZHI);if(j)return j;let err=null;
+  for(const [d] of pzBands().slice(0,2)){let L=[];
+    try{L=(await getJSON("https://lichess.org/api/puzzle/batch/mix?nb=30&difficulty="+d+"&_="+Date.now())).puzzles||[]}
+    catch(e){err=e;try{L=[await getJSON("https://lichess.org/api/puzzle/next?difficulty="+d+"&_="+Date.now())]}catch(e2){err=e2;break}}
+    const have=new Set(P.map(x=>x.puzzle.id)),v=pzSeen();
+    P=L.filter(x=>x&&x.game&&x.puzzle&&!have.has(x.puzzle.id)&&!v["li"+x.puzzle.id]).map(x=>({game:{pgn:x.game.pgn},puzzle:{id:x.puzzle.id,rating:x.puzzle.rating,plays:x.puzzle.plays,solution:x.puzzle.solution,themes:x.puzzle.themes}})).concat(P).slice(0,60);
+    store.set("ajedrez-pz-reserva",P);if(j=pzBest(P,PZLO,PZHI))return j}
+  // nada justo en la franja: el más cercano, pero no uno muy por debajo de tu nivel si hay otra opción
+  j=pzBest(P,-60,400);if(j)return j;if(err||!P.length)throw err||new Error("sin ejercicios");return pzBest(P)};
 const clasMake=c=>({src:"clasicos",id:c[0],title:c[1],game:c[2],ev:c[3],start:c[4],pre:c[5]||null,sol:c[6].split(" "),rating:c[7],themes:[]});
-const loadPuzzle=async(forced)=>{if(forced&&!forced.sol)forced=null;stopDemo();br=null;S.rec=false;S.rival="none";S.mode="pz";S.pzSrc="auto";
+const loadPuzzle=async(forced)=>{if(forced&&!forced.sol)forced=null;stopDemo();br=null;S.rec=false;S.rival="none";S.mode="pz";S.pzSrc="auto";try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   pzLoading=true;S.pz=null;drawAll();
-  try{let pz=forced,c=!pz&&Math.random()<.3&&clasNear(200);
+  try{let pz=forced,c=!pz&&Math.random()<.3&&clasNear(PZLO,PZHI);
     if(pz);else if(c)pz=clasMake(c);
-    else{let j;for(let t=0;t<5;t++){j=await getJSON("https://lichess.org/api/puzzle/next?difficulty="+pzDiff()+"&_="+Date.now()+t);if(!pzSeen()["li"+j.puzzle.id])break}
+    else{const j=await pzFetch();
       const src="lichess",g=parsePgn(j.game.pgn),sol=j.puzzle.solution;let mv=g.moves.slice();
       const fits=ms=>{let P=fromFen(START);for(const x of ms)P=play(P,uMove(x));return legal(P).some(x=>uci(x)===sol[0].slice(0,4))};
       if(!fits(mv)&&fits(mv.slice(0,-1)))mv=mv.slice(0,-1);
@@ -2329,7 +2347,7 @@ const loadPuzzle=async(forced)=>{if(forced&&!forced.sol)forced=null;stopDemo();b
     pzLoading=false;pzMark(pz.id);S.pz=Object.assign(pz,{step:0,failed:false,done:false});
     let P0=fromFen(pz.start);if(pz.pre)P0=play(P0,uMove(pz.pre));pz.white=P0.w;S.flip=!P0.w;
     newGame(pz.start);if(pz.pre){busy=true;setTimeout(()=>{busy=false;const m=legal(pos).find(x=>uci(x)===pz.pre.slice(0,4));if(m){if(pz.pre[4])m.p=pz.pre[4].toUpperCase();doMove(m)}setTimeout(()=>{if(S.pz===pz&&!pz.done)juegan(pz.white)},450)},650)}else setTimeout(()=>{if(S.pz===pz)juegan(pz.white)},300)
-  }catch(e){pzLoading=false;S.pz=null;const c=clasNear(400)||clasNear(900);if(c&&!forced){loadPuzzle(clasMake(c));return}toast("Sin internet: ejercicios de mate en 1.",2200);loadEx(S.ex)}};
+  }catch(e){pzLoading=false;S.pz=null;const c=clasNear(-50,400)||clasNear(-900,900);if(c&&!forced){loadPuzzle(clasMake(c));return}toast("Sin internet: ejercicios de mate en 1.",2200);loadEx(S.ex)}};
 const pzTry=m=>{const p=S.pz;if(!p||p.done)return;const exp=p.sol[p.step],u=uci(m)+(m.p?m.p.toLowerCase():""),n=play(pos,m),mateNow=inCheck(n)&&!legal(n).length;
   if(u.slice(0,4)===exp.slice(0,4)&&(!exp[4]||u[4]===exp[4])||(mateNow&&p.step===p.sol.length-1)){doMove(m);p.step++;
     if(p.step>=p.sol.length){pzDone();return}
@@ -2343,32 +2361,42 @@ const pzSolve=()=>{const p=S.pz;if(!p||p.done)return;if(!p.failed&&p.rating){p.f
 // Ejercicios clásicos: combinaciones de partidas célebres y estudios, comprobados con Stockfish (única jugada buena en cada paso). Dificultad estimada.
 const CLAS=[["c01","El sacrificio de dama de Morphy","Paulsen – Morphy","Nueva York 1857","4r1k1/p1p2ppp/Q1p3r1/8/1P6/2P4b/R2P1b1P/2BR3K w - -","a6f1","h3f1",850],["c02","La combinación de Zukertort","Zukertort – Blackburne","Londres 1883","5k2/pb2q1B1/1p6/2rP4/4Q3/1P2R3/P1r3PP/6K1 b - -","f8g8","e4e7",850],["c03","La Inmortal","Anderssen – Kieseritzky","Londres 1851","rnb1k1nr/p2p1ppp/3B4/1p1NPN1P/6P1/3P1Q2/P1P1K3/q5b1 b kq -","b8a6","f5g7",1000],["c04","El doble sacrificio de alfiles","Lasker – Bauer","Ámsterdam 1889","r4r2/1b2bp1k/ppq1p3/2pp4/5PQ1/1P2PR2/P1PP2PP/R5K1 b - -","e6e5","f3h3",1000],["c05","La Inmortal","Anderssen – Kieseritzky","Londres 1851","r1bk2nr/p2p1pNp/n2B1Q2/1p1NP2P/6P1/3P4/P1P1K3/q5b1 b - -","g8f6","d6e7",1100],["c06","Partida 6: el gambito de dama de Fischer","Fischer – Spassky","Reikiavik 1972","4q1k1/2r1r3/4PR1p/p1p5/P1BpQ2P/1P6/6P1/6K1 b - -","g8h8","e4f4",1200],["c07","La partida de la Ópera","Morphy – Duque de Brunswick e Isouard","París 1858","rn2kb1r/p3qppp/2p2n2/1N2p1B1/2B1P3/1Q6/PPP2PPP/R3K2R b KQkq -","c6b5","c4b5 b8d7 e1c1",1220],["c08","La partida del siglo","Donald Byrne – Fischer","Nueva York 1956","r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/Q1n2N2/P4PPP/3R1K1R w - -","c5b6","e6c4 f1g1 c3e2",1220],["c09","El sacrificio de dama de Morphy","Paulsen – Morphy","Nueva York 1857","4r1k1/p1p2ppp/Qbp3r1/8/1P6/2P2P1b/R2P1P1P/2B2R1K w - -","f1d1","h3g2",1350],["c10","El molino","Torre – Emanuel Lasker","Moscú 1925","r3rn1k/pb3R2/3ppB1p/7q/1P1P4/4N3/P4PPP/4R1K1 b - -","h8g8","f7g7",1350],["c11","El molino","Torre – Emanuel Lasker","Moscú 1925","r3rn1k/pR6/3ppB1p/7q/1P1P4/4N3/P4PPP/4R1K1 b - -","h8g8","b7g7",1350],["c12","La partida de la Ópera","Morphy – Duque de Brunswick e Isouard","París 1858","3rkb1r/p2Rqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2K4R b k -","d8d7","h1d1",1550],["c13","El sacrificio de dama de Morphy","Paulsen – Morphy","Nueva York 1857","6k1/p1p2ppp/2p4r/8/1P6/2P5/3Prb1P/R1B2R1K w - -","d2d4","f2e3",1550],["c14","La partida de la Ópera","Morphy – Duque de Brunswick e Isouard","París 1858","4kb1r/p2B1ppp/4qn2/4p1B1/4P3/1Q6/PPP2PPP/2KR4 b k -","f6d7","b3b8 d7b8 d1d8",1570],["c15","El mate de Boden","Schulder – Boden","Londres 1853","2k1rb1r/ppp3pp/2n2q2/3p1b2/2B2P2/2P1BQ2/PP1N1P1P/2KR3R w - -","c4d5","f6c3 b2c3 f8a3",1570],["c16","La combinación de Zukertort","Zukertort – Blackburne","Londres 1883","2r4k/pb2q2P/1p6/3Pp3/1Q2p3/1P2R3/PBr3PP/5RK1 b - -","c8c5","f1f8 h8h7 b4e4",1570],["c17","El molino","Torre – Emanuel Lasker","Moscú 1925","r3rnk1/pb3pp1/3pp2p/3q2BQ/1P1P4/4N1R1/P4PPP/4R1K1 b - -","d5b5","g5f6 b5h5 g3g7",1770],["c18","La trampa del dragón acelerado","Fischer – Reshevsky","Nueva York 1958","r1bqnrk1/pp1ppBbp/6p1/n3P3/3N4/2N1B3/PPP2PPP/R2QK2R b KQ -","g8f7","d4e6 d7e6 d1d8",1770],["c19","La caza del rey","Edward Lasker – Thomas","Londres 1912","rn1q1rk1/pbpp2pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R b KQ -","d8e7","h5h7 g8h7 e4f6 h7h6 e5g4",1790],["c20","El jaque doble","Réti – Tartakower","Viena 1910","rnb1kb1r/pp3ppp/2p2n2/4q3/4N3/3Q4/PPPB1PPP/2KR1BNR b kq -","f6e4","d3d8 e8d8 d2g5 d8c7 g5d8",1790],["c21","La Inmortal de Rubinstein","Rotlewi – Rubinstein","Lodz 1907","2rr2k1/1b3ppp/pb2p3/1p2P3/1P2BPnq/P1N5/1B2Q1PP/R4R1K w - -","g2g3","c8c3 g3h4 d8d2 e2d2 b7e4",1790],["c22","El alfil de a3","Botvinnik – Capablanca","AVRO 1938","8/p3q1kp/1p2Pnp1/3pQ3/2pP4/BnP3N1/6PP/6K1 b - -","e7a3","g3h5 g6h5 e5g5 g7f8 g5f6",1790],["c23","El doble sacrificio de alfiles","Lasker – Bauer","Ámsterdam 1889","r4rk1/1b2bppp/ppq1pn2/2ppB2N/5P2/1P1BP3/P1PPQ1PP/R4RK1 b - -","f6h5","d3h7 g8h7 e2h5 h7g8 e5g7 g8g7 h5g4",2010],["c24","Estudio de Saavedra: juegan blancas y ganan","Fernando Saavedra","1895","8/2P5/8/8/8/3r4/2K5/k7 b - -","d3d4","c7c8r d4a4 c2b3",2100],["c25","La Siempreviva","Anderssen – Dufresne","Berlín 1852","1r2k1r1/pbppnp1p/1bn2P2/7q/Q7/B1PB1N2/P4PPP/3RR1K1 b - -","h5f3","e1e7 c6e7 a4d7 e8d7 d3f5 d7e8 f5d7 e8f8 a3e7",2230],["c26","La torre que no se puede tomar","Steinitz – von Bardeleben","Hastings 1895","r6r/pp1qnkpp/4Np2/3p4/8/8/PP2QPPP/2R1R1K1 b - -","h8c8","e2g4 g7g6 e6g5 f7e8 e1e7 e8f8 e7f7 f8g8 f7g7 g8h8 g7h7",2300],["c27","Estudio de Réti: juegan blancas y hacen tablas","Richard Réti","1921","7K/8/k1P5/7p/8/8/8/8 w - -","","h8g7",2300]];
 window.__pz=()=>S.pz&&{id:S.pz.id,sol:S.pz.sol,step:S.pz.step,done:S.pz.done,white:S.pz.white,flip:S.flip,r:S.pz.rating};window.__rating=()=>pzR();
-const PZSRC=[["clasicos","Clásicos"],["lichess","Lichess"],["daily","Diario"],["chesscom","chess.com"],["mate1","Sin conexión"]];
-// Clásicos: se elige uno cerca de tu nivel (±150, y se abre si ya los hiciste todos), primero los que no has visto
-const clasPick=()=>{const lv=PZLV.find(x=>x[0]===(S.pzLvl||"auto")),R=pzR(),seen=store.get("ajedrez-clas-visto",{}),cur=S.pz&&S.pz.id;
-  let pool=CLAS.filter(c=>c[0]!==cur);
-  if(lv[0]!=="auto")pool=pool.filter(c=>c[7]>=lv[2]&&c[7]<lv[3]);
-  else{for(const w of [150,250,400,700,5000]){const q=pool.filter(c=>Math.abs(c[7]-R)<=w);if(q.filter(c=>!seen[c[0]]).length>=2||w===5000){pool=q;break}}}
-  if(!pool.length)pool=CLAS.slice();const nu=pool.filter(c=>!seen[c[0]]);const L=nu.length?nu:pool.sort((a,b)=>(seen[a[0]]||0)-(seen[b[0]]||0)).slice(0,Math.max(3,pool.length>>2));
-  const c=L[Math.floor(Math.random()*L.length)];seen[c[0]]=Date.now();store.set("ajedrez-clas-visto",seen);
-  return{src:"clasicos",id:c[0],title:c[1],game:c[2],ev:c[3],start:c[4],pre:c[5]||null,sol:c[6].split(" "),rating:c[7],themes:[]}};
-// fuente y tema van en una hoja aparte: así el panel cabe sin deslizar (botones de acción siempre a la vista)
 const pzCfg=()=>"";
-function pzSheet(){const sh=$("pzSheet"),src=S.pzSrc||"lichess";
-  sh.querySelector(".sh").innerHTML=`<h2 style="margin:0 0 10px">Tipo de ejercicio</h2>${seg("pzSrcSeg",PZSRC,src)}${src==="clasicos"?`<p style="margin:12px 0 6px;color:var(--soft)">Nivel · el tuyo hoy: <b style="color:var(--ink)">${pzR()} (${pzLvName(pzR())})</b>. En Automático salen ejercicios cerca de tu nivel.</p><div class="ln" id="pzLv">${PZLV.map(([k,t])=>`<button data-lv="${k}" class="${(S.pzLvl||"auto")===k?"on":""}">${t}</button>`).join("")}</div><p style="margin:10px 0 0;font-size:12.5px;color:var(--soft)">Combinaciones de las partidas célebres que traen los libros clásicos (Morphy, Anderssen, Steinitz, Lasker, Rubinstein, Botvinnik, Fischer…) y los estudios de Saavedra y Réti, comprobadas con el motor.</p>`:""}${src==="lichess"?`<p style="margin:12px 0 6px;color:var(--soft)">Tema</p><div class="ln" id="pzTh">${THEMES.map(([k,t])=>`<button data-th="${k}" class="${(S.pzTheme||"mix")===k?"on":""}">${t}</button>`).join("")}</div>`:""}<div class="row" style="margin-top:14px"><button class="btn q" id="pzShX">Cerrar</button></div>`;
-  sh.classList.add("on");sh.onclick=ev=>{if(ev.target===sh||ev.target.id==="pzShX"){sh.classList.remove("on");return}
-    const b=ev.target.closest("#pzSrcSeg button");if(b){S.pzSrc=b.dataset.v;sh.classList.remove("on");if(S.pzSrc==="mate1")loadEx(S.ex);else loadPuzzle();return}
-    const t=ev.target.closest("[data-th]");if(t){S.pzTheme=t.dataset.th;sh.classList.remove("on");loadPuzzle();return}
-    const l=ev.target.closest("[data-lv]");if(l){S.pzLvl=l.dataset.lv;store.set("ajedrez-pz-nivel",S.pzLvl);sh.classList.remove("on");loadPuzzle()}}}
+// Tu nivel: se puede fijar a mano, y guardar o recuperar una copia de todo el progreso (el iPhone borra lo guardado si se quita el ícono)
+const BK_NO=["ajedrez-cache","ajedrez-analisis","ajedrez-pz-reserva"];
+const bkMake=()=>{const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("ajedrez-")&&!BK_NO.includes(k))d[k]=localStorage.getItem(k)}return{app:"ajedrez-progreso",fecha:new Date().toISOString(),nivel:pzR(),datos:d}};
+async function bkSave(){const n="Ajedrez-progreso-"+new Date().toLocaleDateString("en-CA")+".txt",f=new File([JSON.stringify(bkMake())],n,{type:"text/plain"});
+  try{if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});toast("Copia lista ✓",1800);return}}catch(e){if(e&&e.name==="AbortError")return}
+  const u=URL.createObjectURL(f),a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),20000);toast("Copia descargada ✓",1800)}
+async function bkLoad(f){let j;try{j=JSON.parse(await f.text());if(j.app!=="ajedrez-progreso"||!j.datos)throw 0;for(const k in j.datos)JSON.parse(j.datos[k])}catch(e){toast("Ese archivo no es una copia de tu progreso",2400);return}
+  if(!confirm(`Esta copia es del ${new Date(j.fecha).toLocaleDateString("es-CO",{day:"numeric",month:"long"})}, con nivel ${j.nivel}. Reemplaza lo que hay ahora en este teléfono. ¿La recupero?`))return;
+  try{for(const k in j.datos)if(k.startsWith("ajedrez-")&&!BK_NO.includes(k))localStorage.setItem(k,j.datos[k])}catch(e){toast("No hubo espacio para recuperar todo",2400);return}
+  store.lock=true;location.reload()}
+let lvTmp=0;
+function lvSheet(){const sh=$("pzSheet");lvTmp=pzR();
+  sh.querySelector(".sh").innerHTML=`<div class="shh"><h2>Tu nivel</h2><button class="close" id="lvX" aria-label="Cerrar">✕</button></div>
+  <div class="lvbox"><b id="lvN"></b><span id="lvT"></span></div>
+  <div class="lvst">${[-50,-10,10,50].map(d=>`<button class="btn q" data-d="${d}">${d>0?"+":"−"}${Math.abs(d)}</button>`).join("")}</div>
+  <div class="row"><button class="btn" id="lvOk">Usar este nivel</button></div>
+  <div class="lvsep"></div>
+  <p class="lvp">Tu progreso se guarda automáticamente en este equipo. <b>Si borras el ícono de la app, el iPhone lo borra también</b>: guarda una copia antes.</p>
+  <div class="row"><button class="btn lvsv" id="bkS">💾 Guardar copia</button><button class="btn q" id="bkL">📥 Recuperar copia</button></div><input type="file" id="bkF" hidden>`;
+  const paint=()=>{$("lvN").textContent=lvTmp;$("lvT").textContent=`${pzLvName(lvTmp)} · te salen ejercicios de ${lvTmp+PZLO} a ${lvTmp+PZHI}`;$("lvOk").disabled=lvTmp===pzR()};paint();
+  sh.classList.add("on");const close=()=>sh.classList.remove("on");
+  sh.onclick=e=>{if(e.target===sh||e.target.closest("#lvX"))return close();const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.d){lvTmp=Math.max(400,Math.min(2800,Math.round((lvTmp+ +b.dataset.d)/10)*10));snd("tap");return paint()}
+    if(b.id==="lvOk"){store.set("ajedrez-pz-rating",lvTmp);store.set("ajedrez-pz-fijo",true);close();toast("Nivel "+lvTmp+" guardado ✓",1600);loadPuzzle();return}
+    if(b.id==="bkS")return bkSave();if(b.id==="bkL")$("bkF").click()};
+  $("bkF").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)bkLoad(f)}}
 function pzPanel(){const p=S.pz;
   if(pzLoading)return`<p class="why">Buscando un ejercicio…</p>${pzCfg()}`;
   if(!p)return`<div class="row"><button class="btn" id="pzNext">Empezar</button></div>${pzCfg()}`;
   const side=p.white?"blancas":"negras",th=(p.themes||[]).filter(t=>TH_ES[t]).slice(0,3).map(t=>TH_ES[t]).join(" · ");
   return`<div class="pzhd"><p class="why pzst">${p.done?(p.failed?"Resuelto con ayuda. Mira la secuencia en la planilla.":"<b>¡Resuelto!</b> Muy bien."):p.step>0?"<b>¡Bien!</b> Sigue: juegan "+side+".":"Juegan <b>"+side+"</b>: busca la mejor."}</p>${pzCfg()}</div>
   <div class="row">${p.done?`<button class="btn pzx" id="pzExp">🎧 Explícamelo</button>`:`<button class="btn q" id="pzHint">Pista</button><button class="btn q" id="pzSol">Solución</button>`}<button class="btn" id="pzNext">Siguiente</button><button class="btn anx" id="aBoard" aria-label="Analizar"${S.all.length?"":" disabled"}>🔍</button></div>
-  <div class="pzmeta"><small>Tu nivel: <b>${pzR()}</b> (${pzLvName(pzR())})${p.rating?` · dificultad ${p.rating} (${pzLvName(p.rating)})`:""}${th?" · "+th:""} · ${p.sol.length>1?Math.ceil(p.sol.length/2)+" jugadas tuyas":"1 jugada"}</small></div>`}
+  <div class="pzmeta"><small><button class="lvb" id="pzLvB">Tu nivel: <b>${pzR()}</b> ✎</button>${p.rating?` · dificultad ${p.rating} (${pzLvName(p.rating)})`:""}${th?" · "+th:""} · ${p.sol.length>1?Math.ceil(p.sol.length/2)+" jugadas tuyas":"1 jugada"}</small></div>`}
 function pzBind(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
-  on("pzCfg",pzSheet);
+  on("pzLvB",lvSheet);
   on("pzNext",loadPuzzle);on("pzSol",pzSolve);
   on("pzHint",()=>{const p=S.pz;if(!p||p.done)return;hintSq=uMove(p.sol[p.step]).f;marks();if(!p.failed&&p.rating){p.failed=true;pzRate(false,p.rating)}toast("Mueve la pieza marcada")})}
 // ---------- celebración de jugadas brillantes y geniales en el análisis ----------

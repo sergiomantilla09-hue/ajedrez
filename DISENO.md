@@ -239,12 +239,14 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 ## 5b. Ejercicios
 
 ### 5b.1 De dónde salen (no se elige ni se muestra)
+- **Siempre un poco por encima de tu nivel**: se busca entre +20 y +220, lo más cerca posible
+  de +100. Se piden a Lichess de a 30 y se guarda una reserva en el teléfono (sirve sin internet).
 - **No hay botón de fuente.** Los ejercicios salen solos, cerca de tu nivel. Casi siempre de
   Lichess (miles, con dificultad real); a veces (3 de cada 10) un Clásico, si queda uno sin
   hacer cerca de tu nivel. Abajo solo se ve tu nivel, la dificultad y cuántas jugadas son.
 - **Nunca se repiten**: la app recuerda los últimos 3000 ejercicios que viste; si Lichess
   manda uno ya visto, pide otro.
-- Sin internet: Clásicos sin hacer y, si no quedan, mate en 1.
+- Sin internet: la reserva, luego Clásicos sin hacer y, si no quedan, mate en 1.
 - Clásicos: combinaciones de partidas célebres que traen los libros clásicos (Morphy,
   Anderssen, Steinitz, Lasker, Rubinstein, Botvinnik, Fischer…) y estudios (Saavedra, Réti).
   No se copian libros de ejercicios modernos (Polgar, Reinfeld, el Método por pasos…): tienen
@@ -258,8 +260,6 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - Dificultad estimada: más jugadas tuyas, sacrificio y jugada tranquila (sin jaque ni
   captura) la suben; mate en una la baja. Niveles: **Básico** (<1200), **Intermedio**
   (1200–1599), **Difícil** (1600–1999), **Experto** (2000+).
-- En **Automático** salen ejercicios cerca de tu nivel (±150; se abre solo si ya los hiciste
-  todos), primero los que no has visto. Así no salen fáciles de relleno.
 
 ### 5b.3 Tu nivel (elo de ejercicios)
 - **Cada ejercicio cuenta una sola vez, con el primer intento.** Un error, pedir Pista o ver
@@ -270,6 +270,10 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - Los primeros 20 ejercicios mueven el nivel más rápido (K 40) para encontrar tu nivel;
   después K 24. Nunca baja de 400. El cambio se ve al terminar: "¡Resuelto! (+28)".
 - La voz anuncia "Juegan blancas/negras" al empezar (sección 3).
+- **"Tu nivel ✎"** (debajo del ejercicio) abre una hoja para fijar el nivel a mano (después
+  se mueve con K 24) y para **guardar o recuperar una copia** de todo el progreso.
+- El progreso vive en el equipo. **Borrar el ícono de la pantalla de inicio borra todo en el
+  iPhone**: nunca pedir que se borre sin avisar que primero guarde la copia.
 
 ---
 
@@ -287,6 +291,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 ---
 
 ## 7. Errores aprendidos
+- El nivel de ejercicios volvió a 1200 (lo más probable: por borrar el ícono para ver el nuevo)
+  → copia del progreso y nivel ajustable (5b.3).
 - Gráfica estirada en computador y partidas cortas → regla 1.4.
 - Pantalla "tildada": la voz natural esperaba sin límite y el cálculo de brillantes congelaba
   casi 1 s → sección 4.
@@ -332,6 +338,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   análisis siempre al máximo y en todos los menús; el análisis sobrevive al cambio de pantalla;
   momentos sin repetición (lo que jugaste / lo que había que jugar); 🔍 Analizar también en
   Estudio; sección de pendientes.
+- **23-dic-2026** · Nivel de ejercicios ajustable, copia del progreso, y ejercicios siempre un
+  poco por encima del nivel.
 - **23-dic-2026** · Mascota rehecha como caballo Staunton que se come peones, alfiles y
   torres; ícono nuevo con ese caballo.
 - **23-dic-2026** · Mascota más adulta; se voltea antes de cada salto y gira en el aire;
@@ -364,7 +372,6 @@ Se revisa en cada sesión: lo que se termina pasa al registro de cambios.
   jugadas escritas sin número ("si el caballo va a d5").
 - Más ejercicios Clásicos (hoy 27; pocos en Básico y Experto): sumar más partidas célebres y
   estudios, siempre comprobados con el motor.
-- Copia de seguridad de las partidas guardadas (hoy viven solo en el teléfono).
 
 **Límites conocidos:**
 - En Safari con sus barras, lo que va debajo del tablero puede deslizar; con la app instalada
