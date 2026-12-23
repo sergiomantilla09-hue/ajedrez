@@ -1,7 +1,7 @@
 // Guarda la app en el teléfono para que funcione sin internet.
 // La página principal se pide a internet con un tope de 3 s (si la red está lenta, sale la guardada al instante);
 // los demás archivos salen de lo guardado y se actualizan por detrás. Así la app nunca se queda esperando a la red.
-const CACHE = "ajedrez-v46";
+const CACHE = "ajedrez-v47";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./openings.json", "./stockfish-19-lite-single.js","./lozza.js","./wintr.js","./rough.js", "./stockfish-19-lite-single.wasm"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && !k.startsWith("voz-")).map(k => caches.delete(k))))); self.clients.claim(); });

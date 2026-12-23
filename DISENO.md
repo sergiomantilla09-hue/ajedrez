@@ -66,6 +66,14 @@ Nada de una columna de celular en el medio de la pantalla:
 
 ---
 
+- **El inicio tiene vida.** La mascota es un caballo propio (verde, crin naranja, ojo
+  grande): respira, parpadea, mueve la crin y cada 9 s salta en L (dos casillas arriba, una
+  al lado) sobre unas casillas que se iluminan donde cae. Detrás se mueven manchas de color y
+  piezas que suben despacio; las medias lunas de las tarjetas se mueven, un brillo las cruza
+  y el título tiene un destello. Solo se anima con transform/opacity (fluido en el iPhone),
+  se pausa al salir del inicio y se apaga si el teléfono pide "reducir movimiento".
+- La mascota no copia a nadie (ni Duolingo ni otras): es una pieza de caballo con cara.
+
 ## 2. Explicaciones y análisis (el entrenador)
 
 ### 2.1 Todo movimiento que se menciona se juega en el tablero
@@ -289,6 +297,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   tablero ocupa el ancho del teléfono).
 - El análisis se quedaba bloqueado al cambiar de pantalla: el teléfono congelaba el motor y la
   app lo esperaba hasta 90 s por posición → regla 2.5 (se reinicia y sigue).
+- En el iPhone salía una franja blanca abajo del inicio: la capa no llegaba al borde → el
+  inicio mide 100lvh y el fondo de la página se pone oscuro mientras está abierto.
 - En Ejercicios había que deslizar para llegar a "Siguiente": la fuente, los temas y el nivel
   iban antes que los botones → regla 1.2 (lo que se usa primero; lo que se configura en ⚙).
 
@@ -307,6 +317,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   análisis siempre al máximo y en todos los menús; el análisis sobrevive al cambio de pantalla;
   momentos sin repetición (lo que jugaste / lo que había que jugar); 🔍 Analizar también en
   Estudio; sección de pendientes.
+- **23-dic-2026** · Inicio animado: mascota caballo que salta en L, fondo en movimiento,
+  brillos; sin franja blanca abajo.
 - **23-dic-2026** · Ejercicios Clásicos (27, de partidas célebres y estudios, por niveles,
   elegidos cerca de tu nivel); elo de ejercicios revisado (un intento, K 40 al comienzo).
 - **23-dic-2026** · Ejercicios sin deslizar (botones arriba, fuente y tema en ⚙, Explícamelo

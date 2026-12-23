@@ -287,14 +287,14 @@ body.tour .dock{visibility:visible!important}
   .seg button{min-height:34px}.btn{min-height:40px}.lab{font-size:11.5px}
   .anab .why{font-size:13.5px}.row2>*{min-height:36px}.nav button{min-height:40px}.ah .big{width:30px;height:30px}.ah b{font-size:15.5px}
   .lpt p,.lpt ul{font-size:13.5px}.lpb .showme{padding:7px 10px}.lpb .showme small{display:none}
-  .hm{gap:10px}.hlogo{width:48px;height:48px}.hm h2{font-size:22px}.ht{min-height:82px;padding:11px}.ht.big{min-height:72px}.ht .hi{width:34px;height:34px;margin-bottom:3px}.ht small{font-size:11.5px}
+  .hm{gap:10px}.hero{--hz:104px!important}.hm h2{font-size:22px}.ht{min-height:82px;padding:11px}.ht.big{min-height:72px}.ht .hi{width:34px;height:34px;margin-bottom:3px}.ht small{font-size:11.5px}
   textarea.pgn{min-height:72px}.op{min-height:48px;padding:8px 11px}
 }
 
 body.strip .ph{display:none}body.strip .pl{display:flex;max-height:none;overflow-x:auto;overflow-y:hidden;gap:2px;padding:5px;scrollbar-width:none}body.strip .pl::-webkit-scrollbar{display:none}
 body.strip .pl .n{background:none;padding:5px 2px 5px 8px;flex:none}body.strip .pl button{border:0;border-radius:9px;padding:5px 9px;flex:none}body.strip .pl .empty{padding:6px 10px;font-size:13px}
 @media (max-height:820px) and (max-width:899px){
-  .hm{gap:8px!important}.hlogo{width:44px!important;height:44px!important}.hm h2{font-size:21px!important}
+  .hm{gap:8px!important}.hero{--hz:92px!important}.hm h2{font-size:21px!important}
   .ht{min-height:0!important;padding:10px 12px!important}.ht .hi{width:32px!important;height:32px!important;margin-bottom:2px!important}.ht b{font-size:15px}.ht small{font-size:11.5px}
   .anab .lines{display:none}.pnote{display:none}.pbars{display:none!important}.gl .op{min-height:44px}
 }
@@ -350,7 +350,7 @@ body.vmon .pl{display:flex;max-height:none;overflow-x:auto;overflow-y:hidden;gap
   body.plan #panel>*,body.anain #panel>*{break-inside:avoid;margin-bottom:12px}body.plan #panel h2,body.anain #panel h2{column-span:all;font-size:26px}
   body.plan .gl{display:grid;grid-template-columns:1fr;gap:8px}
   /* inicio: tarjetas grandes en tres columnas */
-  #home .hm{max-width:1060px!important;gap:18px!important}#home .hm h2{font-size:34px!important}#home .hlogo{width:80px!important;height:80px!important}
+  #home .hm{max-width:1060px!important;gap:18px!important}#home .hm h2{font-size:34px!important}#home .hero{--hz:150px!important}
   #home .hg{grid-template-columns:repeat(3,1fr)!important;gap:16px!important}#home .ht{min-height:170px!important;padding:22px!important;align-content:end}#home .ht b{font-size:21px!important}#home .ht small{font-size:14px!important}#home .ht .hi{width:52px!important;height:52px!important}#home .ht .hi svg{width:28px;height:28px}
   #home .ht.big{grid-column:1/3!important;grid-row:1/3!important;min-height:356px!important}#home .ht.big b{font-size:32px!important}#home .ht.big small{font-size:16px!important}
   #home .ht.wide{grid-column:3!important;grid-row:2!important;display:grid!important;grid-template-columns:1fr!important;min-height:170px!important}#home .ht.wide .hi,#home .ht.wide b,#home .ht.wide small{grid-row:auto!important;grid-column:1!important}
@@ -674,6 +674,71 @@ details.sum{font-size:14px}details.sum summary{font-weight:700;color:var(--soft)
 .blabel{white-space:nowrap}
 @keyframes lbl{0%{scale:.4;opacity:0}18%{scale:1.12;opacity:1}30%{scale:1}80%{opacity:1}100%{opacity:0;translate:-50% -12px}}
 .accs{cursor:pointer;align-items:stretch}.accs em{font-style:normal;font-size:12px;font-weight:800;color:var(--acc2);align-self:center;white-space:nowrap}
+
+/* ---------- inicio vivo: mascota, fondo en movimiento y brillos ---------- */
+html:has(#home.on),html:has(#home.on) body{background:#161a15}
+.home{bottom:auto!important;height:100vh;height:100lvh;isolation:isolate}
+.hbg{position:fixed;inset:-10% -10% auto;height:120lvh;z-index:-1;pointer-events:none;overflow:hidden}
+.hbg b{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.55;will-change:transform}
+.hbg b:nth-child(1){left:-25vmax;top:-20vmax;background:radial-gradient(closest-side,rgba(129,182,76,.55),transparent);animation:blob1 16s ease-in-out infinite alternate}
+.hbg b:nth-child(2){right:-30vmax;top:15vmax;background:radial-gradient(closest-side,rgba(164,102,216,.42),transparent);animation:blob2 19s ease-in-out infinite alternate}
+.hbg b:nth-child(3){left:-10vmax;bottom:-35vmax;background:radial-gradient(closest-side,rgba(247,163,60,.32),transparent);animation:blob3 22s ease-in-out infinite alternate}
+@keyframes blob1{to{transform:translate(18vmax,14vmax) scale(1.15)}}
+@keyframes blob2{to{transform:translate(-20vmax,10vmax) scale(.9)}}
+@keyframes blob3{to{transform:translate(16vmax,-18vmax) scale(1.2)}}
+.hbg span{position:absolute;bottom:-12vh;font-size:44px;color:#fff;opacity:0;animation:pfloat 18s linear infinite;will-change:transform}
+.hbg span:nth-of-type(1){left:8%;animation-delay:0s}.hbg span:nth-of-type(2){left:28%;animation-delay:-6s;font-size:34px}.hbg span:nth-of-type(3){left:50%;animation-delay:-12s}
+.hbg span:nth-of-type(4){left:68%;animation-delay:-3s;font-size:30px}.hbg span:nth-of-type(5){left:84%;animation-delay:-9s;font-size:38px}.hbg span:nth-of-type(6){left:40%;animation-delay:-15s;font-size:52px}
+@keyframes pfloat{0%{transform:translateY(0) rotate(-10deg);opacity:0}10%{opacity:.07}90%{opacity:.07}100%{transform:translateY(-130vh) rotate(20deg);opacity:0}}
+/* mascota */
+.hero{--hz:132px;position:relative;width:calc(var(--hz)*1.7);height:var(--hz);animation:badge .6s cubic-bezier(.3,1.7,.5,1)}
+.hero .mq{position:absolute;left:50%;bottom:calc(var(--hz)*.13);width:calc(var(--hz)*.86);height:calc(var(--hz)*.86);margin-left:calc(var(--hz)*-.43);animation:mqhop 9s cubic-bezier(.45,0,.3,1) infinite;transform-origin:50% 100%}
+.hero .mqb{width:100%;height:100%;animation:mqbob 2.4s ease-in-out infinite;transform-origin:50% 100%;filter:drop-shadow(0 10px 18px rgba(129,182,76,.45))}
+.hero svg{width:100%;height:100%;overflow:visible}
+.mqmane{transform-box:fill-box;transform-origin:15% 90%;animation:mqmane 2.4s ease-in-out infinite}
+.mqeye{transform-box:fill-box;transform-origin:50% 55%;animation:mqblink 4.6s infinite}
+@keyframes mqbob{50%{transform:translateY(-4%) scale(1.01,.99)}}
+@keyframes mqmane{50%{transform:rotate(-6deg) scale(1.03)}}
+@keyframes mqblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+/* salto en L: dos casillas arriba y una al lado; luego vuelve */
+@keyframes mqhop{0%,18%{transform:none}
+  21%{transform:scale(1.08,.88)}
+  25%{transform:translate(0,-42%) scale(.96,1.06)}
+  29%{transform:translate(-30%,-52%) rotate(-10deg)}
+  33%{transform:translate(-46%,0) scale(1.1,.86)}
+  36%,64%{transform:translate(-46%,0)}
+  67%{transform:translate(-46%,0) scale(1.08,.88)}
+  71%{transform:translate(-46%,-42%) scale(.96,1.06)}
+  75%{transform:translate(-16%,-52%) rotate(10deg)}
+  79%{transform:translate(0,0) scale(1.1,.86)}
+  82%,100%{transform:none}}
+.hsh{position:absolute;left:50%;bottom:calc(var(--hz)*.08);width:calc(var(--hz)*.6);height:calc(var(--hz)*.09);margin-left:calc(var(--hz)*-.3);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);animation:mqshadow 9s cubic-bezier(.45,0,.3,1) infinite}
+@keyframes mqshadow{0%,18%{transform:none}25%,29%{transform:translateX(-20%) scale(.55);opacity:.5}33%,64%{transform:translateX(-66%)}71%,75%{transform:translateX(-40%) scale(.55);opacity:.5}79%,100%{transform:none}}
+/* casillas bajo la mascota: se iluminan donde cae */
+.hsq{position:absolute;left:50%;bottom:0;display:flex;gap:0;transform:translateX(-50%) perspective(260px) rotateX(58deg);transform-origin:50% 100%;border-radius:6px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.hsq i{display:block;width:calc(var(--hz)*.34);height:calc(var(--hz)*.34);background:#eeeed2}
+.hsq i:nth-child(even){background:#769656}
+.hsq i:nth-child(2){animation:sqglow 9s infinite}.hsq i:nth-child(3){animation:sqglow 9s -4.23s infinite}
+@media (max-height:720px) and (max-width:899px){.hero{--hz:52px!important}.spk{display:none}.hm{gap:6px!important}}
+@keyframes sqglow{0%,30%,85%,100%{box-shadow:none}33%,40%{box-shadow:inset 0 0 0 99px rgba(255,214,107,.55)}}
+.spk{position:absolute;color:#ffd36b;font-size:calc(var(--hz)*.13);line-height:1;text-shadow:0 0 10px rgba(255,211,107,.9);animation:twinkle 2.6s ease-in-out infinite;pointer-events:none}
+.spk.s1{left:14%;top:10%}.spk.s2{right:12%;top:22%;animation-delay:-.9s;color:#d6b4ff;text-shadow:0 0 10px rgba(214,180,255,.9)}.spk.s3{left:24%;bottom:38%;animation-delay:-1.7s;font-size:calc(var(--hz)*.1)}.spk.s4{right:24%;top:-2%;animation-delay:-2.2s;font-size:calc(var(--hz)*.09);color:#b8e27f}
+@keyframes twinkle{0%,100%{transform:scale(.3) rotate(0);opacity:0}50%{transform:scale(1) rotate(45deg);opacity:1}}
+/* título con brillo que pasa */
+.hm h2{background:linear-gradient(100deg,#fff 40%,#d9f5b8 48%,#fff 56%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fadeup .35s .05s both,shine 6s 1s linear infinite}
+@keyframes shine{0%{background-position:120% 0}40%,100%{background-position:-120% 0}}
+/* tarjetas: la media luna se mueve y un brillo las cruza */
+.ht::after{animation:orb 7s ease-in-out infinite alternate;will-change:transform}
+.ht:nth-child(2)::after{animation-duration:8s;animation-delay:-2s}.ht:nth-child(3)::after{animation-duration:6.5s;animation-delay:-4s}
+.ht:nth-child(4)::after{animation-duration:7.5s;animation-delay:-1s}.ht:nth-child(5)::after{animation-duration:8.5s;animation-delay:-3s}.ht:nth-child(6)::after{animation-duration:9s;animation-delay:-5s}
+@keyframes orb{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-14px,-10px) scale(1.25)}100%{transform:translate(-26px,4px) scale(1.1)}}
+.ht::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 48%,transparent 60%) 0 0/250% 100%;background-position:150% 0;animation:tshine 7s linear infinite;pointer-events:none;border-radius:inherit}
+.ht:nth-child(2)::before{animation-delay:.6s}.ht:nth-child(3)::before{animation-delay:1.2s}.ht:nth-child(4)::before{animation-delay:1.8s}.ht:nth-child(5)::before{animation-delay:2.4s}.ht:nth-child(6)::before{animation-delay:3s}
+@keyframes tshine{0%{background-position:150% 0}25%,100%{background-position:-120% 0}}
+.ht .hi{animation:hipulse 3.2s ease-in-out infinite}
+.ht:nth-child(2) .hi{animation-delay:-.5s}.ht:nth-child(3) .hi{animation-delay:-1s}.ht:nth-child(4) .hi{animation-delay:-1.5s}.ht:nth-child(5) .hi{animation-delay:-2s}.ht:nth-child(6) .hi{animation-delay:-2.5s}
+@keyframes hipulse{50%{transform:translateY(-2px) rotate(-4deg)}}
+.home:not(.on) *{animation-play-state:paused!important}
 </style>
 <div class="rev" id="rev"></div>
 <div class="sheet" id="sheet"><div class="sh">
@@ -698,8 +763,25 @@ details.sum{font-size:14px}details.sum summary{font-weight:700;color:var(--soft)
 <div class="lpw" id="lpw"><div class="lpc"><div class="lph"><b>📋 Qué plantea esta línea</b><button class="close" id="lpClose" aria-label="Cerrar">✕</button></div><div class="lpb" id="lpb"></div><button class="btn" id="lpOk">Entendido, a jugar</button></div></div>
 <div class="wait" id="wait" aria-live="polite"><i class="wspin"></i><div><b id="waitT">Pensando…</b><small id="waitP"></small></div><span id="waitS"></span></div>
 <div class="surp" id="surp"><div class="sc"><small>¡Sorpresa!</small><b id="surpN"></b><span id="surpV"></span></div></div>
-<div class="home" id="home" aria-modal="true" role="dialog"><div class="hm">
-  <div class="hlogo"><svg viewBox="0 0 100 100"><path d="M31 74C31 63 40 56 46 50L32 56C27 57 22 53 24 48L27 42C32 32 40 25 47 23L50 13L57 22C69 28 75 44 72 74Z" fill="#fff" stroke="#161412" stroke-width="4" stroke-linejoin="round"/><rect x="25" y="74" width="50" height="11" rx="3" fill="#fff" stroke="#161412" stroke-width="4"/></svg></div><h2>¿Qué quieres hacer?</h2>
+<div class="home" id="home" aria-modal="true" role="dialog"><div class="hbg" aria-hidden="true"><b></b><b></b><b></b><span>♞</span><span>♛</span><span>♜</span><span>♝</span><span>♟</span><span>♚</span></div><div class="hm">
+  <div class="hero" aria-hidden="true"><div class="hsq"><i></i><i></i><i></i><i></i><i></i></div><div class="hsh"></div>
+  <div class="mq"><div class="mqb"><svg viewBox="0 0 120 120">
+  <defs><linearGradient id="mqG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8e27f"/><stop offset=".55" stop-color="#81b64c"/><stop offset="1" stop-color="#4f8a2c"/></linearGradient>
+  <linearGradient id="mqM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd36b"/><stop offset="1" stop-color="#f7a33c"/></linearGradient>
+  <linearGradient id="mqB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e3d9c4"/></linearGradient></defs>
+  <g class="mqmane"><path d="M57 19C66 12 77 15 80 23C88 23 94 31 92 39C99 43 101 53 96 59C99 66 96 75 89 77L84 40Z" fill="url(#mqM)" stroke="#1d2a14" stroke-width="3.5" stroke-linejoin="round"/></g>
+  <path d="M40 92C40 82 44 75 50 70C42 71 34 69 29 65C22 60 21 52 26 47L43 30C46 24 49 18 54 12L59 21C75 25 89 42 89 62C89 74 87 84 86 92Z" fill="url(#mqG)" stroke="#1d2a14" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M48 24C52 21 56 22 58 25" fill="none" stroke="#e9f7d6" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <path d="M66 40C74 46 78 56 78 68" fill="none" stroke="#e9f7d6" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+  <ellipse cx="41" cy="58" rx="5" ry="3.4" fill="#ff8fa3" opacity=".75"/>
+  <circle cx="29.5" cy="53" r="2.2" fill="#1d2a14"/>
+  <path d="M30 61Q35 64 40 61" fill="none" stroke="#1d2a14" stroke-width="2.6" stroke-linecap="round"/>
+  <g class="mqeye"><ellipse cx="50" cy="40" rx="6.6" ry="7.6" fill="#fff" stroke="#1d2a14" stroke-width="2.4"/><circle cx="48.4" cy="41.5" r="3.6" fill="#1d2a14"/><circle cx="47" cy="39.6" r="1.4" fill="#fff"/></g>
+  <path d="M42 30L46 33" stroke="#1d2a14" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="35" y="90" width="56" height="9" rx="4.5" fill="url(#mqB)" stroke="#1d2a14" stroke-width="3.5"/>
+  <rect x="28" y="98" width="70" height="13" rx="6.5" fill="url(#mqB)" stroke="#1d2a14" stroke-width="3.5"/>
+  </svg></div></div>
+  <span class="spk s1">✦</span><span class="spk s2">✦</span><span class="spk s3">✧</span><span class="spk s4">✦</span></div><h2>¿Qué quieres hacer?</h2>
   <div class="hg">
     <button class="ht big" data-go="bAna" style="--c:#81b64c"><span class="hi">🔍</span><b>Analizar una partida</b><small>Pega el enlace o el PGN</small></button>
     <button class="ht" data-go="bReset" style="--c:#5c8bb0"><span class="hi">♟</span><b>Jugar</b><small>Libre, contra la máquina o desde una posición</small></button>
