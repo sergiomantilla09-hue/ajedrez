@@ -161,7 +161,7 @@ errores, Estudio). Todos usan la misma forma de explicar cada jugada. En las dem
   abierto) se descargan una vez y funcionan sin internet. La voz del teléfono y "sin voz"
   existen solo como opciones elegidas a propósito (en el iPhone las páginas web solo reciben
   las voces de peor calidad).
-- Hoja **"Voz del entrenador"** (botón 🔊 del inicio y pestaña 🔊): muestra de cada voz antes
+- Hoja **"Voz del entrenador"** (menú → 🔊 Voz; en el inicio no se muestra): muestra de cada voz antes
   de descargar, tamaño, avance en %, "Usar", "Borrar" y una prueba con una explicación.
 - Si la voz elegida aún no está en el teléfono, la explicación avanza con el texto, la
   descarga se ve en %, y la voz entra sola en el paso siguiente.
@@ -233,14 +233,17 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 
 ## 5b. Ejercicios
 
-### 5b.1 Fuentes (botón ⚙)
-- **Clásicos**: combinaciones de partidas célebres que traen los libros clásicos (la Ópera de
-  Morphy, la Inmortal y la Siempreviva de Anderssen, Steinitz–von Bardeleben, Lasker–Bauer,
-  Rotlewi–Rubinstein, Botvinnik–Capablanca, la partida del siglo de Fischer…) y estudios
-  (Saavedra, Réti). Están dentro de la app: funcionan sin internet.
-- Lichess (miles, con dificultad real), Diario, chess.com y Mate en 1 sin conexión.
-- No se copian libros de ejercicios modernos (Polgar, Reinfeld…): tienen derechos de autor.
-  Se usan partidas y estudios célebres, que son de dominio público.
+### 5b.1 De dónde salen (no se elige ni se muestra)
+- **No hay botón de fuente.** Los ejercicios salen solos, cerca de tu nivel. Casi siempre de
+  Lichess (miles, con dificultad real); a veces (3 de cada 10) un Clásico, si queda uno sin
+  hacer cerca de tu nivel. Abajo solo se ve tu nivel, la dificultad y cuántas jugadas son.
+- **Nunca se repiten**: la app recuerda los últimos 3000 ejercicios que viste; si Lichess
+  manda uno ya visto, pide otro.
+- Sin internet: Clásicos sin hacer y, si no quedan, mate en 1.
+- Clásicos: combinaciones de partidas célebres que traen los libros clásicos (Morphy,
+  Anderssen, Steinitz, Lasker, Rubinstein, Botvinnik, Fischer…) y estudios (Saavedra, Réti).
+  No se copian libros de ejercicios modernos (Polgar, Reinfeld, el Método por pasos…): tienen
+  derechos de autor, aunque el libro esté comprado, porque la app es pública.
 
 ### 5b.2 Cómo entra un ejercicio clásico
 - Se saca de la partida con Stockfish: **solo es ejercicio si la jugada de la partida es la
