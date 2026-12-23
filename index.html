@@ -788,14 +788,15 @@ async function run(){for(;;){
   place();
   const to=pos===2?(Math.random()<.5?0:4):2,dir=to>pos?1:-1,r=Math.random(),k=r<.14?"R":r<.3?"B":"P";
   const v=document.createElement("div");v.className="hv "+k.toLowerCase().replace("p","p");v.innerHTML=document.getElementById("hv"+k).innerHTML;v.style.left=X(to)+"px";st.appendChild(v);
-  v.animate([{transform:"translateY(40%) scale(.2)",opacity:0},{transform:"translateY(-8%) scale(1.08)",opacity:1,offset:.7},{transform:"none",opacity:1}],{duration:520,easing:"cubic-bezier(.3,1.5,.5,1)"});
+  window.heroSfx&&heroSfx("pop");v.animate([{transform:"translateY(40%) scale(.2)",opacity:0},{transform:"translateY(-8%) scale(1.08)",opacity:1,offset:.7},{transform:"none",opacity:1}],{duration:520,easing:"cubic-bezier(.3,1.5,.5,1)"});
   await wait(750);
-  const want=dir<0?1:-1;if(want!==face){await kf.animate([{transform:`scaleX(${face})`},{transform:"scaleX(0) translateY(-5%)"},{transform:`scaleX(${want})`}],{duration:380,easing:"ease-in-out"}).finished;face=want;kf.style.transform=`scaleX(${face})`;await wait(220)}
-  const x0=X(pos),x1=X(to),h=hz(),T=1000;
+  const want=dir<0?1:-1;if(want!==face){window.heroSfx&&heroSfx("turn");await kf.animate([{transform:`scaleX(${face})`},{transform:"scaleX(0) translateY(-5%)"},{transform:`scaleX(${want})`}],{duration:380,easing:"ease-in-out"}).finished;face=want;kf.style.transform=`scaleX(${face})`;await wait(220)}
+  const x0=X(pos),x1=X(to),h=hz(),T=1000;setTimeout(()=>window.heroSfx&&heroSfx("jump"),T*.1);
   kp.animate([{transform:`translateX(${x0}px)`},{transform:`translateX(${x0}px) scale(1.08,.86)`,offset:.16},{transform:`translate(${x0+dir*4}px,${-h*.36}px) scale(.96,1.06) rotate(${-dir*3}deg)`,offset:.46},{transform:`translate(${x1}px,${-h*.4}px) rotate(${dir*9}deg)`,offset:.76},{transform:`translate(${x1}px,0) scale(1.12,.84)`,offset:.9},{transform:`translateX(${x1}px)`}],{duration:T,easing:"ease-in-out",fill:"forwards"});
   sh.animate([{transform:`translateX(${x0}px)`},{transform:`translateX(${x0}px) scale(.5)`,opacity:.5,offset:.46},{transform:`translateX(${x1}px) scale(.45)`,opacity:.45,offset:.76},{transform:`translateX(${x1}px)`}],{duration:T,easing:"ease-in-out",fill:"forwards"});
   await wait(T*.86);
   // ¡captura!: la pieza se aplasta y sale volando; chispas y la casilla se ilumina
+  window.heroSfx&&(heroSfx("smash"),heroSfx("sparkle"));
   v.animate([{transform:"none",opacity:1},{transform:"scale(1.25,.45)",opacity:1,offset:.12},{transform:`translate(${dir*W()*.28}px,${-h*.55}px) rotate(${dir*420}deg) scale(.6)`,opacity:0}],{duration:760,easing:"cubic-bezier(.2,.6,.3,1)",fill:"forwards"});
   sq[to].classList.add("hit");setTimeout(()=>sq[to].classList.remove("hit"),520);
   for(let n=0;n<9;n++){const b=document.createElement("i");b.className="hbit";b.style.left=x1+"px";b.style.bottom=h*.14+"px";st.appendChild(b);const a=Math.PI*(n/8),d=30+Math.random()*30;
@@ -1007,6 +1008,20 @@ const hit=(k,t=0,g=1,rate=1)=>{const L=SFX[k];if(!L||!L.length)return false;cons
 // roce suave de una pieza que se desliza (para la torre del enroque)
 const slide=(t,d,g)=>{const a=AC(),s0=a.currentTime+t,src=a.createBufferSource(),bp=a.createBiquadFilter(),gn=a.createGain();src.buffer=nb;src.loop=true;bp.type="bandpass";bp.frequency.value=2600;bp.Q.value=.7;
   gn.gain.setValueAtTime(.0001,s0);gn.gain.exponentialRampToValueAtTime(g,s0+d*.35);gn.gain.exponentialRampToValueAtTime(.0001,s0+d);src.connect(bp).connect(gn).connect(OUT);src.start(s0);src.stop(s0+d+.02)};
+// sonidos de la mascota del inicio (acción): aparece la pieza, giro, salto y el aplastón con crujido; chispas con brillo
+const heroSfx=k=>{if(!sound||!gest||!$("home").classList.contains("on")||document.hidden)return;try{sfxLoad();const a=AC(),t0=a.currentTime+.005;
+  const noise=(t,d,f1,f2,q,g,type="bandpass")=>{const s=a.createBufferSource(),f=a.createBiquadFilter(),G=a.createGain();s.buffer=nb;s.loop=true;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f1,t);f.frequency.exponentialRampToValueAtTime(f2,t+d);
+    G.gain.setValueAtTime(.0001,t);G.gain.exponentialRampToValueAtTime(g,t+d*.35);G.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f).connect(G).connect(OUT);s.start(t);s.stop(t+d+.02)};
+  const tone=(t,d,f1,f2,g,type="sine",att=.005)=>{const o=a.createOscillator(),G=a.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);
+    G.gain.setValueAtTime(.0001,t);G.gain.exponentialRampToValueAtTime(g,t+att);G.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(G).connect(OUT);o.start(t);o.stop(t+d+.02)};
+  ({pop:()=>{tone(t0,.16,380,760,.22,"triangle");tone(t0+.05,.12,760,1140,.1);hit("w",.02,.35,1.35)},
+    turn:()=>{noise(t0,.22,2600,900,1.4,.18)},
+    jump:()=>{noise(t0,.5,350,2600,.9,.32);tone(t0,.42,150,330,.12,"triangle",.05)},
+    smash:()=>{tone(t0,.32,150,42,.95);tone(t0,.12,90,60,.5,"square");noise(t0,.14,5000,1400,.7,.55,"highpass");
+      for(let n=0;n<5;n++)noise(t0+.012+n*.013+Math.random()*.008,.05,3200+Math.random()*1800,1500,2,.28);
+      hit("m",0,.95,.78)||hit("w",0,.9,.75);hit("c",.03,.55,.9)},
+    sparkle:()=>{[2350,2960,3520,4180].forEach((f,n)=>tone(t0+.05+n*.045,.38,f,f*1.01,.045))}})[k]()}catch(e){}};
+window.heroSfx=heroSfx;
 const snd=type=>{if(!sound||!gest)return;try{sfxLoad();({
   // jugada: una pieza que se apoya en el tablero
   move:()=>{hit("w",0,.8)||wood(0,.62)},

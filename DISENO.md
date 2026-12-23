@@ -75,6 +75,11 @@ Nada de una columna de celular en el medio de la pantalla:
   suben despacio; las medias lunas de las tarjetas se mueven, un brillo las cruza y el título
   tiene un destello. Solo se anima con transform/opacity (fluido en el iPhone), se pausa
   fuera del inicio y se apaga si el teléfono pide "reducir movimiento".
+- **Sonidos de la mascota** (de acción, hechos con Web Audio + golpes de madera grabados):
+  "pop" cuando aparece la pieza, un zumbido corto al voltearse, un "whoosh" que sube en el
+  salto, y al caer **el aplastón**: golpe grave que cae, crujido de la pieza y golpe de
+  madera pesado; luego un brillo de campanitas con las chispas. Solo suenan después del primer
+  toque en la pantalla (regla del iPhone), con el Sonido encendido y en el inicio.
 - El ícono de la app (icon-180/192/512.png) es el mismo caballo marfil sobre fondo verde con
   casillas abajo.
 - La mascota no copia a nadie (ni Duolingo ni otras): es una pieza de caballo con cara.
