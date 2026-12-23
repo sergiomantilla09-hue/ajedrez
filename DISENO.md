@@ -296,7 +296,6 @@ Se revisa en cada sesión: lo que se termina pasa al registro de cambios.
 - Reconocer más trampas por su nombre (hoy: Hígado frito, Mate del Pastor, Mate de Légal) y
   jugadas escritas sin número ("si el caballo va a d5").
 - Copia de seguridad de las partidas guardadas (hoy viven solo en el teléfono).
-- Instalar la app de Claude en GitHub para subir los cambios sin depender de Chrome.
 
 **Límites conocidos:**
 - En Safari con sus barras, lo que va debajo del tablero puede deslizar; con la app instalada
