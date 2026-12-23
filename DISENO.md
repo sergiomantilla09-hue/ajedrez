@@ -66,12 +66,15 @@ Nada de una columna de celular en el medio de la pantalla:
 
 ---
 
-- **El inicio tiene vida.** La mascota es un caballo propio (verde, crin naranja, ojo
-  grande): respira, parpadea, mueve la crin y cada 9 s salta en L (dos casillas arriba, una
-  al lado) sobre unas casillas que se iluminan donde cae. Detrás se mueven manchas de color y
-  piezas que suben despacio; las medias lunas de las tarjetas se mueven, un brillo las cruza
-  y el título tiene un destello. Solo se anima con transform/opacity (fluido en el iPhone),
-  se pausa al salir del inicio y se apaga si el teléfono pide "reducir movimiento".
+- **El inicio tiene vida.** La mascota es un caballo propio, de aire adulto (no infantil):
+  verde profundo, crin dorada en puntas, ojo almendrado con ceja firme, base oscura con
+  filo dorado. Respira, parpadea y mueve la crin. Salta en L (dos arriba, una al lado)
+  **siempre mirando hacia donde salta**: en el suelo se da la vuelta antes de saltar, y en el
+  aire da un giro completo. Las casillas se iluminan donde cae. Detrás se mueven manchas de
+  color y piezas que suben despacio; las medias lunas de las tarjetas se mueven, un brillo las
+  cruza y el título tiene un destello. Solo se anima con transform/opacity (fluido en el
+  iPhone), se pausa al salir del inicio y se apaga si el teléfono pide "reducir movimiento".
+- El ícono de la app (icon-180/192/512.png) es la misma mascota sobre fondo verde oscuro.
 - La mascota no copia a nadie (ni Duolingo ni otras): es una pieza de caballo con cara.
 
 ## 2. Explicaciones y análisis (el entrenador)
@@ -317,6 +320,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   análisis siempre al máximo y en todos los menús; el análisis sobrevive al cambio de pantalla;
   momentos sin repetición (lo que jugaste / lo que había que jugar); 🔍 Analizar también en
   Estudio; sección de pendientes.
+- **23-dic-2026** · Mascota más adulta; se voltea antes de cada salto y gira en el aire;
+  nuevo ícono de la app con la mascota.
 - **23-dic-2026** · Inicio animado: mascota caballo que salta en L, fondo en movimiento,
   brillos; sin franja blanca abajo.
 - **23-dic-2026** · Ejercicios Clásicos (27, de partidas célebres y estudios, por niveles,
