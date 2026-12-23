@@ -35,6 +35,12 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
   gráficas), sin elementos sueltos que no digan nada (p. ej. una barra con un solo dato).
 - El modo compacto se activa en pantallas de hasta 820 px de alto (cubre los iPhone con la
   app instalada).
+- **Lo que se usa va primero, lo que se configura va aparte.** Debajo del tablero van el
+  estado ("Juegan blancas…") y los botones de acción; las opciones que se cambian poco (fuente
+  y tema de los ejercicios, etc.) van en un botón ⚙ que abre una hoja. Ejemplo: Ejercicios.
+- **Un botón que ya no sirve deja su lugar.** Al resolver un ejercicio, Pista y Solución
+  desaparecen y en su sitio queda 🎧 Explícamelo, en la misma fila que Siguiente y 🔍:
+  Siguiente siempre se ve sin deslizar.
 
 ### 1.3 Computador: se aprovecha todo el espacio
 Nada de una columna de celular en el medio de la pantalla:
@@ -149,6 +155,10 @@ errores, Estudio). Todos usan la misma forma de explicar cada jugada. En las dem
 - Descargas que no se cuelgan: si la red se detiene 25 s se reintenta (hasta 4 veces); solo
   se guarda lo completo. Los motores de la voz (~25 MB) también quedan guardados.
 - Al jugar por voz, la confirmación de jugadas usa la voz natural si ya está descargada.
+- **Al empezar cada ejercicio la voz dice "Juegan blancas" o "Juegan negras"** (y arriba se
+  lee igual; nunca "turno de…"). Usa la voz elegida; si la natural aún no está descargada,
+  no se dice nada (nunca la robótica sin pedirla). Se calla si el Sonido está apagado o si hay
+  una explicación en curso. Al resolverlo, arriba dice "¡Resuelto!".
 
 ---
 
@@ -245,6 +255,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   tablero ocupa el ancho del teléfono).
 - El análisis se quedaba bloqueado al cambiar de pantalla: el teléfono congelaba el motor y la
   app lo esperaba hasta 90 s por posición → regla 2.5 (se reinicia y sigue).
+- En Ejercicios había que deslizar para llegar a "Siguiente": la fuente, los temas y el nivel
+  iban antes que los botones → regla 1.2 (lo que se usa primero; lo que se configura en ⚙).
 
 ---
 
@@ -261,6 +273,9 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   análisis siempre al máximo y en todos los menús; el análisis sobrevive al cambio de pantalla;
   momentos sin repetición (lo que jugaste / lo que había que jugar); 🔍 Analizar también en
   Estudio; sección de pendientes.
+- **23-dic-2026** · Ejercicios sin deslizar (botones arriba, fuente y tema en ⚙, Explícamelo
+  en lugar de Pista y Solución al resolver); la voz anuncia "Juegan blancas/negras" al empezar
+  cada ejercicio; arriba dice "¡Resuelto!" al terminar.
 
 ---
 
