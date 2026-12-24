@@ -26,9 +26,13 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
 - Excepción: en Safari con sus barras (pantallas de menos de ~700 px de alto) lo que está debajo
   del tablero puede deslizar dentro de su franja. Con la app instalada (icono en la pantalla de
   inicio) todo cabe sin deslizar.
-- Medidas de prueba (las reales del iPhone con la app instalada, que pierde ~80 px en las
-  barras de arriba y abajo): **390×763, 390×812, 390×844, 375×667 y 1440×900**.
-  Se corre `auditoria-pantallas.py` en todas; todas deben salir `OK`.
+- **Cómo se hace caber un texto largo:** se compacta por pasos (`cabe()` en index.html). Si ni así
+  entra, la pantalla se reparte en pestañas o se pagina. Nunca se deja deslizando.
+- Medidas de prueba: iPhone **390×844** con sus bordes reales (47 px arriba, 34 abajo), 375×812,
+  430×932, 375×667 y computador 1440×900, **siempre en claro y en oscuro**.
+  `auditoria-pantallas.py` recorre más de 70 vistas en cada una; todas deben salir `OK`.
+- **Pantalla o ventana nueva = se agrega a la auditoría en el mismo cambio.** Si no está ahí, no
+  está revisada.
 
 ### 1.2 Celular
 - Textos que no se corten (nombres, etiquetas, anillos), nada encimado (leyendas sobre
@@ -39,7 +43,7 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
   estado ("Juegan blancas…") y los botones de acción; las opciones que se cambian poco (fuente
   y tema de los ejercicios, etc.) van en un botón ⚙ que abre una hoja. Ejemplo: Ejercicios.
 - **Un botón que ya no sirve deja su lugar.** Al resolver un ejercicio, Pista y Solución
-  desaparecen y en su sitio queda 🎧 Explícamelo, en la misma fila que Siguiente y 🔍:
+  desaparecen y en su sitio queda Explícamelo, en la misma fila que Siguiente y Analizar:
   Siguiente siempre se ve sin deslizar.
 
 ### 1.3 Computador: se aprovecha todo el espacio
@@ -63,6 +67,49 @@ Nada de una columna de celular en el medio de la pantalla:
 - Cada menú arranca limpio; para retomar está "Seguir donde iba". "Jugar" arranca con el
   usuario moviendo las dos piezas.
 - "Sorpresa" no repite una opción hasta haberlas mostrado todas.
+
+### 1.6 Botones e íconos: un solo sistema
+Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del tablero.
+- **Íconos siempre de línea**, del mismo juego (los `<symbol id="i-…">` al comienzo de index.html).
+  **Nunca emojis ni dibujos realistas** (cámara, lupa, disquete, carpeta, dado…) en botones,
+  títulos, listas o avisos.
+- **Fondo suave del color de la acción, borde fino del mismo color, ícono en ese color.**
+- Solo hay tres formas:
+  1. *Herramienta*: solo el ícono (fila debajo del tablero, flechas).
+  2. *Acción*: ícono arriba y nombre abajo (Foto, Editar, Guardar, Pista, Solución…). Si va sola a
+     lo ancho, ícono a la izquierda y nombre a la derecha.
+  3. *Principal*: verde lleno, para lo que sigue (Siguiente, Jugar desde aquí, Muéstramelo).
+- **La misma acción tiene el mismo ícono y el mismo color en todas las pantallas:**
+
+| Acción | Ícono | Clase |
+|---|---|---|
+| Anterior, siguiente, inicio, final, reiniciar | flechas `‹ ›` | `k-paso` azul |
+| Deshacer | flecha que regresa | `k-deshacer` naranja |
+| Girar el tablero | dos flechas | `k-girar` celeste |
+| Pista | bombillo | `k-pista` amarillo |
+| Solución | ojo | `k-solucion` violeta |
+| Jugar con la voz | micrófono | `k-mic` rojo |
+| Sonido | parlante | `k-sonido` rosado |
+| Analizar | lupa | `k-analizar` turquesa |
+| Explicar con voz | audífonos | `k-explica` verde azulado |
+| Voz del entrenador, reproducir | globo de voz, triángulo | `k-voz` ámbar |
+| Foto | cámara | `k-foto` azul |
+| Editar, corregir | lápiz | `k-editar` índigo |
+| Guardar | disquete de línea | `k-guardar` verde |
+| Guardadas, estudiar, aperturas | carpeta, libro | `k-estudio` café |
+| Otra de la lista | lista | `k-lista` violeta |
+| Sorpresa | dado de línea | `k-sorpresa` morado |
+| Borrar | caneca | `k-borrar` rojo |
+| Cerrar, cancelar | equis | `k-cerrar` gris |
+
+- `‹ ›` avanza una jugada; el triángulo reproduce solo. No se usan uno por otro.
+- Un botón nuevo se hace con `bt(id, ícono, nombre, color)` o la clase `btn k k-…`; no se inventan
+  degradados ni colores sueltos.
+- El texto nunca se sale de su botón.
+- Preguntas (nombre al guardar, confirmar un borrado) con `preguntar()`: la ventana de la app, no la
+  del navegador.
+- El título de arriba dice en qué pantalla estás (Jugar, Editar, Analizar…); no se repite abajo.
+- La planilla en el teléfono es siempre una franja de una línea.
 
 ---
 
@@ -150,7 +197,7 @@ errores, Estudio). Todos usan la misma forma de explicar cada jugada. En las dem
 - **El análisis usa siempre el motor a su máxima fuerza** (Stockfish, profundidad 17). Los niveles
   (fácil, media, fuerte) son solo para jugar contra la máquina, nunca para analizar. Lo mismo
   para "Cómo seguir" y la comprobación de "Corrige tus errores".
-- **🔍 Analizar está en todos los menús con tablero**: Jugar, Aperturas, Castígalos, Estudio
+- **Analizar está en todos los menús con tablero**: Jugar, Aperturas, Castígalos, Estudio
   (analiza la línea completa, para aprender por qué cada jugada es buena), Ejercicios
   (Lichess, diarios, chess.com y sin conexión) y Corrige tus errores. Todos abren el mismo
   análisis completo: resumen, análisis guiado con voz, momentos clave, "Explícamela",
@@ -166,7 +213,7 @@ errores, Estudio). Todos usan la misma forma de explicar cada jugada. En las dem
   abierto) se descargan una vez y funcionan sin internet. La voz del teléfono y "sin voz"
   existen solo como opciones elegidas a propósito (en el iPhone las páginas web solo reciben
   las voces de peor calidad).
-- Hoja **"Voz del entrenador"** (menú → 🔊 Voz; en el inicio no se muestra): muestra de cada voz antes
+- Hoja **"Voz del entrenador"** (menú → Voz; en el inicio no se muestra): muestra de cada voz antes
   de descargar, tamaño, avance en %, "Usar", "Borrar" y una prueba con una explicación.
 - Si la voz elegida aún no está en el teléfono, la explicación avanza con el texto, la
   descarga se ve en %, y la voz entra sola en el paso siguiente.
@@ -211,7 +258,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - Enroque: se apoya el rey, la torre se desliza un instante y se apoya un poco más suave.
 
 ### 5.3 Editor de posición (en Jugar)
-- "✏️ Editar posición" parte de la posición del tablero.
+- "Editar" parte de la posición del tablero.
 - Herramientas: Quitar (por defecto), Mover (pieza y destino) y cada pieza para ponerla
   (tocar de nuevo la quita). Un solo rey por color.
 - Turno, Vaciar (deja los reyes), Inicial, Girar y FEN (copiar o pegar).
@@ -221,14 +268,14 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   (regla 2.1).
 
 ### 5.4 Guardar partidas y posiciones
-- En Jugar: **💾 Guardar** guarda la partida tal como está (posición de inicio + jugadas) y
-  pide un nombre. En el editor, **💾 Guardar** guarda la posición.
-- **📂 Guardadas** muestra la lista (nombre, tipo, número de jugadas y fecha), paginada si
-  son muchas; tocar una la abre en Jugar para seguirla o analizarla; 🗑 la borra (pide
+- En Jugar: **Guardar** guarda la partida tal como está (posición de inicio + jugadas) y
+  pide un nombre. En el editor, **Guardar** guarda la posición.
+- **Guardadas** muestra la lista (nombre, tipo, número de jugadas y fecha), paginada si
+  son muchas; tocar una la abre en Jugar para seguirla o analizarla; la caneca la borra (pide
   confirmar).
 - Se guardan en el propio teléfono (hasta 200). Si se borran los datos de la app, se pierden.
 
-### 5.4b Foto del tablero (📷 en Analizar y en Jugar)
+### 5.4b Foto del tablero (en Analizar y en Jugar)
 - **Se usa la cámara del propio teléfono** (campo de archivo con `capture`), no la del
   navegador (`getUserMedia`): así la app no pide permiso cada vez. No cambiar esto.
 - Pasos: tomar o elegir la foto → la app busca el tablero y lo lee (`foto.js`, en un proceso
@@ -236,11 +283,11 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   la foto y lo leído lado a lado → Analizar o Jugar.
 - **Quién mueve lo dice Sergio**: no se puede seguir sin elegirlo. Solo se marca solo si hay un
   rey en jaque (es el único turno legal). Casillas dudosas (<75 %) en amarillo.
-- Siempre se puede volver: **📷 ‹ Volver** en Jugar y en el análisis regresa a esa ventana, con
+- Siempre se puede volver: **Volver** en Jugar y en el análisis regresa a esa ventana, con
   Corregir (abre el editor y vuelve), Voltear (foto desde el lado de las negras) y Esquinas.
 - Si no está segura de dónde está el tablero, pide ajustar las 4 esquinas con el dedo.
 - **Análisis de una posición suelta** (sin jugadas): evaluación en palabras y las 3 mejores
-  jugadas con su continuación, que se recorren en el tablero. También sale con 🔍 Analizar en
+  jugadas con su continuación, que se recorren en el tablero. También sale con Analizar en
   Jugar desde cualquier posición editada.
 - Límite: diagramas de libro, capturas y pantallas. No tableros reales de madera.
 - El lector (`foto-modelo.bin`) se entrenó con diagramas generados: scripts en `foto/`.
@@ -287,7 +334,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - Los primeros 20 ejercicios mueven el nivel más rápido (K 40) para encontrar tu nivel;
   después K 24. Nunca baja de 400. El cambio se ve al terminar: "¡Resuelto! (+28)".
 - La voz anuncia "Juegan blancas/negras" al empezar (sección 3).
-- **"Tu nivel ✎"** (debajo del ejercicio) abre una hoja para fijar el nivel a mano (después
+- **"Tu nivel"** (debajo del ejercicio) abre una hoja para fijar el nivel a mano (después
   se mueve con K 24) y para **guardar o recuperar una copia** de todo el progreso.
 - El progreso vive en el equipo. **Borrar el ícono de la pantalla de inicio borra todo en el
   iPhone**: nunca pedir que se borre sin avisar que primero guarde la copia.
@@ -295,8 +342,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 ---
 
 ## 6. Lista de comprobación antes de publicar
-1. `auditoria-pantallas.py` en 390×763, 390×812, 390×844, 375×667 y 1440×900: todo `OK`
-   (nada se desliza, ningún botón cortado).
+1. `auditoria-pantallas.py` (todas las medidas, en claro y en oscuro): todo `OK`: nada se desliza,
+   ningún botón cortado o montado, ningún texto salido, ningún emoji.
 2. Análisis guiado de una partida normal **y** de una que empiece desde una posición editada:
    cada jugada nombrada se juega, después de que la voz la dice, las variantes salen con
    borde naranja, y ningún paso repite a otro (regla 2.4b).
@@ -308,6 +355,10 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 ---
 
 ## 7. Errores aprendidos
+- Había pantallas sin revisar: botones cortados al jugar contra la máquina y en el editor, "Solución"
+  salida de su botón, listas que deslizaban en Analizar. La auditoría no contaba los bordes reales
+  del iPhone, solo probaba en oscuro y no entraba a todas las ventanas → regla 1.1.
+- Los botones nuevos se hicieron con emojis, que el iPhone dibuja realistas → regla 1.6.
 - El nivel de ejercicios volvió a 1200 (lo más probable: por borrar el ícono para ver el nuevo)
   → copia del progreso y nivel ajustable (5b.3).
 - Gráfica estirada en computador y partidas cortas → regla 1.4.
@@ -355,6 +406,9 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   análisis siempre al máximo y en todos los menús; el análisis sobrevive al cambio de pantalla;
   momentos sin repetición (lo que jugaste / lo que había que jugar); 🔍 Analizar también en
   Estudio; sección de pendientes.
+- **24-dic-2026** · Un solo sistema de botones e íconos de línea en toda la app (1.6); menú de ocho
+  botones con Inicio; Analizar en tres pestañas; Estudio con Por qué, El plan, Cuidado y Otras;
+  planilla de una línea; ventanas propias para guardar y borrar; auditoría de todas las pantallas.
 - **24-dic-2026** · Foto del tablero en Analizar y en Jugar; análisis de una posición suelta.
 - **23-dic-2026** · Nivel de ejercicios ajustable, copia del progreso, y ejercicios siempre un
   poco por encima del nivel.
