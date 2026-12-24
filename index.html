@@ -392,6 +392,20 @@ body.vmon .pl{display:flex;max-height:none;overflow-x:auto;overflow-y:hidden;gap
 .gsv{background:linear-gradient(180deg,#81b64c,#6a9a3c)!important;color:#fff!important}.gls{background:linear-gradient(180deg,#a88865,#8c6f4f)!important;color:#fff!important}
 #pzLv,#pzTh{flex-wrap:wrap;overflow:visible}
 #pzSheet .sh{height:auto!important;max-width:560px!important;display:block!important}
+.btn.fob{background:linear-gradient(180deg,#3f97da,#2b78b6)!important;color:#fff}.btn#aFoto{width:100%}#aFoto.btn{flex:none}.frow4.f5{grid-template-columns:repeat(5,1fr)}.frow4.f5 .btn{font-size:17px;padding:5px 1px}.frow4.f5 small{font-size:10px}
+.fobk{flex:none;padding:0 11px;min-height:34px;border-radius:10px;background:rgba(47,134,201,.16);color:var(--ink);font-weight:700;font-size:13px}
+#foSheet .sh{height:auto!important;max-width:560px!important;display:flex!important;flex-direction:column;gap:11px}.fot{margin:0;font-size:13.5px;line-height:1.4;color:var(--soft)}.fot.bad{color:var(--warn)}
+.fopick{display:grid;grid-template-columns:1fr 1fr;gap:9px}.fopick .btn{min-height:104px;font-size:15.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}.fopick i{font-style:normal;font-size:32px}
+.fowait{text-align:center;padding:30px 0}.fowait i{display:inline-block;font-style:normal;font-size:54px;animation:foj .8s ease-in-out infinite alternate}@keyframes foj{to{transform:translateY(-14px)}}
+.foimg{height:min(52dvh,460px);display:grid;place-items:center;overflow:hidden}#foBox{position:relative}#foBox canvas,#foBox svg{position:absolute;inset:0;width:100%;height:100%;border-radius:6px}#foBox svg{overflow:visible}#foPo{fill:rgba(47,134,201,.18);stroke:#39a0ee}
+.foh{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;touch-action:none;border-radius:50%;display:grid;place-items:center;cursor:grab}.foh:after{content:"";width:20px;height:20px;border-radius:50%;border:3px solid #fff;background:rgba(47,134,201,.75);box-shadow:0 1px 6px rgba(0,0,0,.6)}
+.focmp{display:grid;grid-template-columns:1fr 1fr;gap:9px}.focmp.one{grid-template-columns:minmax(0,260px);justify-content:center}.focmp figure{margin:0;min-width:0}.focmp figcaption{text-align:center;font-size:12px;color:var(--soft);margin-top:4px}.focmp canvas{width:100%;aspect-ratio:1;display:block;border-radius:6px}
+.fobd{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:6px;overflow:hidden}.fobd span{background:#ebecd0;aspect-ratio:1;min-width:0}.fobd span.d{background:#739552}.fobd span.q{background:#f2c437}.fobd svg{width:100%;height:100%;display:block}
+.fotr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fotr .btn{min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 6px;font-size:15px;border:2px solid transparent}.fotr .btn.on{border-color:var(--acc)}.fotr i{width:18px;height:18px;border-radius:50%;border:2px solid #777}.fotr .cw{background:#fff}.fotr .cb{background:#111}
+.fo3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.fo3 .btn{padding:0 4px;font-size:13px}.fogo .btn:disabled{opacity:.4}.fogo.pl{flex-direction:row}
+.pohd{display:flex;align-items:center;gap:10px;margin-bottom:8px}.pohd div{flex:1}.pohd b{display:block;font-size:17px}.pohd small{color:var(--soft);font-size:13px}
+.pol{display:grid;gap:6px;margin-bottom:8px}.pol button{display:flex;align-items:center;gap:9px;min-height:40px;padding:0 11px;border-radius:10px;background:var(--panel2);color:var(--ink);text-align:left;border:2px solid transparent}.pol button.on{border-color:var(--acc)}.pol b{font-size:15.5px}.pol span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--soft);font-size:13px}.pol em{font-style:normal;font-weight:800;font-size:13px}.nav.pon{grid-template-columns:repeat(5,1fr) 1.7fr}.pon .btn{padding:0 6px;font-size:15px;color:#fff!important;background:linear-gradient(180deg,#3f97da,#2b78b6)!important}
+@media (max-height:700px){.pohd{margin-bottom:4px}.pohd b{font-size:15px}.pohd small{font-size:11.5px}.pol{gap:4px;margin-bottom:5px}.pol button{min-height:30px;border-width:1.5px}.pol b{font-size:14px}.pon button{min-height:36px!important}}
 .lvb{background:var(--panel2);color:var(--ink);border-radius:99px;padding:5px 11px;font-size:13px;font-weight:700}.lvb b{color:inherit}
 .lvbox{text-align:center;margin:8px 0 12px}.lvbox b{display:block;font-size:46px;line-height:1.05;font-weight:900;color:var(--acc)}.lvbox span{font-size:14px;color:var(--soft)}
 .lvst{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:9px}.lvst .btn{padding:0 4px;font-size:16px}#lvOk:disabled{opacity:.45}
@@ -747,6 +761,7 @@ html:has(#home.on),html:has(#home.on) body{background:#161a15}
   <button class="btn" id="bSurpC">🎲 Sorpresa: castiga una al azar</button>
   <div class="list grid" id="casList"></div></div></div>
 <div class="sheet" id="pzSheet"><div class="sh" style="height:auto;max-width:560px;padding:18px"></div></div><div class="sheet" id="gdSheet"><div class="sh gdsh"></div></div>
+<div class="sheet" id="foSheet"><div class="sh fosh"></div></div><input type="file" id="foCam" accept="image/*" capture="environment" hidden><input type="file" id="foGal" accept="image/*" hidden>
 <div class="sheet" id="vzSheet"><div class="sh vzsh"></div></div>
 <div class="vmcard" id="vmCard"><div class="vmtop"><span class="vmdot"></span><small id="vmHear">Te escucho… di tu jugada</small><button id="vmTalk" aria-label="Leer en voz alta">🔈</button><button id="vmOff" aria-label="Apagar la voz">✕</button></div><div class="vmmove" id="vmMove"><div class="vmring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="vmbg"/><circle cx="22" cy="22" r="19" class="vmfg" id="vmFg"/></svg><b id="vmN">3</b></div><div class="vmtxt"><b id="vmSay"></b><small id="vmSan"></small></div></div><div class="vmbtns" id="vmBtns"><button class="btn q" id="vmNo">No, para</button><button class="btn" id="vmYes">Jugar ya</button></div><small class="vmhelp" id="vmHelp">Di «no» o «para» para cancelar · «dale» para jugar ya</small></div>
 <div class="tourbar" id="tourBar"><div class="tbh"><b id="tbH"></b><span class="tbd" id="tbDots"></span></div><p id="tbT"></p><small id="tbMsg"></small>
@@ -965,7 +980,7 @@ function waitPaint(){const e=document.getElementById("wait");if(!e)return;const 
 // red de seguridad para pedidos a internet: con tope de tiempo
 const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,bad)=>setTimeout(()=>bad(new Error("tiempo")),ms))]);
 const fetchT=(u,ms=12000,o={})=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{...o,signal:c.signal}).finally(()=>clearTimeout(t))};
-let S=Object.assign(fresh(),window.claude?.hot?.data?.S||store.get("ajedrez-v1",{}));if(S.ana&&S.ana.state==="run")S.ana={state:"input"};
+let S=Object.assign(fresh(),window.claude?.hot?.data?.S||store.get("ajedrez-v1",{}));if(S.ana&&(S.ana.state==="run"||S.ana.state==="pos"&&!S.ana.lines))S.ana={state:"input"};
 let mine=store.get("ajedrez-lineas",[]),solved=store.get("ajedrez-resueltos",[]),sound=store.get("ajedrez-sonido",true);
 let pos,hist,sel=-1,last=null,ids=[],els={},nid=0,busy=false,busyAt=0,demoT=null,hintSq=-1,drag=null;
 const allOps=()=>OPS.concat(mine);
@@ -1199,7 +1214,7 @@ function editPanel(){const b=pos.b,pr=edProblems(b,S.edW),pc=p=>`<button class="
   <div class="edrow">${seg("edTurn",[["w","Mueven blancas"],["b","Mueven negras"]],S.edW?"w":"b")}</div>
   <div class="edtools"><button class="btn q" id="edClear">🗑<small>Vaciar</small></button><button class="btn q" id="edInit">↺<small>Inicial</small></button><button class="btn q" id="edFlip">⇅<small>Girar</small></button><button class="btn q" id="edFen">📋<small>FEN</small></button><button class="btn q gsv" id="edSave">💾<small>Guardar</small></button></div>
   <p class="edmsg${pr.length?" bad":""}">${pr.length?"⚠️ "+esc(pr[0]):EDT.tool==="x"?"Toca una pieza del tablero para quitarla":EDT.tool==="m"?(EDT.sel>=0?"Ahora toca la casilla de destino":"Toca una pieza y luego a dónde va"):"Toca casillas para poner esa pieza (otra vez la quita)"}</p>
-  <button class="btn" id="edGo"${pr.length?" disabled":""}>▶ Jugar desde aquí</button>`}
+  <button class="btn" id="edGo"${pr.length&&!S.edFo?" disabled":""}>${S.edFo?"✓ Listo, así es":"▶ Jugar desde aquí"}</button>`}
 function editBind(){const pal=document.querySelector(".edpal");if(pal)pal.onclick=e=>{const b=e.target.closest("button");if(!b)return;EDT.tool=b.dataset.t;EDT.sel=-1;edMark();panel()};
   const sgx=(id,f)=>{const e=$(id);if(e)e.onclick=ev=>{const b=ev.target.closest("button");if(b)f(b.dataset.v)}};
   sgx("edTurn",v=>{S.edW=v==="w";editSet(pos.b);panel()});sgx("edRiv",v=>{S.edRiv=v;panel()});
@@ -1210,7 +1225,7 @@ function editBind(){const pal=document.querySelector(".edpal");if(pal)pal.onclic
   on("edFen",()=>{const f=edFen(pos.b,S.edW);try{navigator.clipboard&&navigator.clipboard.writeText(f).catch(()=>{})}catch(e){}
     const x=prompt("Esta es la posición en FEN (ya quedó copiada).\nSi quieres cargar otra, pégala aquí:",f);if(!x||x.trim()===f)return;
     try{const P=fromFen(x.trim());if(P.b.length!==64||/[^.KQRBNPkqrbnp]/.test(P.b))throw 0;S.edW=P.w;editSet(P.b);panel()}catch(e){toast("Esa posición no se entiende",1600)}});
-  on("edGo",()=>{const pr=edProblems(pos.b,S.edW);if(pr.length)return toast(pr[0],1800);const f=edFen(pos.b,S.edW);S.mode="free";S.rival="none";newGame(f);toast("¡A jugar! Si quieres, elige abajo a la máquina como rival",2000)})}
+  on("edGo",()=>{const pr=edProblems(pos.b,S.edW);if(S.edFo){S.edFo=false;S.foto={...S.foto,b:pos.b,w:S.edW,p:null};S.mode="free";{const pb=pos.b,ew=S.edW;newGame(edProblems(pb,ew).length?START:edFen(pb,ew))}foResult();return}if(pr.length)return toast(pr[0],1800);const f=edFen(pos.b,S.edW);S.mode="free";S.rival="none";newGame(f);toast("¡A jugar! Si quieres, elige abajo a la máquina como rival",2000)})}
 // si en una pantalla baja (iPhone con barras, Safari) algo del panel queda por debajo del borde,
 // el tablero se achica lo justo para que todo se vea: nunca hay botones escondidos
 function fitBoard(){const app=document.querySelector(".app"),p=$("panel");if(!app||!p)return;app.style.setProperty("--bfix","0px");if(innerWidth>=900)return;return;
@@ -1218,6 +1233,87 @@ function fitBoard(){const app=document.querySelector(".app"),p=$("panel");if(!ap
   let bot=pr.bottom;p.querySelectorAll("button,.seg,input,select,.btn").forEach(e=>{const r=e.getBoundingClientRect();if(r.height>0)bot=Math.max(bot,r.bottom)});
   const ov=Math.max(p.scrollHeight-p.clientHeight,bot-lim);if(ov>2)app.style.setProperty("--bfix",Math.ceil(ov+8)+"px")}
 addEventListener("resize",()=>requestAnimationFrame(fitBoard));
+// ---------- foto del tablero: la cámara del teléfono, la lectura (foto.js) y la pregunta de quién mueve ----------
+// Se usa la cámara del propio teléfono (no la del navegador): así nunca pide permiso.
+const FO={to:"free",g:null,w:0,h:0,url:null,q:null,low:false,wk:null,cb:new Map(),n:0,tok:0};
+const foIs=()=>S.mode==="free"&&S.foto&&S.foto.go&&S.start===S.foto.go;
+const foAsk=(op,o={})=>new Promise((res,bad)=>{if(!FO.wk){try{FO.wk=new Worker("foto.js")}catch(e){return bad(e)}
+    FO.wk.onmessage=e=>{const c=FO.cb.get(e.data.id);if(!c)return;FO.cb.delete(e.data.id);clearTimeout(c.t);e.data.err?c.bad(new Error(e.data.err)):c.res(e.data.r)};
+    FO.wk.onerror=()=>{FO.wk=null;FO.cb.forEach(c=>{clearTimeout(c.t);c.bad(new Error("lector"))});FO.cb.clear()}}
+  const id=++FO.n,t=setTimeout(()=>{FO.cb.delete(id);bad(new Error("tiempo"))},25000);FO.cb.set(id,{res,bad,t});FO.wk.postMessage({id,op,g:FO.g,w:FO.w,h:FO.h,...o})});
+const foShow=h=>{const sh=$("foSheet");sh.querySelector(".sh").innerHTML=h;sh.classList.add("on");return sh};
+const foClose=()=>{FO.tok++;$("foSheet").classList.remove("on")};
+const foHead=t=>`<div class="shh"><h2>${t}</h2><button class="close" data-f="x" aria-label="Cerrar">✕</button></div>`;
+function foOpen(to){FO.to=to;foShow(foHead("Foto del tablero")+`<div class="fopick"><button class="btn fob" data-f="cam"><i>📷</i>Tomar foto</button><button class="btn q" data-f="gal"><i>🖼️</i>Elegir de mis fotos</button></div>
+  <p class="fot">Sirve con diagramas de libros, capturas de pantalla y tableros en una pantalla. Que se vea el tablero completo, de frente y con buena luz. Un tablero de verdad con piezas de madera no lo reconoce.</p>`).onclick=foClick}
+function foClick(e){if(e.target.id==="foSheet")return;const b=e.target.closest("[data-f]");if(!b)return;const k=b.dataset.f;
+  if(k==="x")return foClose();if(k==="cam")return $("foCam").click();if(k==="gal")return $("foGal").click();if(k==="new")return foOpen(FO.to);
+  if(k==="fix")return foCorners();if(k==="read")return foRead();if(k==="back")return S.foto?foResult():foOpen(FO.to);
+  if(k==="w"||k==="b"){S.foto.w=k==="w";S.foto.ask=false;snd("tap");return foResult()}
+  if(k==="flip"){S.foto.b=[...S.foto.b].reverse().join("");if(S.foto.p)S.foto.p=S.foto.p.slice().reverse();S.foto.inv=!S.foto.inv;snd("tap");return foResult()}
+  if(k==="edit"){foClose();S.edFo=true;S.flip=!!S.foto.inv;stopDemo();if(T.on)tourStop();br=null;S.mode="edit";S.rec=false;S.rival="none";S.edW=S.foto.w!==false;EDT.tool="m";EDT.sel=-1;editSet(S.foto.b);drawAll();return}
+  if(k==="play"||k==="ana"){const f=foFen();if(!f)return;foClose();S.foto.go=f;S.flip=S.foto.inv!=null?!!S.foto.inv:!S.foto.w;
+    if(k==="play"){S.mode="free";S.rec=false;S.rival="none";S.ana=null;newGame(f);toast("¡A jugar! Si algo quedó mal, toca 📷 Volver",2200)}else posAna(f)}}
+// START y las posiciones guardadas usan los 3 primeros campos del FEN
+const foFen=()=>S.foto.ask||edProblems(S.foto.b,S.foto.w).length?null:edFen(S.foto.b,S.foto.w).split(" ").slice(0,3).join(" ");
+async function foFile(f){if(!f)return;const tok=++FO.tok;foShow(foHead("Leyendo el tablero")+`<div class="fowait"><i>♞</i><p id="foW">Buscando el tablero en la foto…</p></div>`).onclick=foClick;
+  try{if(FO.url)URL.revokeObjectURL(FO.url);const u=FO.url=URL.createObjectURL(f),im=new Image();im.src=u;await withTimeout(im.decode(),15000);
+    const k=Math.min(1,1500/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const x=c.getContext("2d",{willReadFrequently:true});x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    const d=x.getImageData(0,0,c.width,c.height).data,g=new Uint8Array(c.width*c.height);for(let i=0,j=0;j<g.length;i+=4,j++)g[j]=(d[i]*77+d[i+1]*151+d[i+2]*28)>>8;
+    FO.g=g;FO.w=c.width;FO.h=c.height;FO.cv=c;const r=await foAsk("find");if(tok!==FO.tok)return;FO.low=!r.q||r.s<.55;
+    const W=c.width,H=c.height;FO.q=r.q&&r.s>.3?r.q.map(p=>[Math.max(0,Math.min(W,p[0])),Math.max(0,Math.min(H,p[1]))]):[[.12*W,.12*H],[.88*W,.12*H],[.88*W,.88*H],[.12*W,.88*H]];
+    if(FO.low)foCorners();else foRead()
+  }catch(e){if(tok===FO.tok){foOpen(FO.to);toast("No pude abrir esa foto. Prueba con otra",2400)}}}
+["foCam","foGal"].forEach(i=>$(i).onchange=e=>{const f=e.target.files[0];e.target.value="";foFile(f)});
+function foCorners(){const W=FO.w,H=FO.h;const sh=foShow(foHead("Ajusta las esquinas")+`<p class="fot">${FO.low?"No estoy seguro de dónde está el tablero. ":""}Arrastra los 4 puntos hasta las esquinas del tablero, sin los números ni las letras.</p>
+  <div class="foimg"><div id="foBox"><svg viewBox="0 0 ${W} ${H}"><polygon id="foPo"/></svg>${[0,1,2,3].map(i=>`<span class="foh" data-i="${i}"></span>`).join("")}</div></div>
+  <div class="row"><button class="btn q" data-f="new">Otra foto</button><button class="btn" data-f="read">Leer tablero</button></div>`);sh.onclick=foClick;
+  const box=$("foBox"),wr=box.parentElement;box.prepend(FO.cv);const k=Math.min(wr.clientWidth/W,wr.clientHeight/H);box.style.width=W*k+"px";box.style.height=H*k+"px";
+  const paint=()=>{$("foPo").setAttribute("points",FO.q.map(p=>p.join()).join(" "));$("foPo").style.strokeWidth=3/k;box.querySelectorAll(".foh").forEach((e,i)=>{e.style.left=FO.q[i][0]*k+"px";e.style.top=FO.q[i][1]*k+"px"})};paint();
+  box.querySelectorAll(".foh").forEach((h,i)=>{let d=null;h.onpointerdown=e=>{e.preventDefault();h.setPointerCapture(e.pointerId);d=[e.clientX-FO.q[i][0]*k,e.clientY-FO.q[i][1]*k]};
+    h.onpointermove=e=>{if(!d)return;FO.q[i]=[Math.max(0,Math.min(W,(e.clientX-d[0])/k)),Math.max(0,Math.min(H,(e.clientY-d[1])/k))];paint()};h.onpointerup=h.onpointercancel=()=>{d=null}})}
+async function foRead(){const tok=++FO.tok;foShow(foHead("Leyendo el tablero")+`<div class="fowait"><i>♞</i><p>Reconociendo las piezas…</p></div>`).onclick=foClick;
+  try{const r=await foAsk("read",{q:FO.q});if(tok!==FO.tok)return;
+    // ¿la foto está desde el lado de las negras? los peones y el rey lo delatan
+    let wy=0,wn=0,by=0,bn=0;[...r.b].forEach((p,i)=>{const y=i>>3;if(p==="P"||p==="K"){wy+=y;wn++}if(p==="p"||p==="k"){by+=y;bn++}});const inv=wn&&bn&&wy/wn+1.5<by/bn;
+    const b=inv?[...r.b].reverse().join(""):r.b,p=inv?r.p.slice().reverse():r.p;S.foto={b,p,inv:!!inv,w:true,ask:true};
+    // si un rey está en jaque, solo le puede tocar a él
+    const ck=w=>{try{return edProblems(b,!w).some(x=>x.includes("jaque"))}catch(e){return false}};if(ck(true)!==ck(false)&&!r.p.some(x=>x<.75)){S.foto.w=ck(true);S.foto.ask=false;S.foto.auto=true}
+    foResult();snd("ok")
+  }catch(e){if(tok===FO.tok){foCorners();toast(e.message==="modelo"?"Falta descargar el lector: abre la app una vez con internet":"No pude leerlo. Ajusta las esquinas y prueba otra vez",2800)}}}
+// recorte enderezado de la foto, para comparar con lo leído
+function foThumb(cv){if(!FO.cv||!FO.q)return false;const n=cv.width=cv.height=320,x=cv.getContext("2d"),q=FO.q,N=10;
+  const A=q,s=(u,v)=>{const x0=A[0][0],y0=A[0][1],x1=A[1][0],y1=A[1][1],x2=A[2][0],y2=A[2][1],x3=A[3][0],y3=A[3][1],dx1=x1-x2,dx2=x3-x2,sx=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,sy=y0-y1+y2-y3,D=dx1*dy2-dx2*dy1||1e-9,g=(sx*dy2-dx2*sy)/D,h=(dx1*sy-sx*dy1)/D,w=g*u+h*v+1;return[((x1-x0+g*x1)*u+(x3-x0+h*x3)*v+x0)/w,((y1-y0+g*y1)*u+(y3-y0+h*y3)*v+y0)/w]};
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=s(i/N,j/N),b=s((i+1)/N,j/N),c=s(i/N,(j+1)/N),t=n/N;x.save();x.beginPath();x.rect(i*t-.5,j*t-.5,t+1,t+1);x.clip();
+    const ux=(b[0]-a[0])/t,uy=(b[1]-a[1])/t,vx=(c[0]-a[0])/t,vy=(c[1]-a[1])/t,d=ux*vy-vx*uy||1e-9;x.transform(vy/d,-uy/d,-vx/d,ux/d,i*t-(a[0]*vy-a[1]*vx)/d,j*t-(a[1]*ux-a[0]*uy)/d);x.drawImage(FO.cv,0,0);x.restore()}
+  return true}
+function foResult(){const F=S.foto;if(!F)return foOpen(FO.to);const pr=edProblems(F.b,F.w),nt=pr.filter(x=>!x.includes("cambia el turno")),lowN=F.p?F.p.filter(x=>x<.75).length:0,ok=!F.ask&&!pr.length,V=F.inv?[...F.b].reverse():[...F.b],Q=F.p&&(F.inv?F.p.slice().reverse():F.p);
+  const sh=foShow(foHead("¿Quién mueve?")+`<div class="focmp${FO.cv&&FO.q?"":" one"}">${FO.cv&&FO.q?`<figure><canvas id="foTh"></canvas><figcaption>Tu foto</figcaption></figure>`:""}<figure><div class="fobd">${V.map((p,i)=>`<span class="${((i>>3)+i)&1?"d":""}${Q&&Q[i]<.75?" q":""}">${p==="."?"":svgOf(p)}</span>`).join("")}</div><figcaption>Lo que leí · ${F.inv?"negras":"blancas"} abajo</figcaption></figure></div>
+  <div class="fotr"><button class="btn q${!F.ask&&F.w?" on":""}" data-f="w"><i class="cw"></i>Juegan blancas</button><button class="btn q${!F.ask&&!F.w?" on":""}" data-f="b"><i class="cb"></i>Juegan negras</button></div>
+  <p class="fot${nt.length||!F.ask&&pr.length?" bad":""}">${nt.length?"⚠️ "+esc(nt[0])+". Toca Corregir.":F.ask?lowN?`Revisa ${lowN===1?"la casilla marcada":"las "+lowN+" casillas marcadas"} en amarillo y dime quién mueve.`:"Compara las dos y dime quién mueve.":pr.length?"⚠️ "+esc(pr[0]):F.auto?"Hay un rey en jaque: solo le puede tocar a ese lado.":lowN?"Revisa las casillas en amarillo antes de seguir.":"Todo listo."}</p>
+  <div class="fo3"><button class="btn q" data-f="edit">✏️ Corregir</button><button class="btn q" data-f="flip">⇅ Voltear</button><button class="btn q" data-f="${FO.cv?"fix":"new"}">${FO.cv?"⛶ Esquinas":"📷 Otra foto"}</button></div>
+  <div class="row fogo${FO.to==="free"?" pl":""}"><button class="btn${FO.to==="free"?" q":""}" data-f="ana"${ok?"":" disabled"}>🔍 Analizar</button><button class="btn${FO.to==="free"?"":" q"}" data-f="play"${ok?"":" disabled"}>▶ Jugar</button></div>`);
+  sh.onclick=foClick;const c=$("foTh");if(c)foThumb(c);save()}
+// ---------- análisis de una posición suelta (sin partida): evaluación y las 3 mejores jugadas con su continuación ----------
+function posAna(f){stopDemo();snd("whoosh");anaRun=null;br=null;revClose();S.mode="ana";S.rec=false;S.rival="none";S.ana={state:"pos",start:f,lines:null,sel:0};S.start=f;S.moves=[];S.all=[];sel=-1;hintSq=-1;rebuild();fullDraw();drawAll();
+  const A=S.ana,P=pos,L=legal(P);if(!L.length){A.lines=[];A.end=inCheck(P)?"mate":"tablas";drawAll();return}
+  sfRun(toFen(P),"go depth 18",3,20000).then(r=>{if(S.ana!==A)return;if(!r||!r.lines.length){A.lines=[];A.end="error";if(S.mode==="ana")drawAll();return}
+    A.lines=r.lines.slice(0,3).map(l=>({e:whiteEval(P,l),pv:lineMoves(P,l.pv,10).list.map(x=>uci(x.m)+(x.m.p?x.m.p.toLowerCase():""))})).filter(l=>l.pv.length);if(S.mode==="ana"){posPick(0);drawAll()}else save()})}
+function posPick(i){const A=S.ana;A.sel=i;S.all=A.lines[i].pv.slice();S.moves=[];rebuild();fullDraw()}
+function posPanel(){const A=S.ana,P=fromFen(A.start),side=P.w?"blancas":"negras",e=A.lines&&A.lines[0]&&A.lines[0].e,bk=S.foto&&S.foto.go===A.start?`<button class="fobk" id="foBack">‹ 📷 Volver</button>`:"";
+  if(!A.lines)return`<h2>Analizando la posición…</h2><p>Juegan ${side}. El motor está buscando las mejores jugadas; tarda unos segundos.</p>${bk}`;
+  if(A.end)return`<h2>${A.end==="mate"?"Jaque mate":A.end==="tablas"?"Tablas por ahogado":"No se pudo analizar"}</h2><p>${A.end==="mate"?`Las ${side} están en mate.`:A.end==="tablas"?`Las ${side} no tienen jugadas legales.`:"El motor no respondió."}</p>${bk}${A.end==="error"?`<button class="btn" id="poRe">Intentar otra vez</button>`:""}`;
+  const w=evalWords(e,P.w);
+  return`<div class="pohd"><div><b>Juegan ${side}</b><small>Las ${side} están: ${w}</small></div>${bk}<span class="evc">${fmtEval(e)}</span></div>
+  <div class="pol">${A.lines.map((l,i)=>{const M=lineMoves(P,l.pv,5).list;return`<button data-po="${i}" class="${A.sel===i?"on":""}"><b>${M[0].s}</b><span>${M.slice(1).map(x=>x.s).join(" ")}</span><em>${fmtEval(l.e)}</em></button>`}).join("")}</div>
+  <div class="nav pon"><button id="aFirst" aria-label="Inicio">⏮</button><button id="aPrev" aria-label="Anterior">◀</button><button id="aNext" class="main" aria-label="Siguiente">▶</button><button id="aLast" aria-label="Final">⏭</button><button id="poFl" aria-label="Girar tablero">⇅</button><button class="btn" id="poPl">Jugar</button></div>`}
+function posBind(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f},A=S.ana;
+  on("aFirst",()=>goTo(0));on("aPrev",()=>goTo(S.moves.length-1));on("aNext",()=>goTo(S.moves.length+1));on("aLast",()=>goTo(S.all.length));on("poRe",()=>posAna(A.start));on("foBack",foResult);
+  on("poFl",()=>{S.flip=!S.flip;snd("tap");fullDraw();drawAll()});
+  on("poPl",()=>{const f=toFen(pos).split(" ").slice(0,3).join(" ");S.mode="free";S.rival="none";newGame(f);toast("Elige abajo a la máquina como rival, o mueve tú los dos lados",2200)});
+  $("panel").querySelectorAll("[data-po]").forEach(b=>b.onclick=()=>{snd("tap");posPick(+b.dataset.po);drawAll()})}
+function posMarks(){const A=S.ana,arr=$("arrows"),l=A.lines&&A.lines[A.sel||0],e=A.lines&&A.lines[0]&&A.lines[0].e;$("evw").style.height=(!e?50:e.mate!=null?(e.mate>0?100:0):Math.max(4,Math.min(96,winPct({cp:e.cp}))))+"%";
+  const u=l&&S.moves.length<S.all.length?S.all[S.moves.length]:null,h=u?drawArrow(sqOf(u),sqOf(u.slice(2)),"#5fae3a"):"";arr.dataset.h=h;arr.innerHTML=h}
 // ---------- partidas y posiciones guardadas ----------
 const GD_K="ajedrez-guardadas",gdAll=()=>store.get(GD_K,[]),gdPut=L=>store.set(GD_K,L);let gdPage=0;
 function gdSave(isPos){const ahora=new Date(),f=ahora.toLocaleDateString("es-CO",{day:"numeric",month:"short"})+" "+ahora.toLocaleTimeString("es-CO",{hour:"2-digit",minute:"2-digit"});
@@ -1239,7 +1335,7 @@ function gdSheet(){const sh=$("gdSheet");sh.querySelector(".sh").innerHTML=gdHtm
     if(b.dataset.o){const g=gdAll().find(x=>String(x.id)===b.dataset.o);if(g)gdOpen(g);return}
     if(b.dataset.x){const L=gdAll(),g=L.find(x=>String(x.id)===b.dataset.x);if(g&&confirm(`¿Borrar "${g.n}"?`)){gdPut(L.filter(x=>x!==g));gdSheet()}}}}
 // ---------- "Analizar" desde cualquier menú: el mismo análisis completo (guiado, con voz, al máximo nivel) ----------
-function anaHere(){if(!S.all.length)return toast("Juega al menos una jugada para analizar",1600);const P0=fromFen(S.start||START);
+function anaHere(){if(!S.all.length){if((S.start||START)!==START)return posAna(S.start);return toast("Juega al menos una jugada para analizar",1600)}const P0=fromFen(S.start||START);
   const me=S.mode==="open"||S.mode==="study"?S.color:S.mode==="pz"&&S.pz?(S.pz.white?"w":"b"):S.mode==="ex"||S.mode==="tr"?(P0.w?"w":"b"):S.rival==="b"?"w":S.rival==="w"?"b":null;
   const riv=S.mode==="pz"||S.mode==="ex"||S.mode==="tr"?"Ejercicio":S.rival!=="none"||S.mode==="open"?"Máquina":"Rival";
   const H=me?{White:me==="w"?"Tú":riv,Black:me==="b"?"Tú":riv}:{White:"Blancas",Black:"Negras"};if((S.mode==="open"||S.mode==="study")&&opNow())H.Opening=opNow().n;
@@ -1268,7 +1364,7 @@ function panel(){requestAnimationFrame(fitBoard);anaLayout();const p=$("panel");
     <div class="pzmeta"><small>Mate en 1 · ${S.ex+1} de ${PUZ.length} · resueltos: ${solved.length}</small></div>`}
   else{h=`<h2>Juego libre</h2>${seg("rivSeg",[["none","Yo muevo ambos"],["b","Máquina negras"],["w","Máquina blancas"]],S.rival)}
     ${S.rival!=="none"?seg("lvSeg",[[1,"Fácil"],[2,"Media"],[3,"Fuerte"]],S.level):""}
-    <div class="frow4"><button class="btn edb" id="aEdit">✏️<small>Editar posición</small></button><button class="btn gsv" id="aSave">💾<small>Guardar</small></button><button class="btn gls" id="aSaved">📂<small>Guardadas</small></button><button class="btn q" id="aBoard"${S.all.length?"":" disabled"}>🔍<small>Analizar</small></button></div>`}
+    <div class="frow4 f5">${foIs()?`<button class="btn fob" id="foBack">📷<small>‹ Volver</small></button>`:`<button class="btn fob" id="aFoto">📷<small>Foto</small></button>`}<button class="btn edb" id="aEdit">✏️<small>Editar</small></button><button class="btn gsv" id="aSave">💾<small>Guardar</small></button><button class="btn gls" id="aSaved">📂<small>Guardadas</small></button><button class="btn q" id="aBoard"${S.all.length||S.start!==START?"":" disabled"}>🔍<small>Analizar</small></button></div>`}
   document.body.classList.toggle("editing",S.mode==="edit");if(S.mode==="edit")h=editPanel();
   if(S.mode==="ana")h=anaPanel();if(S.mode==="plan")h=planPanel();if(S.mode==="tr")h=trPanel();if(S.mode==="pz")h=pzPanel();
   p.innerHTML=h;anaBind();if(S.mode==="plan")planBind();if(S.mode==="tr")trBind();if(S.mode==="pz"||S.mode==="ex")pzBind();
@@ -1284,7 +1380,7 @@ function panel(){requestAnimationFrame(fitBoard);anaLayout();const p=$("panel");
     mine.push({id:"u"+Date.now(),g:"Mis líneas",n:nm,v:"Mi línea · "+hist.length+" jugadas",idea:"",m:hist.map(x=>uci(x.m)),user:true});store.set("ajedrez-lineas",mine);
     S.rec=false;toast("Línea guardada",1400);startOpening(mine[mine.length-1].id)});
   const sg=(id,f)=>{const e=$(id);if(e)e.onclick=ev=>{const b=ev.target.closest("button");if(b)f(b.dataset.v)}};
-  on("aEdit",()=>editOpen(true));on("aSave",()=>gdSave(false));on("aSaved",()=>gdSheet());if(S.mode==="edit")editBind();
+  on("aFoto",()=>foOpen(S.mode==="ana"?"ana":"free"));on("foBack",foResult);on("aEdit",()=>{S.edFo=false;editOpen(true)});on("aSave",()=>gdSave(false));on("aSaved",()=>gdSheet());if(S.mode==="edit")editBind();
   sg("rivSeg",v=>{S.rival=v;if(v!=="none")S.flip=v==="w";fullDraw();drawAll();setTimeout(auto,300)});
   sg("lvSeg",v=>{S.level=+v;drawAll()});}
 // cuadrícula paginada: muestra solo lo que cabe y pasa de página, nunca obliga a deslizar
@@ -2151,6 +2247,7 @@ const drawArrow=(f,t,color)=>{const c=i=>{const d=disp(i);return[(d&7)+.5,(d>>3)
   return`<g opacity=".85"><line x1="${x1}" y1="${y1}" x2="${hx}" y2="${hy}" stroke="${color}" stroke-width=".17" stroke-linecap="round"/><polygon points="${x2},${y2} ${l1},${l2} ${r1},${r2}" fill="${color}"/></g>`};
 const sqOf=s=>FILES.indexOf(s[0])+(8-+s[1])*8;
 const anaMarks=()=>{const A=S.mode==="ana"&&S.ana&&S.ana.state==="done",k=S.moves.length,arr=$("arrows");$("evb").classList.toggle("flip",!!S.flip);
+  if(!A&&S.mode==="ana"&&S.ana&&S.ana.state==="pos"){posMarks();return}
   if(!A){arr.innerHTML="";arr.dataset.h="";$("evw").style.height="50%";return}
   const e=S.ana.evals[k]||{cp:0},w=e.dead?(e.win==="w"?100:0):e.mate!=null?(e.mate>0?100:0):Math.max(4,Math.min(96,winPct({cp:e.cp})));$("evw").style.height=w+"%";
   if(br){arr.innerHTML="";arr.dataset.h="";return}
@@ -2239,11 +2336,13 @@ const recentHtml=()=>{const rc=store.get("ajedrez-recientes",[]);if(!rc.length)r
 function anaPanel(){const A=S.ana;
   if(pendingG&&(!A||A.state!=="run")){const W=esc(pendingG.H.White||"Blancas"),B=esc(pendingG.H.Black||"Negras");
     return`<h2>¿Cuál eres tú?</h2><p>Así la app sabe qué jugadas evaluar para tu plan. Solo lo pregunta una vez.</p><div class="row"><button class="btn" data-me="w">${W} (blancas)</button><button class="btn" data-me="b">${B} (negras)</button></div>`}
+  if(A&&A.state==="pos")return posPanel();
   if(!A||A.state==="input"||A.state==="error"){const users=store.get("ajedrez-usuario","");
     return`<h2>Analizar una partida</h2>${A&&A.state==="error"?`<p style="color:var(--warn)">No se pudo analizar: ${esc(A.err||"error del motor")}. Toca Analizar para reintentar.</p>`:""}
     <div class="lab">Pega el enlace de la partida (chess.com: Compartir → Copiar enlace) o su PGN</div>
     <textarea class="pgn" id="pgnIn" placeholder='https://www.chess.com/game/live/… o 1. e4 e5 2. Nf3 …'></textarea>
     <div class="row"><button class="btn q" id="aPaste" style="flex:1">Pegar y analizar</button><button class="btn" id="aGo" style="flex:1">Analizar</button></div>
+    <button class="btn fob" id="aFoto">📷 Desde una foto del tablero</button>
     <p class="vtip">El análisis usa siempre el motor a su máxima fuerza.</p>
     ${recentHtml()}
     <div class="lab">O búscala en tus partidas de chess.com</div>
@@ -2271,6 +2370,7 @@ function anaPanel(){const A=S.ana;
   return h}
 function anaBind(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on("aBoard",anaHere);
+  if(S.mode==="ana"&&S.ana&&S.ana.state==="pos")return posBind();
   if(S.mode!=="ana")return;
   $("panel").querySelectorAll("[data-me]").forEach(b=>b.onclick=()=>{const g=pendingG;pendingG=null;g.me=b.dataset.me;store.set("ajedrez-usuario",g.me==="w"?g.H.White:g.H.Black);startAnalysis(g)});
   on("aGo",()=>goText($("pgnIn").value));

@@ -228,6 +228,23 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   confirmar).
 - Se guardan en el propio teléfono (hasta 200). Si se borran los datos de la app, se pierden.
 
+### 5.4b Foto del tablero (📷 en Analizar y en Jugar)
+- **Se usa la cámara del propio teléfono** (campo de archivo con `capture`), no la del
+  navegador (`getUserMedia`): así la app no pide permiso cada vez. No cambiar esto.
+- Pasos: tomar o elegir la foto → la app busca el tablero y lo lee (`foto.js`, en un proceso
+  aparte, sin internet y sin que la foto salga del teléfono) → ventana **¿Quién mueve?** con
+  la foto y lo leído lado a lado → Analizar o Jugar.
+- **Quién mueve lo dice Sergio**: no se puede seguir sin elegirlo. Solo se marca solo si hay un
+  rey en jaque (es el único turno legal). Casillas dudosas (<75 %) en amarillo.
+- Siempre se puede volver: **📷 ‹ Volver** en Jugar y en el análisis regresa a esa ventana, con
+  Corregir (abre el editor y vuelve), Voltear (foto desde el lado de las negras) y Esquinas.
+- Si no está segura de dónde está el tablero, pide ajustar las 4 esquinas con el dedo.
+- **Análisis de una posición suelta** (sin jugadas): evaluación en palabras y las 3 mejores
+  jugadas con su continuación, que se recorren en el tablero. También sale con 🔍 Analizar en
+  Jugar desde cualquier posición editada.
+- Límite: diagramas de libro, capturas y pantallas. No tableros reales de madera.
+- El lector (`foto-modelo.bin`) se entrenó con diagramas generados: scripts en `foto/`.
+
 ### 5.5 Jugar con la voz
 - Español de Latinoamérica: "y cuatro" = e4, "be larga", "se" = c, "reina", "se la come",
   "me enroco", "de una", "hágale"…
@@ -338,6 +355,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   análisis siempre al máximo y en todos los menús; el análisis sobrevive al cambio de pantalla;
   momentos sin repetición (lo que jugaste / lo que había que jugar); 🔍 Analizar también en
   Estudio; sección de pendientes.
+- **24-dic-2026** · Foto del tablero en Analizar y en Jugar; análisis de una posición suelta.
 - **23-dic-2026** · Nivel de ejercicios ajustable, copia del progreso, y ejercicios siempre un
   poco por encima del nivel.
 - **23-dic-2026** · Mascota rehecha como caballo Staunton que se come peones, alfiles y
@@ -358,6 +376,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.
 
 **Por probar en el iPhone (Sergio):**
+- La foto del tablero: que la cámara abra sin pedir permiso cada vez, y qué tal lee otros libros
+  y capturas de chess.com.
 - Las voces naturales: oír las muestras, descargar una y confirmar que suena bien en las
   explicaciones (aquí solo se pudo probar con una voz parecida, no con las reales).
 - Los sonidos nuevos de jugada, captura y enroque.
