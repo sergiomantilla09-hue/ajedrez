@@ -268,8 +268,12 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   (regla 2.1).
 
 ### 5.4 Guardar partidas y posiciones
-- En Jugar: **Guardar** guarda la partida tal como está (posición de inicio + jugadas) y
-  pide un nombre. En el editor, **Guardar** guarda la posición.
+- **Guardar está en todas las pantallas con tablero**: botón 💾 en la fila de herramientas
+  (Jugar, Juego guiado, Aperturas, Castígalos, Ejercicios, partidas desde una foto…), y un
+  💾 pequeño en Análisis y en Estudio. Guarda la posición de inicio, las jugadas y **en qué
+  jugada estabas**; pide un nombre. En el editor, Guardar guarda la posición.
+- Al abrirla se sigue **justo desde donde quedó**: si era contra la máquina, la máquina sigue
+  con el mismo nivel; si era Juego guiado, se retoma guiado con el mismo color y nivel.
 - **Guardadas** muestra la lista (nombre, tipo, número de jugadas y fecha), paginada si
   son muchas; tocar una la abre en Jugar para seguirla o analizarla; la caneca la borra (pide
   confirmar).
@@ -291,6 +295,20 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   Jugar desde cualquier posición editada.
 - Límite: diagramas de libro, capturas y pantallas. No tableros reales de madera.
 - El lector (`foto-modelo.bin`) se entrenó con diagramas generados: scripts en `foto/`.
+
+### 5.4c Juego guiado (reemplaza a "Mi plan")
+- Juegas contra la máquina (eliges color y nivel antes de la primera jugada). **Después de
+  cada jugada tuya** el entrenador dice, en una tarjeta y en voz, qué tal fue y por qué.
+- **Nunca adelanta jugadas**: habla solo de la jugada hecha y de lo que dejó. No dice "juega
+  tal cosa"; si había algo mejor dice "había algo más preciso" o "se te escapó una jugada
+  fuerte con captura/jaque", sin nombrarla.
+- Qué mira: calidad según Stockfish (la mejor, excelente, buena, imprecisa, error, error
+  grave, brillante); qué hizo la jugada (enroque, desarrollo, centro, captura o cambio,
+  jaque, ataque a una pieza, ataque doble, columna o flanco que se abre); avisos (dama muy
+  temprano, rey que pierde el enroque); qué descuidaste (la pieza que el rival puede ganar,
+  peligro de mate); y las fases, una sola vez (terminaste la apertura, medio juego, final).
+- Si la jugada es mala, primero lo bueno que tenía ("Desarrollas el alfil, pero…") y luego
+  lo que descuidaste. Máximo tres frases.
 
 ### 5.5 Jugar con la voz
 - Español de Latinoamérica: "y cuatro" = e4, "be larga", "se" = c, "reina", "se la come",
@@ -406,6 +424,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   análisis siempre al máximo y en todos los menús; el análisis sobrevive al cambio de pantalla;
   momentos sin repetición (lo que jugaste / lo que había que jugar); 🔍 Analizar también en
   Estudio; sección de pendientes.
+- **24-dic-2026** · Juego guiado en lugar de Mi plan (comenta cada jugada sin adelantar);
+  💾 Guardar en todas las pantallas y se sigue desde la jugada en que quedó.
 - **24-dic-2026** · Un solo sistema de botones e íconos de línea en toda la app (1.6); menú de ocho
   botones con Inicio; Analizar en tres pestañas; Estudio con Por qué, El plan, Cuidado y Otras;
   planilla de una línea; ventanas propias para guardar y borrar; auditoría de todas las pantallas.

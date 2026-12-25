@@ -533,7 +533,7 @@ body.ana .pl .n{background:none;padding:6px 2px 6px 8px;flex:none}
 body.ana .pl button{border:0;border-radius:9px;padding:6px 9px;flex:none}
 body.ana .ph{display:none}
 .bd{display:inline-grid;place-items:center;min-width:20px;height:20px;font-weight:800;font-size:11px;margin-left:5px;padding:0 5px;border-radius:99px;color:#fff;vertical-align:1px}
-.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;flex:none}
+.tools{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;flex:none}
 .tb{min-height:42px;border-radius:12px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;background:var(--panel);box-shadow:var(--sh)}
 .tb svg{width:17px;height:17px;flex:none}
 .tb:disabled{opacity:.35}
@@ -545,6 +545,7 @@ body.ana .ph{display:none}
   <button class="tb k k-girar" id="bFlip"><svg class="i" aria-hidden="true"><use href="#i-flip"/></svg><span>Girar</span></button>
   <button class="tb k k-pista" id="bHint"><svg class="i" aria-hidden="true"><use href="#i-hint"/></svg><span>Pista</span></button>
   <button class="tb k k-mic" id="bMic"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg><span>Voz</span></button>
+  <button class="tb k k-guardar" id="bSave"><svg class="i" aria-hidden="true"><use href="#i-guardar"/></svg><span>Guardar</span></button>
   <button class="tb k k-sonido" id="bSound"><svg class="i" aria-hidden="true"><use href="#i-sound"/></svg><span id="sndT">Sonido</span></button>
 </div>
 
@@ -613,7 +614,7 @@ details.sum{font-size:14px}details.sum summary{font-weight:700;color:var(--soft)
   <button class="mb k k-ejercicio" id="bEx"><svg class="i" aria-hidden="true"><use href="#i-puzzle"/></svg><span>Ejercicios</span></button>
   <button class="mb k k-castigo" id="bCas"><svg class="i" aria-hidden="true"><use href="#i-diana"/></svg><span>Castígalos</span></button>
   <button class="mb k k-analizar" id="bAna"><svg class="i" aria-hidden="true"><use href="#i-ana"/></svg><span>Analizar</span></button>
-  <button class="mb k k-plan" id="bPlan"><svg class="i" aria-hidden="true"><use href="#i-barras"/></svg><span>Mi plan</span></button>
+  <button class="mb k k-plan" id="bPlan"><svg class="i" aria-hidden="true"><use href="#i-voz"/></svg><span>Juego guiado</span></button>
   <button class="mb k k-voz" id="bVozM"><svg class="i" aria-hidden="true"><use href="#i-voz"/></svg><span>Voz</span></button>
 </nav>
 
@@ -826,6 +827,13 @@ body.study .evb{display:none}@media (max-width:899px){body.study.ana .app{--bs:m
   #anTab{display:none}.as{display:flex}body.anain #panel:has(.as){display:grid;grid-template:"p c" minmax(0,1fr) "p r" minmax(0,1fr)/1fr 1fr;gap:26px 32px;column-count:auto;height:min(640px,100%)}.as-pega{grid-area:p}.as-chess{grid-area:c}.as-rec{grid-area:r}.as textarea.pgn{flex:1}body.anain #panel>*{margin:0}
   .tabs{width:min(440px,calc(100% - 48px))}
 }
+
+.gurow{display:grid;grid-template-columns:2fr 3fr;gap:6px}.gurow .seg button{min-height:36px;font-size:12.5px;padding:0 2px}
+.coach{border-radius:14px;padding:10px 12px;font-size:14.5px;line-height:1.38;color:var(--ink);background:var(--panel2);border-left:5px solid var(--acc);animation:fadeup .3s both}
+.coach b{display:block;font-size:15px;margin-bottom:2px}
+.coach.c-best{border-color:#2f9e6b}.coach.c-best b{color:#2f9e6b}.coach.c-bri{border-color:#1fa7b8}.coach.c-bri b{color:#1fa7b8}
+.coach.c-ok{border-color:#81b64c}.coach.c-imp{border-color:#e9a83a}.coach.c-imp b{color:#c98516}.coach.c-err{border-color:#e5774b}.coach.c-err b{color:#d4612f}.coach.c-grave{border-color:#d33}.coach.c-grave b{color:#d33}
+.coach.c-wait{color:var(--soft);display:flex;align-items:center;gap:8px}.cdot{width:9px;height:9px;border-radius:50%;background:var(--acc);animation:hipulse 1s infinite}
 </style>
 <div class="rev" id="rev"></div>
 <div class="sheet" id="sheet"><div class="sh">
@@ -875,7 +883,7 @@ body.study .evb{display:none}@media (max-width:899px){body.study.ana .app{--bs:m
     <button class="ht" data-go="bOp" style="--c:#a88865"><span class="hi"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span><b>Aperturas</b><small>Practica tus líneas</small></button>
     <button class="ht" data-go="bEx" style="--c:#a466d8"><span class="hi"><svg class="i" aria-hidden="true"><use href="#i-puzzle"/></svg></span><b>Ejercicios</b><small>Problemas que se renuevan</small></button>
     <button class="ht" data-go="cas" style="--c:#e5534b"><span class="hi"><svg class="i" aria-hidden="true"><use href="#i-diana"/></svg></span><b>Castígalos</b><small>Aprende a castigar aperturas malas</small></button>
-    <button class="ht wide" data-go="bPlan" style="--c:#f7a33c"><span class="hi"><svg class="i" aria-hidden="true"><use href="#i-barras"/></svg></span><b>Mi plan</b><small>Tu nivel y qué entrenar</small></button>
+    <button class="ht wide" data-go="bPlan" style="--c:#f7a33c"><span class="hi"><svg class="i" aria-hidden="true"><use href="#i-voz"/></svg></span><b>Juego guiado</b><small>Juegas y el entrenador comenta cada jugada</small></button>
   </div>
   <div class="hfoot"><button class="hcont" id="hCont">Seguir donde iba</button><button class="hvoz" id="hVoz" hidden style="display:none"><span id="hVozN">Voz</span></button></div></div></div>
 <script>
@@ -1188,10 +1196,10 @@ const status=()=>{const L=legal(pos),chk=inCheck(pos),side=pos.w?"blancas":"negr
 const human=()=>S.mode!=="ana"&&S.mode!=="study"&&S.mode!=="plan"&&!(S.mode==="pz"&&(!S.pz||S.pz.done||busy||pos.w!==S.pz.white))&&!(S.mode==="tr"&&(S.trDone||busy))&&(browsing()||!(S.rival!=="none"&&S.rival===(pos.w?"w":"b")))&&!S.demo&&!(S.mode==="ex"&&exDone());
 const exDone=()=>S.mode==="ex"&&hist.length>0&&!legal(pos).length&&inCheck(pos);
 const drawAll=()=>{marks();try{sqBadge()}catch(e){}$("tdot").className="dot"+(pos.w?"":" b");$("ttext").textContent=status();
-  $("title").textContent=S.mode==="study"?"Estudio":S.mode==="open"&&opNow()?opNow().n:S.mode==="ex"?"Mate en 1":S.rec?"Grabar línea":S.mode==="ana"?(S.ana&&S.ana.state==="done"?"Análisis":"Analizar"):S.mode==="tr"?"Corrige":S.mode==="plan"?"Mi plan":S.mode==="pz"?"Ejercicios":S.mode==="edit"?"Editar":"Jugar";document.body.classList.toggle("ana",S.mode==="ana"||S.mode==="study");document.body.classList.toggle("plan",S.mode==="plan");document.body.classList.toggle("open",S.mode==="open"&&!S.rec&&!!opNow());document.body.classList.toggle("strip",["ex","pz","tr"].includes(S.mode));
+  $("title").textContent=S.mode==="study"?"Estudio":S.mode==="open"&&opNow()?opNow().n:S.mode==="ex"?"Mate en 1":S.rec?"Grabar línea":S.mode==="ana"?(S.ana&&S.ana.state==="done"?"Análisis":"Analizar"):S.mode==="tr"?"Corrige":S.mode==="plan"?"Mi plan":S.mode==="guia"?"Juego guiado":S.mode==="pz"?"Ejercicios":S.mode==="edit"?"Editar":"Jugar";document.body.classList.toggle("ana",S.mode==="ana"||S.mode==="study");document.body.classList.toggle("plan",S.mode==="plan");document.body.classList.toggle("open",S.mode==="open"&&!S.rec&&!!opNow());document.body.classList.toggle("strip",["ex","pz","tr"].includes(S.mode));
   sheetDraw();anaMarks();
   $("bUndo").disabled=!hist.length||S.demo||["ana","tr","plan","pz"].includes(S.mode);$("bHint").disabled=!(S.mode==="open"||S.mode==="ex"||S.mode==="tr"||S.mode==="pz"||S.rival!=="none")||S.demo||S.mode==="ana";
-  {const cas=S.mode==="open"&&opNow()&&opNow().cas;["bReset","bEx","bOp","bAna","bPlan"].forEach((b,j)=>$(b).classList.toggle("on",["free","ex","open","ana","plan"][j]===(S.mode==="edit"?"free":S.mode)&&!S.rec&&!(b==="bOp"&&cas)||(b==="bPlan"&&S.mode==="tr")||(b==="bEx"&&S.mode==="pz")));$("bCas").classList.toggle("on",!!cas)}
+  {const cas=S.mode==="open"&&opNow()&&opNow().cas;["bReset","bEx","bOp","bAna","bPlan"].forEach((b,j)=>$(b).classList.toggle("on",["free","ex","open","ana","guia"][j]===(S.mode==="edit"?"free":S.mode)&&!S.rec&&!(b==="bOp"&&cas)||(b==="bPlan"&&S.mode==="tr")||(b==="bEx"&&S.mode==="pz")));$("bCas").classList.toggle("on",!!cas)}
   $("sndT").textContent=sound?"Sonido":"Silencio";panel();save()};
 // ---------- planilla ----------
 // S.all guarda la partida entera; S.moves es la parte que se ve en el tablero (para repasar jugada a jugada).
@@ -1234,6 +1242,7 @@ const tryUser=m=>{if(S.mode==="open"&&!S.rec&&hist.length<line().length){const b
     if(!solved.includes(S.ex)){solved.push(S.ex);store.set("ajedrez-resueltos",solved)}doMove(m);setTimeout(()=>{toast("¡Mate! Muy bien",1500);celebrate()},200);return}
   if(S.mode==="tr"){trCheck(m);return}
   if(S.mode==="pz"){pzTry(m);return}
+  if(S.mode==="guia"&&S.rival!==(pos.w?"w":"b")){const P0=pos;doMove(m);coachMove(P0,m);return}
   doMove(m)};
 const promoAsk=(m)=>{const pr=$("promo"),w=pos.w;pr.innerHTML=["Q","R","B","N"].map(x=>`<button data-x="${x}">${svgOf(w?x:x.toLowerCase())}</button>`).join("");pr.classList.add("on");
   pr.onclick=e=>{const b=e.target.closest("button");if(!b)return;pr.classList.remove("on");m.p=b.dataset.x;tryUser(m)}};
@@ -1402,15 +1411,85 @@ function posBind(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f},A=S.ana;
   $("panel").querySelectorAll("[data-po]").forEach(b=>b.onclick=()=>{snd("tap");posPick(+b.dataset.po);drawAll()})}
 function posMarks(){const A=S.ana,arr=$("arrows"),l=A.lines&&A.lines[A.sel||0],e=A.lines&&A.lines[0]&&A.lines[0].e;$("evw").style.height=(!e?50:e.mate!=null?(e.mate>0?100:0):Math.max(4,Math.min(96,winPct({cp:e.cp}))))+"%";
   const u=l&&S.moves.length<S.all.length?S.all[S.moves.length]:null,h=u?drawArrow(sqOf(u),sqOf(u.slice(2)),"#5fae3a"):"";arr.dataset.h=h;arr.innerHTML=h}
+
+// ---------- Juego guiado: juegas contra la máquina y, tras cada jugada tuya, el entrenador dice por qué fue buena o mala ----------
+// Nunca adelanta jugadas: habla de la jugada que hiciste y de lo que dejó (qué ganaste, qué descuidaste), sin decir qué mover.
+const CO={tok:0,last:null,list:[],flags:{}};
+const coSq=i=>"abcdefgh"[i&7]+(8-(i>>3));
+const coScore=l=>!l?null:l.mate!=null?(l.mate>0?1:-1)*(10000-Math.abs(l.mate)*10):l.cp;
+const coMinorsHome=(P,w)=>(w?[["N",57],["B",58],["B",61],["N",62]]:[["n",1],["b",2],["b",5],["n",6]]).filter(([pc,i])=>P.b[i]===pc).length;
+const coMat=(P,w)=>{let t=0;for(const c of P.b)if(c!=="."&&isW(c)===w&&c.toUpperCase()!=="K")t+=VAL[c.toUpperCase()];return t};
+const coQueens=P=>[...P.b].filter(c=>c==="Q"||c==="q").length;
+function guiaStart(){stopDemo();if(T.on)tourStop();br=null;S.mode="guia";S.rec=false;S.color=S.guiaColor||"w";S.rival=S.color==="w"?"b":"w";S.level=S.guiaLevel||2;S.flip=S.color==="b";
+  CO.tok++;CO.last=null;CO.list=[];CO.flags={};newGame()}
+async function coachMove(P0,m){const tok=++CO.tok,me=P0.w,P1=play(P0,m),pc=P0.b[m.f].toUpperCase(),capC=P0.b[m.t]!=="."?P0.b[m.t].toUpperCase():(pc==="P"&&m.t===P0.ep?"P":null);
+  CO.last={cls:"wait",t:"Mirando tu jugada…"};drawAll();
+  let r0=null,r1=null;try{r0=await sfRun(toFen(P0),"go depth 12",2,7000,20);r1=await sfRun(toFen(P1),"go depth 12",1,7000,20)}catch(e){}
+  if(tok!==CO.tok||S.mode!=="guia")return;
+  const good=[],bad=[];let cls="ok",lab="Buena jugada";
+  const fm=hist.length,opening=fm<=24,ply=hist.length;
+  // lo que hace la jugada
+  if(pc==="K"&&Math.abs(m.t-m.f)===2)good.push("Enrocas: tu rey queda protegido y la torre entra en juego.");
+  else if(pc==="K"&&/[KQ]/i.test(me?P0.c.replace(/[a-z]/g,""):P0.c.replace(/[A-Z]/g,""))&&!inCheck(P0))bad.push("Mover el rey te quita el enroque y lo deja más expuesto.");
+  if((pc==="N"||pc==="B")&&coMinorsHome(P0,me)>coMinorsHome(P1,me))good.push(`Desarrollas ${PNA[pc]}${pc==="N"&&[2,3,4,5].includes(m.t&7)?" hacia el centro":""}.`);
+  if(pc==="P"&&opening&&["d4","e4","d5","e5"].includes(coSq(m.t)))good.push("Ocupas el centro con un peón.");
+  if(pc==="Q"&&fm<=12&&!capC&&coMinorsHome(P1,me)>=2)bad.push("Sacar la dama tan pronto la expone a ataques mientras tus piezas siguen sin salir.");
+  if(capC){const rp=r1&&r1.lines[0]&&r1.lines[0].pv&&r1.lines[0].pv[0],back=rp&&uMove(rp).t===m.t,UN={P:"un peón",N:"un caballo",B:"un alfil",R:"una torre",Q:"la dama"};
+    good.push(back&&VAL[pc]<=VAL[capC]+50?"Cambias piezas.":`Capturas ${UN[capC]||"una pieza"}.`)}
+  if(inCheck(P1)&&legal(P1).length)good.push("Das jaque.");
+  // a qué apunta la pieza que moviste
+  {const Q={...P1,w:me,ep:-1},tg=legal(Q).filter(x=>x.f===m.t&&Q.b[x.t]!=="."&&!isW(Q.b[x.t])===me).map(x=>Q.b[x.t].toUpperCase()).filter(t=>t!=="K"&&(VAL[t]>VAL[pc]||t==="Q"));
+   const ck=inCheck(P1);if((tg.length>=2)||(ck&&tg.length))good.push(`¡Ataque doble! Amenazas ${ck?"al rey y ":""}${[...new Set(tg)].map(t=>PNA[t]).join(" y ")} a la vez.`);
+   else if(tg.length)good.push(`Atacas ${PNA[tg[0]]}.`)}
+  // columnas que se abren
+  if(pc==="P"&&capC){const f=m.f&7,own=me?"P":"p";let any=false;for(let r=0;r<8;r++)if(P1.b[r*8+f]===own)any=true;
+    if(!any)good.push(`Abres la columna ${"abcdefgh"[f]}${f<3?", en el flanco de dama":f>4?", en el flanco de rey":""}: buena vía para tus torres.`)}
+  // fases de la partida (se dicen una sola vez)
+  if(!CO.flags.dev&&coMinorsHome(P1,me)===0&&ply>=6){CO.flags.dev=1;good.push("Terminaste de sacar tus piezas menores: la apertura está hecha.")}
+  else if(!CO.flags.mid&&CO.flags.dev&&ply>=20&&coQueens(P1)){CO.flags.mid=1;good.push("Ya estás en el medio juego: busca planes y puntos débiles del rival.")}
+  if(!CO.flags.end&&(coQueens(P1)===0&&coMat(P1,me)+coMat(P1,!me)<=2600||coMat(P1,me)+coMat(P1,!me)<=1800)){CO.flags.end=1;good.push("Entraste en el final: ahora el rey es una pieza más, actívalo.")}
+  // la opinión del motor (sin decir qué jugar)
+  if(r0&&r1&&r0.lines[0]&&r1.lines[0]){const best=coScore(r0.lines[0]),after=-coScore(r1.lines[0]),isBest=(r0.best||"").slice(0,4)===uci(m);
+    let loss=isBest?0:Math.max(0,best-after);if(best>500&&after>400)loss*=.4;
+    const rep=r1.lines[0].pv&&r1.lines[0].pv[0],om=rep&&legal(P1).find(x=>uci(x)===rep.slice(0,4)),oc=om&&P1.b[om.t]!=="."?P1.b[om.t].toUpperCase():null;
+    const sac=VAL[pc]>(capC?VAL[capC]:0)+150&&legal({...P1}).some(x=>x.t===m.t);
+    if(loss<=15&&sac&&after>-50){cls="bri";lab="¡Brillante!";good.unshift("Entregas material y aun así es lo mejor: buena visión.")}
+    else if(loss<=15){cls="best";lab=isBest?"¡La mejor jugada!":"Excelente"}
+    else if(loss<=50){cls="ok";lab="Buena jugada"}
+    else if(loss<=120){cls="imp";lab="Imprecisa";bad.push("Había algo más preciso.")}
+    else if(loss<=280){cls="err";lab="Error"}else{cls="grave";lab="Error grave"}
+    if(loss>120){const r1m=r1.lines[0].mate;
+      if(r1m!=null&&r1m>0)bad.unshift("Cuidado: ahora tu rey puede recibir mate.");
+      else if(oc&&oc!=="K")bad.unshift(`Descuidaste ${PNA[oc]} de ${coSq(om.t)}: queda sin buena defensa.`);
+      else bad.unshift("Tu posición empeora: el rival gana terreno.");
+      const bm=(r0.best||"")&&legal(P0).find(x=>uci(x)===r0.best.slice(0,4));if(bm&&(P0.b[bm.t]!=="."||inCheck(play(P0,bm))))bad.push("Se te escapó una oportunidad: había una jugada fuerte con "+(P0.b[bm.t]!=="."?"captura":"jaque")+".")}}
+  else{lab="Jugada hecha";cls="ok"}
+  if(!legal(P1).length)good.unshift(inCheck(P1)?"¡Jaque mate! Ganaste la partida.":"Es tablas por ahogado.");
+  const parts=(cls==="err"||cls==="grave"||cls==="imp")?[...good.slice(0,1).map(x=>x.replace(/\.$/,"")+", pero…"),...bad.slice(0,2)]:[...good.slice(0,2),...bad.slice(0,1)];
+  if(!parts.length)parts.push(cls==="best"||cls==="ok"?"Jugada sólida: mantiene tu posición en orden.":"");
+  const san0=hist.length?hist[hist.length-1].san:"",t=parts.join(" ");CO.last={cls,lab,san:san0,t};CO.list.push(CO.last);
+  drawAll();anuncia(lab+". "+t)}
+function guiaPanel(){const c=CO.last,started=hist.length>0;
+  const card=c?`<div class="coach c-${c.cls}">${c.cls==="wait"?`<span class="cdot"></span>${c.t}`:`<b>${c.lab}${c.san?" · "+esc(c.san):""}</b> ${esc(c.t)}`}</div>`:`<div class="coach c-ok"><b>Juega tú</b> Comento cada jugada tuya, sin adelantarte nada.</div>`;
+  return`${card}${started?"":`<div class="gurow">${seg("guCol",[["w","Blancas"],["b","Negras"]],S.color)}${seg("guLv",[[1,"Fácil"],[2,"Media"],[3,"Fuerte"]],S.level)}</div>`}
+  <div class="fila">${bt("guNew","restart","Nueva","paso")}${bt("aSaved","carpeta","Guardadas","estudio")}${btAna()}</div>`}
+function guiaBind(){const sg=(id,f)=>{const e=$(id);if(e)e.onclick=ev=>{const b=ev.target.closest("button");if(b)f(b.dataset.v)}};
+  sg("guCol",v=>{S.guiaColor=v;guiaStart()});sg("guLv",v=>{S.guiaLevel=+v;S.level=+v;drawAll()});const e=$("guNew");if(e)e.onclick=()=>guiaStart()}
 // ---------- partidas y posiciones guardadas ----------
 const GD_K="ajedrez-guardadas",gdAll=()=>store.get(GD_K,[]),gdPut=L=>store.set(GD_K,L);let gdPage=0;
 async function gdSave(isPos){const ahora=new Date(),f=ahora.toLocaleDateString("es-CO",{day:"numeric",month:"short"})+" "+ahora.toLocaleTimeString("es-CO",{hour:"2-digit",minute:"2-digit"});
-  const start=isPos?edFen(pos.b,S.edW):S.start,moves=isPos?[]:S.all.slice();
+  const start=isPos?edFen(pos.b,S.edW):S.start,moves=isPos?[]:S.all.slice(),at=isPos?0:S.moves.length;
+  // se guarda desde cualquier pantalla y se sigue después justo desde la posición en que estaba; si era contra la máquina o el juego guiado, se sigue igual
+  const how=isPos?null:{mode:S.mode==="guia"?"guia":"free",rival:S.mode==="guia"||S.mode==="free"?S.rival:(S.rival!=="none"&&(S.mode==="open")?S.rival:"none"),level:S.level,color:S.color};
   const flip=!!S.flip,nombre=await preguntar({t:isPos?"Guardar posición":"Guardar partida",txt:"¿Con qué nombre la guardo?",val:(isPos?"Posición ":"Partida ")+f,ok:"Guardar",ic:"guardar"});if(nombre===null)return;
-  const L=gdAll();L.unshift({id:Date.now(),n:(nombre.trim()||(isPos?"Posición ":"Partida ")+f).slice(0,60),start,moves,flip,d:ahora.toISOString(),k:isPos?"pos":"game"});gdPut(L.slice(0,200));
-  snd("ok");toast("Guardada. La encuentras en Jugar, en Guardadas",2000)}
-function gdOpen(g){$("gdSheet").classList.remove("on");stopDemo();if(T.on)tourStop();br=null;S.mode="free";S.rec=false;S.rival="none";S.flip=!!g.flip;newGame(g.start);
-  if(g.moves&&g.moves.length){S.moves=g.moves.slice();S.all=g.moves.slice();rebuild();fullDraw();drawAll()}toast("Abierta: "+g.n,1500)}
+  const L=gdAll();L.unshift({id:Date.now(),n:(nombre.trim()||(isPos?"Posición ":"Partida ")+f).slice(0,60),start,moves,at,how,flip,d:ahora.toISOString(),k:isPos?"pos":"game"});gdPut(L.slice(0,200));
+  snd("ok");toast("Guardada. Para seguirla: Jugar → Guardadas",2200)}
+function gdOpen(g){$("gdSheet").classList.remove("on");stopDemo();if(T.on)tourStop();br=null;const h=g.how||{};S.mode=h.mode==="guia"?"guia":"free";S.rec=false;S.rival="none";S.flip=!!g.flip;
+  if(S.mode==="guia"){S.color=h.color||"w";S.level=h.level||2;CO.tok++;CO.last={cls:"ok",lab:"Partida retomada",san:"",t:"Sigue desde aquí: comento cada jugada tuya."};CO.list=[];CO.flags={}}
+  newGame(g.start);
+  if(g.moves&&g.moves.length){const at=g.at==null?g.moves.length:Math.min(g.at,g.moves.length);S.all=g.moves.slice();S.moves=g.moves.slice(0,at);rebuild();if(at<S.all.length)S.all=S.moves.slice();fullDraw();drawAll()}
+  if(h.rival&&h.rival!=="none"){S.rival=h.rival;S.level=h.level||S.level;S.flip=h.rival==="w";fullDraw();drawAll();setTimeout(auto,500)}
+  toast("Abierta: "+g.n+". Sigue desde donde la dejaste",1800)}
 function gdHtml(){const L=gdAll(),per=innerHeight<720?5:7,pages=Math.max(1,Math.ceil(L.length/per));gdPage=Math.min(gdPage,pages-1);
   const it=L.slice(gdPage*per,gdPage*per+per).map(g=>{const d=new Date(g.d),n=g.moves.length,j=Math.ceil(n/2);
     return`<div class="gdr"><button class="gdo" data-o="${g.id}"><span class="gdi ${g.k==="pos"?"k-jugar":"k-estudio"}">${g.k==="pos"?IC.peon:IC.plan}</span><span class="gdn"><b>${esc(g.n)}</b><small>${g.k==="pos"?"Posición":n?`Partida · ${j} jugada${j===1?"":"s"}`:"Partida sin jugadas"} · ${d.toLocaleDateString("es-CO",{day:"numeric",month:"short"})}</small></span></button><button class="gdx k k-borrar" data-x="${g.id}" aria-label="Borrar">${IC.borrar}</button></div>`}).join("");
@@ -1452,10 +1531,10 @@ function panel(){requestAnimationFrame(cabe);anaLayout();const p=$("panel");let 
     <div class="pzmeta"><small>Mate en 1 · ${S.ex+1} de ${PUZ.length} · resueltos: ${solved.length}</small></div>`}
   else{h=`${seg("rivSeg",[["none","Yo muevo ambos"],["b","Máquina negras"],["w","Máquina blancas"]],S.rival)}
     ${S.rival!=="none"?seg("lvSeg",[[1,"Fácil"],[2,"Media"],[3,"Fuerte"]],S.level):""}
-    <div class="fila">${foIs()?bt("foBack","foto","Volver","foto"):bt("aFoto","foto","Foto","foto")}${bt("aEdit","lapiz","Editar","editar")}${bt("aSave","guardar","Guardar","guardar")}${bt("aSaved","carpeta","Guardadas","estudio")}${btAna()}</div>`}
+    <div class="fila">${foIs()?bt("foBack","foto","Volver","foto"):bt("aFoto","foto","Foto","foto")}${bt("aEdit","lapiz","Editar","editar")}${bt("aSaved","carpeta","Guardadas","estudio")}${btAna()}</div>`}
   document.body.classList.toggle("editing",S.mode==="edit");if(S.mode==="edit")h=editPanel();
-  if(S.mode==="ana")h=anaPanel();if(S.mode==="plan")h=planPanel();if(S.mode==="tr")h=trPanel();if(S.mode==="pz")h=pzPanel();
-  p.innerHTML=h;anaBind();if(S.mode==="plan")planBind();if(S.mode==="tr")trBind();if(S.mode==="pz"||S.mode==="ex")pzBind();
+  if(S.mode==="ana")h=anaPanel();if(S.mode==="plan")h=planPanel();if(S.mode==="tr")h=trPanel();if(S.mode==="pz")h=pzPanel();if(S.mode==="guia")h=guiaPanel();
+  p.innerHTML=h;anaBind();if(S.mode==="plan")planBind();if(S.mode==="guia")guiaBind();if(S.mode==="tr")trBind();if(S.mode==="pz"||S.mode==="ex")pzBind();
   const key=[S.mode,S.rec,S.ana&&S.ana.state,S.op,S.ex,S.tr,pendingG?1:0].join("|");if(key!==panel.k){panel.k=key;p.classList.remove("enter");void p.offsetWidth;p.classList.add("enter")}
   const mk=S.moves.length+"/"+(br?br.kind+br.step:"");if(S.mode==="ana"&&mk!==panel.m){panel.m=mk;const ah=p.querySelector(".ah");if(ah)ah.classList.add("new")}
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
@@ -2110,10 +2189,10 @@ const studyPanel=()=>{const st=S.study,k=S.moves.length,n=st.m.length,G=st.fam?G
   const tab=S.stTab||"j",tabs=[["j","Jugada"]].concat(G?[["g","Por qué"],["p","El plan"],["c","Cuidado"]]:[]).concat(vs.length?[["v","Otras"]]:[]);
   const body=G&&"gpc".includes(tab)?`<div class="gd2"><p>${esc(G[{g:1,p:2,c:4}[tab]])}</p>${tab==="p"?`<p><b>La idea final:</b> ${esc(G[3])}</p>`:""}</div>`
     :tab==="v"&&vs.length?`<div class="list grid" id="vGrid"></div>`:card;
-  return`<div class="anab"><div class="sth"><b>${esc(st.n)}</b><span>${esc(st.v)}</span><button class="ib sm k k-paso" id="stPrac" title="Practicar esta línea">${IC.restart}</button><button class="ib sm k k-lista" id="stList" title="Otra apertura">${IC.list}</button><button class="ib sm k k-analizar" id="stAna" title="Analizar la línea a fondo" aria-label="Analizar la línea">${IC.ana}</button></div>
+  return`<div class="anab"><div class="sth"><b>${esc(st.n)}</b><span>${esc(st.v)}</span><button class="ib sm k k-paso" id="stPrac" title="Practicar esta línea">${IC.restart}</button><button class="ib sm k k-lista" id="stList" title="Otra apertura">${IC.list}</button><button class="ib sm k k-analizar" id="stAna" title="Analizar la línea a fondo" aria-label="Analizar la línea">${IC.ana}</button><button class="ib sm k k-guardar" id="stSave" title="Guardar para seguir después" aria-label="Guardar">${IC.guardar}</button></div>
     <div class="bar"><div style="width:${k/n*100}%"></div></div>${tabs.length>1?`<div class="seg sm" id="stTabs">${tabs.map(([v,t])=>`<button data-v="${v}" class="${tab===v?"on":""}">${t}</button>`).join("")}</div>`:""}${body}</div>
     <div class="nav"><button class="k k-paso" id="sFirst" aria-label="Inicio">${IC.first}</button><button class="k k-paso" id="sPrev" aria-label="Anterior">${IC.prev}</button><button id="sNext" class="main" aria-label="Siguiente">${IC.next}</button><button class="k k-paso" id="sLast" aria-label="Final">${IC.last}</button><button id="sPlay" class="k k-voz${stT?" on":""}" aria-label="${stT?"Pausar":"Que se juegue sola"}" title="${stT?"Pausar":"Que se juegue sola"}">${stT?IC.pause:IC.play}</button></div>`};
-const studyBind=()=>{const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};on("stAna",()=>{clearInterval(stT);stT=null;anaHere()});{const t=$("stTabs");if(t)t.onclick=ev=>{const b=ev.target.closest("button");if(b){S.stTab=b.dataset.v;panel()}}}const stop=()=>{clearInterval(stT);stT=null};
+const studyBind=()=>{const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};on("stAna",()=>{clearInterval(stT);stT=null;anaHere()});on("stSave",()=>gdSave(false));{const t=$("stTabs");if(t)t.onclick=ev=>{const b=ev.target.closest("button");if(b){S.stTab=b.dataset.v;panel()}}}const stop=()=>{clearInterval(stT);stT=null};
   on("sFirst",()=>{stop();goTo(0)});on("sPrev",()=>{stop();goTo(S.moves.length-1)});on("sNext",()=>{stop();goTo(S.moves.length+1)});on("sLast",()=>{stop();goTo(S.all.length)});
   on("sPlay",()=>{if(stT){stop();panel();return}if(S.moves.length>=S.all.length)goTo(0);stT=setInterval(()=>{if(S.mode!=="study"||S.moves.length>=S.all.length){stop();panel();return}goTo(S.moves.length+1)},2600);panel()});
   on("stPrac",()=>{stop();const st=S.study;S.dbOp={id:"st"+Date.now(),g:"db",n:st.n,v:st.v,lv:3,idea:st.idea,m:st.m,eco:st.eco,off:st.off};S.fullLine=true;startOpening(S.dbOp.id)});
@@ -2130,7 +2209,7 @@ $("shClose").onclick=()=>$("sheet").classList.remove("on");
 $("sheet").onclick=e=>{if(e.target.id==="sheet")$("sheet").classList.remove("on")};
 $("bRec").onclick=()=>{$("sheet").classList.remove("on");stopDemo();S.rec=true;S.mode="free";S.rival="none";S.flip=false;newGame()};
 document.querySelector(".tabs").addEventListener("click",()=>snd("tap"));
-$("bPlan").onclick=()=>{stopDemo();br=null;S.mode="plan";S.rec=false;S.rival="none";S.flip=false;newGame()};
+$("bPlan").onclick=()=>guiaStart();$("bSave").onclick=()=>{if(!S.all.length&&S.start===START){toast("Aún no hay nada que guardar: juega o monta una posición",1800);return}gdSave(false)};
 $("bReset").onclick=()=>{stopDemo();br=null;S.mode="free";S.rec=false;S.rival="none";S.flip=false;newGame()};
 $("bEx").onclick=()=>{if((S.pzSrc||"lichess")==="mate1"){S.mode="ex";loadEx(S.ex);return}if(S.mode==="pz"&&S.pz&&!S.pz.done)return;loadPuzzle()};
 $("bOp").onclick=openSheet;
@@ -2446,7 +2525,7 @@ function anaPanel(){const A=S.ana;
   <div class="tip"><small class="k-pista">${IC.hint}Consejo</small><p id="tipT">${esc(TIPS[tipI%TIPS.length])}</p></div><button class="btn k k-cerrar" id="aStop">${IC.x}Cancelar</button>`}
   const k=S.moves.length,c=k>0?A.cls[k-1]:null,P=anaPositions(A),P0=P[0],e=A.evals[k]||{cp:0},ramas=ramasOn();
   const gm=guideMoments().length;
-  let h=`<div class="arow"><button class="gpill k k-explica" id="aGuide" title="Análisis guiado">${IC.audif}Guiado${gm?" · "+gm:""}</button><div class="accs k k-plan" id="aRev" role="button" aria-label="Resumen"><span title="${(A.me||"w")==="w"?W:B}"><i>Tú</i><b>${((A.me||"w")==="w"?A.accW:A.accB)??"–"}%</b></span><span title="${(A.me||"w")==="w"?B:W}"><i>Rival</i><b>${((A.me||"w")==="w"?A.accB:A.accW)??"–"}%</b></span>${IC.barras}</div></div>`;
+  let h=`<div class="arow"><button class="gpill k k-explica" id="aGuide" title="Análisis guiado">${IC.audif}Guiado${gm?" · "+gm:""}</button><div class="accs k k-plan" id="aRev" role="button" aria-label="Resumen"><span title="${(A.me||"w")==="w"?W:B}"><i>Tú</i><b>${((A.me||"w")==="w"?A.accW:A.accB)??"–"}%</b></span><span title="${(A.me||"w")==="w"?B:W}"><i>Rival</i><b>${((A.me||"w")==="w"?A.accB:A.accW)??"–"}%</b></span>${IC.barras}</div><button class="ib sm k k-guardar" id="aSave" title="Guardar para seguir después" aria-label="Guardar">${IC.guardar}</button></div>`;
   if(br){const r=brPos(br);h+=`<div class="brb"><span>Rama · ${br.kind==="bad"?"tu jugada":br.kind==="best"?"lo mejor":"la idea"} · ${br.step}/${r.list.length}</span><button class="btn k k-paso" id="brX">${IC.undo}Volver</button></div>`}
   if(!c)h+=`<div class="ah"><span class="big" style="background:var(--acc)">${IC.next}</span><div><b>Revisa la partida</b><small style="color:var(--soft)">Toca la flecha verde o una jugada</small></div><span class="evc">${fmtEval(e)}</span></div>`;
   else{const C=CLS[c.c],mv=(P[k-1].w?plyIdx(P0,k-1)+". ":plyIdx(P0,k-1)+"… ")+(sans[k-1]?sans[k-1].s:"");
@@ -2718,7 +2797,7 @@ try{rebuild()}catch(e){Object.assign(S,fresh());rebuild()}
 if(S.demo)S.demo=false;
 fullDraw();drawAll();setTimeout(auto,500);
 if(S.mode==="ana"&&S.ana&&S.ana.state==="run"&&S.ana.moves)analyzeGame(S.ana,ANADEPTH);
-const MODEN={edit:"el editor",free:"el tablero",open:"tus aperturas",ex:"los ejercicios",pz:"los ejercicios",ana:"el análisis",plan:"tu plan",tr:"tus correcciones"};
+const MODEN={edit:"el editor",free:"el tablero",open:"tus aperturas",ex:"los ejercicios",pz:"los ejercicios",ana:"el análisis",plan:"tu plan",guia:"el juego guiado",tr:"tus correcciones"};
 $("hVoz").onclick=e=>{e.stopPropagation();vozSheet()};$("bVozM").onclick=e=>{e.stopPropagation();vozSheet()};
 const homeOpen=()=>{tourStop();vzPaint();const h=$("home");$("hCont").textContent="Seguir donde iba · "+(MODEN[S.mode]||"el tablero");h.classList.remove("out");h.classList.add("on");snd("tap")};
 const homeClose=f=>{const h=$("home");h.classList.add("out");setTimeout(()=>{h.classList.remove("on","out");f&&f()},260)};
