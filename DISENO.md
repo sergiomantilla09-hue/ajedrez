@@ -138,7 +138,7 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 - Las piezas también usan variables (`--pw`, `--pb`, `--po`…), así cada estilo las cambia
   todas de una vez.
 
-### 1.8 Estilos de la app (menú → Estilo)
+### 1.8 Estilos de la app (botón "Estilo" en el inicio, y también en el menú +)
 - **Clásico**: el verde de siempre.
 - **Suave** (el del video de referencia, estilo "soft UI"): todo en un gris casi blanco
   (#d8d6d3, gris cálido tomado del video; tarjetas #d3d1ce). Tarjetas y botones **salen de la superficie** con dos sombras suaves (luz
@@ -148,6 +148,8 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   videoclases y la mascota siguen el mismo estilo.
 - Los colores salen medidos del video de referencia (no inventados): fondo #d8d6d3, superficie
   #d3d1ce, texto #2f2e2c, sombras #b3afa9 y luces #f3f1ee.
+- **El botón para cambiarlo está en la pantalla principal**: interruptor pequeño arriba a la
+  derecha que dice "Estilo clásico" / "Estilo suave". También está en el menú +.
 - El estilo cambia **toda** la app, no solo el tablero, y se guarda.
 - Regla para lo nuevo: nada de colores sueltos; todo con las variables, para que funcione en
   los dos estilos.

@@ -910,6 +910,12 @@ html.t-suave .vccap.fin{background:var(--bg);border:0;box-shadow:var(--nu-s);col
 html.t-suave .vcx,html.t-suave .vcc{background:var(--bg);color:var(--ink);box-shadow:var(--nu-s)}html.t-suave .vcbar i{background:#c2beb9}html.t-suave .vcbar b{background:var(--acc)}
 html.t-suave .vcrow{background:var(--bg);color:var(--ink);box-shadow:var(--nu-s)}html.t-suave .vct small{color:var(--soft)}html.t-suave .vcpl{background:var(--acc)}html.t-suave .vcpl.pr{background:var(--bg);color:var(--ink);box-shadow:var(--nu-s)}
 html.t-suave .vca{stroke:#6c5ce7}html.t-suave .vcah{fill:#6c5ce7}html.t-suave .vchl i{background:rgba(108,92,231,.25)}
+
+/* botón de estilo en el inicio: interruptor pequeño arriba a la derecha (como el del video de referencia) */
+.hest{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:14px;z-index:5;display:flex;align-items:center;gap:7px;padding:4px 12px 4px 4px;border:0;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:12.5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.hest-k{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#81b64c;color:#fff;transition:transform .3s}.hest-k .i{width:16px;height:16px}
+.hest b{font-weight:800}
+html.t-suave .hest{background:var(--bg);color:var(--ink);box-shadow:var(--nu-in)}html.t-suave .hest-k{background:var(--bg);color:var(--acc);box-shadow:var(--nu-s);transform:translateX(0)}
 </style>
 <div class="rev" id="rev"></div>
 <div class="vc" id="vc" aria-modal="true" role="dialog"><div class="vcin">
@@ -942,7 +948,7 @@ html.t-suave .vca{stroke:#6c5ce7}html.t-suave .vcah{fill:#6c5ce7}html.t-suave .v
 <div class="lpw" id="lpw"><div class="lpc"><div class="lph"><b class="k-estudio"><svg class="i" aria-hidden="true"><use href="#i-plan"/></svg>Qué plantea esta línea</b><button class="close k k-cerrar" id="lpClose" aria-label="Cerrar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="lpb" id="lpb"></div><div class="fila"><button class="btn" id="lpShow"><svg class="i" aria-hidden="true"><use href="#i-audif"/></svg>Muéstramelo</button><button class="btn k k-jugar" id="lpOk"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Entendido</button></div></div></div>
 <div class="wait" id="wait" aria-live="polite"><i class="wspin"></i><div><b id="waitT">Pensando…</b><small id="waitP"></small></div><span id="waitS"></span></div>
 <div class="surp" id="surp"><div class="sc"><small>¡Sorpresa!</small><b id="surpN"></b><span id="surpV"></span></div></div>
-<div class="home" id="home" aria-modal="true" role="dialog"><div class="hbg" aria-hidden="true"><b></b><b></b><b></b><span>♞</span><span>♛</span><span>♜</span><span>♝</span><span>♟&#xFE0E;</span><span>♚</span></div><div class="hm">
+<div class="home" id="home" aria-modal="true" role="dialog"><button class="hest" id="hEst" aria-label="Cambiar estilo" title="Cambiar estilo"><span class="hest-k"><svg class="i" aria-hidden="true"><use href="#i-ojo"/></svg></span><b id="hEstL">Estilo</b></button><div class="hbg" aria-hidden="true"><b></b><b></b><b></b><span>♞</span><span>♛</span><span>♜</span><span>♝</span><span>♟&#xFE0E;</span><span>♚</span></div><div class="hm">
   <div class="hero" aria-hidden="true"><div class="hsq"><i></i><i></i><i></i><i></i><i></i></div><div class="hstage"><div class="ksh"></div><div class="kpos"><div class="knf"><svg viewBox="0 0 100 120"><defs>
 <linearGradient id="kI" x1="0" y1="0" x2="1" y2=".9"><stop offset="0" stop-color="#fffdf6"/><stop offset=".55" stop-color="#ece3cf"/><stop offset="1" stop-color="#c9b896"/></linearGradient>
 <linearGradient id="kE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ecdc"/><stop offset="1" stop-color="#bfae8a"/></linearGradient></defs>
@@ -2979,11 +2985,11 @@ if(S.demo)S.demo=false;
 fullDraw();drawAll();setTimeout(auto,500);
 if(S.mode==="ana"&&S.ana&&S.ana.state==="run"&&S.ana.moves)analyzeGame(S.ana,ANADEPTH);
 const MODEN={edit:"el editor",free:"el tablero",open:"tus aperturas",ex:"los ejercicios",pz:"los ejercicios",ana:"el análisis",plan:"tu plan",guia:"el juego guiado",tr:"tus correcciones"};
-$("hVoz").onclick=e=>{e.stopPropagation();vozSheet()};$("bVozM").onclick=e=>{e.stopPropagation();vozSheet()};const estSet=v=>{document.documentElement.classList.toggle("t-suave",v==="suave");store.set("ajedrez-estilo",v);$("estLbl").textContent="Estilo: "+(v==="suave"?"suave":"clásico");const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=v==="suave"?"#d8d6d3":"#161a15"};
+$("hVoz").onclick=e=>{e.stopPropagation();vozSheet()};$("bVozM").onclick=e=>{e.stopPropagation();vozSheet()};const estSet=v=>{document.documentElement.classList.toggle("t-suave",v==="suave");store.set("ajedrez-estilo",v);$("estLbl").textContent="Estilo: "+(v==="suave"?"suave":"clásico");const hl=$("hEstL");if(hl)hl.textContent=v==="suave"?"Estilo suave":"Estilo clásico";const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=v==="suave"?"#d8d6d3":"#161a15"};
 estSet(store.get("ajedrez-estilo","clasico"));$("bEstilo").onclick=e=>{e.stopPropagation();estSet(store.get("ajedrez-estilo","clasico")==="suave"?"clasico":"suave");toast(store.get("ajedrez-estilo")==="suave"?"Estilo suave":"Estilo clásico",1200)};
 const homeOpen=()=>{tourStop();vzPaint();const h=$("home");$("hCont").textContent="Seguir donde iba · "+(MODEN[S.mode]||"el tablero");h.classList.remove("out");h.classList.add("on");snd("tap")};
 const homeClose=f=>{const h=$("home");h.classList.add("out");setTimeout(()=>{h.classList.remove("on","out");f&&f()},260)};
-$("home").onclick=e=>{const b=e.target.closest("[data-go]");if(b){snd("whoosh");homeClose(()=>b.dataset.go==="cas"?openCas():$(b.dataset.go).click());return}if(e.target.id==="hCont")homeClose(()=>{if(S.mode==="ana"&&S.ana&&S.ana.state==="done"&&S.ana.showRev)revOpen()})};
+$("home").onclick=e=>{if(e.target.closest("#hEst")){$("bEstilo").click();return}const b=e.target.closest("[data-go]");if(b){snd("whoosh");homeClose(()=>b.dataset.go==="cas"?openCas():$(b.dataset.go).click());return}if(e.target.id==="hCont")homeClose(()=>{if(S.mode==="ana"&&S.ana&&S.ana.state==="done"&&S.ana.showRev)revOpen()})};
 document.querySelector(".top .logo").onclick=homeOpen;
 $("bInicio").onclick=()=>homeOpen();
 $("casClose").onclick=()=>$("casSheet").classList.remove("on");$("casSheet").onclick=e=>{if(e.target.id==="casSheet")e.target.classList.remove("on");const b=e.target.closest("[data-cas]");if(b)startCas(+b.dataset.cas)};
