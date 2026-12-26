@@ -296,6 +296,23 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - Límite: diagramas de libro, capturas y pantallas. No tableros reales de madera.
 - El lector (`foto-modelo.bin`) se entrenó con diagramas generados: scripts en `foto/`.
 
+### 5.4d Videoclase de aperturas (formato de video corto)
+- Tomado del formato de los shorts de aperturas: **portada** (nombre, "3 variantes · hasta 10
+  jugadas cada una"), **las jugadas comunes** con un rótulo cada una ("Peón e4"), **"Y aquí el
+  blanco/negro elige el camino"**, y luego **cada variante** con su portada (número, nombre,
+  partidas de maestros si Lichess responde) y sus jugadas hasta la jugada 10. Las jugadas
+  importantes llevan su idea en el rótulo ("Peón e5, gana espacio"). Al final de cada variante
+  va **el análisis chiquito**: una frase con flechas doradas en el tablero. Cierra con
+  **"¿Cuál jugarías?"**: tocar una variante la abre para practicarla.
+- Arriba: nombre de la variante y la jugada en notación ("4. Cf3 e6"); barra de 5 partes.
+- La voz dice cada rótulo y la pieza se mueve en ese momento; nunca va más rápido que la voz
+  (sin voz, ~1 s por jugada). Tocar el tablero pausa; ⏭ salta a la siguiente variante.
+- Dónde está: en Aperturas, el botón de ramas (videoclase al azar); al practicar una apertura,
+  el botón de ramas; y en Estudio. Las 40 aperturas de la app tienen su videoclase
+  (videoclases.json, hecho con los scripts de la carpeta vclase/).
+- **Cada jugada se comprobó con Stockfish**: ninguna de las 120 líneas regala nada; si una
+  jugada perdía más de 1,3 peones, la línea se cortó antes.
+
 ### 5.4c Juego guiado (reemplaza a "Mi plan")
 - Juegas contra la máquina (eliges color y nivel antes de la primera jugada). **Después de
   cada jugada tuya** el entrenador dice, en una tarjeta y en voz, qué tal fue y por qué.
@@ -424,6 +441,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   análisis siempre al máximo y en todos los menús; el análisis sobrevive al cambio de pantalla;
   momentos sin repetición (lo que jugaste / lo que había que jugar); 🔍 Analizar también en
   Estudio; sección de pendientes.
+- **26-dic-2026** · Videoclases de las 40 aperturas, con el formato del short de la Caro-Kann.
 - **24-dic-2026** · Juego guiado en lugar de Mi plan (comenta cada jugada sin adelantar);
   💾 Guardar en todas las pantallas y se sigue desde la jugada en que quedó.
 - **24-dic-2026** · Un solo sistema de botones e íconos de línea en toda la app (1.6); menú de ocho

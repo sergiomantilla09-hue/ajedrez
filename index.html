@@ -834,11 +834,44 @@ body.study .evb{display:none}@media (max-width:899px){body.study.ana .app{--bs:m
 .coach.c-best{border-color:#2f9e6b}.coach.c-best b{color:#2f9e6b}.coach.c-bri{border-color:#1fa7b8}.coach.c-bri b{color:#1fa7b8}
 .coach.c-ok{border-color:#81b64c}.coach.c-imp{border-color:#e9a83a}.coach.c-imp b{color:#c98516}.coach.c-err{border-color:#e5774b}.coach.c-err b{color:#d4612f}.coach.c-grave{border-color:#d33}.coach.c-grave b{color:#d33}
 .coach.c-wait{color:var(--soft);display:flex;align-items:center;gap:8px}.cdot{width:9px;height:9px;border-radius:50%;background:var(--acc);animation:hipulse 1s infinite}
+
+/* videoclase de aperturas (formato de video corto) */
+.vc{position:fixed;inset:0;z-index:80;display:none;background:radial-gradient(120% 80% at 50% 0%,#2a3a63 0%,#16203a 55%,#0d1424 100%);color:#fff;overflow:hidden}
+.vc.on{display:block;animation:fadeup .3s both}
+.vc::before{content:"";position:absolute;inset:0;opacity:.06;background:conic-gradient(#fff 25%,transparent 0 50%,#fff 0 75%,transparent 0) 0 0/64px 64px;transform:rotate(-12deg) scale(1.4);pointer-events:none}
+.vcin{position:relative;height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 14px)}
+.vctop{display:flex;align-items:center;gap:10px}.vcx{width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;flex:none}.vcx svg{width:18px;height:18px}
+.vcbar{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.vcbar i{height:4px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}.vcbar b{display:block;height:100%;background:#8fb4ff;transition:width .4s}
+.vchead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-height:30px}.vchead b{font-size:20px;letter-spacing:.02em;font-weight:900}.vchead span{font-size:20px;font-weight:800;color:#dfe8ff;white-space:nowrap}
+.vcbw{width:100%;aspect-ratio:1}.vcb{position:relative;width:100%;height:100%;border-radius:10px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.vcsq{position:absolute;inset:0;background:conic-gradient(#7f97bf 25%,#e8eef7 0 50%,#7f97bf 0 75%,#e8eef7 0) 0 0/25% 25%}
+.vchl i{position:absolute;width:12.5%;height:12.5%;background:rgba(246,200,90,.72)}
+.vcpcs{position:absolute;inset:0}.vcp{position:absolute;left:0;top:0;width:12.5%;height:12.5%;transition:transform .42s cubic-bezier(.3,.7,.3,1),opacity .35s;will-change:transform}
+.vcp svg{width:100%;height:100%}.vcp.gone{opacity:0}.vcp.born{animation:fadeup .35s both}
+.vcar{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.vca{stroke:#f6c85a;stroke-width:2.2;stroke-linecap:round;opacity:.92;stroke-dasharray:120;stroke-dashoffset:120;animation:vcdraw .7s forwards}.vcah{fill:#f6c85a;opacity:0;animation:fadeup .3s .5s forwards}
+@keyframes vcdraw{to{stroke-dashoffset:0}}
+.vccard{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;background:rgba(14,21,38,.86);backdrop-filter:blur(3px)}
+.vccard.on{display:flex;animation:fadeup .35s both}.vccard h1{margin:0;font-size:32px;line-height:1.05;font-weight:900;text-transform:uppercase}.vccard p{margin:8px 0 0;color:#c9d6f5;font-size:15px}.vccard small{margin-top:6px;color:#8fa3cc}
+.vcnum{font-size:64px;line-height:1;color:#8fb4ff;font-weight:900}
+.vccard h2{margin:0 0 10px;font-size:24px}.vcrow{display:flex;align-items:center;gap:12px;width:100%;border:0;background:rgba(255,255,255,.08);color:#fff;border-radius:12px;padding:8px;margin:4px 0;text-align:left;font:inherit}
+.vcrow b{display:block;font-size:17px}.vcrow small{color:#a9bbe0}.vcmini{display:grid;grid-template-columns:repeat(8,1fr);width:64px;height:64px;flex:none;border-radius:4px;overflow:hidden}
+.vcmini i{background:#e8eef7}.vcmini i.d{background:#7f97bf}.vcmini svg{width:100%;height:100%;display:block}
+.vcbtns{display:flex;gap:8px;margin-top:10px}.vcbtns .btn{flex:1}
+.vccap{min-height:52px;margin:0;text-align:center;font-size:19px;font-weight:800;line-height:1.3;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.vccap.fin{font-size:17px;font-weight:700;background:rgba(246,200,90,.14);border:1px solid rgba(246,200,90,.45);border-radius:12px;padding:8px 10px;color:#ffe7a8}
+.vcctl{margin-top:auto;display:flex;justify-content:center;gap:14px}.vcc{width:52px;height:52px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}.vcc svg{width:22px;height:22px}
 </style>
 <div class="rev" id="rev"></div>
+<div class="vc" id="vc" aria-modal="true" role="dialog"><div class="vcin">
+  <div class="vctop"><button class="vcx" id="vcX" aria-label="Cerrar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><div class="vcbar" id="vcBar"></div></div>
+  <div class="vchead"><b id="vcH"></b><span id="vcN"></span></div>
+  <div class="vcbw"><div class="vcb" id="vcB"><div class="vcsq"></div><div class="vchl" id="vcHl"></div><div class="vcpcs" id="vcPcs"></div><svg class="vcar" viewBox="0 0 100 100" id="vcAr"></svg><div class="vccard" id="vcCard"></div></div></div>
+  <p class="vccap" id="vcCap"></p>
+  <div class="vcctl"><button class="vcc" id="vcPause" aria-label="Pausa"></button><button class="vcc" id="vcNext" aria-label="Siguiente parte"></button></div>
+</div></div>
 <div class="sheet" id="sheet"><div class="sh">
   <div class="shh"><h2 class="k-estudio"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>Aperturas</h2><button class="close k k-cerrar" id="shClose" aria-label="Cerrar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-  <div class="shrow"><div class="seg" id="colorSeg"><button data-c="w">Con blancas</button><button data-c="b">Con negras</button></div><button class="btn k k-sorpresa" id="bSurp" title="Sorpresa" aria-label="Sorpresa"><svg class="i" aria-hidden="true"><use href="#i-dado"/></svg></button><button class="btn k k-guardar" id="bRec" title="Grabar una línea mía" aria-label="Grabar una línea mía"><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></button></div>
+  <div class="shrow"><div class="seg" id="colorSeg"><button data-c="w">Con blancas</button><button data-c="b">Con negras</button></div><button class="btn k k-sorpresa" id="bSurp" title="Sorpresa" aria-label="Sorpresa"><svg class="i" aria-hidden="true"><use href="#i-dado"/></svg></button><button class="btn k k-explica" id="bVcR" title="Videoclase al azar" aria-label="Videoclase al azar"><svg class="i" aria-hidden="true"><use href="#i-ramas"/></svg></button><button class="btn k k-guardar" id="bRec" title="Grabar una línea mía" aria-label="Grabar una línea mía"><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></button></div>
   <input class="name" id="opQ" placeholder="Buscar apertura (ej. siciliana, eslava…)" autocomplete="off" style="flex:none;width:100%">
   <div class="chips" id="opG"></div>
   <div class="list grid" id="list"></div>
@@ -1277,7 +1310,7 @@ const IC=new Proxy({},{get:(_,n)=>`<svg class="i" aria-hidden="true"><use href="
 const bt=(id,ic,lb,k,dis=false,x="",at="")=>`<button class="btn k k-${k} col${x?" "+x:""}"${id?` id="${id}"`:""}${at?" "+at:""}${dis?" disabled":""}>${IC[ic]}<small>${lb}</small></button>`;
 const btAna=()=>bt("aBoard","ana","Analizar","analizar",!S.all.length&&!(S.mode==="free"&&S.start!==START));
 const btSig=id=>`<button class="btn dos" id="${id}">Siguiente${IC.next}</button>`;
-const OPK={"oPrac":"paso","oUndo":"deshacer","oHint":"pista","oStudy":"estudio","oPlan":"estudio","aBoard":"analizar","oList":"lista","oFlip":"girar","oSnd":"sonido","oMic":"mic"};
+const OPK={"oPrac":"paso","oUndo":"deshacer","oHint":"pista","oStudy":"estudio","oVid":"explica","oPlan":"estudio","aBoard":"analizar","oList":"lista","oFlip":"girar","oSnd":"sonido","oMic":"mic"};
 const cerrar=(id,at="")=>`<button class="close k k-cerrar"${id?` id="${id}"`:""}${at?" "+at:""} aria-label="Cerrar">${IC.x}</button>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const seg=(id,opts,val)=>`<div class="seg" id="${id}">${opts.map(([v,t])=>`<button data-v="${v}" class="${String(v)===String(val)?"on":""}">${t}</button>`).join("")}</div>`;
@@ -1412,6 +1445,79 @@ function posBind(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f},A=S.ana;
 function posMarks(){const A=S.ana,arr=$("arrows"),l=A.lines&&A.lines[A.sel||0],e=A.lines&&A.lines[0]&&A.lines[0].e;$("evw").style.height=(!e?50:e.mate!=null?(e.mate>0?100:0):Math.max(4,Math.min(96,winPct({cp:e.cp}))))+"%";
   const u=l&&S.moves.length<S.all.length?S.all[S.moves.length]:null,h=u?drawArrow(sqOf(u),sqOf(u.slice(2)),"#5fae3a"):"";arr.dataset.h=h;arr.innerHTML=h}
 
+// ---------- Videoclase de aperturas: portada, jugadas comunes, 3 variantes hasta la jugada 10, análisis final y "¿Cuál jugarías?" ----------
+// Ritmo de video corto: cada jugada con su rótulo, la voz la nombra y la pieza se mueve en ese momento. Nunca va más rápido que la voz.
+let VCD=null;const VC={on:false,tok:0,paused:false,steps:[],i:0,P:null,els:{},el:null,fam:null};
+const vcData=()=>VCD?Promise.resolve(VCD):fetchT("videoclases.json?v=1",8000).then(r=>r.json()).then(d=>VCD=d);
+const vcHas=n=>VCD?VCD.some(f=>f.k===n):true;
+const vcWait=ms=>new Promise(r=>setTimeout(r,ms));
+function vcSay(t){const tok=VC.tok,min=900+t.length*38;if(!sound)return vcWait(min);const R=vozResolve();
+  if(R.k==="piper"&&VZ.ok[vzBase(R.id)])return withTimeout(audioFor(hablable(t),R.id),5000).then(u=>new Promise(res=>{if(tok!==VC.tok)return res();const a=VC.el;a.src=u;a.onended=()=>res();a.onerror=()=>res();a.play().catch(()=>res());setTimeout(res,t.length*120+3000)})).catch(()=>vcWait(min));
+  if(R.k==="sys")return new Promise(res=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=sysBest();if(v){u.voice=v;u.lang=v.lang}else u.lang="es-MX";u.onend=()=>res();u.onerror=()=>res();speechSynthesis.speak(u);setTimeout(res,t.length*120+3000)}catch(e){res()}});
+  return vcWait(min)}
+function vcPre(i){const R=vozResolve();if(!sound||R.k!=="piper"||!VZ.ok[vzBase(R.id)])return;for(let k=i;k<i+4&&k<VC.steps.length;k++){const s=VC.steps[k];if(s&&s.say)audioFor(hablable(s.say),R.id).catch(()=>{})}}
+// tablero propio de la clase
+function vcSqXY(i){return[(i&7)*12.5,(i>>3)*12.5]}
+function vcDraw(P,anim=true){const pl=$("vcPcs"),old=VC.els,nw={},gone=[];const want={};for(let i=0;i<64;i++)if(P.b[i]!==".")want[i]=P.b[i];
+  const free=Object.entries(old).filter(([i,e])=>want[i]!==e.dataset.p);const keep=new Set();
+  for(const i in want){if(old[i]&&old[i].dataset.p===want[i]){nw[i]=old[i];keep.add(old[i])}}
+  for(const i in want){if(nw[i])continue;let best=null,bd=99;for(const[j,e]of free){if(keep.has(e)||e.dataset.p!==want[i])continue;const d=Math.abs((j>>3)-(i>>3))+Math.abs((j&7)-(i&7));if(d<bd){bd=d;best=e}}
+    if(best){keep.add(best);nw[i]=best}else{const e=document.createElement("div");e.className="vcp born";e.dataset.p=want[i];e.innerHTML=svgOf(want[i]);pl.appendChild(e);nw[i]=e}}
+  for(const e of Object.values(old))if(!keep.has(e)){e.classList.add("gone");setTimeout(()=>e.remove(),400)}
+  for(const i in nw){const e=nw[i],[x,y]=vcSqXY(+i);e.style.transition=anim?"":"none";e.style.transform=`translate(${x*8}%,${y*8}%)`;if(!anim)void e.offsetWidth;e.style.transition=""}
+  VC.els=nw;VC.P=P}
+function vcHL(f,t){$("vcHl").innerHTML=[f,t].filter(x=>x!=null).map(i=>{const[x,y]=vcSqXY(i);return`<i style="left:${x}%;top:${y}%"></i>`}).join("")}
+function vcArrows(list){const g=$("vcAr");g.innerHTML=list.map(u=>{const m=uMove(u),c=i=>[(i&7)*12.5+6.25,(i>>3)*12.5+6.25],[x1,y1]=c(m.f),[x2,y2]=c(m.t),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,ex=x2-ux*3.2,ey=y2-uy*3.2;
+  return`<line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" class="vca"/><polygon points="${x2},${y2} ${ex-uy*2.6},${ey+ux*2.6} ${ex+uy*2.6},${ey-ux*2.6}" class="vcah"/>`}).join("")}
+function vcPlay(u){const m0=uMove(u),L=legal(VC.P),m=L.find(x=>x.f===m0.f&&x.t===m0.t&&(!x.p||x.p===(m0.p||"Q")));if(!m)return;const prev=VC.P,P=play(prev,m);
+  try{moveSnd(prev,m)}catch(e){}vcDraw(P);vcHL(m.f,m.t)}
+function vcPos(moves){let P=fromFen(START);for(const u of moves){const m0=uMove(u),m=legal(P).find(x=>x.f===m0.f&&x.t===m0.t);if(m)P=play(P,m)}return P}
+async function vcCounts(f){try{const r=await fetchT("https://explorer.lichess.ovh/masters?play="+f.tr.split(" ").join(","),3500);const j=await r.json();const M={};(j.moves||[]).forEach(x=>M[x.uci]=x.white+x.draws+x.black);return M}catch(e){return null}}
+function vcSteps(f,M){const st=[],N=["Uno","Dos","Tres"],tr=f.tr?f.tr.split(" "):[];
+  st.push({k:"title",seg:0,say:`Tres variantes, hasta diez jugadas cada una. Así se juega la ${f.t.replace(/^(Defensa|Apertura|Partida|Sistema|Ataque|Gambito) /,m=>m)}.`});
+  tr.forEach((u,i)=>st.push({k:"move",seg:0,u,say:f.tc[i],num:f.tn[i],hdr:f.k,base:tr.slice(0,i)}));
+  if(tr.length)st.push({k:"branch",seg:0,say:`Y aquí ${f.who} elige el camino.`,hdr:f.k});
+  f.v.forEach((v,j)=>{const n=M&&M[v.u0];st.push({k:"card",seg:j+1,j,v,n,say:`${N[j]}: la variante ${v.n.replace(/,.*$/,"")}.`});
+    const ms=v.m.split(" ");ms.forEach((u,i)=>st.push({k:"move",seg:j+1,u,say:v.c[i],num:v.nn[i],hdr:v.n,base:tr.concat(ms.slice(0,i)),reset:i===0}));
+    st.push({k:"fin",seg:j+1,say:v.fin,ar:v.ar,hdr:v.n})});
+  st.push({k:"pick",seg:4,say:"¿Y tú, cuál jugarías?"});return st}
+async function vcOpen(name){try{await vcData()}catch(e){toast("No pude cargar la videoclase. Revisa la conexión.",2200);return}
+  const f=name?VCD.find(x=>x.k===name):VCD[Math.floor(Math.random()*VCD.length)];if(!f){toast("Esta apertura aún no tiene videoclase.",1800);return}
+  if(T.on)tourStop();stopDemo();VC.el=VC.el||new Audio();VC.el.src=SIL;VC.el.play().catch(()=>{});
+  VC.fam=f;VC.on=true;VC.paused=false;const tok=++VC.tok;$("vc").classList.add("on");$("vcPcs").innerHTML="";VC.els={};vcDraw(fromFen(START),false);vcHL();vcArrows([]);vcHdr("","");$("vcCap").textContent="";
+  vcCard(`<h1>${esc(f.t)}</h1><p>3 variantes · hasta 10 jugadas cada una</p><small>${esc(f.s)}</small>`);
+  const M=await Promise.race([vcCounts(f),vcWait(1800).then(()=>null)]);if(tok!==VC.tok)return;
+  VC.steps=vcSteps(f,M);VC.i=0;vcBar();vcRun(tok)}
+function vcHdr(a,b){$("vcH").textContent=a?a.toUpperCase():"";$("vcN").textContent=b||""}
+function vcCard(h){const c=$("vcCard");c.innerHTML=h;c.classList.remove("on");void c.offsetWidth;c.classList.add("on")}
+function vcBar(){const s=VC.steps[VC.i]||{seg:4},n=VC.steps.filter(x=>x.seg===s.seg).length,k=VC.steps.slice(0,VC.i+1).filter(x=>x.seg===s.seg).length;
+  $("vcBar").innerHTML=[0,1,2,3,4].map(g=>`<i><b style="width:${g<s.seg?100:g>s.seg?0:Math.round(k/n*100)}%"></b></i>`).join("")}
+let vcLastW="";
+async function vcRun(tok){while(VC.on&&tok===VC.tok&&VC.i<VC.steps.length){if(VC.paused){await vcWait(250);continue}
+  const s=VC.steps[VC.i];vcBar();vcPre(VC.i+1);const cap=$("vcCap");
+  if(s.k==="title"){await vcSay(s.say);await vcWait(300)}
+  else if(s.k==="move"){$("vcCard").classList.remove("on");vcArrows([]);if(s.reset||VC.i&&VC.steps[VC.i-1].k!=="move"){vcDraw(vcPos(s.base));vcHL();await vcWait(450)}
+    const white=/^\d+\. /.test(s.num);const nm=white?s.num:(vcLastW&&vcLastW.split(".")[0]===s.num.split("…")[0]?vcLastW+" "+s.num.split("… ")[1]:s.num);vcLastW=white?s.num:"";
+    vcHdr(s.hdr,nm);cap.className="vccap";cap.textContent=s.say;const sp=vcSay(s.say);await vcWait(140);if(tok!==VC.tok)return;vcPlay(s.u);await Promise.all([sp,vcWait(950)]);await vcWait(160)}
+  else if(s.k==="branch"){cap.className="vccap";cap.textContent=s.say;await vcSay(s.say);await vcWait(400)}
+  else if(s.k==="card"){vcArrows([]);vcLastW="";vcHdr(s.v.n,"");cap.textContent="";
+    vcCard(`<b class="vcnum">${s.j+1}</b><h1>${esc(s.v.n)}</h1>${s.n?`<p>${s.n.toLocaleString("es-CO")} partidas de maestros con ${esc(s.v.first)}</p>`:`<p>Empieza con ${esc(s.v.first)}</p>`}`);
+    cap.className="vccap";cap.textContent=s.say;await Promise.all([vcSay(s.say),vcWait(1900)])}
+  else if(s.k==="fin"){vcArrows(s.ar||[]);cap.className="vccap fin";cap.textContent=s.say;await Promise.all([vcSay(s.say),vcWait(1800)]);await vcWait(500)}
+  else if(s.k==="pick"){vcPick();cap.className="vccap";cap.textContent="";await vcSay(s.say);VC.i++;vcBar();return}
+  if(tok!==VC.tok)return;VC.i++}}
+function vcPick(){const f=VC.fam,tr=f.tr?f.tr.split(" "):[];vcHdr("¿Cuál jugarías?","");vcArrows([]);
+  vcCard(`<h2>¿Cuál jugarías?</h2>${f.v.map((v,j)=>{const P=vcPos(tr.concat([v.u0]));let mb="";for(let i=0;i<64;i++){const p=P.b[i];mb+=`<i class="${((i>>3)+(i&7))%2?"d":""}">${p!=="."?svgOf(p):""}</i>`}
+    return`<button class="vcrow" data-j="${j}"><span class="vcmini">${mb}</span><span><b>${j+1}. ${esc(v.n)}</b><small>${esc(v.first)} · tocar para practicarla</small></span></button>`}).join("")}<div class="vcbtns"><button class="btn k k-paso" id="vcAgain">${IC.restart}Otra vez</button><button class="btn k k-sorpresa" id="vcRand">${IC.dado}Otra al azar</button></div>`);
+  $("vcCard").querySelectorAll(".vcrow").forEach(b=>b.onclick=()=>vcPractice(+b.dataset.j));$("vcAgain").onclick=()=>vcOpen(f.k);$("vcRand").onclick=()=>{let n;do n=VCD[Math.floor(Math.random()*VCD.length)].k;while(n===f.k&&VCD.length>1);vcOpen(n)}}
+function vcClose(){VC.on=false;VC.tok++;try{VC.el&&VC.el.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}$("vc").classList.remove("on")}
+function vcPractice(j){const f=VC.fam,v=f.v[j],seq=(f.tr?f.tr.split(" "):[]).concat(v.m.split(" "));vcClose();
+  const o=allOps().filter(o=>o.n===f.k&&o.m&&o.m.length>(f.tr?f.tr.split(" ").length:0)).find(o=>seq.slice(0,(f.tr?f.tr.split(" ").length:0)+1).every((u,i)=>o.m[i]&&o.m[i].slice(0,4)===u.slice(0,4)));
+  const neg=/^Defensa|Siciliana|Benko|Benoni|Grünfeld/.test(f.t);
+  if(o){S.color=neg?"b":"w";startOpening(o.id);toast("Practica "+f.k+" · "+v.n,1800);return}
+  // si la app no tiene esa línea exacta: se abre el tablero con la variante jugada, para seguir desde ahí
+  stopDemo();br=null;S.mode="free";S.rec=false;S.rival="none";S.flip=false;newGame();S.moves=seq.slice();S.all=seq.slice();rebuild();fullDraw();drawAll();toast(f.k+" · "+v.n+": sigue desde aquí",2000)}
+
 // ---------- Juego guiado: juegas contra la máquina y, tras cada jugada tuya, el entrenador dice por qué fue buena o mala ----------
 // Nunca adelanta jugadas: habla de la jugada que hiciste y de lo que dejó (qué ganaste, qué descuidaste), sin decir qué mover.
 const CO={tok:0,last:null,list:[],flags:{}};
@@ -1515,7 +1621,7 @@ function panel(){requestAnimationFrame(cabe);anaLayout();const p=$("panel");let 
     if(k>=n&&n){const key=o.id+"|"+n+"|"+S.color;if(lpKey!==key){lpKey=key;const P=hist[n-1]?play(hist[n-1].pos,hist[n-1].m):pos;setTimeout(()=>showLinePlan(o,P),o.cas?1400:700)}}else if(k<n&&lpKey.startsWith(o.id+"|"))lpKey="";
     const ib=(id,ic,lb,x="",dis=false)=>`<button class="ib ${x==="main"?x:"k k-"+OPK[id]+" "+x}" id="${id}" aria-label="${lb}" title="${lb}"${dis?" disabled":""}>${IC[ic]}</button>`;
     const acts=[ib("oDemo",S.demo?"pause":"play",S.demo?"Pausar demostración":"Demostración","main"),ib("oPrac","restart","Practicar desde el inicio"),ib("oUndo","undo","Deshacer","",$("bUndo").disabled),ib("oHint","hint","Pista","",$("bHint").disabled)];
-    if(!o.cas)acts.push(ib("oStudy","book","Estudiar la línea con guía"));if(k>=n)acts.push(ib("oPlan","plan","Qué plantea esta línea"));acts.push(ib("aBoard","ana","Analizar esta partida","",!S.all.length));
+    if(!o.cas)acts.push(ib("oStudy","book","Estudiar la línea con guía"));if(!o.cas&&vcHas(o.n))acts.push(ib("oVid","ramas","Videoclase: las 3 variantes"));if(k>=n)acts.push(ib("oPlan","plan","Qué plantea esta línea"));acts.push(ib("aBoard","ana","Analizar esta partida","",!S.all.length));
     h=`<div class="opb"><div class="oph"><b>${esc(o.v)}</b><span>${k}/${n}</span></div>
     <p class="oid"><b>Intención:</b> ${esc(o.idea||"Línea grabada por ti.")}</p>
     ${note||(G?`<div class="casn tip2"><b>Consejo:</b> ${esc(G[4])}</div>`:"")}
@@ -1539,7 +1645,7 @@ function panel(){requestAnimationFrame(cabe);anaLayout();const p=$("panel");let 
   const mk=S.moves.length+"/"+(br?br.kind+br.step:"");if(S.mode==="ana"&&mk!==panel.m){panel.m=mk;const ah=p.querySelector(".ah");if(ah)ah.classList.add("new")}
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on("oDemo",()=>{if(S.demo){stopDemo();drawAll()}else demo()});
-  on("oPrac",()=>startOpening(S.op));on("aGuide",()=>guideStart());if($("aGuide")&&preFor()&&!PRE.started){PRE.started=PRE.key;vozWarm();setTimeout(preloadAnalysis,2000)}else if($("aGuide")&&PRE.started!==PRE.key){PRE.started=PRE.key;setTimeout(preloadAnalysis,2000)}on("aExp",()=>moveGuide());on("pzExp",()=>pzGuide());on("oUndo",()=>$("bUndo").click());on("oPlan",()=>{const o=opNow(),n=line().length;if(o&&hist[n-1])showLinePlan(o,play(hist[n-1].pos,hist[n-1].m))});on("oHint",()=>$("bHint").click());on("oFlip",()=>$("bFlip").click());on("oSnd",()=>$("bSound").click());on("oMic",()=>vmToggle());{const e=$("sfSel");if(e)e.onchange=()=>{S.sfSkill=+e.value;drawAll()}}{const e=$("lenSel");if(e)e.onchange=()=>{S.fullLine=e.value==="1";startOpening(S.op)}}on("oStudy",()=>{const o=opNow();if(o)startStudy(o)});{const e=$("sfSeg");if(e)e.onclick=ev=>{const b=ev.target.closest("button");if(b){S.sfSkill=+b.dataset.v;drawAll()}}}on("oFull",()=>{S.fullLine=!S.fullLine;startOpening(S.op)});on("oList",()=>{const o=opNow();if(o&&o.cas)openCas();else openSheet()});
+  on("oPrac",()=>startOpening(S.op));on("aGuide",()=>guideStart());if($("aGuide")&&preFor()&&!PRE.started){PRE.started=PRE.key;vozWarm();setTimeout(preloadAnalysis,2000)}else if($("aGuide")&&PRE.started!==PRE.key){PRE.started=PRE.key;setTimeout(preloadAnalysis,2000)}on("aExp",()=>moveGuide());on("pzExp",()=>pzGuide());on("oUndo",()=>$("bUndo").click());on("oPlan",()=>{const o=opNow(),n=line().length;if(o&&hist[n-1])showLinePlan(o,play(hist[n-1].pos,hist[n-1].m))});on("oHint",()=>$("bHint").click());on("oFlip",()=>$("bFlip").click());on("oSnd",()=>$("bSound").click());on("oMic",()=>vmToggle());{const e=$("sfSel");if(e)e.onchange=()=>{S.sfSkill=+e.value;drawAll()}}{const e=$("lenSel");if(e)e.onchange=()=>{S.fullLine=e.value==="1";startOpening(S.op)}}on("oStudy",()=>{const o=opNow();if(o)startStudy(o)});on("oVid",()=>{const o=opNow();if(o)vcOpen(o.n)});{const e=$("sfSeg");if(e)e.onclick=ev=>{const b=ev.target.closest("button");if(b){S.sfSkill=+b.dataset.v;drawAll()}}}on("oFull",()=>{S.fullLine=!S.fullLine;startOpening(S.op)});on("oList",()=>{const o=opNow();if(o&&o.cas)openCas();else openSheet()});
   on("xPrev",()=>loadEx(S.ex-1));on("xNext",()=>loadEx(S.ex+1));
   on("xSol",()=>{if(exDone())return;const m=legal(pos).find(x=>{const n=play(pos,x);return inCheck(n)&&!legal(n).length});if(m){doMove(m);toast("Solución: "+hist[hist.length-1].san,1600)}});
   on("recCancel",()=>{S.rec=false;S.mode="free";newGame()});
@@ -2189,10 +2295,10 @@ const studyPanel=()=>{const st=S.study,k=S.moves.length,n=st.m.length,G=st.fam?G
   const tab=S.stTab||"j",tabs=[["j","Jugada"]].concat(G?[["g","Por qué"],["p","El plan"],["c","Cuidado"]]:[]).concat(vs.length?[["v","Otras"]]:[]);
   const body=G&&"gpc".includes(tab)?`<div class="gd2"><p>${esc(G[{g:1,p:2,c:4}[tab]])}</p>${tab==="p"?`<p><b>La idea final:</b> ${esc(G[3])}</p>`:""}</div>`
     :tab==="v"&&vs.length?`<div class="list grid" id="vGrid"></div>`:card;
-  return`<div class="anab"><div class="sth"><b>${esc(st.n)}</b><span>${esc(st.v)}</span><button class="ib sm k k-paso" id="stPrac" title="Practicar esta línea">${IC.restart}</button><button class="ib sm k k-lista" id="stList" title="Otra apertura">${IC.list}</button><button class="ib sm k k-analizar" id="stAna" title="Analizar la línea a fondo" aria-label="Analizar la línea">${IC.ana}</button><button class="ib sm k k-guardar" id="stSave" title="Guardar para seguir después" aria-label="Guardar">${IC.guardar}</button></div>
+  return`<div class="anab"><div class="sth"><b>${esc(st.n)}</b><span>${esc(st.v)}</span><button class="ib sm k k-paso" id="stPrac" title="Practicar esta línea">${IC.restart}</button><button class="ib sm k k-lista" id="stList" title="Otra apertura">${IC.list}</button><button class="ib sm k k-analizar" id="stAna" title="Analizar la línea a fondo" aria-label="Analizar la línea">${IC.ana}</button><button class="ib sm k k-explica" id="stVid" title="Videoclase: las 3 variantes" aria-label="Videoclase">${IC.ramas}</button><button class="ib sm k k-guardar" id="stSave" title="Guardar para seguir después" aria-label="Guardar">${IC.guardar}</button></div>
     <div class="bar"><div style="width:${k/n*100}%"></div></div>${tabs.length>1?`<div class="seg sm" id="stTabs">${tabs.map(([v,t])=>`<button data-v="${v}" class="${tab===v?"on":""}">${t}</button>`).join("")}</div>`:""}${body}</div>
     <div class="nav"><button class="k k-paso" id="sFirst" aria-label="Inicio">${IC.first}</button><button class="k k-paso" id="sPrev" aria-label="Anterior">${IC.prev}</button><button id="sNext" class="main" aria-label="Siguiente">${IC.next}</button><button class="k k-paso" id="sLast" aria-label="Final">${IC.last}</button><button id="sPlay" class="k k-voz${stT?" on":""}" aria-label="${stT?"Pausar":"Que se juegue sola"}" title="${stT?"Pausar":"Que se juegue sola"}">${stT?IC.pause:IC.play}</button></div>`};
-const studyBind=()=>{const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};on("stAna",()=>{clearInterval(stT);stT=null;anaHere()});on("stSave",()=>gdSave(false));{const t=$("stTabs");if(t)t.onclick=ev=>{const b=ev.target.closest("button");if(b){S.stTab=b.dataset.v;panel()}}}const stop=()=>{clearInterval(stT);stT=null};
+const studyBind=()=>{const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};on("stAna",()=>{clearInterval(stT);stT=null;anaHere()});on("stSave",()=>gdSave(false));on("stVid",()=>vcOpen(S.study?S.study.n:null));{const t=$("stTabs");if(t)t.onclick=ev=>{const b=ev.target.closest("button");if(b){S.stTab=b.dataset.v;panel()}}}const stop=()=>{clearInterval(stT);stT=null};
   on("sFirst",()=>{stop();goTo(0)});on("sPrev",()=>{stop();goTo(S.moves.length-1)});on("sNext",()=>{stop();goTo(S.moves.length+1)});on("sLast",()=>{stop();goTo(S.all.length)});
   on("sPlay",()=>{if(stT){stop();panel();return}if(S.moves.length>=S.all.length)goTo(0);stT=setInterval(()=>{if(S.mode!=="study"||S.moves.length>=S.all.length){stop();panel();return}goTo(S.moves.length+1)},2600);panel()});
   on("stPrac",()=>{stop();const st=S.study;S.dbOp={id:"st"+Date.now(),g:"db",n:st.n,v:st.v,lv:3,idea:st.idea,m:st.m,eco:st.eco,off:st.off};S.fullLine=true;startOpening(S.dbOp.id)});
@@ -2209,7 +2315,10 @@ $("shClose").onclick=()=>$("sheet").classList.remove("on");
 $("sheet").onclick=e=>{if(e.target.id==="sheet")$("sheet").classList.remove("on")};
 $("bRec").onclick=()=>{$("sheet").classList.remove("on");stopDemo();S.rec=true;S.mode="free";S.rival="none";S.flip=false;newGame()};
 document.querySelector(".tabs").addEventListener("click",()=>snd("tap"));
-$("bPlan").onclick=()=>guiaStart();$("bSave").onclick=()=>{if(!S.all.length&&S.start===START){toast("Aún no hay nada que guardar: juega o monta una posición",1800);return}gdSave(false)};
+$("bPlan").onclick=()=>guiaStart();$("vcX").onclick=vcClose;$("vcPause").onclick=()=>{VC.paused=!VC.paused;$("vcPause").innerHTML=VC.paused?IC.play:IC.pause;if(VC.paused){try{VC.el.pause();speechSynthesis.cancel()}catch(e){}}};$("vcPause").innerHTML=IC.pause;$("vcNext").innerHTML=IC.next;
+$("vcNext").onclick=()=>{if(!VC.on||!VC.steps.length)return;const s=VC.steps[VC.i];if(!s)return;let j=VC.i+1;while(j<VC.steps.length&&VC.steps[j].seg===s.seg)j++;try{VC.el.pause();speechSynthesis.cancel()}catch(e){}VC.i=j;VC.paused=false;$("vcPause").innerHTML=IC.pause;const t=++VC.tok;vcRun(t)};
+$("vcB").onclick=e=>{if(e.target.closest(".vcrow,.btn"))return;$("vcPause").click()};
+$("bVcR").onclick=()=>{$("sheet").classList.remove("on");vcOpen(null)};$("bSave").onclick=()=>{if(!S.all.length&&S.start===START){toast("Aún no hay nada que guardar: juega o monta una posición",1800);return}gdSave(false)};
 $("bReset").onclick=()=>{stopDemo();br=null;S.mode="free";S.rec=false;S.rival="none";S.flip=false;newGame()};
 $("bEx").onclick=()=>{if((S.pzSrc||"lichess")==="mate1"){S.mode="ex";loadEx(S.ex);return}if(S.mode==="pz"&&S.pz&&!S.pz.done)return;loadPuzzle()};
 $("bOp").onclick=openSheet;
