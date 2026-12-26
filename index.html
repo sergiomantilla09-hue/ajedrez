@@ -864,7 +864,7 @@ body.study .evb{display:none}@media (max-width:899px){body.study.ana .app{--bs:m
 .vcmini i{background:var(--lt)}.vcmini i.d{background:var(--dk)}.vcmini svg{width:100%;height:100%;display:block}
 .vcbtns{display:flex;gap:8px;margin-top:10px}.vcbtns .btn{flex:1}
 .vccap{min-height:52px;margin:0;text-align:center;font-size:19px;font-weight:800;line-height:1.3;text-shadow:0 2px 8px rgba(0,0,0,.4)}
-.vccap.err{color:#ff8a7a}.vccap.plan{font-size:15.5px;font-weight:600;text-align:left;border-radius:12px;padding:8px 11px;background:rgba(255,255,255,.08)}.vccap.plan b{display:block;font-size:14px;letter-spacing:.02em;margin-bottom:2px;color:#a7d46f}.vccap.plan small{display:block;margin-top:4px;font-size:13px;opacity:.8}
+.vccap.err{color:#ff8a7a}.vccap.ysi{color:#ffd27a}.vcpv{display:block;margin-top:4px;font-size:13px;opacity:.85;font-weight:600}html.t-suave .vccap.ysi{color:#b4761a}.vccap.plan{font-size:15.5px;font-weight:600;text-align:left;border-radius:12px;padding:8px 11px;background:rgba(255,255,255,.08)}.vccap.plan b{display:block;font-size:14px;letter-spacing:.02em;margin-bottom:2px;color:#a7d46f}.vccap.plan small{display:block;margin-top:4px;font-size:13px;opacity:.8}
 .vchl i.zw{background:rgba(167,212,111,.22)}.vchl i.zb{background:rgba(120,150,255,.2)}html.t-suave .vccap.plan{background:var(--bg);box-shadow:var(--nu-s)}html.t-suave .vccap.plan b{color:var(--acc)}.vchl.err i{background:rgba(229,83,75,.6)}html.t-suave .vccap.err{color:#c8463f}
 .vccap.fin{font-size:17px;font-weight:700;background:rgba(246,200,90,.14);border:1px solid rgba(246,200,90,.45);border-radius:12px;padding:8px 10px;color:#ffe7a8}
 .vcctl{margin-top:auto;display:flex;justify-content:center;gap:14px}.vcc{width:52px;height:52px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}.vcc svg{width:22px;height:22px}
@@ -875,7 +875,7 @@ body.study .evb{display:none}@media (max-width:899px){body.study.ana .app{--bs:m
    blancas y grafito. Se activa en el menú → Estilo; se guarda. */
 /* colores tomados del video de referencia (gris cálido casi blanco) */
 html.t-suave{color-scheme:light;--bg:#d8d6d3;--panel:#d3d1ce;--panel2:#d3d1ce;--line:transparent;--ink:#2f2e2c;--soft:#7c7975;--acc:#6c5ce7;--acc2:#5a4bd6;
-  --lt:#e6e4e1;--dk:#b9b5b0;--pw:#f6f4f1;--pb:#3d3b38;--po:#8a8580;--pdw:#8a8580;--pdb:#dedbd7;--warn:#c8463f;
+  --lt:#e6e4e1;--dk:#b9b5b0;--pw:#fdfcfa;--pb:#3a3734;--po:#24221f;--pdw:#24221f;--pdb:#ece9e4;--warn:#c8463f;
   --nu:6px 6px 14px #b3afa9,-6px -6px 14px #f3f1ee;--nu-s:3px 3px 7px #b6b2ac,-3px -3px 7px #f1efec;--nu-in:inset 4px 4px 9px #b6b2ac,inset -4px -4px 9px #f1efec;--sh:var(--nu)}
 html.t-suave body{background:var(--bg);color:var(--ink)}
 html.t-suave .top{background:var(--bg)!important;box-shadow:none!important}
@@ -903,7 +903,7 @@ html.t-suave .ht small{color:var(--soft)!important}html.t-suave .ht::after{opaci
 html.t-suave .ht .hi{background:var(--bg)!important;box-shadow:var(--nu-s)!important;color:var(--acc)!important}
 html.t-suave .ht:active{box-shadow:var(--nu-in)!important}
 html.t-suave .hcont{background:var(--bg)!important;color:var(--acc)!important;box-shadow:var(--nu-s)!important}
-html.t-suave .knf svg,html.t-suave .hv svg{filter:drop-shadow(4px 6px 8px rgba(120,124,140,.45))}
+html.t-suave .knf svg,html.t-suave .hv svg{filter:drop-shadow(2px 3px 3px rgba(90,86,80,.35))}
 html.t-suave .hsq{box-shadow:var(--nu)}
 html.t-suave .vc{background:radial-gradient(120% 80% at 50% 0%,#e2e0dd,#d6d4d1 70%);color:var(--ink)}html.t-suave .vc::before{opacity:0}
 html.t-suave .vcb{box-shadow:var(--nu)}html.t-suave .vccard{background:rgba(214,212,209,.95);color:var(--ink)}html.t-suave .vccard p,html.t-suave .vccard small{color:var(--soft)}
@@ -921,6 +921,8 @@ html.t-suave .hest{background:var(--bg);color:var(--ink);box-shadow:var(--nu-in)
 
 .updbar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);z-index:200;border:0;border-radius:999px;padding:10px 16px;background:#81b64c;color:#fff;font:inherit;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);display:flex;gap:8px;align-items:center;animation:fadeup .3s both}
 html.t-suave .updbar{background:var(--acc)}
+
+html.t-suave .pc svg,html.t-suave .vcp svg{filter:drop-shadow(0 1px 0 rgba(0,0,0,.16))}
 </style>
 <div class="rev" id="rev"></div>
 <div class="vc" id="vc" aria-modal="true" role="dialog"><div class="vcin">
@@ -1510,7 +1512,7 @@ function posMarks(){const A=S.ana,arr=$("arrows"),l=A.lines&&A.lines[A.sel||0],e
 // Ritmo de video corto: cada jugada con su rótulo, la voz la nombra y la pieza se mueve en ese momento. Nunca va más rápido que la voz.
 // Hay video para TODAS las aperturas: 40 curadas (con ideas) y las 149 familias de la base (hasta 20 variantes cada una).
 let VCD=null;const VC={on:false,tok:0,paused:false,steps:[],i:0,P:null,els:{},el:null,fam:null,mode:"auto",cnt:null};
-const vcData=()=>VCD?Promise.resolve(VCD):fetchT("videoclases.json?v=2",9000).then(r=>r.json()).then(d=>VCD=d);
+const vcData=()=>VCD?Promise.resolve(VCD):fetchT("videoclases.json?v=3",9000).then(r=>r.json()).then(d=>VCD=d);
 const vcHas=()=>true;
 const vcWait=ms=>new Promise(r=>setTimeout(r,ms));
 const VPN={P:"Peón",N:"Caballo",B:"Alfil",R:"Torre",Q:"Dama",K:"Rey"};
@@ -1553,6 +1555,13 @@ function vcVarSteps(f,j,M,num){const tr=vcTr(f),v=f.v[j],ms=v.m.split(" "),N=VCN
   st.push({k:"card",seg:num,j,v,n,first,say:`${N[j]?N[j]+": ":""}${/^(Variante|Ataque|Gambito|Defensa|Sistema|Línea|Contragambito)/.test(v.n)?"la "+v.n.replace(/^(Ataque|Gambito|Sistema|Contragambito)/,m=>m.toLowerCase()):"la variante "+v.n.replace(/,.*$/,"")}.`.replace("la ataque","el ataque").replace("la gambito","el gambito").replace("la sistema","el sistema").replace("la contragambito","el contragambito")});
   L.forEach((x,i)=>st.push({k:"move",seg:num,u:x.u,say:x.cap,num:x.num,hdr:v.n,base:tr.concat(ms.slice(0,i)),reset:i===0}));
   st.push({k:"fin",seg:num,say:v.fin,ar:v.ar||[],hdr:v.n});
+  // "¿Y si…?": jugadas que parecen naturales pero son errores, y cómo aprovecharlas (DISENO 5.4d)
+  const full=tr.concat(ms);(v.x||[]).forEach(x=>{const base=full.slice(0,x.at),L=vcLines(base.concat([x.m],x.p)).slice(base.length);if(!L.length)return;
+    const quien=x.at%2===0?"las blancas":"las negras",otro=x.at%2===0?"negras":"blancas",mv=L[0].num.replace(/^\d+(\.|…) /,"");
+    st.push({k:"ysi",seg:num,base,hdr:"¿Y si…?",say:`¿Y si ${quien} juegan ${mv}? Parece natural, pero es un error.`});
+    L.forEach((y,i)=>st.push({k:"move",seg:num,u:y.u,num:y.num,hdr:"¿Y si…?",base:base.concat([x.m],x.p).slice(0,base.length+i),err:i===0,
+      say:i===0?(x.t1||`${y.cap}: el error.`):i===1?(x.t2?"¡Aprovéchalo! "+x.t2:`¡Aprovéchalo! ${y.cap}`):y.cap}));
+    st.push({k:"fin",seg:num,hdr:"¿Y si…?",ar:[],pv:x.pv,say:x.t3||(x.res==="mate"?"¡Y es mate! Por eso esa jugada no se puede hacer.":x.res?`Así las ${otro} ganan ${x.res}. Si te la juegan, ya sabes castigarla.`:`Las ${otro} quedan con ventaja clara. Si te la juegan, ya sabes castigarla.`)})});
   // los planes de cada lado, leídos de la posición final (DISENO 5.4d): adónde jugar y por qué
   try{const P=vcPos(tr.concat(ms));for(const me of["w","b"]){const R=readPlan(P,me);if(!R||R.mate)continue;const pt=(R.out||[]).find(o=>o.hl&&o.hl.ar&&o.hl.ar.length)||(R.out||[])[0];
     const clean=t=>(t||"").replace(/<[^>]+>/g,"").trim(),c=clean(R.concl),head=c.split(":")[0],how=c.includes(":")?c.slice(c.indexOf(":")+1).trim():"";
@@ -1588,11 +1597,13 @@ async function vcRun(tok){while(VC.on&&tok===VC.tok&&VC.i<VC.steps.length){if(VC
     vcHdr(s.hdr,nm);cap.className="vccap"+(s.err?" err":"");cap.textContent=s.say;const sp=vcSay(s.say);await vcWait(140);if(tok!==VC.tok)return;
     const m=vcFindMove(VC.P,s.u);if(m){try{moveSnd(VC.P,m)}catch(e){}vcDraw(play(VC.P,m));vcHL(m.f,m.t);$("vcHl").classList.toggle("err",!!s.err)}
     await Promise.all([sp,vcWait(950)]);await vcWait(160)}
-  else if(s.k==="branch"){cap.className="vccap";cap.textContent=s.say;await vcSay(s.say);await vcWait(400)}
+  else if(s.k==="ysi"){vcArrows([]);vcDraw(vcPos(s.base));vcHL();vcLastW="";vcHdr("¿Y si…?","");cap.className="vccap ysi";cap.textContent=s.say;
+    vcCard(`<b class="vcnum">?</b><h1>¿Y si…?</h1><p>${esc(s.say)}</p>`);await Promise.all([vcSay(s.say),vcWait(2000)]);$("vcCard").classList.remove("on");await vcWait(200)}
+    else if(s.k==="branch"){cap.className="vccap";cap.textContent=s.say;await vcSay(s.say);await vcWait(400)}
   else if(s.k==="card"){vcArrows([]);vcLastW="";vcHdr(s.v.n,"");cap.textContent="";
     vcCard(`<b class="vcnum">${VC.mode==="one"?"▶":s.j+1}</b><h1>${esc(s.v.n)}</h1>${s.cas?`<p>${esc(s.first)}</p>`:s.n?`<p>${s.n.toLocaleString("es-CO")} partidas de maestros con ${esc(s.first)}</p>`:`<p>Empieza con ${esc(s.first)}</p>`}`);
     cap.className="vccap";cap.textContent=s.say;await Promise.all([vcSay(s.say),vcWait(1900)])}
-  else if(s.k==="fin"){vcArrows(s.ar||[]);cap.className="vccap fin";cap.textContent=s.say;await Promise.all([vcSay(s.say),vcWait(1800)]);await vcWait(500)}
+  else if(s.k==="fin"){vcArrows(s.ar||[]);cap.className="vccap fin";cap.textContent=s.say;if(s.pv){const sm=document.createElement("small");sm.className="vcpv";sm.textContent="Línea: "+s.pv;cap.appendChild(sm)}await Promise.all([vcSay(s.say),vcWait(1800)]);await vcWait(500)}
   else if(s.k==="plan"){vcArrows(s.ar||[]);$("vcHl").classList.remove("err");$("vcHl").innerHTML=(s.zone||[]).map(i=>{const[x,y]=vcSqXY(i);return`<i class="z${s.me}" style="left:${x}%;top:${y}%"></i>`}).join("");
     vcHdr(s.hdr,s.me==="w"?"Plan blancas":"Plan negras");cap.className="vccap plan "+s.me;cap.innerHTML=`<b>${s.me==="w"?"♔ Plan de las blancas":"♚ Plan de las negras"}</b>${esc(s.say.replace(/^Plan de las \w+: /,""))}`;
     await Promise.all([vcSay(s.say),vcWait(2600)]);await vcWait(500)}
@@ -1689,6 +1700,11 @@ async function coachMove(P0,m){const tok=++CO.tok,me=P0.w,P1=play(P0,m),pc=P0.b[
   else{lab="Jugada hecha";cls="ok"}
   if(!legal(P1).length)good.unshift(inCheck(P1)?"¡Jaque mate! Ganaste la partida.":"Es tablas por ahogado.");
   const parts=(cls==="err"||cls==="grave"||cls==="imp")?[...good.slice(0,1).map(x=>x.replace(/\.$/,"")+", pero…"),...bad.slice(0,2)]:[...good.slice(0,2),...bad.slice(0,1)];
+  // valoración técnica de Stockfish en palabras (sin decir qué jugar)
+  if(r1&&r1.lines[0]){const a2=-coScore(r1.lines[0]),m1=r1.lines[0].mate;let ev;
+    if(m1!=null)ev=m1<0?"Stockfish ve mate a tu favor.":"Stockfish ve mate en contra: hay que defender ya.";
+    else ev=a2>=300?"Stockfish: estás claramente mejor.":a2>=100?"Stockfish: estás algo mejor.":a2>-100?"Stockfish: posición equilibrada.":a2>-300?"Stockfish: el rival está algo mejor.":"Stockfish: el rival está claramente mejor.";
+    parts.push(ev)}
   if(!parts.length)parts.push(cls==="best"||cls==="ok"?"Jugada sólida: mantiene tu posición en orden.":"");
   const san0=hist.length?hist[hist.length-1].san:"",t=parts.join(" ");CO.last={cls,lab,san:san0,t};CO.list.push(CO.last);
   drawAll();anuncia(lab+". "+t)}
@@ -3066,7 +3082,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="65";
+const APPV="66";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}

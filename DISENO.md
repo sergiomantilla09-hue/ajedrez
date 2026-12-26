@@ -152,6 +152,8 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 
 ### 1.8 Estilos de la app (botón "Estilo" en el inicio, y también en el menú +)
 - **Clásico**: el verde de siempre.
+- En Suave las piezas llevan **contorno oscuro y nítido** (#24221f): el gris claro de antes se
+  veía borroso sobre el tablero.
 - **Suave** (el del video de referencia, estilo "soft UI"): todo en un gris casi blanco
   (#d8d6d3, gris cálido tomado del video; tarjetas #d3d1ce). Tarjetas y botones **salen de la superficie** con dos sombras suaves (luz
   arriba-izquierda, sombra abajo-derecha) y **se hunden al tocarlos**. Íconos gris grafito;
@@ -339,6 +341,18 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   ("Peón e5, gana espacio"). Al final de cada variante va **el análisis chiquito** (frase y
   flechas). Se ven solas **las 3 principales** y luego **"¿Cuál jugarías?"** con la lista
   completa: ▶ ver cualquier variante, ↻ practicarla.
+- **"¿Y si…?" (cómo aprovechar errores típicos)**: en las 120 variantes escritas a mano hay hasta
+  dos momentos en que el rival puede hacer una jugada que **parece natural** (Stockfish a poca
+  profundidad la ve entre las primeras, o es una captura o jaque tentador) pero **es un error**
+  (a profundidad 14 pierde más de 1,7 peones y el castigo es único). El video vuelve a esa
+  posición: "¿Y si las negras juegan Axc2?", juega el error en rojo y dice **por qué es error**
+  (deja una pieza sin defensa, debilita al rey…), luego "¡Aprovéchalo!" con el **motivo
+  táctico** (ataque doble, clavada, ataque descubierto, pieza sin defensa) y cierra con la
+  **valoración de Stockfish en palabras** y la línea en notación. 222 en total.
+- **Comentarios técnicos**: las frases finales de las variantes automáticas dicen la valoración
+  de Stockfish y datos de la estructura (pareja de alfiles, peón aislado o doblado, columnas
+  abiertas, enroques opuestos). El Juego guiado también termina cada comentario con la
+  valoración de Stockfish en palabras ("posición equilibrada", "estás algo mejor"…).
 - **Planes al final de cada variante**: después de la frase final vienen dos pasos, **"Plan de
   las blancas"** y **"Plan de las negras"**, leídos de la posición a la que se llegó: en qué
   flanco jugar (zona coloreada en el tablero), qué lo indica (cadena de peones con flecha,
@@ -507,6 +521,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   análisis siempre al máximo y en todos los menús; el análisis sobrevive al cambio de pantalla;
   momentos sin repetición (lo que jugaste / lo que había que jugar); 🔍 Analizar también en
   Estudio; sección de pendientes.
+- **26-dic-2026** · "¿Y si…?" en las videoclases (222 errores típicos y cómo castigarlos), comentarios
+  técnicos con Stockfish, y contorno nítido de las piezas en el estilo Suave.
 - **26-dic-2026** · Las videoclases dicen los planes de blancas y negras al final de cada variante.
 - **26-dic-2026** · Castígalos en video y repaso de a tres; catálogo de 13 a 20 trampas. La app
   revisa sola si hay versión nueva (sección 0).
