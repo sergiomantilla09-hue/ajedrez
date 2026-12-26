@@ -339,6 +339,11 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   ("Peón e5, gana espacio"). Al final de cada variante va **el análisis chiquito** (frase y
   flechas). Se ven solas **las 3 principales** y luego **"¿Cuál jugarías?"** con la lista
   completa: ▶ ver cualquier variante, ↻ practicarla.
+- **Planes al final de cada variante**: después de la frase final vienen dos pasos, **"Plan de
+  las blancas"** y **"Plan de las negras"**, leídos de la posición a la que se llegó: en qué
+  flanco jugar (zona coloreada en el tablero), qué lo indica (cadena de peones con flecha,
+  espacio, centro, columnas abiertas, peones débiles) y qué hacer (llevar piezas, rupturas).
+  La voz los dice; nunca se termina una variante sin decir qué plan sigue.
 - **Seguir viendo de a tres**: en "¿Cuál jugarías?" hay un botón "Seguir viendo: 4–6 de 18"
   que pasa el siguiente bloque de tres variantes como video, y al terminar vuelve a preguntar
   con el bloque siguiente (7–9, 10–12…) hasta verlas todas. Las ya vistas quedan atenuadas.
@@ -502,6 +507,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   análisis siempre al máximo y en todos los menús; el análisis sobrevive al cambio de pantalla;
   momentos sin repetición (lo que jugaste / lo que había que jugar); 🔍 Analizar también en
   Estudio; sección de pendientes.
+- **26-dic-2026** · Las videoclases dicen los planes de blancas y negras al final de cada variante.
 - **26-dic-2026** · Castígalos en video y repaso de a tres; catálogo de 13 a 20 trampas. La app
   revisa sola si hay versión nueva (sección 0).
 - **26-dic-2026** · Videoclase para todas las aperturas (189, hasta 20 variantes); todos los

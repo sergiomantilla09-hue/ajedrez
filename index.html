@@ -864,7 +864,8 @@ body.study .evb{display:none}@media (max-width:899px){body.study.ana .app{--bs:m
 .vcmini i{background:var(--lt)}.vcmini i.d{background:var(--dk)}.vcmini svg{width:100%;height:100%;display:block}
 .vcbtns{display:flex;gap:8px;margin-top:10px}.vcbtns .btn{flex:1}
 .vccap{min-height:52px;margin:0;text-align:center;font-size:19px;font-weight:800;line-height:1.3;text-shadow:0 2px 8px rgba(0,0,0,.4)}
-.vccap.err{color:#ff8a7a}.vchl.err i{background:rgba(229,83,75,.6)}html.t-suave .vccap.err{color:#c8463f}
+.vccap.err{color:#ff8a7a}.vccap.plan{font-size:15.5px;font-weight:600;text-align:left;border-radius:12px;padding:8px 11px;background:rgba(255,255,255,.08)}.vccap.plan b{display:block;font-size:14px;letter-spacing:.02em;margin-bottom:2px;color:#a7d46f}.vccap.plan small{display:block;margin-top:4px;font-size:13px;opacity:.8}
+.vchl i.zw{background:rgba(167,212,111,.22)}.vchl i.zb{background:rgba(120,150,255,.2)}html.t-suave .vccap.plan{background:var(--bg);box-shadow:var(--nu-s)}html.t-suave .vccap.plan b{color:var(--acc)}.vchl.err i{background:rgba(229,83,75,.6)}html.t-suave .vccap.err{color:#c8463f}
 .vccap.fin{font-size:17px;font-weight:700;background:rgba(246,200,90,.14);border:1px solid rgba(246,200,90,.45);border-radius:12px;padding:8px 10px;color:#ffe7a8}
 .vcctl{margin-top:auto;display:flex;justify-content:center;gap:14px}.vcc{width:52px;height:52px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}.vcc svg{width:22px;height:22px}
 
@@ -1551,7 +1552,13 @@ function vcVarSteps(f,j,M,num){const tr=vcTr(f),v=f.v[j],ms=v.m.split(" "),N=VCN
   const first=L[0]?L[0].num.replace(". ",".").replace("… ","…"):"";
   st.push({k:"card",seg:num,j,v,n,first,say:`${N[j]?N[j]+": ":""}${/^(Variante|Ataque|Gambito|Defensa|Sistema|Línea|Contragambito)/.test(v.n)?"la "+v.n.replace(/^(Ataque|Gambito|Sistema|Contragambito)/,m=>m.toLowerCase()):"la variante "+v.n.replace(/,.*$/,"")}.`.replace("la ataque","el ataque").replace("la gambito","el gambito").replace("la sistema","el sistema").replace("la contragambito","el contragambito")});
   L.forEach((x,i)=>st.push({k:"move",seg:num,u:x.u,say:x.cap,num:x.num,hdr:v.n,base:tr.concat(ms.slice(0,i)),reset:i===0}));
-  st.push({k:"fin",seg:num,say:v.fin,ar:v.ar||[],hdr:v.n});return st}
+  st.push({k:"fin",seg:num,say:v.fin,ar:v.ar||[],hdr:v.n});
+  // los planes de cada lado, leídos de la posición final (DISENO 5.4d): adónde jugar y por qué
+  try{const P=vcPos(tr.concat(ms));for(const me of["w","b"]){const R=readPlan(P,me);if(!R||R.mate)continue;const pt=(R.out||[]).find(o=>o.hl&&o.hl.ar&&o.hl.ar.length)||(R.out||[])[0];
+    const clean=t=>(t||"").replace(/<[^>]+>/g,"").trim(),c=clean(R.concl),head=c.split(":")[0],how=c.includes(":")?c.slice(c.indexOf(":")+1).trim():"";
+    const pts=(R.out||[]).map(o=>clean(o.short)).filter(x=>x&&!/sin salir|todas tus piezas/.test(x)).slice(0,2),extra=pts.join(" ");
+    st.push({k:"plan",seg:num,me,hdr:v.n,say:`Plan de las ${me==="w"?"blancas":"negras"}: ${head}. ${extra} ${how?how.charAt(0).toUpperCase()+how.slice(1):""}`.replace(/\s+/g," ").trim(),extra,zone:(R.chl&&R.chl.zone)||[],ar:pt&&pt.hl&&pt.hl.ar?pt.hl.ar.map(a=>sqN(a[0])+sqN(a[1])).filter(u=>u.slice(0,2)!==u.slice(2,4)):[]})}}catch(e){}
+  return st}
 function vcSteps(f,M){const st=[],tr=vcTr(f),nv=f.v.length,who=tr.length%2?"el negro":"el blanco";
   st.push({k:"title",seg:0,say:`${nv>3?nv+" variantes; empezamos por las tres principales":nv===1?"Una variante":nv+" variantes"}, hasta la jugada diez. Así se juega la ${f.t}.`.replace("la Apertura","la apertura").replace("la Defensa","la defensa")});
   vcLines(tr,f.ti||{}).forEach((x,i)=>st.push({k:"move",seg:0,u:x.u,say:x.cap,num:x.num,hdr:f.k.startsWith("eco:")?f.t:f.k,base:tr.slice(0,i)}));
@@ -1586,6 +1593,9 @@ async function vcRun(tok){while(VC.on&&tok===VC.tok&&VC.i<VC.steps.length){if(VC
     vcCard(`<b class="vcnum">${VC.mode==="one"?"▶":s.j+1}</b><h1>${esc(s.v.n)}</h1>${s.cas?`<p>${esc(s.first)}</p>`:s.n?`<p>${s.n.toLocaleString("es-CO")} partidas de maestros con ${esc(s.first)}</p>`:`<p>Empieza con ${esc(s.first)}</p>`}`);
     cap.className="vccap";cap.textContent=s.say;await Promise.all([vcSay(s.say),vcWait(1900)])}
   else if(s.k==="fin"){vcArrows(s.ar||[]);cap.className="vccap fin";cap.textContent=s.say;await Promise.all([vcSay(s.say),vcWait(1800)]);await vcWait(500)}
+  else if(s.k==="plan"){vcArrows(s.ar||[]);$("vcHl").classList.remove("err");$("vcHl").innerHTML=(s.zone||[]).map(i=>{const[x,y]=vcSqXY(i);return`<i class="z${s.me}" style="left:${x}%;top:${y}%"></i>`}).join("");
+    vcHdr(s.hdr,s.me==="w"?"Plan blancas":"Plan negras");cap.className="vccap plan "+s.me;cap.innerHTML=`<b>${s.me==="w"?"♔ Plan de las blancas":"♚ Plan de las negras"}</b>${esc(s.say.replace(/^Plan de las \w+: /,""))}`;
+    await Promise.all([vcSay(s.say),vcWait(2600)]);await vcWait(500)}
   else if(s.k==="pick"){vcPick();cap.className="vccap";cap.textContent="";await vcSay(s.say);VC.i++;vcBar();return}
   if(tok!==VC.tok)return;VC.i++}}
 function vcPick(){const f=VC.fam;if(f.cas)return vcCasPick();vcHdr("¿Cuál jugarías?","");vcArrows([]);VC.mode="auto";
@@ -3056,7 +3066,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="64";
+const APPV="65";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}
