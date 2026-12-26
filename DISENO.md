@@ -12,6 +12,18 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
 
 ---
 
+## 0. Publicar: que el cambio llegue al teléfono
+
+- **Cada cambio se publica con `./publicar.sh`**: sube el número de versión a la vez en
+  `sw.js` (CACHE), `index.html` (APPV) y `version.txt`. Sin eso el teléfono no se entera.
+- La app **revisa sola si hay versión nueva** al abrirse, al volver a ella y cada 5 min
+  (`version.txt` sin caché). Si la hay: en el inicio se actualiza sola; en otra pantalla sale
+  la barra "Hay una versión nueva · Toca para actualizar".
+- El service worker pide la página **sin la caché del navegador** (GitHub Pages la guarda 10
+  min y antes llegaba la versión vieja aunque ya estuviera subida la nueva).
+- Después de subir, **se comprueba en la dirección pública** que `version.txt` ya diga el
+  número nuevo; recién ahí se avisa que está listo.
+
 ## 1. Pantallas: celular y computador
 
 ### 1.1 Nada se desliza y nada queda escondido
@@ -451,6 +463,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   tablero ocupa el ancho del teléfono).
 - El análisis se quedaba bloqueado al cambiar de pantalla: el teléfono congelaba el motor y la
   app lo esperaba hasta 90 s por posición → regla 2.5 (se reinicia y sigue).
+- "A ti se te ve el botón, a mí no": la página llegaba vieja por la caché de 10 min de GitHub
+  y del navegador → sección 0 (versión en tres lugares, revisión sola, página sin caché).
 - La videoclase salía con tablero azul y algunas aperturas decían "no tiene video": colores
   de tablero escritos a mano y videos solo para 40 nombres → regla 1.7 y búsqueda por jugadas.
 - Primeras mascotas: una infantil y otra "gordita, parecía tiburón", con saltos sin sentido.

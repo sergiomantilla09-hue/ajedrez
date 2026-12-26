@@ -1,9 +1,10 @@
 // Guarda la app en el teléfono para que funcione sin internet.
 // La página principal se pide a internet con un tope de 3 s (si la red está lenta, sale la guardada al instante);
 // los demás archivos salen de lo guardado y se actualizan por detrás. Así la app nunca se queda esperando a la red.
-const CACHE = "ajedrez-v61";
+const CACHE = "ajedrez-v62";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./openings.json", "./stockfish-19-lite-single.js","./lozza.js","./wintr.js","./rough.js","./foto.js","./foto-modelo.bin", "./stockfish-19-lite-single.wasm"];
-self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
+// al instalar se pide todo SIN la caché del navegador (GitHub guarda las páginas 10 min y si no, llegaba la versión vieja)
+self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" }))))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && !k.startsWith("voz-")).map(k => caches.delete(k))))); self.clients.claim(); });
 const guardar = (req, r) => { if (r && r.ok && new URL(req.url).origin === location.origin) { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); } return r; };
 self.addEventListener("fetch", e => {
@@ -13,7 +14,7 @@ self.addEventListener("fetch", e => {
   if (url.origin !== location.origin) return; // lo de afuera (voces, ejercicios) lo maneja la app
   const esPagina = req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("index.html") || url.pathname.endsWith("sw.js");
   if (esPagina) {
-    const red = fetch(req).then(r => guardar(req, r));
+    const red = fetch(req, { cache: "no-store" }).then(r => guardar(req, r));
     e.respondWith(new Promise(res => {
       let listo = false;
       const t = setTimeout(() => caches.match(req).then(c => { if (c && !listo) { listo = true; res(c); } }), 3000);

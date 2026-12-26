@@ -916,6 +916,9 @@ html.t-suave .vca{stroke:#6c5ce7}html.t-suave .vcah{fill:#6c5ce7}html.t-suave .v
 .hest-k{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#81b64c;color:#fff;transition:transform .3s}.hest-k .i{width:16px;height:16px}
 .hest b{font-weight:800}
 html.t-suave .hest{background:var(--bg);color:var(--ink);box-shadow:var(--nu-in)}html.t-suave .hest-k{background:var(--bg);color:var(--acc);box-shadow:var(--nu-s);transform:translateX(0)}
+
+.updbar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);z-index:200;border:0;border-radius:999px;padding:10px 16px;background:#81b64c;color:#fff;font:inherit;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);display:flex;gap:8px;align-items:center;animation:fadeup .3s both}
+html.t-suave .updbar{background:var(--acc)}
 </style>
 <div class="rev" id="rev"></div>
 <div class="vc" id="vc" aria-modal="true" role="dialog"><div class="vcin">
@@ -3030,6 +3033,20 @@ setInterval(()=>{const tb=$("tourBar").classList.contains("on"),cd=$("cdown").cl
   if(busy&&busyAt&&Date.now()-busyAt>45000){busy=false;busyAt=0;$("ttext").textContent="";toast("El cálculo tardó demasiado; puedes seguir jugando",2200);drawAll()}},1500);
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
+</script>
+
+<script>
+// ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
+const APPV="62";
+(()=>{let avisado=false;
+  async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
+    if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}
+      const b=document.createElement("button");b.className="updbar";b.innerHTML="<b>Hay una versión nueva</b> Toca para actualizar";b.onclick=()=>aplicar();document.body.appendChild(b);
+      // si estás en la pantalla de inicio, se aplica sola
+      let tries=0;try{tries=+sessionStorage.getItem("upd-"+v)||0}catch(e){}
+      if(tries<1&&document.getElementById("home")?.classList.contains("on")){try{sessionStorage.setItem("upd-"+v,tries+1)}catch(e){}setTimeout(aplicar,600)}}}catch(e){}}
+  async function aplicar(){try{const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith("voz-")).map(k=>caches.delete(k)))}catch(e){}location.replace(location.pathname+"?v="+Date.now())}
+  addEventListener("load",()=>setTimeout(revisar,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)revisar()});setInterval(revisar,5*60*1000)})();
 </script>
 </body>
 </html>
