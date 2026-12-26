@@ -1,7 +1,7 @@
 // Guarda la app en el teléfono para que funcione sin internet.
 // La página principal se pide a internet con un tope de 3 s (si la red está lenta, sale la guardada al instante);
 // los demás archivos salen de lo guardado y se actualizan por detrás. Así la app nunca se queda esperando a la red.
-const CACHE = "ajedrez-v62";
+const CACHE = "ajedrez-v64";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./openings.json", "./stockfish-19-lite-single.js","./lozza.js","./wintr.js","./rough.js","./foto.js","./foto-modelo.bin", "./stockfish-19-lite-single.wasm"];
 // al instalar se pide todo SIN la caché del navegador (GitHub guarda las páginas 10 min y si no, llegaba la versión vieja)
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" }))))); self.skipWaiting(); });

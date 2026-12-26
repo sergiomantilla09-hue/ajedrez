@@ -357,6 +357,19 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - Dónde está: Aperturas → botón de ramas (al azar); al practicar una apertura → botón de
   ramas; en Estudio. Datos en videoclases.json (scripts en vclase/).
 
+### 5.4e Castígalos en video y repaso
+- Cada trampa tiene su video con el mismo formato de las videoclases: portada (nombre y qué
+  se castiga), las jugadas con su rótulo o su nota, **el error del rival en rojo** (rótulo y
+  casillas), el castigo jugada a jugada y la idea al final.
+- **Repaso en video** (botón en Castígalos): pasa todas las trampas de tres en tres, con
+  "Seguir repasando: 4–6 de 20"; la lista deja ver cualquiera (▶) o practicarla (↻).
+- Al practicar una trampa, el botón ▶ "La trampa en video" la muestra sola.
+- Catálogo ampliado a 20 trampas. Nuevas: Trampa del Elefante (Gambito de Dama), Trampa
+  Lasker (Albin, coronación en caballo), Trampa Mortimer (Española), Trampa Halosar
+  (Blackmar-Diemer), Caña de pescar (Berlinesa), Mate ahogado en la Caro-Kann y Petrov copiona.
+  Cada una se comprobó con Stockfish: la jugada marcada como error cambia la evaluación a
+  favor de quien castiga y la posición final es ganadora (o mate).
+
 ### 5.4c Juego guiado (reemplaza a "Mi plan")
 - Juegas contra la máquina (eliges color y nivel antes de la primera jugada). **Después de
   cada jugada tuya** el entrenador dice, en una tarjeta y en voz, qué tal fue y por qué.
@@ -489,6 +502,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   análisis siempre al máximo y en todos los menús; el análisis sobrevive al cambio de pantalla;
   momentos sin repetición (lo que jugaste / lo que había que jugar); 🔍 Analizar también en
   Estudio; sección de pendientes.
+- **26-dic-2026** · Castígalos en video y repaso de a tres; catálogo de 13 a 20 trampas. La app
+  revisa sola si hay versión nueva (sección 0).
 - **26-dic-2026** · Videoclase para todas las aperturas (189, hasta 20 variantes); todos los
   tableros con el mismo verde; nuevo estilo **Suave** para toda la app (menú → Estilo).
 - **26-dic-2026** · Videoclases de las 40 aperturas, con el formato del short de la Caro-Kann.
