@@ -327,6 +327,9 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   ("Peón e5, gana espacio"). Al final de cada variante va **el análisis chiquito** (frase y
   flechas). Se ven solas **las 3 principales** y luego **"¿Cuál jugarías?"** con la lista
   completa: ▶ ver cualquier variante, ↻ practicarla.
+- **Seguir viendo de a tres**: en "¿Cuál jugarías?" hay un botón "Seguir viendo: 4–6 de 18"
+  que pasa el siguiente bloque de tres variantes como video, y al terminar vuelve a preguntar
+  con el bloque siguiente (7–9, 10–12…) hasta verlas todas. Las ya vistas quedan atenuadas.
 - **Todas las aperturas tienen videoclase**: 189 videos (las 40 de la app con ideas
   escritas + las 149 familias de la base de Lichess) y **1.202 variantes**, hasta 20 por
   apertura. Se busca el video cuyo tronco coincide con las jugadas de la línea abierta, así
