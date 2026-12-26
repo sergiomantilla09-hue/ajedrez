@@ -871,12 +871,13 @@ body.study .evb{display:none}@media (max-width:899px){body.study.ana .app{--bs:m
    Todo en un gris casi blanco; los controles salen de la superficie con dos sombras suaves (luz arriba-izquierda,
    sombra abajo-derecha) y al tocarlos se hunden. Un solo acento (morado) para lo activo. Tablero gris claro, piezas
    blancas y grafito. Se activa en el menú → Estilo; se guarda. */
-html.t-suave{color-scheme:light;--bg:#e6e7eb;--panel:#e6e7eb;--panel2:#e6e7eb;--line:transparent;--ink:#33353d;--soft:#8a8d98;--acc:#6c5ce7;--acc2:#5a4bd6;
-  --lt:#f1f1f4;--dk:#c6c8d0;--pw:#fbfbfc;--pb:#43454e;--po:#7d808c;--pdw:#7d808c;--pdb:#e4e4ea;--warn:#d9506a;
-  --nu:6px 6px 14px #c3c5cc,-6px -6px 14px #ffffff;--nu-s:3px 3px 7px #c6c8cf,-3px -3px 7px #ffffff;--nu-in:inset 4px 4px 9px #c6c8cf,inset -4px -4px 9px #ffffff;--sh:var(--nu)}
+/* colores tomados del video de referencia (gris cálido casi blanco) */
+html.t-suave{color-scheme:light;--bg:#d8d6d3;--panel:#d3d1ce;--panel2:#d3d1ce;--line:transparent;--ink:#2f2e2c;--soft:#7c7975;--acc:#6c5ce7;--acc2:#5a4bd6;
+  --lt:#e6e4e1;--dk:#b9b5b0;--pw:#f6f4f1;--pb:#3d3b38;--po:#8a8580;--pdw:#8a8580;--pdb:#dedbd7;--warn:#c8463f;
+  --nu:6px 6px 14px #b3afa9,-6px -6px 14px #f3f1ee;--nu-s:3px 3px 7px #b6b2ac,-3px -3px 7px #f1efec;--nu-in:inset 4px 4px 9px #b6b2ac,inset -4px -4px 9px #f1efec;--sh:var(--nu)}
 html.t-suave body{background:var(--bg);color:var(--ink)}
 html.t-suave .top{background:var(--bg)!important;box-shadow:none!important}
-html.t-suave .card,html.t-suave #panel,html.t-suave .planilla,html.t-suave .sheet .sh,html.t-suave .tabs{background:var(--bg)!important;border:0!important;box-shadow:var(--nu)!important}
+html.t-suave .card,html.t-suave #panel,html.t-suave .planilla,html.t-suave .sheet .sh,html.t-suave .tabs{background:var(--panel)!important;border:0!important;box-shadow:var(--nu)!important}
 html.t-suave .board{border-radius:14px;box-shadow:var(--nu)!important;overflow:hidden}
 html.t-suave .sq.last::after{background:rgba(108,92,231,.22)!important}html.t-suave .sq.sel::after{background:rgba(108,92,231,.3)!important}
 html.t-suave .k,html.t-suave .btn,html.t-suave .btn.k,html.t-suave .ib,html.t-suave .tb,html.t-suave .nav button,html.t-suave .tbc button,html.t-suave .pgr button,html.t-suave .vmtop button,html.t-suave .close,html.t-suave .mb,html.t-suave .pzcfg{
@@ -890,23 +891,23 @@ html.t-suave .seg button{background:transparent!important;color:var(--soft)!impo
 html.t-suave .seg button.on{background:var(--bg)!important;color:var(--acc)!important;box-shadow:var(--nu-s)!important}
 html.t-suave input,html.t-suave textarea,html.t-suave select{background:var(--bg)!important;border:0!important;box-shadow:var(--nu-in)!important;color:var(--ink)!important}
 html.t-suave .coach,html.t-suave .toast{background:var(--bg)!important;box-shadow:var(--nu-s)!important;color:var(--ink)!important}
-html.t-suave .home{background:radial-gradient(120% 80% at 50% 0%,#f3f3f6,#e2e3e8 70%)!important;color:var(--ink)!important;color-scheme:light}
+html.t-suave .home{background:radial-gradient(120% 80% at 50% 0%,#e2e0dd,#d6d4d1 70%)!important;color:var(--ink)!important;color-scheme:light}
 html.t-suave .hbg b{opacity:.35}html.t-suave .hbg b:nth-child(1){background:radial-gradient(closest-side,rgba(108,92,231,.25),transparent)!important}
 html.t-suave .hbg b:nth-child(2){background:radial-gradient(closest-side,rgba(255,255,255,.9),transparent)!important}html.t-suave .hbg b:nth-child(3){background:radial-gradient(closest-side,rgba(170,175,190,.35),transparent)!important}
 html.t-suave .hbg span{color:#9aa0ad}
 html.t-suave .hm h2{background:linear-gradient(100deg,#33353d 40%,#8c7cf0 48%,#33353d 56%) 0 0/250% 100%!important;-webkit-background-clip:text!important;background-clip:text!important}
-html.t-suave .ht{background:var(--bg)!important;border:0!important;color:var(--ink)!important;box-shadow:var(--nu)!important}
+html.t-suave .ht{background:var(--panel)!important;border:0!important;color:var(--ink)!important;box-shadow:var(--nu)!important}
 html.t-suave .ht small{color:var(--soft)!important}html.t-suave .ht::after{opacity:0!important}html.t-suave .ht::before{opacity:.5}
 html.t-suave .ht .hi{background:var(--bg)!important;box-shadow:var(--nu-s)!important;color:var(--acc)!important}
 html.t-suave .ht:active{box-shadow:var(--nu-in)!important}
 html.t-suave .hcont{background:var(--bg)!important;color:var(--acc)!important;box-shadow:var(--nu-s)!important}
 html.t-suave .knf svg,html.t-suave .hv svg{filter:drop-shadow(4px 6px 8px rgba(120,124,140,.45))}
 html.t-suave .hsq{box-shadow:var(--nu)}
-html.t-suave .vc{background:radial-gradient(120% 80% at 50% 0%,#f4f4f7,#e2e3e8 70%);color:var(--ink)}html.t-suave .vc::before{opacity:0}
-html.t-suave .vcb{box-shadow:var(--nu)}html.t-suave .vccard{background:rgba(230,231,235,.94);color:var(--ink)}html.t-suave .vccard p,html.t-suave .vccard small{color:var(--soft)}
+html.t-suave .vc{background:radial-gradient(120% 80% at 50% 0%,#e2e0dd,#d6d4d1 70%);color:var(--ink)}html.t-suave .vc::before{opacity:0}
+html.t-suave .vcb{box-shadow:var(--nu)}html.t-suave .vccard{background:rgba(214,212,209,.95);color:var(--ink)}html.t-suave .vccard p,html.t-suave .vccard small{color:var(--soft)}
 html.t-suave .vcnum,html.t-suave .vcn{color:var(--acc)}html.t-suave .vchead span{color:var(--ink)}html.t-suave .vccap{text-shadow:none}
 html.t-suave .vccap.fin{background:var(--bg);border:0;box-shadow:var(--nu-s);color:#5a4bd6}
-html.t-suave .vcx,html.t-suave .vcc{background:var(--bg);color:var(--ink);box-shadow:var(--nu-s)}html.t-suave .vcbar i{background:#d3d5dc}html.t-suave .vcbar b{background:var(--acc)}
+html.t-suave .vcx,html.t-suave .vcc{background:var(--bg);color:var(--ink);box-shadow:var(--nu-s)}html.t-suave .vcbar i{background:#c2beb9}html.t-suave .vcbar b{background:var(--acc)}
 html.t-suave .vcrow{background:var(--bg);color:var(--ink);box-shadow:var(--nu-s)}html.t-suave .vct small{color:var(--soft)}html.t-suave .vcpl{background:var(--acc)}html.t-suave .vcpl.pr{background:var(--bg);color:var(--ink);box-shadow:var(--nu-s)}
 html.t-suave .vca{stroke:#6c5ce7}html.t-suave .vcah{fill:#6c5ce7}html.t-suave .vchl i{background:rgba(108,92,231,.25)}
 </style>
@@ -2978,7 +2979,7 @@ if(S.demo)S.demo=false;
 fullDraw();drawAll();setTimeout(auto,500);
 if(S.mode==="ana"&&S.ana&&S.ana.state==="run"&&S.ana.moves)analyzeGame(S.ana,ANADEPTH);
 const MODEN={edit:"el editor",free:"el tablero",open:"tus aperturas",ex:"los ejercicios",pz:"los ejercicios",ana:"el análisis",plan:"tu plan",guia:"el juego guiado",tr:"tus correcciones"};
-$("hVoz").onclick=e=>{e.stopPropagation();vozSheet()};$("bVozM").onclick=e=>{e.stopPropagation();vozSheet()};const estSet=v=>{document.documentElement.classList.toggle("t-suave",v==="suave");store.set("ajedrez-estilo",v);$("estLbl").textContent="Estilo: "+(v==="suave"?"suave":"clásico");const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=v==="suave"?"#e6e7eb":"#161a15"};
+$("hVoz").onclick=e=>{e.stopPropagation();vozSheet()};$("bVozM").onclick=e=>{e.stopPropagation();vozSheet()};const estSet=v=>{document.documentElement.classList.toggle("t-suave",v==="suave");store.set("ajedrez-estilo",v);$("estLbl").textContent="Estilo: "+(v==="suave"?"suave":"clásico");const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=v==="suave"?"#d8d6d3":"#161a15"};
 estSet(store.get("ajedrez-estilo","clasico"));$("bEstilo").onclick=e=>{e.stopPropagation();estSet(store.get("ajedrez-estilo","clasico")==="suave"?"clasico":"suave");toast(store.get("ajedrez-estilo")==="suave"?"Estilo suave":"Estilo clásico",1200)};
 const homeOpen=()=>{tourStop();vzPaint();const h=$("home");$("hCont").textContent="Seguir donde iba · "+(MODEN[S.mode]||"el tablero");h.classList.remove("out");h.classList.add("on");snd("tap")};
 const homeClose=f=>{const h=$("home");h.classList.add("out");setTimeout(()=>{h.classList.remove("on","out");f&&f()},260)};

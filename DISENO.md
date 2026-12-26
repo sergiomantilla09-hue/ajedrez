@@ -141,11 +141,13 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 ### 1.8 Estilos de la app (menú → Estilo)
 - **Clásico**: el verde de siempre.
 - **Suave** (el del video de referencia, estilo "soft UI"): todo en un gris casi blanco
-  (#e6e7eb). Tarjetas y botones **salen de la superficie** con dos sombras suaves (luz
+  (#d8d6d3, gris cálido tomado del video; tarjetas #d3d1ce). Tarjetas y botones **salen de la superficie** con dos sombras suaves (luz
   arriba-izquierda, sombra abajo-derecha) y **se hunden al tocarlos**. Íconos gris grafito;
-  **un solo acento morado** (#6c5ce7) para lo activo. Tablero gris claro (#f1f1f4 /
-  #c6c8d0), piezas blancas con borde gris y negras en grafito. El inicio, las hojas, las
+  **un solo acento morado** (#6c5ce7) para lo activo. Tablero en grises cálidos (#e6e4e1 /
+  #b9b5b0), piezas blancas con borde gris y negras en grafito. El inicio, las hojas, las
   videoclases y la mascota siguen el mismo estilo.
+- Los colores salen medidos del video de referencia (no inventados): fondo #d8d6d3, superficie
+  #d3d1ce, texto #2f2e2c, sombras #b3afa9 y luces #f3f1ee.
 - El estilo cambia **toda** la app, no solo el tablero, y se guarda.
 - Regla para lo nuevo: nada de colores sueltos; todo con las variables, para que funcione en
   los dos estilos.
