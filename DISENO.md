@@ -131,6 +131,25 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   casillas abajo.
 - La mascota no copia a nadie (ni Duolingo ni otras): es una pieza de caballo con cara.
 
+### 1.7 Tableros: el mismo verde en todas partes
+- **Todos los tableros usan los mismos colores**: los de las variables `--lt` (claro) y `--dk`
+  (oscuro). Jugar, Aperturas, Castígalos, Ejercicios, Análisis, las videoclases, las
+  miniaturas, la foto y la mascota del inicio. Nunca un color de tablero escrito a mano.
+- Las piezas también usan variables (`--pw`, `--pb`, `--po`…), así cada estilo las cambia
+  todas de una vez.
+
+### 1.8 Estilos de la app (menú → Estilo)
+- **Clásico**: el verde de siempre.
+- **Suave** (el del video de referencia, estilo "soft UI"): todo en un gris casi blanco
+  (#e6e7eb). Tarjetas y botones **salen de la superficie** con dos sombras suaves (luz
+  arriba-izquierda, sombra abajo-derecha) y **se hunden al tocarlos**. Íconos gris grafito;
+  **un solo acento morado** (#6c5ce7) para lo activo. Tablero gris claro (#f1f1f4 /
+  #c6c8d0), piezas blancas con borde gris y negras en grafito. El inicio, las hojas, las
+  videoclases y la mascota siguen el mismo estilo.
+- El estilo cambia **toda** la app, no solo el tablero, y se guarda.
+- Regla para lo nuevo: nada de colores sueltos; todo con las variables, para que funcione en
+  los dos estilos.
+
 ## 2. Explicaciones y análisis (el entrenador)
 
 ### 2.1 Todo movimiento que se menciona se juega en el tablero
@@ -297,21 +316,27 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - El lector (`foto-modelo.bin`) se entrenó con diagramas generados: scripts en `foto/`.
 
 ### 5.4d Videoclase de aperturas (formato de video corto)
-- Tomado del formato de los shorts de aperturas: **portada** (nombre, "3 variantes · hasta 10
-  jugadas cada una"), **las jugadas comunes** con un rótulo cada una ("Peón e4"), **"Y aquí el
-  blanco/negro elige el camino"**, y luego **cada variante** con su portada (número, nombre,
-  partidas de maestros si Lichess responde) y sus jugadas hasta la jugada 10. Las jugadas
-  importantes llevan su idea en el rótulo ("Peón e5, gana espacio"). Al final de cada variante
-  va **el análisis chiquito**: una frase con flechas doradas en el tablero. Cierra con
-  **"¿Cuál jugarías?"**: tocar una variante la abre para practicarla.
+- Formato de los shorts de aperturas: **portada** (nombre y cuántas variantes), **las
+  jugadas comunes** con un rótulo cada una ("Peón e4"), **"Y aquí el blanco/negro elige el
+  camino"**, y **cada variante** con su portada (número, nombre, partidas de maestros si
+  Lichess responde) y sus jugadas hasta la jugada 10. Las jugadas importantes llevan su idea
+  ("Peón e5, gana espacio"). Al final de cada variante va **el análisis chiquito** (frase y
+  flechas). Se ven solas **las 3 principales** y luego **"¿Cuál jugarías?"** con la lista
+  completa: ▶ ver cualquier variante, ↻ practicarla.
+- **Todas las aperturas tienen videoclase**: 189 videos (las 40 de la app con ideas
+  escritas + las 149 familias de la base de Lichess) y **1.202 variantes**, hasta 20 por
+  apertura. Se busca el video cuyo tronco coincide con las jugadas de la línea abierta, así
+  cualquier línea de la base, la Sorpresa o una grabada por ti abre la suya. Si una línea
+  tuya no coincide con nada, se arma un video con tu propia línea.
+- Las variantes de la base se alargan con Stockfish hasta la jugada 10 (las jugadas de la
+  base son teoría; las que siguen son del motor). Su frase final sale de la evaluación
+  ("juego equilibrado", "el blanco queda algo más cómodo"…). Las 120 líneas escritas a mano
+  se comprobaron jugada por jugada.
 - Arriba: nombre de la variante y la jugada en notación ("4. Cf3 e6"); barra de 5 partes.
-- La voz dice cada rótulo y la pieza se mueve en ese momento; nunca va más rápido que la voz
-  (sin voz, ~1 s por jugada). Tocar el tablero pausa; ⏭ salta a la siguiente variante.
-- Dónde está: en Aperturas, el botón de ramas (videoclase al azar); al practicar una apertura,
-  el botón de ramas; y en Estudio. Las 40 aperturas de la app tienen su videoclase
-  (videoclases.json, hecho con los scripts de la carpeta vclase/).
-- **Cada jugada se comprobó con Stockfish**: ninguna de las 120 líneas regala nada; si una
-  jugada perdía más de 1,3 peones, la línea se cortó antes.
+  La voz dice cada rótulo y la pieza se mueve en ese momento; nunca va más rápido que la voz.
+  Tocar el tablero pausa; ⏭ salta a la siguiente parte.
+- Dónde está: Aperturas → botón de ramas (al azar); al practicar una apertura → botón de
+  ramas; en Estudio. Datos en videoclases.json (scripts en vclase/).
 
 ### 5.4c Juego guiado (reemplaza a "Mi plan")
 - Juegas contra la máquina (eliges color y nivel antes de la primera jugada). **Después de
@@ -419,6 +444,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   tablero ocupa el ancho del teléfono).
 - El análisis se quedaba bloqueado al cambiar de pantalla: el teléfono congelaba el motor y la
   app lo esperaba hasta 90 s por posición → regla 2.5 (se reinicia y sigue).
+- La videoclase salía con tablero azul y algunas aperturas decían "no tiene video": colores
+  de tablero escritos a mano y videos solo para 40 nombres → regla 1.7 y búsqueda por jugadas.
 - Primeras mascotas: una infantil y otra "gordita, parecía tiburón", con saltos sin sentido.
   Lo que gusta: pieza Staunton real, y que el salto tenga propósito (comerse una pieza).
 - En el iPhone salía una franja blanca abajo del inicio: la capa no llegaba al borde → el
@@ -441,6 +468,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   análisis siempre al máximo y en todos los menús; el análisis sobrevive al cambio de pantalla;
   momentos sin repetición (lo que jugaste / lo que había que jugar); 🔍 Analizar también en
   Estudio; sección de pendientes.
+- **26-dic-2026** · Videoclase para todas las aperturas (189, hasta 20 variantes); todos los
+  tableros con el mismo verde; nuevo estilo **Suave** para toda la app (menú → Estilo).
 - **26-dic-2026** · Videoclases de las 40 aperturas, con el formato del short de la Caro-Kann.
 - **24-dic-2026** · Juego guiado en lugar de Mi plan (comenta cada jugada sin adelantar);
   💾 Guardar en todas las pantallas y se sigue desde la jugada en que quedó.
