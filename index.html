@@ -864,10 +864,19 @@ body.study .evb{display:none}@media (max-width:899px){body.study.ana .app{--bs:m
 .vcmini i{background:var(--lt)}.vcmini i.d{background:var(--dk)}.vcmini svg{width:100%;height:100%;display:block}
 .vcbtns{display:flex;gap:8px;margin-top:10px}.vcbtns .btn{flex:1}
 .vccap{min-height:52px;margin:0;text-align:center;font-size:19px;font-weight:800;line-height:1.3;text-shadow:0 2px 8px rgba(0,0,0,.4)}
-.vccap.err{color:#ff8a7a}.vccap.ysi{color:#ffd27a}.vcpv{display:block;margin-top:4px;font-size:13px;opacity:.85;font-weight:600}html.t-suave .vccap.ysi{color:#b4761a}.vccap.plan{font-size:15.5px;font-weight:600;text-align:left;border-radius:12px;padding:8px 11px;background:rgba(255,255,255,.08)}.vccap.plan b{display:block;font-size:14px;letter-spacing:.02em;margin-bottom:2px;color:#a7d46f}.vccap.plan small{display:block;margin-top:4px;font-size:13px;opacity:.8}
+.vccap.err{color:#ff8a7a}.vccap.ysi{color:#ffd27a}.vcpv{display:block;margin-top:4px;font-size:.72em;opacity:.85;font-weight:600}html.t-suave .vccap.ysi{color:#b4761a}.vccap.plan{font-size:15.5px;font-weight:600;text-align:left;border-radius:12px;padding:8px 11px;background:rgba(255,255,255,.08)}.vccap.plan b{display:block;font-size:.9em;letter-spacing:.02em;margin-bottom:2px;color:#a7d46f}.vccap.plan small{display:block;margin-top:4px;font-size:13px;opacity:.8}
 .vchl i.zw{background:rgba(167,212,111,.22)}.vchl i.zb{background:rgba(120,150,255,.2)}html.t-suave .vccap.plan{background:var(--bg);box-shadow:var(--nu-s)}html.t-suave .vccap.plan b{color:var(--acc)}.vchl.err i{background:rgba(229,83,75,.6)}html.t-suave .vccap.err{color:#c8463f}
 .vccap.fin{font-size:17px;font-weight:700;background:rgba(246,200,90,.14);border:1px solid rgba(246,200,90,.45);border-radius:12px;padding:8px 10px;color:#ffe7a8}
-.vcctl{margin-top:auto;display:flex;justify-content:center;gap:14px}.vcc{width:52px;height:52px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}.vcc svg{width:22px;height:22px}
+.vcctl{margin-top:auto;display:flex;justify-content:center;gap:14px}
+/* VIDEO QUIETO (DISENO 5.4f): cada zona tiene su alto fijo; el texto se achica para caber, nada empuja al tablero ni a los botones */
+.vcin{--caph:122px}
+.vctop{flex:none;height:38px}.vchead{flex:none;height:30px;min-height:0;overflow:hidden;align-items:center}
+.vchead b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vchead span{flex:none;max-width:48%;overflow:hidden;text-overflow:ellipsis}
+.vcbw{flex:none;align-self:center;width:min(100%,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px - 38px - 30px - var(--caph) - 52px - 40px);height:auto}
+.vccap{flex:1 1 0;height:auto;min-height:var(--caph);overflow:hidden;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+.vccap.plan,.vccap.fin{justify-content:flex-start}
+.vcctl{flex:none;height:52px}
+.vcc{width:52px;height:52px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}.vcc svg{width:22px;height:22px}
 
 /* ===================== ESTILO "SUAVE" (DISENO.md 1.7) =====================
    Todo en un gris casi blanco; los controles salen de la superficie con dos sombras suaves (luz arriba-izquierda,
@@ -941,7 +950,7 @@ html.t-suave .pc svg,html.t-suave .vcp svg{filter:drop-shadow(0 1px 0 rgba(0,0,0
   /* videoclase: tablero a la izquierda, rótulos y controles a la derecha */
   .vcin{max-width:none!important;display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:16px;row-gap:8px;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))!important}
   .vcbw{grid-column:1;grid-row:1/5;width:calc(100dvh - 20px);height:calc(100dvh - 20px);align-self:center}
-  .vctop{grid-column:2;grid-row:1}.vchead{grid-column:2;grid-row:2}.vccap{grid-column:2;grid-row:3;align-self:center;text-align:left}.vcctl{grid-column:2;grid-row:4;margin-top:0;justify-content:flex-start}
+  .vctop{grid-column:2;grid-row:1}.vchead{grid-column:2;grid-row:2}.vccap{grid-column:2;grid-row:3;align-self:stretch;height:auto!important;text-align:left}.vcctl{grid-column:2;grid-row:4;margin-top:0;justify-content:flex-start}
   .vccard.full{inset:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) calc(100dvh + 10px)}
   .hest{top:max(8px,env(safe-area-inset-top))}
   #home .hero{--hz:44px!important}#home .hm{gap:6px!important}#home .hm h2{font-size:20px!important}#home .hcont{padding:6px 14px!important;font-size:13px!important}
@@ -1547,7 +1556,7 @@ function vcFind(name,moves){if(!VCD)return null;const ok=v=>{const t=v.tr?v.tr.s
   if(best&&!(best.k.startsWith("eco:")&&name&&VCD.some(v=>v.k===name)))return best;
   return VCD.find(v=>v.k===name||v.t===name)||VCD.find(v=>name&&v.k.startsWith("eco:")&&famEs(v.k.slice(4))===name)||best}
 function vcSay(t){const tok=VC.tok,min=900+t.length*38;if(!sound)return vcWait(min);const R=vozResolve();
-  if(R.k==="piper"&&VZ.ok[vzBase(R.id)])return withTimeout(audioFor(hablable(t),R.id),5000).then(u=>new Promise(res=>{if(tok!==VC.tok)return res();const a=VC.el;a.src=u;a.onended=()=>res();a.onerror=()=>res();a.play().catch(()=>res());setTimeout(res,t.length*120+3000)})).catch(()=>vcWait(min));
+  if(R.k==="piper"&&VZ.ok[vzBase(R.id)])return withTimeout(audioFor(hablable(t),R.id),isK(R.id)?25000:5000).then(u=>new Promise(res=>{if(tok!==VC.tok)return res();const a=VC.el;a.src=u;a.onended=()=>res();a.onerror=()=>res();a.play().catch(()=>res());setTimeout(res,t.length*120+3000)})).catch(()=>vcWait(min));
   if(R.k==="sys")return new Promise(res=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=sysBest();if(v){u.voice=v;u.lang=v.lang}else u.lang="es-MX";u.onend=()=>res();u.onerror=()=>res();speechSynthesis.speak(u);setTimeout(res,t.length*120+3000)}catch(e){res()}});
   return vcWait(min)}
 function vcPre(i){const R=vozResolve();if(!sound||R.k!=="piper"||!VZ.ok[vzBase(R.id)])return;for(let k=i;k<i+4&&k<VC.steps.length;k++){const s=VC.steps[k];if(s&&s.say)audioFor(hablable(s.say),R.id).catch(()=>{})}}
@@ -1616,6 +1625,10 @@ async function vcOpen(name,moves){try{await vcData()}catch(e){toast("No pude car
   vcCard(`<h1>${esc(f.t)}</h1><p>${f.v.length>3?f.v.length+" variantes · las 3 principales primero":f.v.length+(f.v.length===1?" variante":" variantes")} · hasta la jugada 10</p><small>${esc(f.s||"")}</small>`);
   const M=await Promise.race([vcCounts(f),vcWait(1800).then(()=>null)]);if(tok!==VC.tok)return;VC.cnt=M;
   VC.steps=vcSteps(f,M);VC.i=0;vcBar();vcRun(tok)}
+// el texto del video siempre cabe en su caja: si no cabe, se achica la letra (nunca se mueve el tablero)
+function vcFit(){const c=$("vcCap");if(!c)return;c.style.fontSize="";if(c.scrollHeight<=c.clientHeight+1)return;let f=parseFloat(getComputedStyle(c).fontSize)||18;
+  while(f>11&&c.scrollHeight>c.clientHeight+1){f-=1;c.style.fontSize=f+"px"}}
+new MutationObserver(()=>requestAnimationFrame(vcFit)).observe($("vcCap"),{childList:true,characterData:true,subtree:true});addEventListener("resize",()=>requestAnimationFrame(vcFit));
 function vcHdr(a,b){$("vcH").textContent=a?a.toUpperCase():"";$("vcN").textContent=b||""}
 function vcCard(h,full){const c=$("vcCard");c.innerHTML=h;c.classList.remove("on");c.classList.toggle("full",!!full);void c.offsetWidth;c.classList.add("on")}
 function vcBar(){const s=VC.steps[VC.i]||{seg:4};if(VC.mode==="one"){const n=VC.steps.length,k=VC.i+1;$("vcBar").innerHTML=`<i style="grid-column:1/-1"><b style="width:${Math.round(k/n*100)}%"></b></i>`;return}
@@ -2032,14 +2045,19 @@ function hlDraw(hl){hlClear();if(!hl)return;$("hlay").innerHTML=HDEFS;hlBeats(hl
 // --- voces ---
 // Voces naturales (Piper, código abierto): se descargan una vez y quedan en el teléfono, funcionan sin internet.
 // La voz del teléfono (robótica en el iPhone para páginas web) solo se usa si se elige a propósito.
-const PIPER=[["es_MX-claude-high","Claude","México · hombre",63],["es_AR-daniela-high","Daniela","Argentina · mujer",114],["es_MX-ald-medium","Ald","México · hombre",63],
+const PIPER=[["kokoro-dora","Dora","La más natural · mujer",122],["es_MX-claude-high","Claude","México · hombre",63],["es_AR-daniela-high","Daniela","Argentina · mujer",114],["es_MX-ald-medium","Ald","México · hombre",63],
   ["es_ES-davefx-medium","Davefx","España · hombre",63],["es_ES-sharvard-medium#0","Sharvard","España · mujer",77],["es_ES-sharvard-medium#1","Sharvard","España · hombre",77]];
 const VDEF="es_MX-claude-high";
-const vozPref=()=>{const v=store.get("ajedrez-voz","auto");return v==="natural"||v==="auto"?"piper:"+VDEF:v==="sistema"?"sys:":v};
+// sin elección propia: Dora si ya está en el teléfono; si no, Claude
+const vozPref=()=>{const v=store.get("ajedrez-voz","auto");return v==="natural"||v==="auto"?"piper:"+(VZ.ok["kokoro-dora"]?"kokoro-dora":VDEF):v==="sistema"?"sys:":v};
 const VZ={ok:{},dl:{},pct:{},err:{}};const vzBase=id=>id.split("#")[0];
 const vozNombre=()=>{const p=vozPref();if(p==="none")return"Sin voz";if(p.startsWith("sys:"))return"Voz del teléfono";const v=PIPER.find(x=>x[0]===p.slice(6));return v?v[1]+" · "+v[2].split(" · ")[0]:"Claude"};
 let vozLib=null;
-const vozLoad=()=>vozLib||(vozLib=new Promise((ok,bad)=>{if(window.Voz)return ok(window.Voz);const s=document.createElement("script");s.src="voz/voz.js?v=7";s.onload=()=>window.Voz?ok(window.Voz):bad(new Error("sin voz"));s.onerror=()=>{vozLib=null;bad(new Error("No se pudo cargar la voz"))};document.head.appendChild(s)}));
+const vozScript=(src,g)=>new Promise((ok,bad)=>{if(window[g])return ok(window[g]);const s=document.createElement("script");s.src=src;s.onload=()=>window[g]?ok(window[g]):bad(new Error("sin voz"));s.onerror=()=>bad(new Error("No se pudo cargar la voz"));document.head.appendChild(s)});
+// un solo punto de entrada para las dos familias de voces: Kokoro (Dora) y Piper (las demás)
+const isK=id=>/^kokoro/.test(id||"");
+const vozLoad=()=>vozLib||(vozLib=Promise.all([vozScript("voz/voz.js?v=7","Voz"),vozScript("voz/kokoro.js?v=1","VozK")]).then(([P,K])=>{const pick=id=>isK(id)?K:P;
+  return{say:(t,id,p)=>pick(id).say(t,id,p),ready:id=>pick(id).ready(id),warm:id=>pick(id).warm(id),download:(id,p)=>pick(id).download(id,p),forget:id=>pick(id).forget(id)}}).catch(e=>{vozLib=null;throw e}));
 const LETRA={a:"a",b:"be",c:"ce",d:"de",e:"e",f:"efe",g:"ge",h:"hache"},PIEZA={R:"rey",D:"dama",T:"torre",A:"alfil",C:"caballo"};
 // pasa el texto a algo que se pueda decir: notación de ajedrez en palabras y sin etiquetas
 function hablable(t){t=String(t).replace(/…/g,"...").replace(/<[^>]+>/g,"").replace(/[📋🎯]/g,"");
@@ -2071,7 +2089,7 @@ let vzSample=null;function vzStop(){if(vzSample){vzSample.pause();vzSample=null}
 function vzSheetHtml(){const p=vozPref();
   const row=([id,n,a,mb])=>{const b=vzBase(id),use=p==="piper:"+id,ok=VZ.ok[b],dl=VZ.dl[b],er=VZ.err[b];
     const act=use&&ok?`<span class="vzu">${IC.check}En uso</span>`:ok?`<button class="btn k k-guardar vza" data-use="${id}">Usar</button>`:dl?`<span class="vzp"><i style="width:${VZ.pct[b]||0}%"></i><em>${VZ.pct[b]||0} %</em></span>`:`<button class="btn k k-paso vza" data-dl="${id}">${IC.bajar}${er?"Reintentar":"Descargar"}</button>`;
-    return`<div class="vzr${use?" sel":""}"><button class="vzs k k-voz" data-sm="${id.replace("#","-")}" aria-label="Escuchar a ${esc(n)}">${IC.play}</button><div class="vzn"><b>${esc(n)}${id===VDEF?" <i>recomendada</i>":""}</b><small>${esc(a)} · ${ok?"descargada":mb+" MB"}${use&&!ok?" · elegida":""}</small></div>${act}${ok&&!use?`<button class="vzx k k-borrar" data-del="${id}" aria-label="Borrar">${IC.borrar}</button>`:""}</div>`};
+    return`<div class="vzr${use?" sel":""}"><button class="vzs k k-voz" data-sm="${id.replace("#","-")}" aria-label="Escuchar a ${esc(n)}">${IC.play}</button><div class="vzn"><b>${esc(n)}${id==="kokoro-dora"?" <i>recomendada</i>":""}</b><small>${esc(a)} · ${ok?"descargada":mb+" MB"}${use&&!ok?" · elegida":""}</small></div>${act}${ok&&!use?`<button class="vzx k k-borrar" data-del="${id}" aria-label="Borrar">${IC.borrar}</button>`:""}</div>`};
   return`<div class="shh"><h2 class="k-voz">${IC.voz}Voz del entrenador</h2>${cerrar("vzClose")}</div>
   <p class="vzi">Toca el triángulo para oír cada voz. La que elijas se descarga <b>una sola vez</b> y luego funciona sin internet.</p>
   <div class="vzl">${PIPER.map(row).join("")}</div>
@@ -2097,7 +2115,7 @@ async function vozProbar(){const btn=$("vzTest");const R=vozResolve(),txt="Domin
   if(R.k==="sys"){const u=new SpeechSynthesisUtterance(txt);u.voice=R.v;u.lang=R.v.lang;speechSynthesis.speak(u);return}
   const set=t=>{const b=$("vzTest");if(b)b.textContent=t};
   try{if(!VZ.ok[vzBase(R.id)]){set("Descargando la voz…");await vozDescargar(R.id,p=>set(`Descargando la voz: ${p} %`))}
-    set("Preparando…");const V=await vozLoad(),b=await withTimeout(V.say(txt,R.id),30000);vzSample=new Audio(URL.createObjectURL(b));vzSample.play()}
+    set("Preparando…");const t0=performance.now(),V=await vozLoad(),b=await withTimeout(V.say(txt,R.id),60000),sg=((performance.now()-t0)/1000).toFixed(1);vzSample=new Audio(URL.createObjectURL(b));vzSample.onloadedmetadata=()=>set(`Probar la voz elegida · preparó ${vzSample.duration.toFixed(1)} s de voz en ${sg} s`);vzSample.play()}
   catch(e){toast("No se pudo usar esa voz: "+(e.message||"error"),2200)}finally{const b=$("vzTest");if(b)b.innerHTML=IC.play+"Probar la voz elegida"}}
 const T={on:false,i:0,steps:[],paused:false,cache:{},tok:0,R:null,bt:[]};
 function tourSteps(){const{R,G,o,last,sf,moves}=LP,st=[];const zone=(R.chl&&R.chl.zone)||[];
@@ -2218,7 +2236,7 @@ async function tourSpeak(i){const tok=++T.tok,next=()=>{if(tok!==T.tok||!T.on||T
         wd=setTimeout(fin,6000);a.src=url;a.play().catch(fin)});
       for(let j=0;j<P.length;j++){let url=null;
         if(P[j].text){const w=j===0?waitOn("Preparando la voz",{exp:4}):null;
-          try{url=await withTimeout(audioFor(P[j].text,T.R.id),j===0?7000:9000)}finally{waitOff(w)}}
+          try{url=await withTimeout(audioFor(P[j].text,T.R.id),isK(T.R.id)?25000:j===0?7000:9000)}finally{waitOff(w)}}
         if(tok!==T.tok)return;
         if(j===0){$("tbMsg").textContent="";T.started=true;clearTimeout(T.fallback);vozAudio(i+1).catch(()=>{})}
         const at=P[j].at||[],fire=k=>{const b=s.beats[k];if(b&&!b.shown&&tok===T.tok){b.shown=1;hlAdd(b)}};
@@ -2385,12 +2403,12 @@ let vmEl=null;
 function vmSpeak(t){if(!VM.talk)return;const R=vozResolve();VM.mute=true;const done=()=>setTimeout(()=>VM.mute=false,350);setTimeout(()=>VM.mute=false,6000);
   const sys=()=>{try{if(!window.speechSynthesis)return done();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=sysBest();if(v){u.voice=v;u.lang=v.lang}else u.lang="es-MX";u.rate=1.05;u.onend=u.onerror=done;speechSynthesis.speak(u)}catch(e){VM.mute=false}};
   if(R.k==="none")return done();
-  if(R.k==="piper"&&VZ.ok[vzBase(R.id)]){withTimeout(audioFor(hablable(t),R.id),2500).then(u=>{if(!vmEl)vmEl=new Audio();vmEl.onended=vmEl.onerror=done;vmEl.src=u;vmEl.play().catch(done)}).catch(()=>R.k==="sys"?sys():done());return}
+  if(R.k==="piper"&&VZ.ok[vzBase(R.id)]){withTimeout(audioFor(hablable(t),R.id),isK(R.id)?12000:2500).then(u=>{if(!vmEl)vmEl=new Audio();vmEl.onended=vmEl.onerror=done;vmEl.src=u;vmEl.play().catch(done)}).catch(()=>R.k==="sys"?sys():done());return}
   if(R.k==="sys")return sys();sys()}
 // anuncia en voz (la natural si ya está; la del teléfono solo si el usuario la eligió). Respeta el botón Sonido.
 let anEl=null;const anUnlock=()=>{try{if(!anEl)anEl=new Audio();anEl.src=SIL;anEl.play().catch(()=>{})}catch(e){}};
 function anuncia(t){if(!sound||T.on)return;const R=vozResolve();
-  if(R.k==="piper"&&VZ.ok[vzBase(R.id)]){withTimeout(audioFor(hablable(t),R.id),4000).then(u=>{if(!anEl)anEl=new Audio();anEl.src=u;anEl.play().catch(()=>{})}).catch(()=>{});return}
+  if(R.k==="piper"&&VZ.ok[vzBase(R.id)]){withTimeout(audioFor(hablable(t),R.id),isK(R.id)?15000:4000).then(u=>{if(!anEl)anEl=new Audio();anEl.src=u;anEl.play().catch(()=>{})}).catch(()=>{});return}
   if(R.k==="sys")try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=sysBest();if(v){u.voice=v;u.lang=v.lang}else u.lang="es-MX";speechSynthesis.speak(u)}catch(e){}}
 ["pointerdown","touchend"].forEach(ev=>document.addEventListener(ev,function f(){anUnlock();document.removeEventListener(ev,f,true)},true));
 const juegan=w=>anuncia(w?"Juegan blancas":"Juegan negras");
@@ -3097,7 +3115,7 @@ const menuT=on=>{document.body.classList.toggle("menu",on);snd(on?"whoosh":"tap"
 $("bMenu").onclick=()=>menuT(!document.body.classList.contains("menu"));$("scrim").onclick=()=>menuT(false);
 document.querySelector(".tabs").addEventListener("click",e=>{if(e.target.closest(".mb"))setTimeout(()=>document.body.classList.remove("menu"),120)});
 homeOpen();
-setTimeout(()=>{const R=vozResolve();if(R.k==="piper")vozCheck([R.id]).then(vzPaint);else vzPaint()},2500);
+setTimeout(()=>{vozCheck(["kokoro-dora"]).then(()=>{const R=vozResolve();if(R.k==="piper")return vozCheck([R.id]).then(vzPaint);vzPaint()})},2500);
 // vigilante: nada se queda trabado. Si el teléfono se va a segundo plano, la explicación se pausa;
 // si una explicación quedó a medias sin barra visible, se cierra; si un cálculo no termina, se libera la pantalla.
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&T.on&&!T.paused)$("tbPause").click();
@@ -3114,7 +3132,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="68";
+const APPV="69";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}

@@ -267,6 +267,17 @@ errores, Estudio). Todos usan la misma forma de explicar cada jugada. En las dem
   las voces de peor calidad).
 - Hoja **"Voz del entrenador"** (menú → Voz; en el inicio no se muestra): muestra de cada voz antes
   de descargar, tamaño, avance en %, "Usar", "Borrar" y una prueba con una explicación.
+- **Dora (Kokoro), la voz recomendada** (26-dic): modelo abierto Kokoro-82M (Apache 2.0), voz
+  española `ef_dora`, servido desde la misma página (`voz/kokoro/`, ~122 MB en total: modelo
+  reducido de 92 MB, motor onnxruntime-web, fonetizador espeak en español y la voz). Se descarga
+  una sola vez y queda guardada en el teléfono; funciona sin internet. Corre en un proceso aparte
+  (`voz/kokoro-worker.js`, fuente en `voz/kokoro-fuente.mjs`) para que la app no se trabe.
+  - Sin elección propia, la app usa Dora si ya está descargada; si no, Claude.
+  - Es más lenta de fabricar que las voces Piper: los videos preparan por adelantado las
+    siguientes 4 frases, y la espera máxima por frase es 25 s (si no llega, sigue con el texto).
+  - "Probar la voz elegida" dice cuánto tardó: "preparó X s de voz en Y s". Si Y es mayor que X,
+    el teléfono va lento con esa voz.
+  - El service worker no toca `voz/kokoro/` (archivos grandes: los guarda el proceso de la voz).
 - Si la voz elegida aún no está en el teléfono, la explicación avanza con el texto, la
   descarga se ve en %, y la voz entra sola en el paso siguiente.
 - Descargas que no se cuelgan: si la red se detiene 25 s se reintenta (hasta 4 veces); solo
@@ -401,6 +412,18 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - Dónde está: Aperturas → botón de ramas (al azar); al practicar una apertura → botón de
   ramas; en Estudio. Datos en videoclases.json (scripts en vclase/).
 
+### 5.4f Video quieto: nada se mueve mientras pasa el video
+- Cada zona del video tiene **alto fijo**: barra de arriba (38 px), nombre de la variante y
+  jugada (30 px, una sola línea; si el nombre es largo se corta con "…"), tablero, caja del texto
+  y botones (52 px). El tablero se calcula con el alto de la pantalla y **no depende del texto**.
+- La caja del texto ocupa el espacio que sobra (mínimo 122 px) y su tamaño no cambia con lo que
+  diga. Si un texto no cabe, **se achica la letra** (hasta 11 px) en vez de empujar al tablero o a
+  los botones. Nunca hay que deslizar.
+- En horizontal es igual: tablero a la izquierda y la caja del texto llena la columna derecha.
+- **Prueba obligatoria** (`prueba-video-quieto.py ANCHO ALTO apertura`): recorre un video y
+  revisa que el tablero y los botones estén siempre en la misma posición y que ningún texto se
+  salga. Se corre en 390×844, 375×667, 844×390 y 667×375.
+
 ### 5.4e Castígalos en video y repaso
 - Cada trampa tiene su video con el mismo formato de las videoclases: portada (nombre y qué
   se castiga), las jugadas con su rótulo o su nota, **el error del rival en rojo** (rótulo y
@@ -488,6 +511,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 5. Subir la versión del service worker (`sw.js`) para que el teléfono tome lo nuevo.
 6. Auditoría en horizontal (844×390 y 667×375) de todas las secciones y de un video: todo `OK`
    (regla 1.9).
+6b. Si se tocaron los videos: `prueba-video-quieto.py` en las cuatro medidas (regla 5.4f).
 7. Anotar el cambio en el "Registro de cambios".
 
 ---
@@ -581,6 +605,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   (trampas que dejas con una jugada sana). App en horizontal en todas las pantallas y videos
   (regla 1.9). Botón Sorpresa (dado) siempre presente al practicar aperturas y Castígalos:
   saca otra línea al azar en cualquier momento.
+- **26-dic-2026** · Voz Dora (Kokoro), natural, gratis y sin internet, recomendada en la hoja de
+  voces. Videos quietos: el tablero y los botones ya no se mueven con el texto (regla 5.4f).
 
 ---
 
