@@ -616,7 +616,7 @@ details.sum{font-size:14px}details.sum summary{font-weight:700;color:var(--soft)
   <button class="mb k k-castigo" id="bCas"><svg class="i" aria-hidden="true"><use href="#i-diana"/></svg><span>Castígalos</span></button>
   <button class="mb k k-analizar" id="bAna"><svg class="i" aria-hidden="true"><use href="#i-ana"/></svg><span>Analizar</span></button>
   <button class="mb k k-plan" id="bPlan"><svg class="i" aria-hidden="true"><use href="#i-voz"/></svg><span>Juego guiado</span></button>
-  <button class="mb k k-voz" id="bVozM"><svg class="i" aria-hidden="true"><use href="#i-voz"/></svg><span>Voz</span></button><button class="mb k k-ojo" id="bEstilo"><svg class="i" aria-hidden="true"><use href="#i-ojo"/></svg><span id="estLbl">Estilo: clásico</span></button>
+  <button class="mb k k-voz" id="bVozM"><svg class="i" aria-hidden="true"><use href="#i-voz"/></svg><span>Voz</span></button><button class="mb k k-ojo" id="bEstilo"><svg class="i" aria-hidden="true"><use href="#i-ojo"/></svg><span id="estLbl">Estilo: clásico</span></button><button class="mb k k-ojo" id="bPant"><svg class="i" aria-hidden="true"><use href="#i-ojo"/></svg><span id="pantLbl">Pantalla: siempre encendida</span></button>
 </nav>
 
 <style>
@@ -3147,6 +3147,14 @@ if(S.demo)S.demo=false;
 fullDraw();drawAll();setTimeout(auto,500);
 if(S.mode==="ana"&&S.ana&&S.ana.state==="run"&&S.ana.moves)analyzeGame(S.ana,ANADEPTH);
 const MODEN={edit:"el editor",free:"el tablero",open:"tus aperturas",ex:"los ejercicios",pz:"los ejercicios",ana:"el análisis",plan:"tu plan",guia:"el juego guiado",tr:"tus correcciones"};
+// pantalla encendida (DISENO 1.10): mientras la app está abierta, el teléfono no apaga la pantalla (Screen Wake Lock).
+// Se pide de nuevo al volver a la app y con cada toque, porque el sistema la suelta al salir.
+let WL=null;const wlWant=()=>store.get("ajedrez-pantalla",true);
+async function wlOn(){if(!wlWant()||!("wakeLock" in navigator)||document.visibilityState!=="visible"||WL)return;try{WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>{WL=null})}catch(e){WL=null}}
+function wlOff(){try{WL&&WL.release()}catch(e){}WL=null}
+const pantPaint=()=>{$("pantLbl").textContent=!("wakeLock" in navigator)?"Pantalla: este teléfono no deja mantenerla":wlWant()?"Pantalla: siempre encendida":"Pantalla: se apaga sola"};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")wlOn()});["pointerdown","touchend","click"].forEach(ev=>document.addEventListener(ev,()=>wlOn(),{passive:true}));
+$("bPant").onclick=e=>{e.stopPropagation();const v=!wlWant();store.set("ajedrez-pantalla",v);v?wlOn():wlOff();pantPaint();toast(v?"La pantalla se queda encendida mientras uses la app":"La pantalla se apaga sola, como siempre",1800)};pantPaint();wlOn();
 $("hVoz").onclick=e=>{e.stopPropagation();vozSheet()};$("bVozM").onclick=e=>{e.stopPropagation();vozSheet()};const estSet=v=>{document.documentElement.classList.toggle("t-suave",v==="suave");store.set("ajedrez-estilo",v);$("estLbl").textContent="Estilo: "+(v==="suave"?"suave":"clásico");const hl=$("hEstL");if(hl)hl.textContent=v==="suave"?"Estilo suave":"Estilo clásico";const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=v==="suave"?"#d8d6d3":"#161a15"};
 estSet(store.get("ajedrez-estilo","clasico"));$("bEstilo").onclick=e=>{e.stopPropagation();estSet(store.get("ajedrez-estilo","clasico")==="suave"?"clasico":"suave");toast(store.get("ajedrez-estilo")==="suave"?"Estilo suave":"Estilo clásico",1200)};
 const homeOpen=()=>{tourStop();vzPaint();const h=$("home");$("hCont").textContent="Seguir donde iba · "+(MODEN[S.mode]||"el tablero");h.classList.remove("out");h.classList.add("on");snd("tap")};
@@ -3197,7 +3205,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="71";
+const APPV="72";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}

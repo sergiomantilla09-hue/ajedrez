@@ -172,6 +172,13 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   derecha que dice "Estilo clásico" / "Estilo suave". También está en el menú +.
 - El estilo cambia **toda** la app, no solo el tablero, y se guarda.
 
+### 1.10 Pantalla siempre encendida
+- Mientras la app está abierta, el teléfono **no apaga la pantalla** (Screen Wake Lock; en el iPhone
+  funciona en la app instalada desde iOS 18.4). Se vuelve a pedir al regresar a la app y con cada
+  toque, porque el sistema lo suelta al salir.
+- Menú + → **"Pantalla: siempre encendida / se apaga sola"** para cambiarlo; se guarda. Si el
+  teléfono no lo permite, el botón lo dice.
+
 ### 1.9 Celular en horizontal (revisión obligatoria)
 - Al voltear el celular, **todas** las pantallas usan dos columnas: el tablero a la izquierda a
   toda la altura y el resto (título, planilla, tarjetas, botones) a la derecha, con su propio
@@ -666,6 +673,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   sin repetir familia; las casillas resaltadas de los videos se volvieron a ver (estaban tapadas).
 - **27-dic-2026** · Los videos nombran la apertura y cada línea al entrar en ella (5.4j); "Toca
   «Continuar» para ver" en lugar de "¿Seguimos con la siguiente?".
+- **27-dic-2026** · La pantalla no se apaga mientras la app está abierta (1.10), con botón en el menú +.
 
 ---
 
