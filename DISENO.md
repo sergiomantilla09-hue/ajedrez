@@ -403,7 +403,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   espacio, centro, columnas abiertas, peones débiles) y qué hacer (llevar piezas, rupturas).
   La voz los dice; nunca se termina una variante sin decir qué plan sigue.
 - **De a una, de la principal a las menos jugadas**: el video pasa solo la variante principal
-  (completa: jugadas, "¿Y si…?" y planes) y luego pregunta "¿Seguimos con la siguiente?". El
+  (completa: jugadas, "¿Y si…?" y planes) y luego dice "Toca «Continuar» para ver: …" (nunca "¿Seguimos con la siguiente?"). El
   botón "Continuar: 2 de 18 · Clásica" pasa la siguiente, y así una por una. Desde la lista se
   puede saltar a cualquiera; "Continuar" sigue desde ahí. El repaso de Castígalos funciona igual.
 - **Todas las aperturas tienen videoclase**: 189 videos (las 40 de la app con ideas
@@ -453,6 +453,17 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   por variante), y además tienen su propio video: **"Celadas clásicas"** (botón en Castígalos).
 - Para agregar más: escribir la línea en `CLASICAS` con el índice de la jugada-error y correr
   `celadas.py`, `tecnico3.py`, `celadas2.py` y `libro_fix.py`.
+
+### 5.4j Nombrar la apertura y las líneas (`vclase/nombres.py`)
+- Cada vez que la partida del video **entra en una línea con nombre** del libro de aperturas (las
+  3.865 líneas de la app), el video la **anuncia en voz** (solo la parte nueva: "Giuoco Pianissimo")
+  y la muestra en verde encima del texto con el nombre completo ("Apertura Italiana, variante
+  Clásica, Giuoco Pianissimo"). Arriba queda el nombre de la línea en la que se está.
+- Los nombres van en español (traducción por partes: variante, ataque, gambito aceptado…).
+- Cada celada dice en qué línea pasa ("Pasa en la línea: Defensa Siciliana, Gambito Smith-Morra
+  aceptado, variante siberiana").
+- Al terminar una variante, el video dice "Toca «Continuar» para ver: …". Nunca "¿Seguimos con la
+  siguiente?".
 
 ### 5.4f Video quieto: nada se mueve mientras pasa el video
 - Cada zona del video tiene **alto fijo**: barra de arriba (38 px), nombre de la variante y
@@ -653,6 +664,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   clásicas verificadas y enganchadas a los videos, más su propio video (5.4i); estilo "reel" en los
   videos (5.4g); análisis de cada jugada con insignias y aros de ataque y defensa (5.4h); Sorpresa
   sin repetir familia; las casillas resaltadas de los videos se volvieron a ver (estaban tapadas).
+- **27-dic-2026** · Los videos nombran la apertura y cada línea al entrar en ella (5.4j); "Toca
+  «Continuar» para ver" en lugar de "¿Seguimos con la siguiente?".
 
 ---
 
