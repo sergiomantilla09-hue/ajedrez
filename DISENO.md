@@ -358,9 +358,10 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   flanco jugar (zona coloreada en el tablero), qué lo indica (cadena de peones con flecha,
   espacio, centro, columnas abiertas, peones débiles) y qué hacer (llevar piezas, rupturas).
   La voz los dice; nunca se termina una variante sin decir qué plan sigue.
-- **Seguir viendo de a tres**: en "¿Cuál jugarías?" hay un botón "Seguir viendo: 4–6 de 18"
-  que pasa el siguiente bloque de tres variantes como video, y al terminar vuelve a preguntar
-  con el bloque siguiente (7–9, 10–12…) hasta verlas todas. Las ya vistas quedan atenuadas.
+- **De a una, de la principal a las menos jugadas**: el video pasa solo la variante principal
+  (completa: jugadas, "¿Y si…?" y planes) y luego pregunta "¿Seguimos con la siguiente?". El
+  botón "Continuar: 2 de 18 · Clásica" pasa la siguiente, y así una por una. Desde la lista se
+  puede saltar a cualquiera; "Continuar" sigue desde ahí. El repaso de Castígalos funciona igual.
 - **Todas las aperturas tienen videoclase**: 189 videos (las 40 de la app con ideas
   escritas + las 149 familias de la base de Lichess) y **1.202 variantes**, hasta 20 por
   apertura. Se busca el video cuyo tronco coincide con las jugadas de la línea abierta, así
@@ -380,8 +381,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - Cada trampa tiene su video con el mismo formato de las videoclases: portada (nombre y qué
   se castiga), las jugadas con su rótulo o su nota, **el error del rival en rojo** (rótulo y
   casillas), el castigo jugada a jugada y la idea al final.
-- **Repaso en video** (botón en Castígalos): pasa todas las trampas de tres en tres, con
-  "Seguir repasando: 4–6 de 20"; la lista deja ver cualquiera (▶) o practicarla (↻).
+- **Repaso en video** (botón en Castígalos): pasa todas las trampas de una en una, con
+  "Continuar: 2 de 20 · …" (de una en una); la lista deja ver cualquiera (▶) o practicarla (↻).
 - Al practicar una trampa, el botón ▶ "La trampa en video" la muestra sola.
 - Catálogo ampliado a 20 trampas. Nuevas: Trampa del Elefante (Gambito de Dama), Trampa
   Lasker (Albin, coronación en caballo), Trampa Mortimer (Española), Trampa Halosar
@@ -521,6 +522,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   análisis siempre al máximo y en todos los menús; el análisis sobrevive al cambio de pantalla;
   momentos sin repetición (lo que jugaste / lo que había que jugar); 🔍 Analizar también en
   Estudio; sección de pendientes.
+- **26-dic-2026** · Videoclases y repaso de Castígalos de a una, con "Continuar" (ya no de a tres).
 - **26-dic-2026** · "¿Y si…?" en las videoclases (222 errores típicos y cómo castigarlos), comentarios
   técnicos con Stockfish, y contorno nítido de las piezas en el estilo Suave.
 - **26-dic-2026** · Las videoclases dicen los planes de blancas y negras al final de cada variante.
