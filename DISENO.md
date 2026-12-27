@@ -79,6 +79,9 @@ Nada de una columna de celular en el medio de la pantalla:
 - Cada menú arranca limpio; para retomar está "Seguir donde iba". "Jugar" arranca con el
   usuario moviendo las dos piezas.
 - "Sorpresa" no repite una opción hasta haberlas mostrado todas.
+- El botón Sorpresa (dado) **siempre está presente**: en la lista de aperturas y también mientras
+  practicas una línea (en Aperturas y en Castígalos), para sacar otra línea al azar en cualquier
+  momento.
 
 ### 1.6 Botones e íconos: un solo sistema
 Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del tablero.
@@ -165,6 +168,18 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 - **El botón para cambiarlo está en la pantalla principal**: interruptor pequeño arriba a la
   derecha que dice "Estilo clásico" / "Estilo suave". También está en el menú +.
 - El estilo cambia **toda** la app, no solo el tablero, y se guarda.
+
+### 1.9 Celular en horizontal (revisión obligatoria)
+- Al voltear el celular, **todas** las pantallas usan dos columnas: el tablero a la izquierda a
+  toda la altura y el resto (título, planilla, tarjetas, botones) a la derecha, con su propio
+  desplazamiento. Nada cortado ni escondido.
+- El inicio cabe sin deslizar (tarjetas en tres columnas, mascota pequeña; en pantallas muy
+  bajas se esconde la mascota y las descripciones).
+- Las videoclases y Castígalos en video: tablero a la izquierda; rótulo, texto y controles a la
+  derecha. La lista de variantes ocupa la columna derecha.
+- **Regla**: en cada cambio se corre la auditoría también en horizontal
+  (`audit.py 844 390` y `audit.py 667 375`), para **todas** las secciones y los videos. Si algo
+  sale cortado, no se publica.
 - Regla para lo nuevo: nada de colores sueltos; todo con las variables, para que funcione en
   los dos estilos.
 
@@ -342,13 +357,22 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   flechas). Se ven solas **las 3 principales** y luego **"¿Cuál jugarías?"** con la lista
   completa: ▶ ver cualquier variante, ↻ practicarla.
 - **"¿Y si…?" (cómo aprovechar errores típicos)**: en las 120 variantes escritas a mano hay hasta
-  dos momentos en que el rival puede hacer una jugada que **parece natural** (Stockfish a poca
-  profundidad la ve entre las primeras, o es una captura o jaque tentador) pero **es un error**
-  (a profundidad 14 pierde más de 1,7 peones y el castigo es único). El video vuelve a esa
-  posición: "¿Y si las negras juegan Axc2?", juega el error en rojo y dice **por qué es error**
-  (deja una pieza sin defensa, debilita al rey…), luego "¡Aprovéchalo!" con el **motivo
-  táctico** (ataque doble, clavada, ataque descubierto, pieza sin defensa) y cierra con la
-  **valoración de Stockfish en palabras** y la línea en notación. 222 en total.
+  dos momentos en que el rival puede hacer una jugada que **de verdad parece natural**. Regla
+  (con Stockfish, `vclase/ysi2.py`):
+  1. **Natural** = está entre las 5 primeras de Stockfish a profundidad 3 **y** a primera vista
+     (profundidad 1) pierde 0,8 peones o menos. Nada de "regalar la dama por un peón": eso no lo
+     juega nadie y no enseña nada.
+  2. **Error** = a profundidad 14 pierde al menos 1,1 peones.
+  3. **Castigo único** = la mejor respuesta saca al menos 0,7 peones más que la segunda.
+  El video vuelve a esa posición: "¿Y si las negras juegan …?", juega el error en rojo y dice
+  **por qué es error** (siempre coherente con el castigo: si se castiga ganando el peón de e5,
+  dice que deja sin defensa el peón de e5), luego "¡Aprovéchalo!" con el **motivo táctico** y
+  cierra con la **valoración de Stockfish en palabras** y la línea. 86 en total.
+- **Cascaritas (trampas)**: una jugada **sana tuya** (la de la línea o la mejor; pierde 0,4 peones
+  o menos) después de la cual una de las **dos respuestas más naturales** del rival es un error
+  como los de arriba. El video lo muestra con 🍌: "Cascarita para las blancas: d4 es una jugada
+  sana y deja una trampa" → "Si el rival responde Cxd4, que parece lo más natural…" → "¡Cae en la
+  trampa!" → valoración y "Juega d4 y espera: muchos rivales caen". 16 en total.
 - **Comentarios técnicos**: las frases finales de las variantes automáticas dicen la valoración
   de Stockfish y datos de la estructura (pareja de alfiles, peón aislado o doblado, columnas
   abiertas, enroques opuestos). El Juego guiado también termina cada comentario con la
@@ -462,7 +486,9 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 3. Prueba de "tareas largas": nada de más de 150 ms al analizar ni al abrir explicaciones.
 4. Si se tocó la voz o los sonidos: que carguen y suenen en el navegador de prueba.
 5. Subir la versión del service worker (`sw.js`) para que el teléfono tome lo nuevo.
-6. Anotar el cambio en el "Registro de cambios".
+6. Auditoría en horizontal (844×390 y 667×375) de todas las secciones y de un video: todo `OK`
+   (regla 1.9).
+7. Anotar el cambio en el "Registro de cambios".
 
 ---
 
@@ -550,6 +576,11 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - **23-dic-2026** · Ejercicios sin deslizar (botones arriba, fuente y tema en ⚙, Explícamelo
   en lugar de Pista y Solución al resolver); la voz anuncia "Juegan blancas/negras" al empezar
   cada ejercicio; arriba dice "¡Resuelto!" al terminar.
+- **26-dic-2026** · "¿Y si…?" rehechos con Stockfish: solo jugadas que de verdad parecen
+  naturales (regla en 5.4d), con la explicación coherente con el castigo; nuevas Cascaritas 🍌
+  (trampas que dejas con una jugada sana). App en horizontal en todas las pantallas y videos
+  (regla 1.9). Botón Sorpresa (dado) siempre presente al practicar aperturas y Castígalos:
+  saca otra línea al azar en cualquier momento.
 
 ---
 

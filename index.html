@@ -923,6 +923,32 @@ html.t-suave .hest{background:var(--bg);color:var(--ink);box-shadow:var(--nu-in)
 html.t-suave .updbar{background:var(--acc)}
 
 html.t-suave .pc svg,html.t-suave .vcp svg{filter:drop-shadow(0 1px 0 rgba(0,0,0,.16))}
+
+/* ===== celular en horizontal (DISENO 1.9): tablero a la izquierda a toda la altura, todo lo demás a la derecha ===== */
+@media (orientation:landscape) and (max-height:560px) and (max-width:1100px){
+  .app{--bs:min(100dvh - 20px,100vw - 380px)!important;max-width:none!important;width:100vw!important;height:100dvh!important;grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr) auto!important;column-gap:14px!important;row-gap:6px!important;
+    padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important}
+  body.ana .app{--bs:min(100dvh - 20px,100vw - 400px)!important}
+  .stage{grid-row:1/4!important;grid-column:1!important;align-self:center}
+  .top{grid-column:2!important;min-height:34px}.top h1{font-size:19px!important}.logo{width:30px;height:30px}
+  .dock{grid-column:2!important;grid-row:2!important;overflow-y:auto!important;max-height:none!important;-webkit-overflow-scrolling:touch}
+  .tabs{grid-column:2!important}
+  .tools{gap:6px!important}.tools .tb{min-height:40px!important;padding:4px!important}.tools .tb span{display:none!important}
+  /* inicio: tarjetas en tres columnas, mascota pequeña */
+  #home .hm{max-width:820px!important;gap:8px!important;padding-top:6px!important}#home .hm h2{font-size:22px!important;margin:0!important}#home .hero{--hz:56px!important}#home .spk{display:none}
+  #home .hg{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}#home .ht{min-height:0!important;padding:10px 12px!important}#home .ht small{font-size:12px!important}#home .ht .hi{width:30px!important;height:30px!important}
+  #home .ht.big,#home .ht.wide{grid-column:auto!important;grid-row:auto!important;min-height:0!important}#home .hcont{padding:8px 16px}
+  /* videoclase: tablero a la izquierda, rótulos y controles a la derecha */
+  .vcin{max-width:none!important;display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:16px;row-gap:8px;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))!important}
+  .vcbw{grid-column:1;grid-row:1/5;width:calc(100dvh - 20px);height:calc(100dvh - 20px);align-self:center}
+  .vctop{grid-column:2;grid-row:1}.vchead{grid-column:2;grid-row:2}.vccap{grid-column:2;grid-row:3;align-self:center;text-align:left}.vcctl{grid-column:2;grid-row:4;margin-top:0;justify-content:flex-start}
+  .vccard.full{inset:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) calc(100dvh + 10px)}
+  .hest{top:max(8px,env(safe-area-inset-top))}
+  #home .hero{--hz:44px!important}#home .hm{gap:6px!important}#home .hm h2{font-size:20px!important}#home .hcont{padding:6px 14px!important;font-size:13px!important}
+  .sheet .sh{height:calc(100dvh - 12px)!important;max-height:none!important;max-width:min(980px,100vw - 24px)!important}.list.grid{grid-template-columns:repeat(3,1fr)!important}
+}
+
+@media (orientation:landscape) and (max-height:380px){#home .hero{display:none!important}#home .ht small{display:none!important}}
 </style>
 <div class="rev" id="rev"></div>
 <div class="vc" id="vc" aria-modal="true" role="dialog"><div class="vcin">
@@ -1373,7 +1399,7 @@ const IC=new Proxy({},{get:(_,n)=>`<svg class="i" aria-hidden="true"><use href="
 const bt=(id,ic,lb,k,dis=false,x="",at="")=>`<button class="btn k k-${k} col${x?" "+x:""}"${id?` id="${id}"`:""}${at?" "+at:""}${dis?" disabled":""}>${IC[ic]}<small>${lb}</small></button>`;
 const btAna=()=>bt("aBoard","ana","Analizar","analizar",!S.all.length&&!(S.mode==="free"&&S.start!==START));
 const btSig=id=>`<button class="btn dos" id="${id}">Siguiente${IC.next}</button>`;
-const OPK={"oPrac":"paso","oUndo":"deshacer","oHint":"pista","oStudy":"estudio","oVid":"explica","oPlan":"estudio","aBoard":"analizar","oList":"lista","oFlip":"girar","oSnd":"sonido","oMic":"mic"};
+const OPK={"oPrac":"paso","oUndo":"deshacer","oHint":"pista","oStudy":"estudio","oVid":"explica","oSurp":"sorpresa","oPlan":"estudio","aBoard":"analizar","oList":"lista","oFlip":"girar","oSnd":"sonido","oMic":"mic"};
 const cerrar=(id,at="")=>`<button class="close k k-cerrar"${id?` id="${id}"`:""}${at?" "+at:""} aria-label="Cerrar">${IC.x}</button>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const seg=(id,opts,val)=>`<div class="seg" id="${id}">${opts.map(([v,t])=>`<button data-v="${v}" class="${String(v)===String(val)?"on":""}">${t}</button>`).join("")}</div>`;
@@ -1512,7 +1538,7 @@ function posMarks(){const A=S.ana,arr=$("arrows"),l=A.lines&&A.lines[A.sel||0],e
 // Ritmo de video corto: cada jugada con su rótulo, la voz la nombra y la pieza se mueve en ese momento. Nunca va más rápido que la voz.
 // Hay video para TODAS las aperturas: 40 curadas (con ideas) y las 149 familias de la base (hasta 20 variantes cada una).
 let VCD=null;const VC={on:false,tok:0,paused:false,steps:[],i:0,P:null,els:{},el:null,fam:null,mode:"auto",cnt:null};
-const vcData=()=>VCD?Promise.resolve(VCD):fetchT("videoclases.json?v=3",9000).then(r=>r.json()).then(d=>VCD=d);
+const vcData=()=>VCD?Promise.resolve(VCD):fetchT("videoclases.json?v=4",9000).then(r=>r.json()).then(d=>VCD=d);
 const vcHas=()=>true;
 const vcWait=ms=>new Promise(r=>setTimeout(r,ms));
 const VPN={P:"Peón",N:"Caballo",B:"Alfil",R:"Torre",Q:"Dama",K:"Rey"};
@@ -1562,6 +1588,12 @@ function vcVarSteps(f,j,M,num){const tr=vcTr(f),v=f.v[j],ms=v.m.split(" "),N=VCN
     L.forEach((y,i)=>st.push({k:"move",seg:num,u:y.u,num:y.num,hdr:"¿Y si…?",base:base.concat([x.m],x.p).slice(0,base.length+i),err:i===0,
       say:i===0?(x.t1||`${y.cap}: el error.`):i===1?(x.t2?"¡Aprovéchalo! "+x.t2:`¡Aprovéchalo! ${y.cap}`):y.cap}));
     st.push({k:"fin",seg:num,hdr:"¿Y si…?",ar:[],pv:x.pv,say:x.t3||(x.res==="mate"?"¡Y es mate! Por eso esa jugada no se puede hacer.":x.res?`Así las ${otro} ganan ${x.res}. Si te la juegan, ya sabes castigarla.`:`Las ${otro} quedan con ventaja clara. Si te la juegan, ya sabes castigarla.`)})});
+  // "Cascarita": una jugada sana tuya que deja una trampa; si el rival responde lo natural, se castiga así
+  (v.c||[]).forEach(c=>{const base=full.slice(0,c.at),seq=base.concat([c.set,c.m],c.p),L=vcLines(seq).slice(base.length);if(L.length<3)return;
+    st.push({k:"ysi",seg:num,base,hdr:"Cascarita",casc:1,say:c.t0});
+    L.forEach((y,i)=>st.push({k:"move",seg:num,u:y.u,num:y.num,hdr:"Cascarita",base:seq.slice(0,base.length+i),err:i===1,
+      say:i===0?`${y.cap}: la trampa queda puesta.`:i===1?c.t1:i===2?"¡Cae en la trampa! "+c.t2:y.cap}));
+    st.push({k:"fin",seg:num,hdr:"Cascarita",ar:[],pv:c.pv,say:c.t3})});
   // los planes de cada lado, leídos de la posición final (DISENO 5.4d): adónde jugar y por qué
   try{const P=vcPos(tr.concat(ms));for(const me of["w","b"]){const R=readPlan(P,me);if(!R||R.mate)continue;const pt=(R.out||[]).find(o=>o.hl&&o.hl.ar&&o.hl.ar.length)||(R.out||[])[0];
     const clean=t=>(t||"").replace(/<[^>]+>/g,"").trim(),c=clean(R.concl),head=c.split(":")[0],how=c.includes(":")?c.slice(c.indexOf(":")+1).trim():"";
@@ -1598,8 +1630,8 @@ async function vcRun(tok){while(VC.on&&tok===VC.tok&&VC.i<VC.steps.length){if(VC
     vcHdr(s.hdr,nm);cap.className="vccap"+(s.err?" err":"");cap.textContent=s.say;const sp=vcSay(s.say);await vcWait(140);if(tok!==VC.tok)return;
     const m=vcFindMove(VC.P,s.u);if(m){try{moveSnd(VC.P,m)}catch(e){}vcDraw(play(VC.P,m));vcHL(m.f,m.t);$("vcHl").classList.toggle("err",!!s.err)}
     await Promise.all([sp,vcWait(950)]);await vcWait(160)}
-  else if(s.k==="ysi"){vcArrows([]);vcDraw(vcPos(s.base));vcHL();vcLastW="";vcHdr("¿Y si…?","");cap.className="vccap ysi";cap.textContent=s.say;
-    vcCard(`<b class="vcnum">?</b><h1>¿Y si…?</h1><p>${esc(s.say)}</p>`);await Promise.all([vcSay(s.say),vcWait(2000)]);$("vcCard").classList.remove("on");await vcWait(200)}
+  else if(s.k==="ysi"){vcArrows([]);vcDraw(vcPos(s.base));vcHL();vcLastW="";vcHdr(s.casc?"Cascarita":"¿Y si…?","");cap.className="vccap ysi";cap.textContent=s.say;
+    vcCard(s.casc?`<b class="vcnum">🍌</b><h1>Cascarita</h1><p>${esc(s.say)}</p>`:`<b class="vcnum">?</b><h1>¿Y si…?</h1><p>${esc(s.say)}</p>`);await Promise.all([vcSay(s.say),vcWait(2000)]);$("vcCard").classList.remove("on");await vcWait(200)}
     else if(s.k==="branch"){cap.className="vccap";cap.textContent=s.say;await vcSay(s.say);await vcWait(400)}
   else if(s.k==="card"){vcArrows([]);vcLastW="";vcHdr(s.v.n,"");cap.textContent="";
     vcCard(`<b class="vcnum">${s.j+1}</b><h1>${esc(s.v.n)}</h1>${s.cas?`<p>${esc(s.first)}</p>`:s.n?`<p>${s.n.toLocaleString("es-CO")} partidas de maestros con ${esc(s.first)}</p>`:`<p>Empieza con ${esc(s.first)}</p>`}`);
@@ -1754,7 +1786,7 @@ function panel(){requestAnimationFrame(cabe);anaLayout();const p=$("panel");let 
     if(k>=n&&n){const key=o.id+"|"+n+"|"+S.color;if(lpKey!==key){lpKey=key;const P=hist[n-1]?play(hist[n-1].pos,hist[n-1].m):pos;setTimeout(()=>showLinePlan(o,P),o.cas?1400:700)}}else if(k<n&&lpKey.startsWith(o.id+"|"))lpKey="";
     const ib=(id,ic,lb,x="",dis=false)=>`<button class="ib ${x==="main"?x:"k k-"+OPK[id]+" "+x}" id="${id}" aria-label="${lb}" title="${lb}"${dis?" disabled":""}>${IC[ic]}</button>`;
     const acts=[ib("oDemo",S.demo?"pause":"play",S.demo?"Pausar demostración":"Demostración","main"),ib("oPrac","restart","Practicar desde el inicio"),ib("oUndo","undo","Deshacer","",$("bUndo").disabled),ib("oHint","hint","Pista","",$("bHint").disabled)];
-    if(!o.cas)acts.push(ib("oStudy","book","Estudiar la línea con guía"));acts.push(o.cas?ib("oVid","play","La trampa en video"):ib("oVid","ramas","Videoclase: las 3 variantes"));if(k>=n)acts.push(ib("oPlan","plan","Qué plantea esta línea"));acts.push(ib("aBoard","ana","Analizar esta partida","",!S.all.length));
+    if(!o.cas)acts.push(ib("oStudy","book","Estudiar la línea con guía"));acts.push(o.cas?ib("oVid","play","La trampa en video"):ib("oVid","ramas","Videoclase de la apertura"));acts.push(ib("oSurp","dado",o.cas?"Sorpresa: otra trampa al azar":"Sorpresa: otra línea al azar"));if(k>=n)acts.push(ib("oPlan","plan","Qué plantea esta línea"));acts.push(ib("aBoard","ana","Analizar esta partida","",!S.all.length));
     h=`<div class="opb"><div class="oph"><b>${esc(o.v)}</b><span>${k}/${n}</span></div>
     <p class="oid"><b>Intención:</b> ${esc(o.idea||"Línea grabada por ti.")}</p>
     ${note||(G?`<div class="casn tip2"><b>Consejo:</b> ${esc(G[4])}</div>`:"")}
@@ -1778,7 +1810,7 @@ function panel(){requestAnimationFrame(cabe);anaLayout();const p=$("panel");let 
   const mk=S.moves.length+"/"+(br?br.kind+br.step:"");if(S.mode==="ana"&&mk!==panel.m){panel.m=mk;const ah=p.querySelector(".ah");if(ah)ah.classList.add("new")}
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on("oDemo",()=>{if(S.demo){stopDemo();drawAll()}else demo()});
-  on("oPrac",()=>startOpening(S.op));on("aGuide",()=>guideStart());if($("aGuide")&&preFor()&&!PRE.started){PRE.started=PRE.key;vozWarm();setTimeout(preloadAnalysis,2000)}else if($("aGuide")&&PRE.started!==PRE.key){PRE.started=PRE.key;setTimeout(preloadAnalysis,2000)}on("aExp",()=>moveGuide());on("pzExp",()=>pzGuide());on("oUndo",()=>$("bUndo").click());on("oPlan",()=>{const o=opNow(),n=line().length;if(o&&hist[n-1])showLinePlan(o,play(hist[n-1].pos,hist[n-1].m))});on("oHint",()=>$("bHint").click());on("oFlip",()=>$("bFlip").click());on("oSnd",()=>$("bSound").click());on("oMic",()=>vmToggle());{const e=$("sfSel");if(e)e.onchange=()=>{S.sfSkill=+e.value;drawAll()}}{const e=$("lenSel");if(e)e.onchange=()=>{S.fullLine=e.value==="1";startOpening(S.op)}}on("oStudy",()=>{const o=opNow();if(o)startStudy(o)});on("oVid",()=>{const o=opNow();if(!o)return;if(o.cas){const i=CAS.findIndex(r=>"cas"+r[0]===o.id);vcCasOpen(i<0?null:i)}else vcOpen(o.n,o.m)});{const e=$("sfSeg");if(e)e.onclick=ev=>{const b=ev.target.closest("button");if(b){S.sfSkill=+b.dataset.v;drawAll()}}}on("oFull",()=>{S.fullLine=!S.fullLine;startOpening(S.op)});on("oList",()=>{const o=opNow();if(o&&o.cas)openCas();else openSheet()});
+  on("oPrac",()=>startOpening(S.op));on("aGuide",()=>guideStart());if($("aGuide")&&preFor()&&!PRE.started){PRE.started=PRE.key;vozWarm();setTimeout(preloadAnalysis,2000)}else if($("aGuide")&&PRE.started!==PRE.key){PRE.started=PRE.key;setTimeout(preloadAnalysis,2000)}on("aExp",()=>moveGuide());on("pzExp",()=>pzGuide());on("oUndo",()=>$("bUndo").click());on("oPlan",()=>{const o=opNow(),n=line().length;if(o&&hist[n-1])showLinePlan(o,play(hist[n-1].pos,hist[n-1].m))});on("oHint",()=>$("bHint").click());on("oFlip",()=>$("bFlip").click());on("oSnd",()=>$("bSound").click());on("oMic",()=>vmToggle());{const e=$("sfSel");if(e)e.onchange=()=>{S.sfSkill=+e.value;drawAll()}}{const e=$("lenSel");if(e)e.onchange=()=>{S.fullLine=e.value==="1";startOpening(S.op)}}on("oStudy",()=>{const o=opNow();if(o)startStudy(o)});on("oSurp",()=>{const o=opNow();(o&&o.cas?$("bSurpC"):$("bSurp")).click()});on("oVid",()=>{const o=opNow();if(!o)return;if(o.cas){const i=CAS.findIndex(r=>"cas"+r[0]===o.id);vcCasOpen(i<0?null:i)}else vcOpen(o.n,o.m)});{const e=$("sfSeg");if(e)e.onclick=ev=>{const b=ev.target.closest("button");if(b){S.sfSkill=+b.dataset.v;drawAll()}}}on("oFull",()=>{S.fullLine=!S.fullLine;startOpening(S.op)});on("oList",()=>{const o=opNow();if(o&&o.cas)openCas();else openSheet()});
   on("xPrev",()=>loadEx(S.ex-1));on("xNext",()=>loadEx(S.ex+1));
   on("xSol",()=>{if(exDone())return;const m=legal(pos).find(x=>{const n=play(pos,x);return inCheck(n)&&!legal(n).length});if(m){doMove(m);toast("Solución: "+hist[hist.length-1].san,1600)}});
   on("recCancel",()=>{S.rec=false;S.mode="free";newGame()});
@@ -3082,7 +3114,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="67";
+const APPV="68";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}

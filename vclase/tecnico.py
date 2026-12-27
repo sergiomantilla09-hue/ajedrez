@@ -46,14 +46,15 @@ def motif(b1,mv):
   if chk:return "jaque que gana tiempo y deja al rey rival expuesto"
   if tgt:sq,p=tgt[0];return f"amenaza directa a {nom(p,sq)}"
   return "amenaza que no tiene buena defensa"
-def why(b0,mv):
+def why(b0,mv,pun=None):
   """b0: antes del error. Qué deja el error."""
   side=b0.turn;b1=b0.copy();b1.push(mv)
   before={sq for sq,_ in undefended_attacked(b0,side)};hang=[(sq,p) for sq,p in undefended_attacked(b1,side) if sq not in before]
-  if b0.is_capture(mv) and b1.attackers(not side,mv.to_square):
+  if b0.is_capture(mv) and b1.attackers(not side,mv.to_square) and (pun is None or pun.to_square==mv.to_square):
     p=b1.piece_at(mv.to_square);cap=b0.piece_at(mv.to_square)
     if p and cap and VAL[p.piece_type]>VAL[cap.piece_type]:return f"se lleva {ART[cap.piece_type]} {PN[cap.piece_type]}, pero {ART[p.piece_type]} {PN[p.piece_type]} queda donde lo pueden tomar"
     return f"come material, pero abre líneas para el rival"
+  if hang and pun is not None:hang=[h for h in hang if h[0]==pun.to_square]
   if hang:sq,p=hang[0];return f"deja sin defensa {nom(p,sq)}"
   k=b1.king(side)
   if k is not None and len(b1.attackers(not side,k))==0:
