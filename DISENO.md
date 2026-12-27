@@ -79,6 +79,9 @@ Nada de una columna de celular en el medio de la pantalla:
 - Cada menú arranca limpio; para retomar está "Seguir donde iba". "Jugar" arranca con el
   usuario moviendo las dos piezas.
 - "Sorpresa" no repite una opción hasta haberlas mostrado todas.
+- Sorpresa no repite **familia** de apertura hasta haber pasado por 10 distintas (ni la que estás
+  practicando), mezclando las líneas escritas y las de la base. "Videoclase al azar" y "Otra al
+  azar" usan una bolsa barajada (7 de cada 10 veces, una de las videoclases con ideas).
 - El botón Sorpresa (dado) **siempre está presente**: en la lista de aperturas y también mientras
   practicas una línea (en Aperturas y en Castígalos), para sacar otra línea al azar en cualquier
   momento.
@@ -367,23 +370,29 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   ("Peón e5, gana espacio"). Al final de cada variante va **el análisis chiquito** (frase y
   flechas). Se ven solas **las 3 principales** y luego **"¿Cuál jugarías?"** con la lista
   completa: ▶ ver cualquier variante, ↻ practicarla.
-- **"¿Y si…?" (cómo aprovechar errores típicos)**: en las 120 variantes escritas a mano hay hasta
-  dos momentos en que el rival puede hacer una jugada que **de verdad parece natural**. Regla
-  (con Stockfish, `vclase/ysi2.py`):
-  1. **Natural** = está entre las 5 primeras de Stockfish a profundidad 3 **y** a primera vista
-     (profundidad 1) pierde 0,8 peones o menos. Nada de "regalar la dama por un peón": eso no lo
-     juega nadie y no enseña nada.
-  2. **Error** = a profundidad 14 pierde al menos 1,1 peones.
-  3. **Castigo único** = la mejor respuesta saca al menos 0,7 peones más que la segunda.
-  El video vuelve a esa posición: "¿Y si las negras juegan …?", juega el error en rojo y dice
-  **por qué es error** (siempre coherente con el castigo: si se castiga ganando el peón de e5,
-  dice que deja sin defensa el peón de e5), luego "¡Aprovéchalo!" con el **motivo táctico** y
-  cierra con la **valoración de Stockfish en palabras** y la línea. 86 en total.
-- **Cascaritas (trampas)**: una jugada **sana tuya** (la de la línea o la mejor; pierde 0,4 peones
-  o menos) después de la cual una de las **dos respuestas más naturales** del rival es un error
-  como los de arriba. El video lo muestra con 🍌: "Cascarita para las blancas: d4 es una jugada
-  sana y deja una trampa" → "Si el rival responde Cxd4, que parece lo más natural…" → "¡Cae en la
-  trampa!" → valoración y "Juega d4 y espera: muchos rivales caen". 16 en total.
+- **"¿Y si…?" y "Celadas", versión 3** (antes se decían "cascaritas"; el nombre es **celada**) (27-dic, `vclase/ysi3.py` + `vclase/tecnico3.py`).
+  Menos, pero claros: si un momento no cumple **todas** las reglas, no se muestra.
+  - **¿Y si…?** = cualquiera de los dos lados juega algo que **parece natural** y es un error:
+    1. Natural: está entre las 6 primeras de Stockfish a profundidad 3, o es una captura o un
+       enroque; y a primera vista (profundidad 1) no pierde más de 0,6 peones.
+    2. Error con castigo claro: pierde al menos 1,5 peones; el castigo es **único** (la mejor
+       respuesta saca al menos 1 peón más que la segunda); y al final de la línea el que castiga
+       tiene **más material** que antes del error (al menos dos peones, o una pieza por un peón, ya contada la recaptura del rival), o da mate.
+    3. La ganancia se ve **pronto** (en 5 jugadas como mucho): líneas largas no se entienden.
+    4. Confirmado a **profundidad 22** con Stockfish y por el **segundo motor** (Lozza).
+    5. Una misma posición con el mismo error no se repite en dos variantes.
+  - **Celada** = solo si **tu jugada crea la tentación**: tu jugada es sana (no pierde más de
+    0,4); la respuesta del rival es de las 2 más naturales, tentadora (captura, jaque o la primera
+    opción) y es un error como los de arriba; y **antes de tu jugada esa respuesta no era un
+    error**. Si no cumple, no se llama celada.
+  - **Explicación en tres partes** (si falta una, se descarta el momento):
+    1. Por qué **parece buena** ("desarrolla el alfil", "parece que gana el peón", "enrocar
+       parece lo normal") → flecha amarilla punteada de la jugada.
+    2. **Qué falla** ("deja la dama de d8 expuesta a un ataque doble", "deja el alfil sin
+       defensa", "deja el caballo sin casillas").
+    3. **El golpe** que castiga (ataque doble, pieza sin defensa, ataque descubierto, clavada,
+       pieza atrapada, mate) y **qué se gana al final**, contando lo que se cambió ("se quedan con
+       el alfil a cambio de un peón"), más **"Lo correcto era …"**.
 - **Comentarios técnicos**: las frases finales de las variantes automáticas dicen la valoración
   de Stockfish y datos de la estructura (pareja de alfiles, peón aislado o doblado, columnas
   abiertas, enroques opuestos). El Juego guiado también termina cada comentario con la
@@ -411,6 +420,39 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   Tocar el tablero pausa; ⏭ salta a la siguiente parte.
 - Dónde está: Aperturas → botón de ramas (al azar); al practicar una apertura → botón de
   ramas; en Estudio. Datos en videoclases.json (scripts en vclase/).
+
+### 5.4g Videos con estilo "reel" (inspirado en los cortos de ajedrez que le gustan a Sergio)
+- **Insignias en la casilla de llegada**: "??" roja en el error, "!" verde en el castigo, "★"
+  naranja en la jugada que tiende la celada.
+- **Destello rojo** en los bordes de la pantalla y sonido de error cuando se juega el error.
+- **Zoom con foco**: en el castigo, el tablero se acerca (×1,4) a la pieza que golpea y a lo que
+  ataca, con el resto oscurecido; vuelve al tamaño normal en el paso siguiente.
+- **Casillas rojas y flechas rojas** sobre lo que se ataca (las dos piezas del ataque doble, la
+  pieza sin defensa, la atrapada…).
+- **Tentación con flecha amarilla punteada** antes de jugar el error: "parece natural porque…".
+- Todo esto vive **dentro del tablero**: no cambia el alto de nada (regla 5.4f).
+
+### 5.4h Análisis de cada jugada en los videos (`vclase/analisis.py`)
+- **Toda jugada** de toda videoclase (1.202 variantes) lleva su insignia, calculada con Stockfish:
+  📖 **Teoría** (la posición está en el libro de aperturas de la app y no pierde más de 0,6; los
+  gambitos conocidos del libro cuentan como teoría aunque entreguen material), ★ **La mejor**,
+  ✓ **Buena** (pierde ≤ 0,4), **!!** **Brillante** (entrega una pieza y aun así es de las mejores),
+  **?!** Imprecisión (0,4–1), **?** Error (1–2), **??** Error grave (> 2).
+- Y lo que hace la pieza que se movió: **aro rojo** sobre lo que queda **atacado** (piezas valiosas
+  o sin defensa) y **aro verde** sobre lo que queda **defendido** (piezas propias que estaban
+  atacadas). Debajo del texto, en letra pequeña y sin voz: "Teoría · ataca al peón de e4".
+- La primera tarjeta de cada video muestra la **leyenda** de las insignias.
+- Las insignias especiales de los "¿Y si…?" y las celadas ("??", "!", "★") mandan sobre estas.
+
+### 5.4i Celadas: repertorio (`vclase/celadas.py` → `celadas2.py`)
+- Fuente: las trampas de Castígalos + celadas clásicas de la teoría (Légal, Elefante, siberiana,
+  Kieninger, Lasker, Englund, Caro-Kann con Cd6#, From, Holandesa, Owen, Stafford, Tarrasch…).
+- Cada una se **verifica con Stockfish** (profundidad 20: el que castiga queda +2 o da mate) y
+  necesita su explicación concreta en tres partes; si no, se descarta (y queda anotado por qué).
+- Se **enganchan solas** en cualquier videoclase cuya línea pase por la misma posición (hasta 2
+  por variante), y además tienen su propio video: **"Celadas clásicas"** (botón en Castígalos).
+- Para agregar más: escribir la línea en `CLASICAS` con el índice de la jugada-error y correr
+  `celadas.py`, `tecnico3.py`, `celadas2.py` y `libro_fix.py`.
 
 ### 5.4f Video quieto: nada se mueve mientras pasa el video
 - Cada zona del video tiene **alto fijo**: barra de arriba (38 px), nombre de la variante y
@@ -601,12 +643,16 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   en lugar de Pista y Solución al resolver); la voz anuncia "Juegan blancas/negras" al empezar
   cada ejercicio; arriba dice "¡Resuelto!" al terminar.
 - **26-dic-2026** · "¿Y si…?" rehechos con Stockfish: solo jugadas que de verdad parecen
-  naturales (regla en 5.4d), con la explicación coherente con el castigo; nuevas Cascaritas 🍌
+  naturales (regla en 5.4d), con la explicación coherente con el castigo; nuevas celadas (entonces llamadas "cascaritas")
   (trampas que dejas con una jugada sana). App en horizontal en todas las pantallas y videos
   (regla 1.9). Botón Sorpresa (dado) siempre presente al practicar aperturas y Castígalos:
   saca otra línea al azar en cualquier momento.
 - **26-dic-2026** · Voz Dora (Kokoro), natural, gratis y sin internet, recomendada en la hoja de
   voces. Videos quietos: el tablero y los botones ya no se mueven con el texto (regla 5.4f).
+- **27-dic-2026** · "¿Y si…?" y celadas con reglas estrictas (5.4d); repertorio de celadas
+  clásicas verificadas y enganchadas a los videos, más su propio video (5.4i); estilo "reel" en los
+  videos (5.4g); análisis de cada jugada con insignias y aros de ataque y defensa (5.4h); Sorpresa
+  sin repetir familia; las casillas resaltadas de los videos se volvieron a ver (estaban tapadas).
 
 ---
 
