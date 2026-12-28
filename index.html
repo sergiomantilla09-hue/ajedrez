@@ -46,7 +46,7 @@ button:active:not(:disabled){transform:scale(.95)}
 .pc{transition:transform .19s cubic-bezier(.2,.85,.25,1),scale .15s ease,opacity .15s}
 .pc svg{filter:drop-shadow(0 1.5px 1.2px rgba(0,0,0,.28))}
 .pc.drag{scale:none}
-.pc.gone{opacity:0;scale:.55}
+.pc.gone{opacity:0}
 .sq i{opacity:.85}
 .sq .tg,.sq .tc{animation:pop .16s cubic-bezier(.3,1.5,.5,1)}
 @keyframes pop{from{scale:0}to{scale:1}}
@@ -1045,7 +1045,7 @@ html.t-suave.t-noche .vcln{color:#b9a4ff}
 .fxdust{position:absolute;width:5.5%;height:2.2%;border-radius:50%;background:rgba(240,235,220,.75);filter:blur(1.5px)}
 .fxpin{position:absolute;width:12.5%;height:12.5%;box-shadow:inset 0 0 0 3px rgba(229,83,75,.95),0 0 14px rgba(229,83,75,.7);border-radius:6px;animation:fxpin .45s ease-in-out 4 alternate}
 @keyframes fxpin{from{opacity:.35}to{opacity:1}}
-.pc.lift{scale:1.14;filter:drop-shadow(0 8px 8px rgba(0,0,0,.35));z-index:6}
+.pc.lift{transform:translate(calc(var(--x)*100%),calc(var(--y)*100%)) translateY(-6%) scale(1.12);filter:drop-shadow(0 7px 6px rgba(0,0,0,.35));z-index:6}
 .tg,.tc{animation:fxdot .22s cubic-bezier(.3,1.6,.5,1) both}@keyframes fxdot{from{scale:0}to{scale:1}}
 </style>
 <div class="rev" id="rev"></div>
@@ -1429,7 +1429,12 @@ function gameMove(el,x0,y0,x1,y1,knight,spd=1){if(!el||!el.animate||matchMedia("
        {transform:T(c[0],c[1],lift+.05),filter:sh(1),offset:.55,easing:"cubic-bezier(.4,0,.2,1)"},{transform:T(x1,y1,lift),filter:sh(1),offset:.8,easing:"ease-in"},{transform:T(x1,y1,1.1,.88),filter:sh(.2),offset:.9,easing:"ease-out"},{transform:T(x1,y1),filter:sh(0),offset:1}]}
   else k=[{transform:T(x0,y0),filter:sh(0),offset:0},{transform:T(x0,y0,1.06,.92),filter:sh(.1),offset:.1,easing:"ease-out"},{transform:T(x0+(x1-x0)*.08,y0+(y1-y0)*.08,lift),filter:sh(1),offset:.26,easing:"cubic-bezier(.45,.05,.25,1)"},
        {transform:T(x1,y1,lift),filter:sh(1),offset:.8,easing:"ease-in"},{transform:T(x1,y1,1.08,.9),filter:sh(.2),offset:.9,easing:"ease-out"},{transform:T(x1,y1),filter:sh(0),offset:1}];
-  el.style.zIndex=9;const a=el.animate(k,{duration:dur,easing:"linear"});a.onfinish=a.oncancel=()=>{el.style.zIndex=""};
+  el.style.zIndex=9;const a=el.animate(k,{duration:dur,easing:"linear"});
+  // ESTELA (DISENO 1.11): copias que siguen el mismo camino un poco atrás, cada vez más tenues y borrosas, como el viento
+  if(dist>=1){const n=knight?5:Math.min(6,3+Math.round(dist/2));for(let q=1;q<=n;q++){const g=el.cloneNode(true);g.classList.remove("lift","born","gone");g.removeAttribute("id");g.style.zIndex=8;g.style.pointerEvents="none";g.style.transition="none";
+    const op=.62*(1-q/(n+1)),bl=.8+q*.7;g.style.filter=`blur(${bl}px) brightness(1.25) drop-shadow(0 0 4px rgba(255,255,255,.6))`;el.parentNode.insertBefore(g,el);
+    const ga=g.animate(k.map(f=>({transform:f.transform,offset:f.offset,easing:f.easing,opacity:f.offset<.1||f.offset>.9?0:op})),{duration:dur,delay:q*dur*.07,easing:"linear",fill:"both"});
+    ga.onfinish=ga.oncancel=()=>g.remove();setTimeout(()=>g.remove(),dur*1.6+200)}}a.onfinish=a.oncancel=()=>{el.style.zIndex=""};
   const B=el.closest(".board,#vcB");if(B)setTimeout(()=>fxDust(B,x1,y1),dur*.84);return a}
 const isKnightMove=(f,t)=>{const dx=Math.abs((f&7)-(t&7)),dy=Math.abs((f>>3)-(t>>3));return dx*dy===2};
 const animMove=(prev,m)=>{const mv=(f,t)=>{const id=ids[f];if(!id)return;ids[f]=null;ids[t]=id;const el=els[id],a=disp(f),b=disp(t);place(el,t);
@@ -3525,7 +3530,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="80";
+const APPV="81";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}

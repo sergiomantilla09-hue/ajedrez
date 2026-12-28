@@ -191,6 +191,11 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   **se levanta** (crece ×1,2 con sombra), **viaja** con aceleración suave y **aterriza** con un
   pequeño rebote. Duración 0,33–0,62 s según la distancia (en los videos, según la velocidad).
 - **El caballo salta en L**: primero el tramo de 2 casillas y luego el de 1, nunca en diagonal.
+- **Estela**: detrás de la pieza viajan 3 a 6 copias cada vez más tenues y borrosas, con un brillo
+  suave, siguiendo el mismo camino (también la L del caballo), como el viento en los videojuegos.
+- **Pieza tocada**: se levanta dentro de su casilla (sube un poco y crece ×1,12 con sombra). Ojo:
+  la escala va dentro de `transform`, después del translate; con la propiedad `scale` suelta la
+  pieza se salía de la casilla.
 - La pieza capturada espera a que llegue la otra y desaparece al aterrizar (gira y se achica en el
   tablero; destello en los videos).
 - Si el teléfono pide "reducir movimiento", se mueve sin la animación.
@@ -827,6 +832,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - **28-dic-2026** · Piezas con movimiento de videojuego y caballo en L (1.11).
 - **28-dic-2026** · Detalles: captura con impacto, polvo, clavada que tiembla, jaque y mate, pieza
   que se levanta (1.12).
+- **28-dic-2026** · Estela al mover y la pieza tocada ya no se sale de su casilla (1.11).
 
 ---
 
