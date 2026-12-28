@@ -186,6 +186,15 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 - El botón de estilo (inicio y menú +) ahora rota: clásico → suave → noche. Se guarda y se aplica
   antes de pintar la página.
 
+### 1.11 Piezas que se mueven como en un videojuego (28-dic)
+- Toda jugada (tablero principal y videos) se anima con cadencia: la pieza **se agacha** un poco,
+  **se levanta** (crece ×1,2 con sombra), **viaja** con aceleración suave y **aterriza** con un
+  pequeño rebote. Duración 0,33–0,62 s según la distancia (en los videos, según la velocidad).
+- **El caballo salta en L**: primero el tramo de 2 casillas y luego el de 1, nunca en diagonal.
+- La pieza capturada espera a que llegue la otra y desaparece al aterrizar (gira y se achica en el
+  tablero; destello en los videos).
+- Si el teléfono pide "reducir movimiento", se mueve sin la animación.
+
 ### 1.9 Celular en horizontal (revisión obligatoria)
 - Al voltear el celular, **todas** las pantallas usan dos columnas: el tablero a la izquierda a
   toda la altura y el resto (título, planilla, tarjetas, botones) a la derecha, con su propio
@@ -799,6 +808,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - **28-dic-2026** · Gancho, tiempo restante, Probar aquí, lo que juega la gente, dónde se separa
   y momentos difíciles (5.4m).
 - **28-dic-2026** · Dora grabada para los videos (5.4n), primera tanda.
+- **28-dic-2026** · Piezas con movimiento de videojuego y caballo en L (1.11).
 
 ---
 

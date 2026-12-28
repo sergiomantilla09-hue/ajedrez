@@ -1386,8 +1386,21 @@ const fullDraw=()=>{const old=Object.values(els).filter(e=>e.isConnected),used=n
     el.classList.remove("drag");els[id]=el;ids[i]=id}
   for(const e of old)if(!used.has(e)){if(flip){e.remove();continue}e.classList.add("gone");setTimeout(()=>e.remove(),260)}
   requestAnimationFrame(()=>pcs.querySelectorAll(".pc.born").forEach(e=>e.classList.remove("born")))};
-const animMove=(prev,m)=>{const mv=(f,t)=>{const id=ids[f];if(!id)return;ids[f]=null;ids[t]=id;place(els[id],t)};
-  const kill=i=>{const id=ids[i];if(!id)return;const el=els[id];el.classList.add("gone");setTimeout(()=>el.remove(),180);delete els[id];ids[i]=null};
+// MOVIMIENTO DE VIDEOJUEGO (DISENO 1.11): la pieza se agacha, se levanta con sombra, viaja con cadencia y aterriza con rebote.
+// El caballo salta en L: primero el tramo de 2 casillas y luego el de 1. x,y en casillas (0–7) de pantalla.
+function gameMove(el,x0,y0,x1,y1,knight,spd=1){if(!el||!el.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return null;
+  const T=(x,y,s=1,sy=s)=>`translate(${x*100}%,${y*100}%) scale(${s},${sy})`,dist=Math.hypot(x1-x0,y1-y0),dur=(knight?640:Math.min(620,330+dist*55))/spd,lift=1.2;
+  const sh=a=>`drop-shadow(0 ${a*10}px ${a*7}px rgba(0,0,0,${.18+a*.25}))`;let k;
+  if(knight){const c=Math.abs(x1-x0)===2?[x1,y0]:[x0,y1];
+    k=[{transform:T(x0,y0),filter:sh(0),offset:0},{transform:T(x0,y0,1.08,.9),filter:sh(.1),offset:.1,easing:"ease-out"},{transform:T(x0,y0,lift),filter:sh(1),offset:.2,easing:"cubic-bezier(.4,0,.2,1)"},
+       {transform:T(c[0],c[1],lift+.05),filter:sh(1),offset:.55,easing:"cubic-bezier(.4,0,.2,1)"},{transform:T(x1,y1,lift),filter:sh(1),offset:.8,easing:"ease-in"},{transform:T(x1,y1,1.1,.88),filter:sh(.2),offset:.9,easing:"ease-out"},{transform:T(x1,y1),filter:sh(0),offset:1}]}
+  else k=[{transform:T(x0,y0),filter:sh(0),offset:0},{transform:T(x0,y0,1.06,.92),filter:sh(.1),offset:.1,easing:"ease-out"},{transform:T(x0+(x1-x0)*.08,y0+(y1-y0)*.08,lift),filter:sh(1),offset:.26,easing:"cubic-bezier(.45,.05,.25,1)"},
+       {transform:T(x1,y1,lift),filter:sh(1),offset:.8,easing:"ease-in"},{transform:T(x1,y1,1.08,.9),filter:sh(.2),offset:.9,easing:"ease-out"},{transform:T(x1,y1),filter:sh(0),offset:1}];
+  el.style.zIndex=9;const a=el.animate(k,{duration:dur,easing:"linear"});a.onfinish=a.oncancel=()=>{el.style.zIndex=""};return a}
+const isKnightMove=(f,t)=>{const dx=Math.abs((f&7)-(t&7)),dy=Math.abs((f>>3)-(t>>3));return dx*dy===2};
+const animMove=(prev,m)=>{const mv=(f,t)=>{const id=ids[f];if(!id)return;ids[f]=null;ids[t]=id;const el=els[id],a=disp(f),b=disp(t);place(el,t);
+    if(!el.dataset.nogame){el.style.transition="none";const an=gameMove(el,a&7,a>>3,b&7,b>>3,isKnightMove(f,t)&&/n/i.test(prev.b[f]||""));if(an)an.finished.finally(()=>{el.style.transition=""});else el.style.transition=""}};
+  const kill=i=>{const id=ids[i];if(!id)return;const el=els[id];delete els[id];ids[i]=null;setTimeout(()=>{el.classList.add("gone");if(el.animate)el.animate([{transform:getComputedStyle(el).transform,opacity:1},{transform:getComputedStyle(el).transform+" scale(.3) rotate(25deg)",opacity:0}],{duration:260,easing:"ease-in"});setTimeout(()=>el.remove(),260)},360)};
   const u=prev.b[m.f].toUpperCase();
   if(u==="P"&&m.t===prev.ep)kill(m.t+(prev.w?8:-8));
   kill(m.t);mv(m.f,m.t);
@@ -1655,8 +1668,10 @@ function vcDraw(P,anim=true){const pl=$("vcPcs"),old=VC.els,nw={};const want={};
   for(const i in want){if(old[i]&&old[i].dataset.p===want[i]){nw[i]=old[i];keep.add(old[i])}}
   for(const i in want){if(nw[i])continue;let best=null,bd=99;for(const[j,e]of free){if(keep.has(e)||e.dataset.p!==want[i])continue;const d=Math.abs((j>>3)-(i>>3))+Math.abs((j&7)-(i&7));if(d<bd){bd=d;best=e}}
     if(best){keep.add(best);nw[i]=best}else{const e=document.createElement("div");e.className="vcp born";e.dataset.p=want[i];e.innerHTML=svgOf(want[i]);pl.appendChild(e);nw[i]=e}}
-  for(const e of Object.values(old))if(!keep.has(e)){e.classList.add("gone");setTimeout(()=>e.remove(),400)}
-  for(const i in nw){const e=nw[i],[x,y]=vcSqXY(+i);e.style.transition=anim?"":"none";e.style.transform=`translate(${x*8}%,${y*8}%)`;if(!anim)void e.offsetWidth;e.style.transition=""}
+  for(const e of Object.values(old))if(!keep.has(e)){const d=anim?Math.round(380/(VC.spd||1)):0;setTimeout(()=>{e.classList.add("gone");if(anim&&e.animate)e.animate([{opacity:1,filter:"brightness(1)"},{opacity:0,filter:"brightness(2.2)"}],{duration:260})},d);setTimeout(()=>e.remove(),d+300)}
+  for(const i in nw){const e=nw[i],[x,y]=vcSqXY(+i),was=e.dataset.sq;const moved=anim&&was!=null&&+was!==+i;
+    if(moved){const[x0,y0]=vcSqXY(+was);e.style.transition="none";e.style.transform=`translate(${x*8}%,${y*8}%)`;const an=gameMove(e,x0/12.5,y0/12.5,x/12.5,y/12.5,isKnightMove(+was,+i)&&/n/i.test(e.dataset.p),VC.spd||1);if(an)an.finished.finally(()=>{e.style.transition=""});else e.style.transition=""}
+    else{e.style.transition=anim?"":"none";e.style.transform=`translate(${x*8}%,${y*8}%)`;if(!anim)void e.offsetWidth;e.style.transition=""}e.dataset.sq=i}
   VC.els=nw;VC.P=P}
 function vcHL(f,t){$("vcHl").innerHTML=[f,t].filter(x=>x!=null).map(i=>{const[x,y]=vcSqXY(i);return`<i style="left:${x}%;top:${y}%"></i>`}).join("")}
 function vcArrows(list,cls=""){const g=$("vcAr");g.innerHTML=list.map(u=>{const m=uMove(u),c=i=>{const[a,b]=vcSqXY(i);return[a+6.25,b+6.25]},[x1,y1]=c(m.f),[x2,y2]=c(m.t),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,ex=x2-ux*3.2,ey=y2-uy*3.2;
@@ -3473,7 +3488,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="77";
+const APPV="78";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}
