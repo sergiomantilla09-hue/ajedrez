@@ -96,7 +96,7 @@ button:active:not(:disabled){transform:scale(.95)}
 .dot{width:12px;height:12px;border-radius:50%;border:2px solid #161412;background:#fff}
 .dot.b{background:#2e2b28}
 </style>
-<script>try{if(JSON.parse(localStorage.getItem("ajedrez-estilo")||"\"clasico\"")==="suave")document.documentElement.classList.add("t-suave")}catch(e){}</script>
+<script>try{const _e=JSON.parse(localStorage.getItem("ajedrez-estilo")||"\"clasico\"");if(_e==="suave"||_e==="noche")document.documentElement.classList.add("t-suave");if(_e==="noche")document.documentElement.classList.add("t-noche")}catch(e){}</script>
 <header class="top"><span class="logo"><svg viewBox="0 0 100 100"><path d="M31 74C31 63 40 56 46 50L32 56C27 57 22 53 24 48L27 42C32 32 40 25 47 23L50 13L57 22C69 28 75 44 72 74Z" fill="#fff" stroke="#161412" stroke-width="4" stroke-linejoin="round"/><rect x="25" y="74" width="50" height="11" rx="3" fill="#fff" stroke="#161412" stroke-width="4"/></svg></span><h1 id="title">Ajedrez</h1><div class="pill" id="turn"><span class="dot" id="tdot"></span><span id="ttext" style="overflow:hidden;text-overflow:ellipsis">Juegan blancas</span></div><button class="mbtn" id="bMenu" aria-label="Menú"><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></button></header><div class="scrim" id="scrim"></div>
 
 <style>
@@ -998,14 +998,40 @@ html.t-suave .pc svg,html.t-suave .vcp svg{filter:drop-shadow(0 1px 0 rgba(0,0,0
 @media (orientation:landscape) and (max-height:560px) and (max-width:1100px){#home .ht small{display:none!important}#home .hm h2{font-size:18px!important}}
 @media (min-width:900px){#home .hoy{max-width:1060px}#home .ht{min-height:104px!important;padding:14px 20px!important}#home .hero{--hz:92px!important}#home .hm{gap:10px!important}}
 .a4 .tip2{display:none!important}.a4 .lpt>p:empty{display:none}
+
+/* videos 5.4k: capítulos, barra de evaluación, velocidad, karaoke, examen */
+.vcbar{display:block!important}.vcch{display:flex;gap:4px;align-items:center;height:22px;cursor:pointer}.vcch i{display:block;height:5px;border-radius:3px;overflow:hidden;background:rgba(255,255,255,.2)}html.t-suave .vcch i{background:#c2beb9}
+.vchead{position:relative}.vcev{position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:3px;background:#2b2a28;overflow:hidden;opacity:0;transition:opacity .3s}.vcev.on{opacity:1}.vcev b{display:block;height:100%;width:50%;background:#f3f1ec;transition:width .6s cubic-bezier(.3,.7,.3,1)}
+html.t-suave .vcev{background:#3a3734}
+.vcspd{font:800 14px/1 system-ui;width:44px!important;height:44px!important}#vcPrev{width:44px;height:44px}
+.vccap.kara .kw{opacity:.5;transition:opacity .18s}.vccap.kara .kw.on{opacity:1}
+.vcideas{text-align:left;margin:8px 0 0;padding-left:18px;font-size:15px;line-height:1.4}.vcideas li{margin:4px 0}
+.vcexam{width:100%;margin:8px 0 4px}.vcn.ok{color:#81b64c;font-weight:900}
+
+/* ===== Estilo "noche" (DISENO 1.8): suave oscuro con acento violeta, tomado del video de referencia de Sergio ===== */
+html.t-suave.t-noche{color-scheme:dark;--bg:#20222b;--panel:#272a35;--panel2:#272a35;--ink:#e3e4f4;--soft:#8a8ca2;--acc:#8b6cff;--acc2:#6f55f0;
+  --lt:#696d83;--dk:#3c3f4f;--pw:#f4f2ff;--pb:#1c1d24;--po:#0b0b10;--pdw:#14141a;--pdb:#d4d0ee;--warn:#ff6b63;
+  --nu:6px 6px 16px #111218,-5px -5px 14px #2f323e;--nu-s:3px 3px 8px #121319,-3px -3px 7px #2e313c;--nu-in:inset 4px 4px 9px #14151b,inset -4px -4px 9px #2e313c}
+html.t-suave.t-noche body{background:radial-gradient(120% 70% at 20% 0%,#2a2540,transparent 55%),var(--bg)}
+html.t-suave.t-noche .k .i,html.t-suave.t-noche .btn .i,html.t-suave.t-noche .ib .i,html.t-suave.t-noche .tb .i,html.t-suave.t-noche .mb .i{color:#a9abc4!important}
+html.t-suave.t-noche .k.on,html.t-suave.t-noche .btn.on,html.t-suave.t-noche .mb.on{text-shadow:0 0 12px rgba(139,108,255,.65)!important}
+html.t-suave.t-noche .home,html.t-suave.t-noche .vc{background:radial-gradient(90% 55% at 15% 8%,rgba(108,80,230,.28),transparent 60%),radial-gradient(120% 80% at 50% 0%,#2a2d39,#14151a 75%)!important;color:var(--ink)!important;color-scheme:dark}
+html.t-suave.t-noche .hbg span{color:#3a3d4e}
+html.t-suave.t-noche .hm h2{background:linear-gradient(100deg,#e3e4f4 40%,#a17afe 48%,#e3e4f4 56%) 0 0/250% 100%!important;-webkit-background-clip:text!important;background-clip:text!important}
+html.t-suave.t-noche .vcbar i,html.t-suave.t-noche .vcch i{background:#3a3d4b}html.t-suave.t-noche .vcbar b,html.t-suave.t-noche .vcch b{background:var(--acc);box-shadow:0 0 8px rgba(139,108,255,.8)}
+html.t-suave.t-noche .vcev{background:#0f1015}html.t-suave.t-noche .vcev b{background:#f4f2ff}
+html.t-suave.t-noche .vccap.ysi{color:#f0b44c}html.t-suave.t-noche .vccap.err{color:#ff6b63}html.t-suave.t-noche .vccap.fin{color:#b9a4ff}
+html.t-suave.t-noche .vca{stroke:#a17afe}html.t-suave.t-noche .vcah{fill:#a17afe}
+html.t-suave.t-noche .hoyg .ok{background:#35503a}html.t-suave.t-noche .sq.last::after{background:rgba(139,108,255,.3)!important}html.t-suave.t-noche .sq.sel::after{background:rgba(139,108,255,.42)!important}
+html.t-suave.t-noche .vcln{color:#b9a4ff}
 </style>
 <div class="rev" id="rev"></div>
 <div class="vc" id="vc" aria-modal="true" role="dialog"><div class="vcin">
   <div class="vctop"><button class="vcx" id="vcX" aria-label="Cerrar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><div class="vcbar" id="vcBar"></div></div>
-  <div class="vchead"><b id="vcH"></b><span id="vcN"></span></div>
+  <div class="vchead"><i class="vcev" id="vcEv"><b></b></i><b id="vcH"></b><span id="vcN"></span></div>
   <div class="vcbw"><div class="vcb" id="vcB"><div class="vcsq"></div><div class="vchl" id="vcHl"></div><div class="vcbd" id="vcBd"></div><div class="vcpcs" id="vcPcs"></div><svg class="vcar" viewBox="0 0 100 100" id="vcAr"></svg><div class="vccard" id="vcCard"></div></div></div>
   <p class="vccap" id="vcCap"></p>
-  <div class="vcctl"><button class="vcc" id="vcPause" aria-label="Pausa"></button><button class="vcc" id="vcNext" aria-label="Siguiente parte"></button></div>
+  <div class="vcctl"><button class="vcc" id="vcPrev" aria-label="Jugada anterior"></button><button class="vcc" id="vcPause" aria-label="Pausa"></button><button class="vcc" id="vcNext" aria-label="Siguiente parte"></button><button class="vcc vcspd" id="vcSpd" aria-label="Velocidad">1×</button></div>
 </div></div>
 <div class="sheet" id="sheet"><div class="sh">
   <div class="shh"><h2 class="k-estudio"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>Aperturas</h2><button class="close k k-cerrar" id="shClose" aria-label="Cerrar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -1589,20 +1615,20 @@ function posMarks(){const A=S.ana,arr=$("arrows"),l=A.lines&&A.lines[A.sel||0],e
 // Ritmo de video corto: cada jugada con su rótulo, la voz la nombra y la pieza se mueve en ese momento. Nunca va más rápido que la voz.
 // Hay video para TODAS las aperturas: 40 curadas (con ideas) y las 149 familias de la base (hasta 20 variantes cada una).
 let VCD=null;const VC={on:false,tok:0,paused:false,steps:[],i:0,P:null,els:{},el:null,fam:null,mode:"auto",cnt:null};
-const vcData=()=>VCD?Promise.resolve(VCD):fetchT("videoclases.json?v=6",9000).then(r=>r.json()).then(d=>VCD=d);
+const vcData=()=>VCD?Promise.resolve(VCD):fetchT("videoclases.json?v=7",9000).then(r=>r.json()).then(d=>VCD=d);
 const vcHas=()=>true;
-const vcWait=ms=>new Promise(r=>setTimeout(r,ms));
+const vcWait=ms=>new Promise(r=>setTimeout(r,ms/(VC&&VC.spd||1)));
 const VPN={P:"Peón",N:"Caballo",B:"Alfil",R:"Torre",Q:"Dama",K:"Rey"};
 function vcFind(name,moves){if(!VCD)return null;const ok=v=>{const t=v.tr?v.tr.split(" "):[];return moves&&t.length<=moves.length&&t.every((u,i)=>moves[i]&&moves[i].slice(0,4)===u.slice(0,4))};
   let best=null;if(moves&&moves.length)for(const v of VCD)if(ok(v)){const L=v.tr?v.tr.split(" ").length:0,bl=best?(best.tr?best.tr.split(" ").length:0):-1;if(L>bl||(L===bl&&!v.k.startsWith("eco:")))best=v}
   if(best&&!(best.k.startsWith("eco:")&&name&&VCD.some(v=>v.k===name)))return best;
   return VCD.find(v=>v.k===name||v.t===name)||VCD.find(v=>name&&v.k.startsWith("eco:")&&famEs(v.k.slice(4))===name)||best}
 function vcSay(t){const tok=VC.tok,min=900+t.length*38;if(!sound)return vcWait(min);const R=vozResolve();
-  if(R.k==="piper"&&VZ.ok[vzBase(R.id)])return withTimeout(audioFor(hablable(t),R.id),isK(R.id)?25000:5000).then(u=>new Promise(res=>{if(tok!==VC.tok)return res();const a=VC.el;a.src=u;a.onended=()=>res();a.onerror=()=>res();a.play().catch(()=>res());setTimeout(res,t.length*120+3000)})).catch(()=>vcWait(min));
-  if(R.k==="sys")return new Promise(res=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=sysBest();if(v){u.voice=v;u.lang=v.lang}else u.lang="es-MX";u.onend=()=>res();u.onerror=()=>res();speechSynthesis.speak(u);setTimeout(res,t.length*120+3000)}catch(e){res()}});
+  if(R.k==="piper"&&VZ.ok[vzBase(R.id)])return withTimeout(audioFor(hablable(t),R.id),isK(R.id)?25000:5000).then(u=>new Promise(res=>{if(tok!==VC.tok)return res();const a=VC.el;a.src=u;a.playbackRate=VC.spd||1;a.onloadedmetadata=()=>{try{a.playbackRate=VC.spd||1;vcKara(a.duration*1000/(VC.spd||1))}catch(e){}};a.onended=()=>res();a.onerror=()=>res();a.play().catch(()=>res());setTimeout(res,(t.length*120+3000)/(VC.spd||1))})).catch(()=>vcWait(min));
+  if(R.k==="sys")return new Promise(res=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=sysBest();if(v){u.voice=v;u.lang=v.lang}else u.lang="es-MX";u.rate=VC.spd||1;u.onstart=()=>vcKara(t.length*62/(VC.spd||1));u.onend=()=>res();u.onerror=()=>res();speechSynthesis.speak(u);setTimeout(res,t.length*120+3000)}catch(e){res()}});
   return vcWait(min)}
 function vcPre(i){const R=vozResolve();if(!sound||R.k!=="piper"||!VZ.ok[vzBase(R.id)])return;for(let k=i;k<i+4&&k<VC.steps.length;k++){const s=VC.steps[k];if(s&&s.say)audioFor(hablable(s.say),R.id).catch(()=>{})}}
-function vcSqXY(i){return[(i&7)*12.5,(i>>3)*12.5]}
+function vcSqXY(i){if(VC.flip)i=63-i;return[(i&7)*12.5,(i>>3)*12.5]}
 function vcDraw(P,anim=true){const pl=$("vcPcs"),old=VC.els,nw={};const want={};for(let i=0;i<64;i++)if(P.b[i]!==".")want[i]=P.b[i];
   const free=Object.entries(old).filter(([i,e])=>want[i]!==e.dataset.p);const keep=new Set();
   for(const i in want){if(old[i]&&old[i].dataset.p===want[i]){nw[i]=old[i];keep.add(old[i])}}
@@ -1612,7 +1638,7 @@ function vcDraw(P,anim=true){const pl=$("vcPcs"),old=VC.els,nw={};const want={};
   for(const i in nw){const e=nw[i],[x,y]=vcSqXY(+i);e.style.transition=anim?"":"none";e.style.transform=`translate(${x*8}%,${y*8}%)`;if(!anim)void e.offsetWidth;e.style.transition=""}
   VC.els=nw;VC.P=P}
 function vcHL(f,t){$("vcHl").innerHTML=[f,t].filter(x=>x!=null).map(i=>{const[x,y]=vcSqXY(i);return`<i style="left:${x}%;top:${y}%"></i>`}).join("")}
-function vcArrows(list,cls=""){const g=$("vcAr");g.innerHTML=list.map(u=>{const m=uMove(u),c=i=>[(i&7)*12.5+6.25,(i>>3)*12.5+6.25],[x1,y1]=c(m.f),[x2,y2]=c(m.t),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,ex=x2-ux*3.2,ey=y2-uy*3.2;
+function vcArrows(list,cls=""){const g=$("vcAr");g.innerHTML=list.map(u=>{const m=uMove(u),c=i=>{const[a,b]=vcSqXY(i);return[a+6.25,b+6.25]},[x1,y1]=c(m.f),[x2,y2]=c(m.t),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,ex=x2-ux*3.2,ey=y2-uy*3.2;
   return`<line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" class="vca ${cls}"/><polygon points="${x2},${y2} ${ex-uy*2.6},${ey+ux*2.6} ${ex+uy*2.6},${ey-ux*2.6}" class="vcah ${cls}"/>`}).join("")}
 const sqI=n=>(8-+n[1])*8+(n.charCodeAt(0)-97);
 function vcBadge(i,t,c){const[x,y]=vcSqXY(i);$("vcBd").innerHTML=`<div class="vcbg ${c}" style="left:${x}%;top:${y}%"><b>${t}</b></div>`}
@@ -1638,6 +1664,30 @@ function vcAsk(s,tok){return new Promise(res=>{const B=$("vcB");let from=-1,done
     if(from>=0){const m=L.find(x=>x.f===from&&x.t===i);if(m){fin(uci(m)===s.ans.slice(0,4)?"ok":"bad");return}}
     if(L.some(x=>x.f===i)){from=i;mark(i);snd("tap")}else{from=-1;mark(-1)}};
   B.addEventListener("click",on);const iv=setInterval(()=>{if(tok!==VC.tok||!VC.on)fin("skip")},200)})}
+// karaoke: las palabras del texto se encienden mientras suena la voz (DISENO 5.4k)
+function vcKara(ms){const c=$("vcCap");if(!c||!ms||!isFinite(ms))return;const nodes=[...c.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim());if(!nodes.length)return;
+  const words=[];nodes.forEach(n=>{const f=document.createElement("span");f.className="kwrap";n.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}const sp=document.createElement("span");sp.className="kw";sp.textContent=w;f.appendChild(sp);words.push(sp)});n.replaceWith(f)});
+  const tot=words.reduce((a,w)=>a+w.textContent.length+1,0),tok=VC.tok;let acc=0;words.forEach(w=>{const at=acc/tot*ms*.92;acc+=w.textContent.length+1;setTimeout(()=>{if(tok===VC.tok)w.classList.add("on")},at)});c.classList.add("kara")}
+// barra de evaluación: lo blanco crece hacia la derecha cuando van mejor las blancas
+function vcEv(cp){const e=$("vcEv");if(!e)return;if(cp==null){e.classList.remove("on");return}const x=Math.max(-999,Math.min(999,cp)),w=50+50*(2/(1+Math.exp(-x/250))-1);e.classList.add("on");e.firstChild.style.width=w+"%";
+  e.title=Math.abs(x)>=990?(x>0?"Mate de las blancas":"Mate de las negras"):(x>=0?"+":"")+(x/100).toFixed(1)}
+// capítulos tocables en la barra de arriba
+function vcChaps(){const ch=[];VC.steps.forEach((s,i)=>{if(s.k==="pick")return;const nuevo=!ch.length||s.k==="card"||s.k==="ysi"||(s.k==="plan"&&VC.steps[i-1]&&VC.steps[i-1].k!=="plan")||s.k==="exam";if(nuevo)ch.push({i,n:0});ch[ch.length-1].n++});return ch}
+function vcJump(i){if(!VC.on||i<0||i>=VC.steps.length)return;if(VC.askSkip){VC.askSkip()}try{VC.el.pause();speechSynthesis.cancel()}catch(e){}const s=VC.steps[i];if(s.base)vcDraw(vcPos(s.base),false);VC.i=i;VC.paused=false;$("vcPause").innerHTML=IC.pause;const t=++VC.tok;vcRun(t)}
+// vistas y repaso: cada variante que terminas entra al repaso de aperturas (mañana) y queda marcada ✓
+const vcSeen=f=>store.get("ajedrez-vc-vistos",{})[f.k]||[];
+function vcMarkSeen(f,j){const A=store.get("ajedrez-vc-vistos",{}),L=A[f.k]||[];if(!L.includes(j)){L.push(j);A[f.k]=L;store.set("ajedrez-vc-vistos",A)}
+  try{const v=f.v[j],m=vcTr(f).concat(v.m.split(" ")).slice(0,16),rep=repGet(),fn=f.t||f.k,rk=Object.keys(rep).find(n=>famKey(n)===famKey(fn)),c=(rk&&rep[rk])||(/^(Defensa|Contragambito)/.test(fn)?"b":"w"),k=rpKey(c,m),R=rpAll();
+    if(!R[k]&&f.k!=="Celadas clásicas"){R[k]={n:fn,v:v.n,c,m:m.join(" "),box:0,due:Date.now()+DAY-3*3600e3,runs:0,ok:0,fails:{},src:"video"};store.set("ajedrez-repaso",R)}}catch(e){}}
+const vcDom=(f,j)=>{try{const v=f.v[j],m=vcTr(f).concat(v.m.split(" ")).slice(0,16),R=rpAll();return["w","b"].some(c=>R[rpKey(c,m)]&&R[rpKey(c,m)].box>=3)}catch(e){return false}};
+// resumen y examen al final (DISENO 5.4k): 3 ideas y 3 posiciones de lo que viste; lo que falles va a tu repaso
+function vcExam(){const f=VC.fam,tok=++VC.tok,tr=vcTr(f),sn=[...new Set([...(VC.seenNow||[]),...vcSeen(f)])],pool=(sn.length?sn:[0,1,2]).filter(j=>f.v[j]);VC.mode="one";VC.paused=false;$("vcCard").classList.remove("on");VC.vqOk=0;
+  const ideas=pool.map(j=>(f.v[j].fin||"").split(/(?<=\.)\s/)[0]).filter(t=>t&&t.length>12).slice(0,3),st=[];
+  st.push({k:"exam",seg:4,ideas,say:"Resumen. "+(ideas.length?ideas.join(" "):"Repasemos lo que viste.")});
+  const qs=[];for(const j of pool.sort(()=>Math.random()-.5)){const v=f.v[j],ms=v.m.split(" "),cand=[];ms.forEach((u,i)=>{if(i>=3&&i<ms.length&&(!v.an||/^[MBL]/.test(v.an[i]||"M")))cand.push(i)});
+    if(cand.length){const i=cand[Math.floor(Math.random()*cand.length)];qs.push({k:"quiz",seg:4,hdr:"Examen",base:tr.concat(ms.slice(0,i)),ans:ms[i],q:`Pregunta ${qs.length+1} de 3: ¿qué se juega aquí? (${v.n.split(" · ")[0]})`,show:1})}if(qs.length>=3)break}
+  qs.forEach(q=>{st.push(q);st.push({k:"move",seg:4,u:q.ans,num:"",hdr:"Examen",base:q.base,reset:true,badge:["✓","m"],say:"Esta es la jugada."})});
+  st.push({k:"examfin",seg:4,n:qs.length});st.push({k:"pick",seg:4,say:""});VC.steps=st;VC.i=0;vcBar();vcRun(tok)}
 function vcFlash(){const v=$("vc");v.classList.remove("flash");void v.offsetWidth;v.classList.add("flash")}
 const vcFindMove=(P,u)=>{const m0=uMove(u);return legal(P).find(x=>x.f===m0.f&&x.t===m0.t&&(!x.p||x.p===((u[4]||"q").toUpperCase())))};
 // rótulo y notación de cada jugada, calculados aquí (así la base pesa poco)
@@ -1655,8 +1705,11 @@ const VCN=["Uno","Dos","Tres","Cuatro","Cinco","Seis","Siete","Ocho","Nueve","Di
 function vcVarSteps(f,j,M,num){const tr=vcTr(f),v=f.v[j],ms=v.m.split(" "),N=VCN,L=vcLines(tr.concat(ms),v.i||{},tr.length).slice(tr.length),st=[],n=M&&M[ms[0]];
   const first=L[0]?L[0].num.replace(". ",".").replace("… ","…"):"";
   st.push({k:"card",seg:num,j,v,n,first,say:`${N[j]?N[j]+": ":""}${/^(Variante|Ataque|Gambito|Defensa|Sistema|Línea|Contragambito)/.test(v.n)?"la "+v.n.replace(/^(Ataque|Gambito|Sistema|Contragambito)/,m=>m.toLowerCase()):"la variante "+v.n.replace(/,.*$/,"")}.`.replace("la ataque","el ataque").replace("la gambito","el gambito").replace("la sistema","el sistema").replace("la contragambito","el contragambito")});
-  L.forEach((x,i)=>st.push({k:"move",seg:num,u:x.u,say:x.cap,num:x.num,hdr:v.n,base:tr.concat(ms.slice(0,i)),reset:i===0,an:v.an&&v.an[i],ln:v.ln&&v.ln[i]}));
-  st.push({k:"fin",seg:num,say:v.fin,ar:v.ar||[],hdr:v.n});
+  // si ya viste la principal, no se repite lo que tienen en común (DISENO 5.4k)
+  let sk=0;if(j>0&&VC.seenNow&&VC.seenNow.has(0)){const m0=f.v[0].m.split(" ");while(sk<ms.length-2&&m0[sk]===ms[sk])sk++;if(sk<4)sk=0}
+  if(sk){const lm=L[sk-1];st[st.length-1].say+=` Hasta ${lm.num.replace(/^(\d+)(\.|…) /,"$1$2 ")} es igual a la principal: seguimos desde ahí.`}
+  L.forEach((x,i)=>{if(i<sk)return;const r=v.rz&&v.rz[i];st.push({k:"move",seg:num,u:x.u,say:r&&!/:/.test(x.cap)?x.cap+": "+r.charAt(0).toLowerCase()+r.slice(1):x.cap,num:x.num,hdr:v.n,base:tr.concat(ms.slice(0,i)),reset:i===sk,an:v.an&&v.an[i],ln:v.ln&&v.ln[i],ev:v.ev&&v.ev[i]})});
+  st.push({k:"fin",seg:num,say:v.fin,ar:v.ar||[],hdr:v.n,seen:j});
   // "¿Y si…?": jugadas que parecen naturales pero son errores, y cómo aprovecharlas (DISENO 5.4d)
   const full=tr.concat(ms);
   // versión 3 (DISENO 5.4d/5.4g): tentación con flecha → error "??" con destello → castigo "!" con zoom y casillas rojas → resultado y lo correcto
@@ -1666,7 +1719,8 @@ function vcVarSteps(f,j,M,num){const tr=vcTr(f),v=f.v[j],ms=v.m.split(" "),N=VCN
     L.slice(0,np).forEach((y,i)=>st.push({k:"move",seg:num,u:y.u,num:y.num,hdr:H,base:seq.slice(0,base.length+i),say:`${y.cap}: la trampa queda puesta.`,badge:["★","s"]}));
     st.push({k:"tent",seg:num,hdr:H,u:x.tent,base:seq.slice(0,base.length+np),say:(casc?"Si el rival responde lo natural… ":"")+x.t0});
     L.slice(np).forEach((y,i)=>{const b0=seq.slice(0,base.length+np+i);
-      if(i===0)st.push({k:"move",seg:num,u:y.u,num:y.num,hdr:H,base:b0,err:1,badge:["??","e"],flash:1,say:x.t1});
+      const pw=casc?x.yo==="blancas":x.quien!=="blancas",evW=x.s!=null?(pw?1:-1)*Math.min(999,Math.abs(x.s)):null;
+      if(i===0)st.push({k:"move",seg:num,u:y.u,num:y.num,hdr:H,base:b0,err:1,badge:["??","e"],flash:1,say:x.t1,ev:evW});
       else if(i===1)st.push({k:"quiz",seg:num,hdr:H,base:b0,ans:y.u,casc}),st.push({k:"move",seg:num,u:y.u,num:y.num,hdr:H,base:b0,badge:["!","g"],zoom:[uMove(y.u).t].concat((x.rz||[]).map(sqI)),rz:(x.rz||[]).map(sqI),fl:x.fl||[],say:(casc?"¡Cae en la trampa! ":"¡Aprovéchalo! ")+x.t2});
       else st.push({k:"move",seg:num,u:y.u,num:y.num,hdr:H,base:b0,say:y.cap})});
     st.push({k:"fin",seg:num,hdr:H,ar:[],pv:x.pvt,say:x.t3})};
@@ -1695,28 +1749,28 @@ function vcSteps(f,M){const st=[],tr=vcTr(f),nv=f.v.length,who=tr.length%2?"el n
   vcLines(tr,f.ti||{}).forEach((x,i)=>st.push({k:"move",seg:0,u:x.u,say:x.cap,num:x.num,hdr:f.k.startsWith("eco:")?f.t:f.k,base:tr.slice(0,i)}));
   if(tr.length&&nv>1)st.push({k:"branch",seg:0,say:`Y aquí ${who} elige el camino.`,hdr:f.k.startsWith("eco:")?f.t:f.k});
   // una sola variante, bien explicada; luego se pregunta si seguir con la siguiente (de la principal a las menos jugadas)
-  if(nv)st.push(...vcVarSteps(f,0,M,1));VC.next=Math.min(1,nv);
-  st.push({k:"pick",seg:4,say:nv>1?`Toca «Continuar» para ver: ${f.v[1].n.split(" · ")[0]}.`:"¿Y tú, cuál jugarías?"});return st}
+  const j0=Math.min(VC.j0||0,Math.max(0,nv-1));if(nv)st.push(...vcVarSteps(f,j0,M,j0+1));VC.next=Math.min(j0+1,nv);
+  st.push({k:"pick",seg:4,say:nv>j0+1?`Toca «Continuar» para ver: ${f.v[j0+1].n.split(" · ")[0]}.`:"¿Y tú, cuál jugarías?"});return st}
 async function vcOpen(name,moves){try{await vcData()}catch(e){toast("No pude cargar la videoclase. Revisa la conexión.",2200);return}
   let f;if(name===null){const cur=VC.fam&&VC.fam.k,rp=Object.keys(repGet());
     if(rp.length&&Math.random()<.5){const P=VCD.filter(x=>x.k!==cur&&rp.some(n=>famKey(x.t||x.k)===famKey(n)));if(P.length){f=P[Math.floor(Math.random()*P.length)];famPush(f.t||f.k)}}
     if(!f)for(let t=0;t<12;t++){const cur2=Math.random()<.7,pool=VCD.filter(x=>cur2?!/^eco:/.test(x.k):/^eco:/.test(x.k)&&x.v.length>2),k=bagNext(cur2?"ajedrez-sorpresa-vc":"ajedrez-sorpresa-vce",(pool.length?pool:VCD).map(x=>x.k));f=VCD.find(x=>x.k===k);if(f&&f.k!==cur&&famOk(f.t||f.k))break}if(f)famPush(f.t||f.k)}else f=vcFind(name,moves);
   if(!f&&moves&&moves.length)f={k:name||"Tu línea",t:name||"Tu línea",s:"",tr:"",ti:{},v:[{n:name||"Tu línea",m:moves.slice(0,20).join(" "),i:{},fin:"Esta es la línea que tienes guardada.",ar:[]}]};
   if(!f){toast("No encontré esa apertura.",1800);return}
-  VC.legShown=0;VC.hoyV=0;if(T.on)tourStop();stopDemo();VC.el=VC.el||new Audio();VC.el.src=SIL;VC.el.play().catch(()=>{});
+  VC.legShown=0;VC.hoyV=0;VC.seenNow=new Set();if(T.on)tourStop();stopDemo();VC.el=VC.el||new Audio();VC.el.src=SIL;VC.el.play().catch(()=>{});
   VC.fam=f;VC.on=true;VC.paused=false;VC.mode="auto";const tok=++VC.tok;$("vc").classList.add("on");$("vcPcs").innerHTML="";VC.els={};vcDraw(fromFen(START),false);vcHL();vcArrows([]);vcHdr("","");$("vcCap").textContent="";
   vcCard(`<h1>${esc(f.t)}</h1><p>${f.v.length>3?f.v.length+" variantes · las 3 principales primero":f.v.length+(f.v.length===1?" variante":" variantes")} · hasta la jugada 10</p><small>${esc(f.s||"")}</small>`);
   const M=await Promise.race([vcCounts(f),vcWait(1800).then(()=>null)]);if(tok!==VC.tok)return;VC.cnt=M;
-  VC.steps=vcSteps(f,M);VC.i=0;vcBar();vcRun(tok)}
+  {const RG=repGet(),rk=Object.keys(RG).find(n=>famKey(n)===famKey(f.t||f.k)),rc=rk&&RG[rk];VC.flip=rc==="b";VC.j0=0;if(rc){const sn=vcSeen(f);const u=f.v.findIndex((_,j)=>!sn.includes(j));VC.j0=u>0?u:0}}
+VC.steps=vcSteps(f,M);VC.i=0;vcEv(null);vcBar();vcRun(tok)}
 // el texto del video siempre cabe en su caja: si no cabe, se achica la letra (nunca se mueve el tablero)
 function vcFit(){const c=$("vcCap");if(!c)return;c.style.fontSize="";if(c.scrollHeight<=c.clientHeight+1)return;let f=parseFloat(getComputedStyle(c).fontSize)||18;
   while(f>11&&c.scrollHeight>c.clientHeight+1){f-=1;c.style.fontSize=f+"px"}}
 new MutationObserver(()=>requestAnimationFrame(vcFit)).observe($("vcCap"),{childList:true,characterData:true,subtree:true});addEventListener("resize",()=>requestAnimationFrame(vcFit));
 function vcHdr(a,b){$("vcH").textContent=a?a.toUpperCase():"";$("vcN").textContent=b||""}
 function vcCard(h,full){const c=$("vcCard");c.innerHTML=h;c.classList.remove("on");c.classList.toggle("full",!!full);void c.offsetWidth;c.classList.add("on")}
-function vcBar(){const s=VC.steps[VC.i]||{seg:4};if(VC.mode==="one"){const n=VC.steps.length,k=VC.i+1;$("vcBar").innerHTML=`<i style="grid-column:1/-1"><b style="width:${Math.round(k/n*100)}%"></b></i>`;return}
-  const n=VC.steps.filter(x=>x.seg===s.seg).length,k=VC.steps.slice(0,VC.i+1).filter(x=>x.seg===s.seg).length;
-  $("vcBar").innerHTML=[0,1,2,3,4].map(g=>`<i><b style="width:${g<s.seg?100:g>s.seg?0:Math.round(k/n*100)}%"></b></i>`).join("")}
+function vcBar(){const ch=vcChaps(),b=$("vcBar");if(!ch.length){b.innerHTML="";return}
+  b.innerHTML=`<div class="vcch">${ch.map(c=>{const d=VC.i>=c.i+c.n?100:VC.i<c.i?0:Math.round((VC.i-c.i+1)/c.n*100);return`<i data-ch="${c.i}" style="flex:${Math.max(3,c.n)}"><b style="width:${d}%"></b></i>`}).join("")}</div>`}
 let vcLastW="";
 async function vcRun(tok){while(VC.on&&tok===VC.tok&&VC.i<VC.steps.length){if(VC.paused){await vcWait(250);continue}
   const s=VC.steps[VC.i];vcBar();vcPre(VC.i+1);const cap=$("vcCap");if(!s.zoom)vcZoom(null);if(s.k!=="move"||!s.badge)$("vcBd").innerHTML="";
@@ -1726,39 +1780,42 @@ async function vcRun(tok){while(VC.on&&tok===VC.tok&&VC.i<VC.steps.length){if(VC
     // nombrar las líneas (DISENO 5.4j): al entrar en una línea con nombre del libro, se anuncia y queda arriba
     let say=s.say,lnTxt="";if(s.ln){const prev=VC.lastLn||"";lnTxt=s.ln;const tail=prev&&s.ln.startsWith(prev)?s.ln.slice(prev.length).replace(/^,\s*/,""):s.ln;VC.lastLn=s.ln;say=tail.charAt(0).toUpperCase()+tail.slice(1)+". "+s.say;{const ps=s.ln.split(", ");VC.lnHdr=ps.length>1&&/^línea principal/.test(ps[ps.length-1])?ps[ps.length-2]+" · principal":ps[ps.length-1]}}
     vcHdr(VC.lnHdr&&s.hdr===VC.curVar?VC.lnHdr:s.hdr,nm);cap.className="vccap"+(s.err?" err":"");cap.textContent=s.say;if(lnTxt){const b=document.createElement("b");b.className="vcln";b.textContent=lnTxt;cap.prepend(b)}const sp=vcSay(say);await vcWait(140);if(tok!==VC.tok)return;
-    const m=vcFindMove(VC.P,s.u);if(m){try{moveSnd(VC.P,m)}catch(e){}vcDraw(play(VC.P,m));vcHL(m.f,m.t);$("vcHl").classList.toggle("err",!!s.err);
+    if(s.ev!=null)vcEv(s.ev);const m=vcFindMove(VC.P,s.u);if(m){try{moveSnd(VC.P,m)}catch(e){}vcDraw(play(VC.P,m));vcHL(m.f,m.t);$("vcHl").classList.toggle("err",!!s.err);
       if(s.badge)setTimeout(()=>{if(tok===VC.tok)vcBadge(m.t,s.badge[0],s.badge[1])},380);else{$("vcBd").innerHTML="";if(s.an)setTimeout(()=>{if(tok!==VC.tok)return;const t=vcAnShow(s.an,m.t);if(t){const sm=document.createElement("small");sm.className="vcan";sm.textContent=t;cap.appendChild(sm)}},380)}
       if(s.flash){vcFlash();try{snd("bad")}catch(e){}}
       if(s.zoom){setTimeout(()=>{if(tok!==VC.tok)return;vcZoom(s.zoom);try{snd("brilliant")}catch(e){}
         $("vcHl").insertAdjacentHTML("beforeend",(s.rz||[]).map(i=>{const[x,y]=vcSqXY(i);return`<i class="rz" style="left:${x}%;top:${y}%"></i>`}).join(""));if(s.fl&&s.fl.length)vcArrows(s.fl,"red")},450)}}
     await Promise.all([sp,vcWait(950)]);await vcWait(160)}
+  else if(s.k==="exam"){vcEv(null);vcHdr("Resumen","");vcCard(`<b class="vcnum">★</b><h1>Resumen</h1>${s.ideas.length?`<ul class="vcideas">${s.ideas.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:`<p>Repasemos lo que viste.</p>`}`);cap.className="vccap";cap.textContent="";await Promise.all([vcSay(s.say),vcWait(2600)]);$("vcCard").classList.remove("on")}
+  else if(s.k==="examfin"){const ok=VC.vqOk||0;vcHdr("Examen",ok+" de "+s.n);vcCard(`<b class="vcnum">${ok}/${s.n}</b><h1>${ok===s.n?"¡Perfecto!":ok?"Bien":"A repasar"}</h1><p>${ok===s.n?"Te lo sabes.":"Las que fallaste quedaron en tus ejercicios para repasarlas mañana."}</p>`);try{snd(ok===s.n?"brilliant":"ok")}catch(e){}await Promise.all([vcSay(`${ok} de ${s.n}. `+(ok===s.n?"¡Perfecto!":"Las que fallaste quedaron para repasar.")),vcWait(2400)]);$("vcCard").classList.remove("on")}
   else if(s.k==="quiz"){// video que pregunta (DISENO 5c): toca la jugada que castiga; si fallas, la posición queda para repasar
-    $("vcCard").classList.remove("on");vcZoom(null);vcDraw(vcPos(s.base));vcHL();vcArrows([]);$("vcBd").innerHTML="";const q="¿Cómo lo castigas? Toca la jugada en el tablero.";
+    $("vcCard").classList.remove("on");vcZoom(null);vcDraw(vcPos(s.base));vcHL();vcArrows([]);$("vcBd").innerHTML="";const q=s.q||"¿Cómo lo castigas? Toca la jugada en el tablero.";
     cap.className="vccap ysi";cap.innerHTML=`<b class="vcln">Tu turno</b>${q}<small class="vcan">Toca la pieza y luego la casilla · o ▶ para verlo</small>`;vcSay(q);
     const r=await vcAsk(s,tok);if(tok!==VC.tok)return;
     if(r==="ok"){snd("ok");VC.vqOk=(VC.vqOk||0)+1;cap.innerHTML=`<b class="vcln">¡Exacto!</b>Lo encontraste.`;await Promise.all([vcSay("¡Exacto! Lo encontraste."),vcWait(1200)])}
-    else{if(r==="bad"){snd("bad");vcFlash();try{errSave(toFen(VC.P),[s.ans],"Del video: "+(VC.fam&&(VC.fam.t||VC.fam.k)||"videoclase"))}catch(e){}cap.innerHTML=`<b class="vcln">No es esa</b>Mira el golpe. Esta posición queda en tus ejercicios para repasarla.`;await Promise.all([vcSay("No es esa. Mira el golpe."),vcWait(1600)])}}}
+    else{if(r==="bad"){snd("bad");vcFlash();try{errSave(toFen(VC.P),[s.ans],"Del video: "+(VC.fam&&(VC.fam.t||VC.fam.k)||"videoclase"))}catch(e){}cap.innerHTML=`<b class="vcln">No es esa</b>${s.show?"Mira la jugada.":"Mira el golpe."} Esta posición queda en tus ejercicios para repasarla.`;await Promise.all([vcSay(s.show?"No es esa. Mira la jugada.":"No es esa. Mira el golpe."),vcWait(1600)])}}}
   else if(s.k==="tent"){$("vcCard").classList.remove("on");vcDraw(vcPos(s.base));vcHL();vcArrows([s.u],"tent");cap.className="vccap ysi";cap.textContent=s.say;await Promise.all([vcSay(s.say),vcWait(1600)]);vcArrows([]);await vcWait(200)}
   else if(s.k==="ysi"){vcArrows([]);vcDraw(vcPos(s.base));vcHL();vcLastW="";vcHdr(s.casc?"Celada":"¿Y si…?","");cap.className="vccap ysi";cap.textContent=s.say;
     vcCard(s.casc?`<b class="vcnum">!</b><h1>Celada</h1><p>${esc(s.say)}</p>`:`<b class="vcnum">?</b><h1>¿Y si…?</h1><p>${esc(s.say)}</p>`);await Promise.all([vcSay(s.say),vcWait(2000)]);$("vcCard").classList.remove("on");await vcWait(200)}
     else if(s.k==="branch"){cap.className="vccap";cap.textContent=s.say;await vcSay(s.say);await vcWait(400)}
-  else if(s.k==="card"){vcArrows([]);vcLastW="";VC.lastLn="";VC.lnHdr="";VC.curVar=s.v.n;vcHdr(s.v.n,"");cap.textContent="";
+  else if(s.k==="card"){vcArrows([]);vcLastW="";if(s.v&&s.v.e0!=null)vcEv(s.v.e0);VC.lastLn="";VC.lnHdr="";VC.curVar=s.v.n;vcHdr(s.v.n,"");cap.textContent="";
     vcCard(`<b class="vcnum">${s.j+1}</b><h1>${esc(s.v.n)}</h1>${s.cas?`<p>${esc(s.first)}</p>`:s.n?`<p>${s.n.toLocaleString("es-CO")} partidas de maestros con ${esc(s.first)}</p>`:`<p>Empieza con ${esc(s.first)}</p>`}${s.v.an&&!VC.legShown?`<div class="vcleg">${["L","M","G","B","I","E","X"].map(c=>`<span><b class="lg${c}">${c==="L"?LIBRO.replace(/62%/g,"14"):VCAN[c][0]}</b>${VCAN[c][2]}</span>`).join("")}</div>`:""}`);
     if(s.v.an)VC.legShown=1;cap.className="vccap";cap.textContent=s.say;await Promise.all([vcSay(s.say),vcWait(1900)])}
-  else if(s.k==="fin"){vcArrows(s.ar||[]);cap.className="vccap fin";cap.textContent=s.say;if(s.pv){const sm=document.createElement("small");sm.className="vcpv";sm.textContent="Línea: "+s.pv;cap.appendChild(sm)}await Promise.all([vcSay(s.say),vcWait(1800)]);await vcWait(500)}
+  else if(s.k==="fin"){if(s.seen!=null){(VC.seenNow=VC.seenNow||new Set()).add(s.seen);vcMarkSeen(VC.fam,s.seen)}vcArrows(s.ar||[]);cap.className="vccap fin";cap.textContent=s.say;if(s.pv){const sm=document.createElement("small");sm.className="vcpv";sm.textContent="Línea: "+s.pv;cap.appendChild(sm)}await Promise.all([vcSay(s.say),vcWait(1800)]);await vcWait(500)}
   else if(s.k==="plan"){vcArrows(s.ar||[]);$("vcHl").classList.remove("err");$("vcHl").innerHTML=(s.zone||[]).map(i=>{const[x,y]=vcSqXY(i);return`<i class="z${s.me}" style="left:${x}%;top:${y}%"></i>`}).join("");
     vcHdr(s.hdr,s.me==="w"?"Plan blancas":"Plan negras");cap.className="vccap plan "+s.me;cap.innerHTML=`<b>${s.me==="w"?"♔ Plan de las blancas":"♚ Plan de las negras"}</b>${esc(s.say.replace(/^Plan de las \w+: /,""))}`;
     await Promise.all([vcSay(s.say),vcWait(2600)]);await vcWait(500)}
-  else if(s.k==="pick"){if(!VC.hoyV){VC.hoyV=1;try{hoyMark("vid")}catch(e){}}vcPick();cap.className="vccap";cap.textContent="";await vcSay(s.say);VC.i++;vcBar();return}
+  else if(s.k==="pick"){if(!VC.hoyV){VC.hoyV=1;try{hoyMark("vid")}catch(e){}}vcPick();cap.className="vccap";cap.textContent="";await vcSay(s.say);if(tok!==VC.tok)return;VC.i++;vcBar();return}
   if(tok!==VC.tok)return;VC.i++}}
 function vcPick(){const f=VC.fam;if(f.cas)return vcCasPick();vcHdr("¿Cuál jugarías?","");vcArrows([]);VC.mode="auto";
   const row=(v,j)=>{const L=vcLines(vcTr(f).concat(v.m.split(" ").slice(0,1)));const fm=L.length?L[L.length-1].num:"";
-    return`<div class="vcrow" data-j="${j}"><span class="vcn">${j+1}</span><span class="vct"><b>${esc(v.n)}</b><small>${esc(fm)}${v.cur?" · con ideas":""}</small></span><button class="vcpl" data-play="${j}" aria-label="Ver">${IC.play}</button><button class="vcpl pr" data-pr="${j}" aria-label="Practicar">${IC.restart}</button></div>`};
+    const sn=vcSeen(f).includes(j),dm=vcDom(f,j);
+    return`<div class="vcrow" data-j="${j}"><span class="vcn${sn?" ok":""}">${dm?"⭐":sn?"✓":j+1}</span><span class="vct"><b>${esc(v.n)}</b><small>${esc(fm)}${v.cur?" · con ideas":""}</small></span><button class="vcpl" data-play="${j}" aria-label="Ver">${IC.play}</button><button class="vcpl pr" data-pr="${j}" aria-label="Practicar">${IC.restart}</button></div>`};
   const nx=VC.next||0,more=nx<f.v.length;
-  vcCard(`<h2>¿Cuál jugarías?</h2><p class="vcsub">${f.v.length} variante${f.v.length>1?"s":""}: ▶ verla · ↻ practicarla</p>${more?`<button class="btn k k-explica vcmore" id="vcMore">${IC.play}Continuar: ${nx+1} de ${f.v.length} · ${esc(f.v[nx].n.split(" · ")[0])}</button>`:""}<div class="vclist">${f.v.map(row).join("")}</div><div class="vcbtns"><button class="btn k k-paso" id="vcAgain">${IC.restart}Desde el inicio</button><button class="btn k k-sorpresa" id="vcRand">${IC.dado}Otra al azar</button></div>`,true);
+  vcCard(`<h2>¿Cuál jugarías?</h2><p class="vcsub">${f.v.length} variante${f.v.length>1?"s":""}: ▶ verla · ↻ practicarla</p>${more?`<button class="btn k k-explica vcmore" id="vcMore">${IC.play}Continuar: ${nx+1} de ${f.v.length} · ${esc(f.v[nx].n.split(" · ")[0])}</button>`:""}<div class="vclist">${f.v.map(row).join("")}</div><button class="btn k k-ejercicio vcexam" id="vcExam">${IC.barras}Resumen y examen (3 preguntas)</button><div class="vcbtns"><button class="btn k k-paso" id="vcAgain">${IC.restart}Desde el inicio</button><button class="btn k k-sorpresa" id="vcRand">${IC.dado}Otra al azar</button></div>`,true);
   const c=$("vcCard");c.querySelectorAll("[data-play]").forEach(b=>b.onclick=e=>{e.stopPropagation();vcOne(+b.dataset.play)});c.querySelectorAll("[data-pr]").forEach(b=>b.onclick=e=>{e.stopPropagation();vcPractice(+b.dataset.pr)});
-  $("vcAgain").onclick=()=>vcOpen(f.k);if($("vcMore"))$("vcMore").onclick=e=>{e.stopPropagation();vcBlock(nx)};
-  c.querySelectorAll(".vcrow").forEach((r,j)=>r.classList.toggle("seen",j<nx));$("vcRand").onclick=()=>vcOpen(null)}
+  $("vcAgain").onclick=()=>vcOpen(f.k);$("vcExam").onclick=e=>{e.stopPropagation();vcExam()};if($("vcMore"))$("vcMore").onclick=e=>{e.stopPropagation();vcBlock(nx)};
+  c.querySelectorAll(".vcrow").forEach((r,j)=>r.classList.toggle("seen",j<nx||vcSeen(f).includes(j)));$("vcRand").onclick=()=>vcOpen(null)}
 // seguir viendo por bloques de a tres: 4-6, 7-9…
 function vcBlock(a){const f=VC.fam,tok=++VC.tok;VC.mode="one";VC.paused=false;$("vcCard").classList.remove("on");VC.steps=vcVarSteps(f,a,VC.cnt,1);VC.next=Math.min(a+1,f.v.length);
   VC.steps.push({k:"pick",seg:4,say:VC.next<f.v.length?`Toca «Continuar» para ver: ${f.v[VC.next].n.split(" · ")[0]}.`:"Ya viste todas las variantes. ¿Cuál jugarías?"});VC.i=0;vcBar();vcRun(tok)}
@@ -2594,7 +2651,11 @@ $("shClose").onclick=()=>$("sheet").classList.remove("on");
 $("sheet").onclick=e=>{if(e.target.id==="sheet")$("sheet").classList.remove("on")};
 $("bRec").onclick=()=>{$("sheet").classList.remove("on");stopDemo();S.rec=true;S.mode="free";S.rival="none";S.flip=false;newGame()};
 document.querySelector(".tabs").addEventListener("click",()=>snd("tap"));
-$("bPlan").onclick=()=>guiaStart();$("vcX").onclick=vcClose;$("vcPause").onclick=()=>{VC.paused=!VC.paused;$("vcPause").innerHTML=VC.paused?IC.play:IC.pause;if(VC.paused){try{VC.el.pause();speechSynthesis.cancel()}catch(e){}}};$("vcPause").innerHTML=IC.pause;$("vcNext").innerHTML=IC.next;
+$("bPlan").onclick=()=>guiaStart();$("vcX").onclick=vcClose;$("vcPause").onclick=()=>{VC.paused=!VC.paused;$("vcPause").innerHTML=VC.paused?IC.play:IC.pause;if(VC.paused){try{VC.el.pause();speechSynthesis.cancel()}catch(e){}}};$("vcPause").innerHTML=IC.pause;$("vcNext").innerHTML=IC.next;$("vcPrev").innerHTML=IC.prev;
+VC.spd=store.get("ajedrez-vc-vel",1);$("vcSpd").textContent=String(VC.spd).replace(".",",")+"×";
+$("vcSpd").onclick=()=>{const L=[0.75,1,1.25,1.5];VC.spd=L[(L.indexOf(VC.spd)+1)%L.length];store.set("ajedrez-vc-vel",VC.spd);$("vcSpd").textContent=String(VC.spd).replace(".",",")+"×";try{VC.el.playbackRate=VC.spd}catch(e){}snd("tap")};
+$("vcPrev").onclick=()=>{if(!VC.on)return;let j=VC.i-1;while(j>0&&VC.steps[j]&&VC.steps[j].k!=="move")j--;vcJump(Math.max(0,j))};
+$("vcBar").onclick=e=>{const c=e.target.closest("[data-ch]");if(c)vcJump(+c.dataset.ch)};
 $("vcNext").onclick=()=>{if(!VC.on||!VC.steps.length)return;if(VC.askSkip){VC.askSkip();return}const s=VC.steps[VC.i];if(!s)return;let j=VC.i+1;while(j<VC.steps.length&&VC.steps[j].seg===s.seg)j++;try{VC.el.pause();speechSynthesis.cancel()}catch(e){}VC.i=j;VC.paused=false;$("vcPause").innerHTML=IC.pause;const t=++VC.tok;vcRun(t)};
 $("vcB").onclick=e=>{if(e.target.closest(".vcrow,.btn"))return;$("vcPause").click()};
 $("bCasVid").onclick=()=>{$("casSheet").classList.remove("on");vcCasOpen(null)};$("bCelVid").onclick=()=>{$("casSheet").classList.remove("on");vcOpen("Celadas clásicas")};$("bVcR").onclick=()=>{$("sheet").classList.remove("on");vcOpen(null)};$("bSave").onclick=()=>{if(!S.all.length&&S.start===START){toast("Aún no hay nada que guardar: juega o monta una posición",1800);return}gdSave(false)};
@@ -3195,8 +3256,9 @@ function wlOff(){try{WL&&WL.release()}catch(e){}WL=null}
 const pantPaint=()=>{$("pantLbl").textContent=!("wakeLock" in navigator)?"Pantalla: este teléfono no deja mantenerla":wlWant()?"Pantalla: siempre encendida":"Pantalla: se apaga sola"};
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")wlOn()});["pointerdown","touchend","click"].forEach(ev=>document.addEventListener(ev,()=>wlOn(),{passive:true}));
 $("bPant").onclick=e=>{e.stopPropagation();const v=!wlWant();store.set("ajedrez-pantalla",v);v?wlOn():wlOff();pantPaint();toast(v?"La pantalla se queda encendida mientras uses la app":"La pantalla se apaga sola, como siempre",1800)};pantPaint();wlOn();
-$("hVoz").onclick=e=>{e.stopPropagation();vozSheet()};$("bVozM").onclick=e=>{e.stopPropagation();vozSheet()};const estSet=v=>{document.documentElement.classList.toggle("t-suave",v==="suave");store.set("ajedrez-estilo",v);$("estLbl").textContent="Estilo: "+(v==="suave"?"suave":"clásico");const hl=$("hEstL");if(hl)hl.textContent=v==="suave"?"Estilo suave":"Estilo clásico";const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=v==="suave"?"#d8d6d3":"#161a15"};
-estSet(store.get("ajedrez-estilo","clasico"));$("bEstilo").onclick=e=>{e.stopPropagation();estSet(store.get("ajedrez-estilo","clasico")==="suave"?"clasico":"suave");toast(store.get("ajedrez-estilo")==="suave"?"Estilo suave":"Estilo clásico",1200)};
+$("hVoz").onclick=e=>{e.stopPropagation();vozSheet()};$("bVozM").onclick=e=>{e.stopPropagation();vozSheet()};const EST={clasico:["clásico","#161a15"],suave:["suave","#d8d6d3"],noche:["noche","#15161b"]};
+const estSet=v=>{if(!EST[v])v="clasico";const h=document.documentElement;h.classList.toggle("t-suave",v==="suave"||v==="noche");h.classList.toggle("t-noche",v==="noche");store.set("ajedrez-estilo",v);$("estLbl").textContent="Estilo: "+EST[v][0];const hl=$("hEstL");if(hl)hl.textContent="Estilo "+EST[v][0];const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=EST[v][1]};
+estSet(store.get("ajedrez-estilo","clasico"));$("bEstilo").onclick=e=>{e.stopPropagation();const O=["clasico","suave","noche"],v=O[(O.indexOf(store.get("ajedrez-estilo","clasico"))+1)%O.length];estSet(v);toast("Estilo "+EST[v][0],1200)};
 const homeOpen=()=>{tourStop();vzPaint();const h=$("home");$("hCont").textContent="Seguir donde iba · "+(MODEN[S.mode]||"el tablero");h.classList.remove("out");h.classList.add("on");snd("tap")};
 const homeClose=f=>{const h=$("home");h.classList.add("out");setTimeout(()=>{h.classList.remove("on","out");f&&f()},260)};
 $("home").onclick=e=>{if(e.target.closest("#hEst")){$("bEstilo").click();return}
@@ -3293,7 +3355,7 @@ function progOpen(){const sh=$("prSheet"),A=rpAll(),recs=Object.values(A),dom=re
     if(b){const r=repGet(),n=b.dataset.rep;r[n]=!r[n]?"w":r[n]==="w"?"b":undefined;if(!r[n])delete r[n];store.set("ajedrez-repertorio",r);b.className=r[n]?"on":"";b.textContent=(r[n]==="w"?"♔ ":r[n]==="b"?"♚ ":"")+n;snd("tap")}};
   const pr=sh.querySelector("#prRep");if(pr)pr.onclick=()=>{sh.classList.remove("on");const d=rpDue();if(d.length)rpStart(d[0][0])};
   const pe=sh.querySelector("#prErr");if(pe)pe.onclick=()=>{sh.classList.remove("on");const d=errDue();if(d.length)loadPuzzle(errMake(d[0]))}}
-window.__lr={alt:a=>{const L=legal(VC.P).filter(m=>uci(m).slice(0,2)===a.slice(0,2)&&uci(m)!==a.slice(0,4));return L.length?uci(L[0]):null},vq:()=>{const s=VC.steps[VC.i];return s&&s.k==="quiz"?s.ans:null},rpAll,rpDue,hoyGet,racha,errDue,mv:u=>{const m=legal(pos).find(x=>uci(x)===u);if(m)tryUser(m);return!!m},line:()=>line(),n:()=>hist.length,color:()=>S.color,mode:()=>S.mode,op:()=>opNow()&&opNow().n};
+window.__lr={st:()=>[VC.i,VC.steps.map(x=>x.k).join(",")],alt:a=>{const L=legal(VC.P).filter(m=>uci(m).slice(0,2)===a.slice(0,2)&&uci(m)!==a.slice(0,4));return L.length?uci(L[0]):null},vq:()=>{const s=VC.steps[VC.i];return s&&s.k==="quiz"?s.ans:null},rpAll,rpDue,hoyGet,racha,errDue,mv:u=>{const m=legal(pos).find(x=>uci(x)===u);if(m)tryUser(m);return!!m},line:()=>line(),n:()=>hist.length,color:()=>S.color,mode:()=>S.mode,op:()=>opNow()&&opNow().n};
 hoyPaint();
 homeOpen();
 setTimeout(()=>{vozCheck(["kokoro-dora"]).then(()=>{const R=vozResolve();if(R.k==="piper")return vozCheck([R.id]).then(vzPaint);vzPaint()})},2500);
@@ -3313,7 +3375,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="73";
+const APPV="74";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}

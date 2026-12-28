@@ -179,6 +179,13 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 - Menú + → **"Pantalla: siempre encendida / se apaga sola"** para cambiarlo; se guarda. Si el
   teléfono no lo permite, el botón lo dice.
 
+### 1.8b Estilo "noche" (modelo: video de app de casa inteligente que mandó Sergio, 27-dic)
+- Tercer estilo, solo como modelo visual: el mismo relieve suave, pero **oscuro** (fondo #20222b,
+  paneles #272a35, texto #e3e4f4) con **acento violeta** (#8b6cff, con brillo en lo activo) y un
+  resplandor violeta arriba a la izquierda. Tablero gris azulado (#696d83 / #3c3f4f).
+- El botón de estilo (inicio y menú +) ahora rota: clásico → suave → noche. Se guarda y se aplica
+  antes de pintar la página.
+
 ### 1.9 Celular en horizontal (revisión obligatoria)
 - Al voltear el celular, **todas** las pantallas usan dos columnas: el tablero a la izquierda a
   toda la altura y el resto (título, planilla, tarjetas, botones) a la derecha, con su propio
@@ -472,6 +479,25 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - Al terminar una variante, el video dice "Toca «Continuar» para ver: …". Nunca "¿Seguimos con la
   siguiente?".
 
+### 5.4k Videos que explican y se manejan (28-dic)
+1. **Por qué de cada jugada** (`vclase/razones.py`): cada 2–3 jugadas, una razón corta dicha en
+   voz ("Caballo f3: desarrolla el caballo hacia el centro", "enroca: el rey queda a salvo",
+   "clava el caballo contra su rey", "fianchetto"…). No se agrega donde ya hay comentario escrito.
+2. **Barra de evaluación** (Stockfish prof. 12) en una línea fina bajo el nombre: lo blanco crece
+   cuando van mejor las blancas; salta en los errores y en las celadas.
+3. **Sin repetir el tronco**: si ya viste la principal en esta sesión, la variante arranca donde
+   se separa ("Hasta 6.Ae2 es igual a la principal: seguimos desde ahí").
+4. **Controles**: ◀ jugada anterior, pausa, ▶ siguiente parte y **velocidad** (0,75× – 1,5×, se
+   guarda). La barra de arriba son **capítulos tocables** (variante, cada ¿Y si…?, celada, planes).
+5. **Resumen y examen**: botón en la lista de variantes: 3 ideas clave y 3 posiciones de lo que
+   viste ("¿Qué se juega aquí?"). Al final "2 de 3"; lo fallado va a tus ejercicios.
+6. **Conectado al repaso**: cada variante que terminas entra a tu repaso de aperturas para mañana;
+   en la lista se marca ✓ (vista) o ⭐ (dominada).
+7. **Lo tuyo primero**: si la apertura está en tu repertorio, el video arranca con la primera
+   variante que no has visto y con el tablero de tu lado (negras abajo si la juegas con negras).
+8. **Subtítulos tipo reel**: las palabras se encienden mientras habla la voz.
+- Arreglo: tocar un botón de la lista mientras la voz terminaba de hablar hacía saltar un paso.
+
 ### 5.4f Video quieto: nada se mueve mientras pasa el video
 - Cada zona del video tiene **alto fijo**: barra de arriba (38 px), nombre de la variante y
   jugada (30 px, una sola línea; si el nombre es largo se corta con "…"), tablero, caja del texto
@@ -718,6 +744,9 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - **27-dic-2026** · Aprender (5c): repaso inteligente de aperturas, tarjeta Hoy con racha, videos
   que preguntan, tus errores como ejercicios, repertorio y Mi progreso. En pantallas muy pequeñas
   el consejo de la línea se esconde si no cabe.
+- **28-dic-2026** · Videos 5.4k (razones, barra de evaluación, sin repetir tronco, ◀ y velocidad,
+  capítulos, resumen y examen, repaso, repertorio y tablero de tu lado, subtítulos tipo reel).
+  Estilo "noche" (1.8b).
 
 ---
 
