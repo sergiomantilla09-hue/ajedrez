@@ -519,6 +519,47 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 
 ---
 
+## 5c. Aprender: que la app se acuerde de ti
+Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez-repaso`,
+`ajedrez-hoy`, `ajedrez-racha`, `ajedrez-repertorio`, `ajedrez-mis-errores`, `ajedrez-err-srs`).
+
+### 5c.1 Repaso inteligente de aperturas
+- Cada línea que practicas guarda **en qué jugada fallaste** y **cuándo toca repasarla**.
+- Cajas: 1, 3, 7, 14, 30 y 60 días. Si la terminas **sin fallar**, sube de caja; con un solo
+  fallo (o una pista) vuelve a **mañana**. **Dominada** = caja 3 o más (pasó 3 repasos seguidos).
+- Al terminar la línea el aviso dice: "la repasamos mañana", "próximo repaso en 7 días" o
+  "¡dominada!".
+- **Sorpresa** saca primero (6 de cada 10 veces) una línea **vencida** para repasar, con el
+  letrero "Repaso: …". Si no hay vencidas, prefiere tu repertorio.
+
+### 5c.2 Hoy (tarjeta en el inicio)
+- Plan de unos 15 minutos: **3 líneas para repasar, 1 video, 5 ejercicios, 1 partida guiada**
+  (cuenta a partir de 10 jugadas tuyas). Cada parte se toca y lleva a lo que toca.
+- El día cuenta para la **racha** con 3 de las 4 partes hechas. Se celebra al completar.
+- El inicio sigue cabiendo sin deslizar en todos los tamaños (en pantallas bajas se esconde la
+  mascota y las descripciones de las tarjetas).
+
+### 5c.3 Videos que preguntan
+- En cada "¿Y si…?" y cada celada, antes del castigo el video **se detiene**: "¿Cómo lo castigas?
+  Toca la jugada en el tablero" (toca la pieza y luego la casilla; el tablero se marca en amarillo).
+- Si aciertas: "¡Exacto!" y sigue. Si fallas: destello rojo, "No es esa. Mira el golpe", y esa
+  posición **pasa a tus ejercicios** para repasarla mañana. ▶ muestra la respuesta (no salta).
+
+### 5c.4 Tus errores como ejercicios
+- Las jugadas malas de tus partidas analizadas (y las preguntas de video que fallaste) se vuelven
+  ejercicios: "De tu partida contra Pedro: jugaste Cc3". No cambian tu nivel.
+- Se repasan con las mismas cajas (aciertas: se alejan; fallas: vuelven mañana).
+- Salen mezclados con los ejercicios normales (3 de cada 10 si hay pendientes) y con el botón
+  "Practicar mis errores" en Mi progreso.
+
+### 5c.5 Repertorio y Mi progreso
+- **Mi progreso** (botón en la tarjeta Hoy): nivel en ejercicios, aciertos de los últimos 30,
+  racha, líneas dominadas por apertura, cuántas por repasar, tus errores por tipo (material que
+  dejas, mejores que no ves, golpes que permites, temas de ejercicios donde más fallas) y el
+  **repertorio**.
+- **Repertorio**: tocas una apertura: ♔ con blancas, ♚ con negras, otra vez para quitarla.
+  Sorpresa, el video de Hoy y los videos al azar la prefieren (y Sorpresa pone tu color).
+
 ## 5b. Ejercicios
 
 ### 5b.1 De dónde salen (no se elige ni se muestra)
@@ -674,6 +715,9 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - **27-dic-2026** · Los videos nombran la apertura y cada línea al entrar en ella (5.4j); "Toca
   «Continuar» para ver" en lugar de "¿Seguimos con la siguiente?".
 - **27-dic-2026** · La pantalla no se apaga mientras la app está abierta (1.10), con botón en el menú +.
+- **27-dic-2026** · Aprender (5c): repaso inteligente de aperturas, tarjeta Hoy con racha, videos
+  que preguntan, tus errores como ejercicios, repertorio y Mi progreso. En pantallas muy pequeñas
+  el consejo de la línea se esconde si no cabe.
 
 ---
 
