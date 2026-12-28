@@ -512,6 +512,26 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - Mientras esperas tu jugada, los controles se atenúan (siguen funcionando: ▶ muestra la jugada).
 - Los textos pequeños bajo la frase se quitaron: atacado/defendido/teoría ya se ven en el tablero.
 
+### 5.4m Ritmo y enganche (28-dic)
+1. **Gancho**: el video empieza con lo más llamativo de la apertura (la celada o el castigo que
+   más gana, con zoom, casillas y flechas rojas): "Mira esto. En esta apertura vas a aprender a
+   ganar la torre así. Al final de la clase lo vas a ver paso a paso."
+2. **Más corto**: después de 14 jugadas explicadas, el resto de la variante pasa rápido y sin voz.
+   Arriba a la derecha, el **tiempo que falta** ("3:31"), según la velocidad elegida.
+3. **Probar aquí**: con el video en pausa (botón o tocando el tablero) mueves libremente; Stockfish
+   (prof. 12) dice "¡buena jugada!", "se puede, pero hay algo mejor: …" o "no conviene: pierde 1,8
+   peones. Mejor era …". Al seguir, todo vuelve a su sitio.
+4. **Lo que juega la gente**: junto a la jugada, "62% la juega" (explorador de Lichess, partidas
+   blitz/rápidas/clásicas de 1200 a 1800). Si el servicio no responde, no se muestra nada.
+5. **Dónde se separa**: al apartarse de la principal, flecha gris (la principal) y de color (esta):
+   "Aquí se separa de la principal: en vez de e5, se juega Caballo c3."
+6. **Momentos difíciles**: cada vez que retrocedes con ◀ o fallas tu jugada, ese momento se guarda;
+   al día siguiente "Video" de Hoy (y Mi progreso) te los pasa en un video corto: lo ves y luego lo
+   juegas tú. Tres aciertos seguidos y sale del repaso.
+- Arreglo: tocar el tablero durante tu turno o en "Probar aquí" ya no pausa/reanuda el video.
+- Nota técnica: las funciones `async` declaradas dentro de bloques no quedan globales; se exponen
+  con `window.` (vcMoments, vcPeople).
+
 ### 5.4f Video quieto: nada se mueve mientras pasa el video
 - Cada zona del video tiene **alto fijo**: barra de arriba (38 px), nombre de la variante y
   jugada (30 px, una sola línea; si el nombre es largo se corta con "…"), tablero, caja del texto
@@ -762,6 +782,8 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   capítulos, resumen y examen, repaso, repertorio y tablero de tu lado, subtítulos tipo reel).
   Estilo "noche" (1.8b).
 - **28-dic-2026** · Clase guiada en los videos (5.4l).
+- **28-dic-2026** · Gancho, tiempo restante, Probar aquí, lo que juega la gente, dónde se separa
+  y momentos difíciles (5.4m).
 
 ---
 

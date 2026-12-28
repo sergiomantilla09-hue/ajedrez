@@ -1032,6 +1032,8 @@ html.t-suave.t-noche .vcln{color:#b9a4ff}
 .vcno{position:absolute;width:12.5%;height:12.5%;background:rgba(229,83,75,.55);animation:vcpop .3s}
 .vca.ghost{stroke:rgba(255,255,255,.45);stroke-dasharray:3 3}.vcah.ghost{fill:rgba(255,255,255,.45)}
 .vccap.play .vcln{font-size:1em;opacity:.8}
+
+/* 5.4m */.vct2{flex:none;margin-left:6px;font:700 11px/1 system-ui;opacity:.7;min-width:30px;text-align:right}#vcB.try{box-shadow:0 0 0 3px #6fa8ff}
 </style>
 <div class="rev" id="rev"></div>
 <div class="vc" id="vc" aria-modal="true" role="dialog"><div class="vcin">
@@ -1681,7 +1683,7 @@ function vcEv(cp){const e=$("vcEv");if(!e)return;if(cp==null){e.classList.remove
   e.title=Math.abs(x)>=990?(x>0?"Mate de las blancas":"Mate de las negras"):(x>=0?"+":"")+(x/100).toFixed(1)}
 // capítulos tocables en la barra de arriba
 function vcChaps(){const ch=[];VC.steps.forEach((s,i)=>{if(s.k==="pick")return;const nuevo=!ch.length||s.k==="card"||s.k==="tu"||s.k==="ysi"||(s.k==="plan"&&VC.steps[i-1]&&VC.steps[i-1].k!=="plan")||s.k==="exam";if(nuevo)ch.push({i,n:0});ch[ch.length-1].n++});return ch}
-function vcJump(i){if(!VC.on||i<0||i>=VC.steps.length)return;if(VC.askSkip){VC.askSkip()}try{VC.el.pause();speechSynthesis.cancel()}catch(e){}const s=VC.steps[i];if(s.base)vcDraw(vcPos(s.base),false);VC.i=i;VC.paused=false;$("vcPause").innerHTML=IC.pause;const t=++VC.tok;vcRun(t)}
+function vcJump(i){if(!VC.on||i<0||i>=VC.steps.length)return;if(VC.try)vcTryOff();if(VC.askSkip){VC.askSkip()}try{VC.el.pause();speechSynthesis.cancel()}catch(e){}const s=VC.steps[i];if(s.base)vcDraw(vcPos(s.base),false);VC.i=i;VC.paused=false;$("vcPause").innerHTML=IC.pause;const t=++VC.tok;vcRun(t)}
 // vistas y repaso: cada variante que terminas entra al repaso de aperturas (mañana) y queda marcada ✓
 const vcSeen=f=>store.get("ajedrez-vc-vistos",{})[f.k]||[];
 function vcMarkSeen(f,j){const A=store.get("ajedrez-vc-vistos",{}),L=A[f.k]||[];if(!L.includes(j)){L.push(j);A[f.k]=L;store.set("ajedrez-vc-vistos",A)}
@@ -1710,6 +1712,20 @@ function vcPlay(s,tok){return new Promise(res=>{const B=$("vcB"),m0=uMove(s.ans)
   B.addEventListener("click",on);const iv=setInterval(()=>{if(tok!==VC.tok||!VC.on)fin("skip")},200)})}
 function vcTuGrade(f,j,clean){try{const v=f.v[j],m=vcTr(f).concat(v.m.split(" ")).slice(0,16),c=vcMe(f),k=rpKey(c,m),A=rpAll(),r=A[k]||{n:f.t||f.k,v:v.n,c,m:m.join(" "),box:0,runs:0,ok:0,fails:{},src:"video"};
   r.runs++;if(clean){r.ok++;r.box=Math.min(RP_INT.length-1,Math.max(r.box,0)+1)}else r.box=1;r.due=Date.now()+RP_INT[r.box]*DAY-3*3600e3;r.last=Date.now();A[k]=r;store.set("ajedrez-repaso",A);return r.box}catch(e){return 0}}
+const VCX=new Map();let vcxOff=false;
+async function vcPeople(base,u){if(vcxOff)return null;const k=base.join(",");try{let j=VCX.get(k);if(!j){const r=await fetchT("https://explorer.lichess.ovh/lichess?variant=standard&speeds=blitz,rapid,classical&ratings=1200,1400,1600,1800&play="+k,2500);if(!r.ok){if(r.status===401||r.status===403)vcxOff=true;return null}j=await r.json();VCX.set(k,j)}
+  const t=(j.moves||[]).reduce((a,x)=>a+x.white+x.draws+x.black,0),m=(j.moves||[]).find(x=>x.uci===u.slice(0,4)||x.uci===u);if(!t||!m||t<50)return null;return Math.round(100*(m.white+m.draws+m.black)/t)}catch(e){return null}}
+// momentos difíciles (DISENO 5.4m): donde retrocediste o fallaste; vuelven mañana como un video corto
+function vcMoment(s){if(!s||!s.base||!s.u)return;try{const L=store.get("ajedrez-momentos",[]),k=s.base.join(" ")+"|"+s.u;if(L.some(x=>x.k===k))return;
+  L.push({k,fam:VC.fam&&(VC.fam.t||VC.fam.k),base:s.base,u:s.u,say:s.say||"",due:Date.now()+DAY-3*3600e3});store.set("ajedrez-momentos",L.slice(-60))}catch(e){}}
+const vcMomDue=()=>store.get("ajedrez-momentos",[]).filter(x=>x.due<=Date.now());
+async function vcMoments(){const D=vcMomDue().slice(0,6);if(!D.length){toast("No tienes momentos pendientes",1500);return}try{await vcData()}catch(e){}
+  if(T.on)tourStop();stopDemo();VC.el=VC.el||new Audio();VC.el.src=SIL;VC.el.play().catch(()=>{});VC.legShown=1;VC.seenNow=new Set();VC.paused=false;
+  VC.fam={k:"Momentos",t:"Tus momentos difíciles",v:[]};VC.flip=false;VC.on=true;const tok=++VC.tok,st=[];VC.mode="one";$("vc").classList.add("on");$("vcPcs").innerHTML="";VC.els={};vcDraw(fromFen(START),false);vcHL();vcArrows([]);vcHdr("","");$("vcCap").textContent="";
+  st.push({k:"title",seg:0,say:`Tus momentos difíciles: ${D.length===1?"uno":D.length}. Primero lo ves, después lo juegas tú.`});
+  D.forEach(x=>{st.push({k:"move",seg:1,u:x.u,num:"",hdr:x.fam||"Momento",base:x.base,reset:true,say:x.say||"Esta es la jugada."});st.push({k:"play",seg:1,hdr:"Ahora tú",base:x.base,ans:x.u,reset:true,mom:x.k});st.push({k:"move",seg:1,u:x.u,num:"",hdr:"Ahora tú",base:x.base,say:"",quiet:1})});
+  st.push({k:"momfin",seg:4});VC.steps=st;VC.i=0;VC.momOk=[];vcBar();vcRun(tok)}
+window.vcMoments=vcMoments;window.vcPeople=vcPeople;
 function vcFlash(){const v=$("vc");v.classList.remove("flash");void v.offsetWidth;v.classList.add("flash")}
 const vcFindMove=(P,u)=>{const m0=uMove(u);return legal(P).find(x=>x.f===m0.f&&x.t===m0.t&&(!x.p||x.p===((u[4]||"q").toUpperCase())))};
 // rótulo y notación de cada jugada, calculados aquí (así la base pesa poco)
@@ -1732,7 +1748,12 @@ function vcVarSteps(f,j,M,num){const tr=vcTr(f),v=f.v[j],ms=v.m.split(" "),N=VCN
   if(sk){const lm=L[sk-1];st[st.length-1].say+=` Hasta ${lm.num.replace(/^(\d+)(\.|…) /,"$1$2 ")} es igual a la principal: seguimos desde ahí.`}
   // CLASE GUIADA (DISENO 5.4l): cada tanto, tu jugada la haces tú; el tablero espera, sin preguntas escritas
   const me=vcMe(f),guia=f.k!=="Celadas clásicas";let mine=0;
-  L.forEach((x,i)=>{if(i<sk)return;const r=v.rz&&v.rz[i],w=(tr.length+i)%2===0;if(guia&&(w?"w":"b")===me){mine++;if(i-sk>=2&&mine%2===0)st.push({k:"play",seg:num,hdr:v.n,base:tr.concat(ms.slice(0,i)),ans:x.u,reset:i===sk})}st.push({k:"move",seg:num,u:x.u,say:r&&!/:/.test(x.cap)?x.cap+": "+r.charAt(0).toLowerCase()+r.slice(1):x.cap,num:x.num,hdr:v.n,base:tr.concat(ms.slice(0,i)),reset:i===sk,an:v.an&&v.an[i],ln:v.ln&&v.ln[i],ev:v.ev&&v.ev[i]})});
+  // dónde se separa de la principal: flecha gris de la principal y de color de esta variante (DISENO 5.4m)
+  let dv=-1;if(j>0){const m0=f.v[0].m.split(" ");dv=ms.findIndex((u,i)=>m0[i]!==u);if(dv<sk)dv=-1}
+  L.forEach((x,i)=>{if(i<sk)return;const r=v.rz&&v.rz[i],w=(tr.length+i)%2===0,fast=i-sk>=14;
+    if(i===dv){const m0=f.v[0].m.split(" ")[i],P0=vcPos(tr.concat(ms.slice(0,i))),mm=m0&&vcFindMove(P0,m0),sm=mm?san(P0,mm,legal(P0)):"";if(sm)st.push({k:"diverge",seg:num,hdr:v.n,base:tr.concat(ms.slice(0,i)),main:m0,alt:x.u,reset:i===sk,say:`Aquí se separa de la principal: en vez de ${sm}, se juega ${x.cap.split(/[:,]/)[0]}.`})}
+    if(fast){st.push({k:"move",seg:num,u:x.u,num:x.num,hdr:v.n,base:tr.concat(ms.slice(0,i)),say:"",quiet:1,an:v.an&&v.an[i],ev:v.ev&&v.ev[i]});return}
+    if(guia&&(w?"w":"b")===me){mine++;if(i-sk>=2&&mine%2===0)st.push({k:"play",seg:num,hdr:v.n,base:tr.concat(ms.slice(0,i)),ans:x.u,reset:i===sk&&i!==dv})}st.push({k:"move",seg:num,u:x.u,say:r&&!/:/.test(x.cap)?x.cap+": "+r.charAt(0).toLowerCase()+r.slice(1):x.cap,num:x.num,hdr:v.n,base:tr.concat(ms.slice(0,i)),reset:i===sk,an:v.an&&v.an[i],ln:v.ln&&v.ln[i],ev:v.ev&&v.ev[i]})});
   st.push({k:"fin",seg:num,say:v.fin,ar:v.ar||[],hdr:v.n,seen:j});
   // "¿Y si…?": jugadas que parecen naturales pero son errores, y cómo aprovecharlas (DISENO 5.4d)
   const full=tr.concat(ms);
@@ -1772,7 +1793,12 @@ function vcVarSteps(f,j,M,num){const tr=vcTr(f),v=f.v[j],ms=v.m.split(" "),N=VCN
     st.push({k:"plan",seg:num,me,hdr:v.n,say:`Plan de las ${me==="w"?"blancas":"negras"}: ${head}. ${extra} ${how?how.charAt(0).toUpperCase()+how.slice(1):""}`.replace(/\s+/g," ").trim(),extra,zone:(R.chl&&R.chl.zone)||[],ar:pt&&pt.hl&&pt.hl.ar?pt.hl.ar.map(a=>sqN(a[0])+sqN(a[1])).filter(u=>u.slice(0,2)!==u.slice(2,4)):[]})}}catch(e){}
   tuAdd();
   return st}
-function vcSteps(f,M){const st=[],tr=vcTr(f),nv=f.v.length,who=tr.length%2?"el negro":"el blanco";
+function vcHook(f){// el momento más llamativo de la apertura, para enganchar en los primeros segundos (DISENO 5.4m)
+  const tr=vcTr(f);let best=null;f.v.forEach(v=>{const full=tr.concat(v.m.split(" "));[...(v.c||[]),...(v.x||[])].filter(x=>x.t0&&x.p&&x.p.length).forEach(x=>{const sc=(x.res==="mate"?50:0)+(x.c||x.set?10:0)+(x.p.length<6?5:0);
+    if(!best||sc>best.sc){const pre=full.slice(0,x.at).concat(x.set?[x.set]:[]),seq=pre.concat([x.m],x.p.slice(0,Math.min(x.p.length,3)));best={sc,seq,x,set:!!x.set}}})});
+  if(!best)return null;const x=best.x,what=x.res==="mate"?"a dar mate así":x.res?"a ganar "+x.res.split(" a cambio")[0]+" así":"a castigar esto";
+  return{k:"hook",seg:0,seq:best.seq,rz:(x.rz||[]).map(sqI),fl:x.fl||[],say:`Mira esto. En esta apertura vas a aprender ${what}. Al final de la clase lo vas a ver paso a paso.`}}
+function vcSteps(f,M){const st=[],tr=vcTr(f),nv=f.v.length,who=tr.length%2?"el negro":"el blanco";{const h=vcHook(f);if(h)st.push(h)}
   st.push({k:"title",seg:0,say:`${nv===1?"Una variante":nv+" variantes, de la principal a las menos jugadas"}, hasta la jugada diez. Así se juega la ${f.t}.`.replace("la Apertura","la apertura").replace("la Defensa","la defensa")});
   vcLines(tr,f.ti||{}).forEach((x,i)=>st.push({k:"move",seg:0,u:x.u,say:x.cap,num:x.num,hdr:f.k.startsWith("eco:")?f.t:f.k,base:tr.slice(0,i)}));
   if(tr.length&&nv>1)st.push({k:"branch",seg:0,say:`Y aquí ${who} elige el camino.`,hdr:f.k.startsWith("eco:")?f.t:f.k});
@@ -1798,7 +1824,8 @@ new MutationObserver(()=>requestAnimationFrame(vcFit)).observe($("vcCap"),{child
 function vcHdr(a,b){$("vcH").textContent=a?a.toUpperCase():"";$("vcN").textContent=b||""}
 function vcCard(h,full){const c=$("vcCard");c.innerHTML=h;c.classList.remove("on");c.classList.toggle("full",!!full);void c.offsetWidth;c.classList.add("on")}
 function vcBar(){const ch=vcChaps(),b=$("vcBar");if(!ch.length){b.innerHTML="";return}
-  b.innerHTML=`<div class="vcch">${ch.map(c=>{const d=VC.i>=c.i+c.n?100:VC.i<c.i?0:Math.round((VC.i-c.i+1)/c.n*100);return`<i data-ch="${c.i}" style="flex:${Math.max(3,c.n)}"><b style="width:${d}%"></b></i>`}).join("")}</div>`}
+  const left=VC.steps.slice(VC.i).reduce((a,x)=>a+(x.k==="pick"?0:x.quiet?1.1:x.k==="play"?4:x.say?(0.9+x.say.length*.038+.4):1.5),0)/(VC.spd||1),mm=Math.floor(left/60),ss=String(Math.round(left%60)).padStart(2,"0");
+  b.innerHTML=`<div class="vcch">${ch.map(c=>{const d=VC.i>=c.i+c.n?100:VC.i<c.i?0:Math.round((VC.i-c.i+1)/c.n*100);return`<i data-ch="${c.i}" style="flex:${Math.max(3,c.n)}"><b style="width:${d}%"></b></i>`}).join("")}<span class="vct2">${mm}:${ss}</span></div>`}
 let vcLastW="";
 async function vcRun(tok){while(VC.on&&tok===VC.tok&&VC.i<VC.steps.length){if(VC.paused){await vcWait(250);continue}
   const s=VC.steps[VC.i];vcBar();vcPre(VC.i+1);const cap=$("vcCap");if(!s.zoom)vcZoom(null);if(s.k!=="move"||!s.badge)$("vcBd").innerHTML="";
@@ -1809,23 +1836,30 @@ async function vcRun(tok){while(VC.on&&tok===VC.tok&&VC.i<VC.steps.length){if(VC
     let say=s.say,lnTxt="";if(s.ln){const prev=VC.lastLn||"";lnTxt=s.ln;const tail=prev&&s.ln.startsWith(prev)?s.ln.slice(prev.length).replace(/^,\s*/,""):s.ln;VC.lastLn=s.ln;say=tail.charAt(0).toUpperCase()+tail.slice(1)+". "+s.say;{const ps=s.ln.split(", ");VC.lnHdr=ps.length>1&&/^línea principal/.test(ps[ps.length-1])?ps[ps.length-2]+" · principal":ps[ps.length-1]}}
     if(s.quiet){vcHdr(s.hdr,nm);cap.className="vccap";cap.textContent=""}else{
     vcHdr(VC.lnHdr&&s.hdr===VC.curVar?VC.lnHdr:s.hdr,nm);cap.className="vccap"+(s.err?" err":"");cap.textContent=s.say;}if(lnTxt){const b=document.createElement("b");b.className="vcln";b.textContent=lnTxt;cap.prepend(b)}const sp=vcSay(say);await vcWait(140);if(tok!==VC.tok)return;
-    if(s.ev!=null)vcEv(s.ev);const m=vcFindMove(VC.P,s.u);if(m){try{moveSnd(VC.P,m)}catch(e){}vcDraw(play(VC.P,m));vcHL(m.f,m.t);$("vcHl").classList.toggle("err",!!s.err);
+    if(s.ev!=null)vcEv(s.ev);if(!s.quiet&&s.base&&VC.fam&&VC.fam.k!=="Celadas clásicas")vcPeople(s.base,s.u).then(pc=>{if(pc!=null&&tok===VC.tok&&VC.steps[VC.i]===s){$("vcN").textContent=$("vcN").textContent.replace(/ · \d+%.*$/,"")+" · "+pc+"% la juega"}});const m=vcFindMove(VC.P,s.u);if(m){try{moveSnd(VC.P,m)}catch(e){}vcDraw(play(VC.P,m));vcHL(m.f,m.t);$("vcHl").classList.toggle("err",!!s.err);
       if(s.badge)setTimeout(()=>{if(tok===VC.tok)vcBadge(m.t,s.badge[0],s.badge[1])},380);else{$("vcBd").innerHTML="";if(s.an)setTimeout(()=>{if(tok===VC.tok)vcAnShow(s.an,m.t)},380)}
       if(s.flash){vcFlash();try{snd("bad")}catch(e){}}
       if(s.zoom){setTimeout(()=>{if(tok!==VC.tok)return;vcZoom(s.zoom);try{snd("brilliant")}catch(e){}
         $("vcHl").insertAdjacentHTML("beforeend",(s.rz||[]).map(i=>{const[x,y]=vcSqXY(i);return`<i class="rz" style="left:${x}%;top:${y}%"></i>`}).join(""));if(s.fl&&s.fl.length)vcArrows(s.fl,"red")},450)}}
     await Promise.all([sp,vcWait(950)]);await vcWait(160)}
+  else if(s.k==="hook"){$("vcCard").classList.remove("on");vcHdr("Mira esto","");vcEv(null);const P=vcPos(s.seq);vcDraw(P,false);vcHL();
+    const last=uMove(s.seq[s.seq.length-1]);cap.className="vccap ysi";cap.textContent=s.say;setTimeout(()=>{if(tok!==VC.tok)return;vcZoom([last.t].concat(s.rz));$("vcHl").insertAdjacentHTML("beforeend",s.rz.map(i=>{const[x,y]=vcSqXY(i);return`<i class="rz" style="left:${x}%;top:${y}%"></i>`}).join(""));if(s.fl.length)vcArrows(s.fl,"red");try{snd("brilliant")}catch(e){}},500);
+    await Promise.all([vcSay(s.say),vcWait(3200)]);vcZoom(null);vcArrows([])}
+  else if(s.k==="diverge"){$("vcCard").classList.remove("on");if(s.reset||(VC.i&&VC.steps[VC.i-1].k!=="move")){vcDraw(vcPos(s.base));vcHL();await vcWait(300)}
+    vcArrows([s.main],"ghost");{const keep=$("vcAr").innerHTML;vcArrows([s.alt]);$("vcAr").innerHTML=keep+$("vcAr").innerHTML}
+    cap.className="vccap";cap.textContent=s.say;await Promise.all([vcSay(s.say),vcWait(2000)]);vcArrows([])}
   else if(s.k==="play"){$("vcCard").classList.remove("on");vcZoom(null);if(s.reset||(VC.i&&VC.steps[VC.i-1].k!=="move"&&VC.steps[VC.i-1].k!=="play")){vcDraw(vcPos(s.base));vcHL();await vcWait(300)}vcArrows([]);
     cap.className="vccap play";cap.innerHTML=`<b class="vcln">Tu turno</b>`;try{snd("tap")}catch(e){}
     const r=await vcPlay(s,tok);if(tok!==VC.tok)return;
-    if(r==="ok"){snd("ok");VC.playOk=(VC.playOk||0)+1}
-    else if(r==="bad"){snd("bad");if(s.tu)VC.tuBad=(VC.tuBad||0)+1;else try{errSave(toFen(VC.P),[s.ans],"Del video: "+(VC.fam&&(VC.fam.t||VC.fam.k)||"videoclase"))}catch(e){}
+    if(r==="ok"){snd("ok");VC.playOk=(VC.playOk||0)+1;if(s.mom)try{const L=store.get("ajedrez-momentos",[]),x=L.find(y=>y.k===s.mom);if(x){x.box=(x.box||0)+1;x.due=Date.now()+[1,3,7,14,30][Math.min(4,x.box)]*DAY-3*3600e3;if(x.box>=3)L.splice(L.indexOf(x),1);store.set("ajedrez-momentos",L)}}catch(e){}}
+    else if(r==="bad"){snd("bad");if(!s.mom&&VC.steps[VC.i+1])vcMoment(VC.steps[VC.i+1]);if(s.tu)VC.tuBad=(VC.tuBad||0)+1;else try{errSave(toFen(VC.P),[s.ans],"Del video: "+(VC.fam&&(VC.fam.t||VC.fam.k)||"videoclase"))}catch(e){}
       if(VC.steps[VC.i+1]&&VC.steps[VC.i+1].k==="move"&&!VC.steps[VC.i+1].quiet)VC.steps[VC.i+1]=Object.assign({},VC.steps[VC.i+1],{say:"No, era "+VC.steps[VC.i+1].say.replace(/^([^:]+)/,"$1")})}
     else if(r==="skip"&&s.tu)VC.tuBad=(VC.tuBad||0)+1}
   else if(s.k==="tu"){VC.tuBad=0;vcEv(null);vcHdr("Ahora tú","");vcCard(`<b class="vcnum">♟</b><h1>Ahora tú</h1><p>Juega la línea completa, sin ayuda. Si dudas, la pieza brilla.</p>`);cap.className="vccap";cap.textContent="";await Promise.all([vcSay(s.say),vcWait(1800)]);$("vcCard").classList.remove("on");vcDraw(vcPos(s.base));vcHL()}
   else if(s.k==="tufin"){const bad=VC.tuBad||0,box=vcTuGrade(VC.fam,s.j,!bad);vcHdr("Ahora tú",bad?bad+(bad===1?" fallo":" fallos"):"Perfecta");
     vcCard(`<b class="vcnum">${bad?"↻":"⭐"}</b><h1>${bad?"Casi":"¡Perfecta!"}</h1><p>${bad?"La repasamos mañana.":box>=3?"Esta línea ya la dominas.":"Próximo repaso en "+RP_INT[box]+(RP_INT[box]===1?" día.":" días.")}</p>`);try{snd(bad?"ok":"brilliant")}catch(e){}
     await Promise.all([vcSay(bad?"Casi. La repasamos mañana.":"¡Perfecta!"),vcWait(2200)]);$("vcCard").classList.remove("on")}
+  else if(s.k==="momfin"){const n=vcMomDue().length;vcHdr("Momentos","");vcCard(`<b class="vcnum">✓</b><h1>Listo</h1><p>${n?"Los que fallaste vuelven mañana.":"Los repasaste todos."}</p>`);await Promise.all([vcSay("Listo."),vcWait(1800)]);vcClose();return}
   else if(s.k==="exam"){vcEv(null);vcHdr("Resumen","");vcCard(`<b class="vcnum">★</b><h1>Resumen</h1>${s.ideas.length?`<ul class="vcideas">${s.ideas.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:`<p>Repasemos lo que viste.</p>`}`);cap.className="vccap";cap.textContent="";await Promise.all([vcSay(s.say),vcWait(2600)]);$("vcCard").classList.remove("on")}
   else if(s.k==="examfin"){const ok=VC.vqOk||0;vcHdr("Examen",ok+" de "+s.n);vcCard(`<b class="vcnum">${ok}/${s.n}</b><h1>${ok===s.n?"¡Perfecto!":ok?"Bien":"A repasar"}</h1><p>${ok===s.n?"Te lo sabes.":"Las que fallaste quedaron en tus ejercicios para repasarlas mañana."}</p>`);try{snd(ok===s.n?"brilliant":"ok")}catch(e){}await Promise.all([vcSay(`${ok} de ${s.n}. `+(ok===s.n?"¡Perfecto!":"Las que fallaste quedaron para repasar.")),vcWait(2400)]);$("vcCard").classList.remove("on")}
   else if(s.k==="quiz"){// video que pregunta (DISENO 5c): toca la jugada que castiga; si fallas, la posición queda para repasar
@@ -1865,7 +1899,7 @@ function vcCasPick(){vcHdr("Castígalos","");vcArrows([]);VC.mode="auto";const n
   c.querySelectorAll("[data-pr]").forEach(b=>b.onclick=e=>{e.stopPropagation();vcClose();startCas(+b.dataset.pr)});
   $("vcAgain").onclick=()=>vcCasOpen(null);if($("vcMore"))$("vcMore").onclick=e=>{e.stopPropagation();vcCasBlock(nx)}}
 function vcOne(j){const f=VC.fam,tok=++VC.tok;VC.mode="one";VC.next=Math.min(j+1,f.v.length);VC.paused=false;$("vcCard").classList.remove("on");VC.steps=vcVarSteps(f,j,VC.cnt,j+1);VC.steps.push({k:"pick",seg:4,say:""});VC.i=0;vcRun(tok)}
-function vcClose(){VC.on=false;try{vcZoom(null)}catch(e){}VC.tok++;try{VC.el&&VC.el.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}$("vc").classList.remove("on")}
+function vcClose(){if(VC.try)vcTryOff();VC.on=false;try{vcZoom(null)}catch(e){}VC.tok++;try{VC.el&&VC.el.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}$("vc").classList.remove("on")}
 function vcPractice(j){const f=VC.fam,v=f.v[j],tr=vcTr(f),seq=tr.concat(v.m.split(" "));vcClose();const neg=/Defensa|Siciliana|Benko|Benoni|Grünfeld|Holandesa|Caro|Francesa|Escandinava|Pirc|Alekhine|Moderna|Petrov|Philidor|Eslava|Semieslava|India|Nimzo/.test(f.t);
   const o=allOps().filter(o=>o.m&&o.m.length>tr.length).find(o=>seq.slice(0,tr.length+1).every((u,i)=>o.m[i]&&o.m[i].slice(0,4)===u.slice(0,4)));
   if(o){S.color=neg?"b":"w";startOpening(o.id);toast("Practica: "+v.n,1800);return}
@@ -2691,13 +2725,23 @@ $("shClose").onclick=()=>$("sheet").classList.remove("on");
 $("sheet").onclick=e=>{if(e.target.id==="sheet")$("sheet").classList.remove("on")};
 $("bRec").onclick=()=>{$("sheet").classList.remove("on");stopDemo();S.rec=true;S.mode="free";S.rival="none";S.flip=false;newGame()};
 document.querySelector(".tabs").addEventListener("click",()=>snd("tap"));
-$("bPlan").onclick=()=>guiaStart();$("vcX").onclick=vcClose;$("vcPause").onclick=()=>{VC.paused=!VC.paused;$("vcPause").innerHTML=VC.paused?IC.play:IC.pause;if(VC.paused){try{VC.el.pause();speechSynthesis.cancel()}catch(e){}}};$("vcPause").innerHTML=IC.pause;$("vcNext").innerHTML=IC.next;$("vcPrev").innerHTML=IC.prev;
+$("bPlan").onclick=()=>guiaStart();$("vcX").onclick=vcClose;$("vcPause").onclick=()=>{VC.paused=!VC.paused;$("vcPause").innerHTML=VC.paused?IC.play:IC.pause;if(VC.paused){try{VC.el.pause();speechSynthesis.cancel()}catch(e){}vcTryOn()}else vcTryOff()};
+// PROBAR AQUÍ (DISENO 5.4m): con el video en pausa, mueves libremente y Stockfish te dice qué tal; al seguir, todo vuelve a su sitio
+function vcTryOn(){if(VC.try||$("vcB").classList.contains("ask"))return;vcZoom(null);vcArrows([]);const B=$("vcB"),cap=$("vcCap");VC.try={P:VC.P,cap:cap.innerHTML,cls:cap.className,from:-1};B.classList.add("try");cap.className="vccap";cap.innerHTML=`<b class="vcln">Probar aquí</b>Mueve las piezas que quieras. ▶ para volver al video.`;
+  const sqAt=e=>{const R=B.getBoundingClientRect(),x=(e.clientX-R.left)/R.width*100,y=(e.clientY-R.top)/R.height*100;for(let i=0;i<64;i++){const[a,b]=vcSqXY(i);if(x>=a&&x<a+12.5&&y>=b&&y<b+12.5)return i}return -1};
+  VC.try.on=async e=>{const T=VC.try;if(!T)return;const i=sqAt(e);if(i<0)return;const L=legal(VC.P);
+    if(T.from>=0){const m=L.find(x=>x.f===T.from&&x.t===i);if(m){const P0=VC.P,sn=san(P0,m,L);T.from=-1;$("vcBd").innerHTML="";try{moveSnd(P0,m)}catch(e){}vcDraw(play(P0,m));vcHL(m.f,m.t);cap.innerHTML=`<b class="vcln">Probar aquí</b>${esc(sn)}: Stockfish lo está mirando…`;
+      try{const fen=toFen(P0),b0=await sfRun(fen,"go depth 12",1,6000),r1=await sfRun(toFen(VC.P),"go depth 12",1,6000);if(!VC.try)return;const sc=l=>l&&l.lines&&l.lines[0]?(l.lines[0].mate!=null?(l.lines[0].mate>0?999:-999):l.lines[0].cp):null,a=sc(b0),c=sc(r1);
+        if(a!=null&&c!=null){const loss=a+c,best=b0.best&&legal(P0).find(x=>uci(x)===b0.best),bs=best?san(P0,best,legal(P0)):"";cap.innerHTML=`<b class="vcln">Probar aquí</b>${esc(sn)}: ${loss<=30?"¡buena jugada! Es de las mejores.":loss<=100?"se puede, pero hay algo mejor"+(bs?": "+esc(bs):"")+".":"no conviene: pierde "+(loss/100).toFixed(1).replace(".",",")+" peones"+(bs?". Mejor era "+esc(bs):"")+"."} Sigue probando o ▶ para volver.`}}catch(e){}return}}
+    if(L.some(x=>x.f===i)){T.from=i;const[x,y]=vcSqXY(i);$("vcBd").innerHTML=`<div class="vcsel" style="left:${x}%;top:${y}%"></div>`}else{T.from=-1;$("vcBd").innerHTML=""}};
+  B.addEventListener("click",VC.try.on)}
+function vcTryOff(){const T=VC.try;if(!T)return;VC.try=null;$("vcB").classList.remove("try");$("vcB").removeEventListener("click",T.on);$("vcBd").innerHTML="";vcDraw(T.P,false);vcHL();const cap=$("vcCap");cap.className=T.cls;cap.innerHTML=T.cap}$("vcPause").innerHTML=IC.pause;$("vcNext").innerHTML=IC.next;$("vcPrev").innerHTML=IC.prev;
 VC.spd=store.get("ajedrez-vc-vel",1);$("vcSpd").textContent=String(VC.spd).replace(".",",")+"×";
 $("vcSpd").onclick=()=>{const L=[0.75,1,1.25,1.5];VC.spd=L[(L.indexOf(VC.spd)+1)%L.length];store.set("ajedrez-vc-vel",VC.spd);$("vcSpd").textContent=String(VC.spd).replace(".",",")+"×";try{VC.el.playbackRate=VC.spd}catch(e){}snd("tap")};
-$("vcPrev").onclick=()=>{if(!VC.on)return;let j=VC.i-1;while(j>0&&VC.steps[j]&&VC.steps[j].k!=="move")j--;vcJump(Math.max(0,j))};
+$("vcPrev").onclick=()=>{if(!VC.on)return;let j=VC.i-1;while(j>0&&VC.steps[j]&&VC.steps[j].k!=="move")j--;const s=VC.steps[j];if(s&&s.k==="move"&&!s.quiet)vcMoment(s);vcJump(Math.max(0,j))};
 $("vcBar").onclick=e=>{const c=e.target.closest("[data-ch]");if(c)vcJump(+c.dataset.ch)};
-$("vcNext").onclick=()=>{if(!VC.on||!VC.steps.length)return;if(VC.askSkip){VC.askSkip();return}const s=VC.steps[VC.i];if(!s)return;let j=VC.i+1;while(j<VC.steps.length&&VC.steps[j].seg===s.seg)j++;try{VC.el.pause();speechSynthesis.cancel()}catch(e){}VC.i=j;VC.paused=false;$("vcPause").innerHTML=IC.pause;const t=++VC.tok;vcRun(t)};
-$("vcB").onclick=e=>{if(e.target.closest(".vcrow,.btn"))return;$("vcPause").click()};
+$("vcNext").onclick=()=>{if(!VC.on||!VC.steps.length)return;if(VC.try)vcTryOff();if(VC.askSkip){VC.askSkip();return}const s=VC.steps[VC.i];if(!s)return;let j=VC.i+1;while(j<VC.steps.length&&VC.steps[j].seg===s.seg)j++;try{VC.el.pause();speechSynthesis.cancel()}catch(e){}VC.i=j;VC.paused=false;$("vcPause").innerHTML=IC.pause;const t=++VC.tok;vcRun(t)};
+$("vcB").onclick=e=>{if(e.target.closest(".vcrow,.btn"))return;if(VC.try||VC.askSkip||$("vcB").classList.contains("ask"))return;$("vcPause").click()};
 $("bCasVid").onclick=()=>{$("casSheet").classList.remove("on");vcCasOpen(null)};$("bCelVid").onclick=()=>{$("casSheet").classList.remove("on");vcOpen("Celadas clásicas")};$("bVcR").onclick=()=>{$("sheet").classList.remove("on");vcOpen(null)};$("bSave").onclick=()=>{if(!S.all.length&&S.start===START){toast("Aún no hay nada que guardar: juega o monta una posición",1800);return}gdSave(false)};
 $("bReset").onclick=()=>{stopDemo();br=null;S.mode="free";S.rec=false;S.rival="none";S.flip=false;newGame()};
 $("bEx").onclick=()=>{if((S.pzSrc||"lichess")==="mate1"){S.mode="ex";loadEx(S.ex);return}if(S.mode==="pz"&&S.pz&&!S.pz.done)return;loadPuzzle()};
@@ -3373,6 +3417,7 @@ function hoyPaint(){const e=$("hoy");if(!e)return;const h=hoyGet(),r=racha(),due
   e.innerHTML=`<div class="hoyh"><b>Hoy</b><span>${r.n?`🔥 ${r.n} ${r.n===1?"día":"días"}`:"Empieza tu racha"}${due?` · ${due} por repasar`:""}</span><button id="hProg" class="hoyp">Mi progreso</button></div>
   <div class="hoyg">${Object.keys(HOYMAX).map(k=>{const v=Math.min(h[k]||0,HOYMAX[k]),ok=v>=HOYMAX[k];return`<button data-hoy="${k}" class="${ok?"ok":""}"><b>${ok?"✓":v+"/"+HOYMAX[k]}</b><small>${HOYTX[k]}</small></button>`}).join("")}</div>`}
 function hoyGo(k){if(k==="rep"){const d=rpDue();if(d.length)rpStart(d[0][0]);else $("bSurp").click()}
+  else if(k==="vid"&&vcMomDue().length)vcMoments();
   else if(k==="vid"){const rep=Object.keys(repGet()),f=rep.length&&typeof VCD!=="undefined"&&VCD?VCD.find(x=>rep.some(n=>famKey(x.t||x.k)===famKey(n))):null;vcOpen(f?f.k:null)}
   else if(k==="ej")$("bEx").click();else if(k==="gui")$("bPlan").click()}
 // 5) Mi progreso
@@ -3388,14 +3433,16 @@ function progOpen(){const sh=$("prSheet"),A=rpAll(),recs=Object.values(A),dom=re
   ${due?`<button class="btn" id="prRep">${IC.play}Repasar ahora (${due})</button>`:""}
   <h3>Tus errores</h3><p class="prp">En tus partidas analizadas: <b>${tot("hang")}</b> veces dejaste material, <b>${tot("miss")}</b> veces no viste la mejor, <b>${tot("allow")}</b> veces permitiste un golpe.${topTh.length?` En los ejercicios fallas más en: <b>${topTh.map(([t])=>TH_ES[t]).join(", ")}</b>.`:""}</p>
   ${errN?`<button class="btn k k-ejercicio" id="prErr">${IC.play}Practicar mis errores (${errN})</button>`:`<small class="prp">Cuando analices tus partidas, tus errores se vuelven ejercicios.</small>`}
+  ${vcMomDue().length?`<button class="btn k k-explica" id="prMom">${IC.play}Repasar mis momentos difíciles (${vcMomDue().length})</button>`:""}
   <h3>Mi repertorio</h3><p class="prp">Toca una apertura: ♔ la juegas con blancas, ♚ con negras, otra vez para quitarla. Sorpresa, Hoy y los videos la prefieren.</p>
   <div class="prrep">${repFams().map(n=>`<button data-rep="${esc(n)}" class="${rep[n]?"on":""}">${rep[n]==="w"?"♔ ":rep[n]==="b"?"♚ ":""}${esc(n)}</button>`).join("")}</div></div>`;
   sh.classList.add("on");snd("tap");
   sh.querySelector("#prX").onclick=()=>sh.classList.remove("on");sh.onclick=e=>{if(e.target===sh)sh.classList.remove("on");const b=e.target.closest("[data-rep]");
     if(b){const r=repGet(),n=b.dataset.rep;r[n]=!r[n]?"w":r[n]==="w"?"b":undefined;if(!r[n])delete r[n];store.set("ajedrez-repertorio",r);b.className=r[n]?"on":"";b.textContent=(r[n]==="w"?"♔ ":r[n]==="b"?"♚ ":"")+n;snd("tap")}};
   const pr=sh.querySelector("#prRep");if(pr)pr.onclick=()=>{sh.classList.remove("on");const d=rpDue();if(d.length)rpStart(d[0][0])};
+  const pm=sh.querySelector("#prMom");if(pm)pm.onclick=()=>{sh.classList.remove("on");vcMoments()};
   const pe=sh.querySelector("#prErr");if(pe)pe.onclick=()=>{sh.classList.remove("on");const d=errDue();if(d.length)loadPuzzle(errMake(d[0]))}}
-window.__lr={st:()=>[VC.i,VC.steps.map(x=>x.k).join(",")],alt:a=>{const L=legal(VC.P).filter(m=>uci(m).slice(0,2)===a.slice(0,2)&&uci(m)!==a.slice(0,4));return L.length?uci(L[0]):null},vq:()=>{const s=VC.steps[VC.i];return s&&(s.k==="quiz"||s.k==="play")?s.ans:null},rpAll,rpDue,hoyGet,racha,errDue,mv:u=>{const m=legal(pos).find(x=>uci(x)===u);if(m)tryUser(m);return!!m},line:()=>line(),n:()=>hist.length,color:()=>S.color,mode:()=>S.mode,op:()=>opNow()&&opNow().n};
+window.__lr={tr:()=>VC.try?[VC.try.from,document.getElementById("vcB").className]:null,any:()=>uci(legal(VC.P).find(m=>VC.P.b[m.f].toLowerCase()==="n")||legal(VC.P)[0]),st:()=>[VC.i,VC.steps.map(x=>x.k).join(",")],alt:a=>{const L=legal(VC.P).filter(m=>uci(m).slice(0,2)===a.slice(0,2)&&uci(m)!==a.slice(0,4));return L.length?uci(L[0]):null},vq:()=>{const s=VC.steps[VC.i];return s&&(s.k==="quiz"||s.k==="play")?s.ans:null},rpAll,rpDue,hoyGet,racha,errDue,mv:u=>{const m=legal(pos).find(x=>uci(x)===u);if(m)tryUser(m);return!!m},line:()=>line(),n:()=>hist.length,color:()=>S.color,mode:()=>S.mode,op:()=>opNow()&&opNow().n};
 hoyPaint();
 homeOpen();
 setTimeout(()=>{vozCheck(["kokoro-dora"]).then(()=>{const R=vozResolve();if(R.k==="piper")return vozCheck([R.id]).then(vzPaint);vzPaint()})},2500);
@@ -3415,7 +3462,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="75";
+const APPV="76";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}
