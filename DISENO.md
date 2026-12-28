@@ -498,6 +498,20 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 8. **Subtítulos tipo reel**: las palabras se encienden mientras habla la voz.
 - Arreglo: tocar un botón de la lista mientras la voz terminaba de hablar hacía saltar un paso.
 
+### 5.4l Clase guiada (28-dic): el video te lleva de la mano, sin botones nuevos
+- **Mira y juega, intercalado**: en cada variante, una de cada dos jugadas de tu lado (desde la
+  tercera) la haces tú. No hay pregunta escrita: el tablero se marca en verde, dice "Tu turno" y
+  espera. Tu lado: el del repertorio; si no, negras en las defensas y blancas en lo demás. El
+  tablero se ve desde tu lado.
+- **Pistas que se ven**: a los 5 s brilla la pieza que hay que mover; a los 10 s, flecha tenue.
+- Aciertas: sonido y sigue con la explicación. Fallas: la casilla se pone roja, se juega la buena
+  ("No, era Caballo f3: …") y esa posición va a tus ejercicios.
+- **"Ahora tú"** al final de cada variante: la juegas completa sin explicación (el rival mueve
+  solo). Sin fallos: ⭐ "¡Perfecta!" y la línea sube en el repaso; con fallos: "Casi, la repasamos
+  mañana".
+- Mientras esperas tu jugada, los controles se atenúan (siguen funcionando: ▶ muestra la jugada).
+- Los textos pequeños bajo la frase se quitaron: atacado/defendido/teoría ya se ven en el tablero.
+
 ### 5.4f Video quieto: nada se mueve mientras pasa el video
 - Cada zona del video tiene **alto fijo**: barra de arriba (38 px), nombre de la variante y
   jugada (30 px, una sola línea; si el nombre es largo se corta con "…"), tablero, caja del texto
@@ -747,6 +761,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - **28-dic-2026** · Videos 5.4k (razones, barra de evaluación, sin repetir tronco, ◀ y velocidad,
   capítulos, resumen y examen, repaso, repertorio y tablero de tu lado, subtítulos tipo reel).
   Estilo "noche" (1.8b).
+- **28-dic-2026** · Clase guiada en los videos (5.4l).
 
 ---
 
