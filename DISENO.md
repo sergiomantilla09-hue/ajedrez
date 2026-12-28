@@ -566,7 +566,9 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   se baja una sola vez (caché "voz-dora-grab") y suena al instante. Las 5 siguientes se piden por
   adelantado. Si una frase aún no está grabada, suena la voz de siempre.
 - La grabación va por tandas (las frases cortas y las de las videoclases con ideas primero) y se
-  puede retomar: el script salta lo que ya está en el índice.
+  puede retomar: el script salta lo que ya tiene su .mp3 (`grabar_dora.py 0 2` y `1 2` en paralelo).
+  **28-dic: grabadas las 5.951 frases** (todas las videoclases). Si se cambian textos de los
+  videos, hay que volver a sacar los textos y grabar solo los nuevos.
 - El service worker no toca `voz/dora/`.
 
 ### 5.4f Video quieto: nada se mueve mientras pasa el video
@@ -821,7 +823,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - **28-dic-2026** · Clase guiada en los videos (5.4l).
 - **28-dic-2026** · Gancho, tiempo restante, Probar aquí, lo que juega la gente, dónde se separa
   y momentos difíciles (5.4m).
-- **28-dic-2026** · Dora grabada para los videos (5.4n), primera tanda.
+- **28-dic-2026** · Dora grabada para los videos (5.4n): las 5.951 frases.
 - **28-dic-2026** · Piezas con movimiento de videojuego y caballo en L (1.11).
 - **28-dic-2026** · Detalles: captura con impacto, polvo, clavada que tiembla, jaque y mate, pieza
   que se levanta (1.12).

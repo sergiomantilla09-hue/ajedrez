@@ -17,9 +17,13 @@ for k, L in R.items():
         cnt[t] = cnt.get(t, 0) + 1
         if not k.startswith("eco:"): cur.add(t)
 orden = sorted(cnt, key=lambda t: (0 if t in R.get("_fijas", []) else 1, 0 if t in cur else 1, -cnt[t], len(t)))
-k = Kokoro("/home/claude/kok/kokoro-v1.0.onnx", "/home/claude/kok/voices-v1.0.bin")
+import onnxruntime as ort
+part, npart = (int(sys.argv[1]), int(sys.argv[2])) if len(sys.argv) > 2 else (0, 1)
+so = ort.SessionOptions(); so.intra_op_num_threads = 1 if npart > 1 else 0
+k = Kokoro.from_session(ort.InferenceSession("/home/claude/kok/kokoro-v1.0.onnx", so), "/home/claude/kok/voices-v1.0.bin")
 idx_path = OUT + "/indice.json"
-hechos = set(json.load(open(idx_path))) if os.path.exists(idx_path) else set()
+hechos = {f[:-4] for f in os.listdir(OUT) if f.endswith(".mp3")}
+orden = orden[part::npart]
 t0 = time.time(); n = 0
 for t in orden:
     h = fnv(t)
@@ -29,10 +33,9 @@ for t in orden:
     except Exception as e:
         print("falló:", t[:60], e, flush=True); continue
     a = np.concatenate([a, np.zeros(int(sr * 0.12), dtype=a.dtype)])
-    sf.write("/tmp/dora.wav", a, sr)
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", "/tmp/dora.wav", "-ac", "1", "-ar", "24000", "-b:a", "32k", f"{OUT}/{h}.mp3"], check=True)
+    sf.write(f"/tmp/dora{part}.wav", a, sr)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f"/tmp/dora{part}.wav", "-ac", "1", "-ar", "24000", "-b:a", "32k", f"{OUT}/{h}.mp3"], check=True)
     hechos.add(h); n += 1
     if n % 25 == 0:
-        json.dump(sorted(hechos), open(idx_path, "w"))
         print(n, "grabados,", len(hechos), "de", len(orden), "·", round(time.time() - t0), "s", flush=True)
-json.dump(sorted(hechos), open(idx_path, "w")); print("listo", len(hechos), "de", len(orden), flush=True)
+print("listo", len(hechos), "de", len(orden), flush=True)
