@@ -1633,11 +1633,22 @@ function vcFind(name,moves){if(!VCD)return null;const ok=v=>{const t=v.tr?v.tr.s
   let best=null;if(moves&&moves.length)for(const v of VCD)if(ok(v)){const L=v.tr?v.tr.split(" ").length:0,bl=best?(best.tr?best.tr.split(" ").length:0):-1;if(L>bl||(L===bl&&!v.k.startsWith("eco:")))best=v}
   if(best&&!(best.k.startsWith("eco:")&&name&&VCD.some(v=>v.k===name)))return best;
   return VCD.find(v=>v.k===name||v.t===name)||VCD.find(v=>name&&v.k.startsWith("eco:")&&famEs(v.k.slice(4))===name)||best}
-function vcSay(t){const tok=VC.tok,min=900+t.length*38;if(!sound)return vcWait(min);const R=vozResolve();
+// GRABACIONES DE DORA (DISENO 5.4n): los textos fijos de los videos ya vienen grabados; se bajan por frase y quedan guardados
+const doraHash=t=>{let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,"0")};
+let DORAIX=null;const doraIdx=()=>DORAIX||(DORAIX=fetch("voz/dora/indice.json?v="+(typeof APPV!=="undefined"?APPV:""),{cache:"no-store"}).then(r=>r.ok?r.json():[]).then(a=>new Set(a)).catch(()=>{DORAIX=null;return new Set()}));
+const DORAU=new Map();
+function doraClip(say){if(DORAU.has(say))return DORAU.get(say);const p=(async()=>{const h=doraHash(say),ix=await doraIdx();if(!ix.has(h))return null;const u="voz/dora/"+h+".mp3";
+  try{const c=await caches.open("voz-dora-grab");let r=await c.match(u);if(!r){r=await fetchT(u,8000);if(!r.ok)return null;try{await c.put(u,r.clone())}catch(e){}}return URL.createObjectURL(await r.blob())}catch(e){DORAU.delete(say);return null}})();DORAU.set(say,p);return p}
+const doraWant=()=>{const v=store.get("ajedrez-voz","auto");return v==="auto"||v==="natural"||/kokoro/.test(v)};
+function vcPlayUrl(u,t,tok){return new Promise(res=>{if(tok!==VC.tok)return res();const a=VC.el;a.src=u;a.playbackRate=VC.spd||1;a.onloadedmetadata=()=>{try{a.playbackRate=VC.spd||1;vcKara(a.duration*1000/(VC.spd||1))}catch(e){}};a.onended=()=>res();a.onerror=()=>res();a.play().catch(()=>res());setTimeout(res,(t.length*120+3000)/(VC.spd||1))})}
+function vcSay(t){const tok=VC.tok,min=900+t.length*38;if(!sound)return vcWait(min);
+  if(doraWant())return withTimeout(doraClip(hablable(t)),2500).catch(()=>null).then(u=>u?vcPlayUrl(u,t,tok):vcSay2(t,tok,min));
+  return vcSay2(t,tok,min)}
+function vcSay2(t,tok,min){const R=vozResolve();
   if(R.k==="piper"&&VZ.ok[vzBase(R.id)])return withTimeout(audioFor(hablable(t),R.id),isK(R.id)?25000:5000).then(u=>new Promise(res=>{if(tok!==VC.tok)return res();const a=VC.el;a.src=u;a.playbackRate=VC.spd||1;a.onloadedmetadata=()=>{try{a.playbackRate=VC.spd||1;vcKara(a.duration*1000/(VC.spd||1))}catch(e){}};a.onended=()=>res();a.onerror=()=>res();a.play().catch(()=>res());setTimeout(res,(t.length*120+3000)/(VC.spd||1))})).catch(()=>vcWait(min));
   if(R.k==="sys")return new Promise(res=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=sysBest();if(v){u.voice=v;u.lang=v.lang}else u.lang="es-MX";u.rate=VC.spd||1;u.onstart=()=>vcKara(t.length*62/(VC.spd||1));u.onend=()=>res();u.onerror=()=>res();speechSynthesis.speak(u);setTimeout(res,t.length*120+3000)}catch(e){res()}});
   return vcWait(min)}
-function vcPre(i){const R=vozResolve();if(!sound||R.k!=="piper"||!VZ.ok[vzBase(R.id)])return;for(let k=i;k<i+4&&k<VC.steps.length;k++){const s=VC.steps[k];if(s&&s.say)audioFor(hablable(s.say),R.id).catch(()=>{})}}
+function vcPre(i){if(sound&&doraWant())for(let k=i;k<i+5&&k<VC.steps.length;k++){const s=VC.steps[k];if(s&&s.say)doraClip(hablable(s.say))}const R=vozResolve();if(!sound||R.k!=="piper"||!VZ.ok[vzBase(R.id)])return;for(let k=i;k<i+4&&k<VC.steps.length;k++){const s=VC.steps[k];if(s&&s.say)audioFor(hablable(s.say),R.id).catch(()=>{})}}
 function vcSqXY(i){if(VC.flip)i=63-i;return[(i&7)*12.5,(i>>3)*12.5]}
 function vcDraw(P,anim=true){const pl=$("vcPcs"),old=VC.els,nw={};const want={};for(let i=0;i<64;i++)if(P.b[i]!==".")want[i]=P.b[i];
   const free=Object.entries(old).filter(([i,e])=>want[i]!==e.dataset.p);const keep=new Set();
@@ -1725,7 +1736,7 @@ async function vcMoments(){const D=vcMomDue().slice(0,6);if(!D.length){toast("No
   st.push({k:"title",seg:0,say:`Tus momentos difíciles: ${D.length===1?"uno":D.length}. Primero lo ves, después lo juegas tú.`});
   D.forEach(x=>{st.push({k:"move",seg:1,u:x.u,num:"",hdr:x.fam||"Momento",base:x.base,reset:true,say:x.say||"Esta es la jugada."});st.push({k:"play",seg:1,hdr:"Ahora tú",base:x.base,ans:x.u,reset:true,mom:x.k});st.push({k:"move",seg:1,u:x.u,num:"",hdr:"Ahora tú",base:x.base,say:"",quiet:1})});
   st.push({k:"momfin",seg:4});VC.steps=st;VC.i=0;VC.momOk=[];vcBar();vcRun(tok)}
-window.vcMoments=vcMoments;window.vcPeople=vcPeople;
+window.vcMoments=vcMoments;window.vcPeople=vcPeople;window.__vcx={vc:VC,data:()=>vcData(),fams:()=>VCD,steps:vcSteps,var:vcVarSteps,hab:hablable};
 function vcFlash(){const v=$("vc");v.classList.remove("flash");void v.offsetWidth;v.classList.add("flash")}
 const vcFindMove=(P,u)=>{const m0=uMove(u);return legal(P).find(x=>x.f===m0.f&&x.t===m0.t&&(!x.p||x.p===((u[4]||"q").toUpperCase())))};
 // rótulo y notación de cada jugada, calculados aquí (así la base pesa poco)
@@ -3462,7 +3473,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="76";
+const APPV="77";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}

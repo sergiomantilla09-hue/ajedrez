@@ -1,7 +1,7 @@
 // Guarda la app en el teléfono para que funcione sin internet.
 // La página principal se pide a internet con un tope de 3 s (si la red está lenta, sale la guardada al instante);
 // los demás archivos salen de lo guardado y se actualizan por detrás. Así la app nunca se queda esperando a la red.
-const CACHE = "ajedrez-v76";
+const CACHE = "ajedrez-v77";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./openings.json", "./stockfish-19-lite-single.js","./lozza.js","./wintr.js","./rough.js","./foto.js","./foto-modelo.bin", "./stockfish-19-lite-single.wasm"];
 // al instalar se pide todo SIN la caché del navegador (GitHub guarda las páginas 10 min y si no, llegaba la versión vieja)
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" }))))); self.skipWaiting(); });
@@ -12,7 +12,7 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return; // lo de afuera (voces, ejercicios) lo maneja la app
-  if (url.pathname.includes("/voz/kokoro/")) return; // la voz Dora (archivos grandes) la guarda su propio proceso, una sola vez
+  if (url.pathname.includes("/voz/kokoro/") || url.pathname.includes("/voz/dora/")) return; // voces grandes: las guarda la app aparte // la voz Dora (archivos grandes) la guarda su propio proceso, una sola vez
   const esPagina = req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("index.html") || url.pathname.endsWith("sw.js");
   if (esPagina) {
     const red = fetch(req, { cache: "no-store" }).then(r => guardar(req, r));

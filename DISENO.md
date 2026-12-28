@@ -532,6 +532,20 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - Nota técnica: las funciones `async` declaradas dentro de bloques no quedan globales; se exponen
   con `window.` (vcMoments, vcPeople).
 
+### 5.4n Dora grabada para los videos (28-dic)
+- Todo lo que dicen las videoclases (5.951 frases distintas, unas 9 horas de voz) se graba con
+  Dora en el servidor (`vclase/grabar_dora.py`, modelo Kokoro completo, voz `ef_dora`) y se sube
+  a `voz/dora/<hash>.mp3` (32 kbps), con la lista en `voz/dora/indice.json`.
+- Las frases salen exactamente como las arma la app (`vclase/textos_voz_extraer.py` las saca
+  corriendo los mismos constructores de pasos en un navegador). hash = FNV-1a sobre UTF-16
+  (`doraHash` en la app, `fnv` en el script): si cambia un texto, cambia su archivo.
+- En el video: si tu voz es "automática" o Dora, cada frase se busca primero entre las grabadas;
+  se baja una sola vez (caché "voz-dora-grab") y suena al instante. Las 5 siguientes se piden por
+  adelantado. Si una frase aún no está grabada, suena la voz de siempre.
+- La grabación va por tandas (las frases cortas y las de las videoclases con ideas primero) y se
+  puede retomar: el script salta lo que ya está en el índice.
+- El service worker no toca `voz/dora/`.
+
 ### 5.4f Video quieto: nada se mueve mientras pasa el video
 - Cada zona del video tiene **alto fijo**: barra de arriba (38 px), nombre de la variante y
   jugada (30 px, una sola línea; si el nombre es largo se corta con "…"), tablero, caja del texto
@@ -784,6 +798,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - **28-dic-2026** · Clase guiada en los videos (5.4l).
 - **28-dic-2026** · Gancho, tiempo restante, Probar aquí, lo que juega la gente, dónde se separa
   y momentos difíciles (5.4m).
+- **28-dic-2026** · Dora grabada para los videos (5.4n), primera tanda.
 
 ---
 
