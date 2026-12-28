@@ -1034,6 +1034,19 @@ html.t-suave.t-noche .vcln{color:#b9a4ff}
 .vccap.play .vcln{font-size:1em;opacity:.8}
 
 /* 5.4m */.vct2{flex:none;margin-left:6px;font:700 11px/1 system-ui;opacity:.7;min-width:30px;text-align:right}#vcB.try{box-shadow:0 0 0 3px #6fa8ff}
+
+/* efectos 1.12 */
+.fxl{position:absolute;inset:0;pointer-events:none;z-index:12;overflow:visible}
+.fxring{position:absolute;width:12.5%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.3);border:3px solid rgba(255,214,120,.95);box-shadow:0 0 18px rgba(255,170,60,.8);animation:fxring .55s ease-out forwards}
+.fxring.big{border-color:#ff7a59;box-shadow:0 0 26px rgba(255,90,60,.9);animation-duration:.6s}
+@keyframes fxring{to{transform:translate(-50%,-50%) scale(2.4);opacity:0}}
+.fxshard{position:absolute;width:7px;height:7px;border-radius:2px;background:#ffd27a;box-shadow:0 0 6px rgba(255,180,80,.9)}
+.fxring.big~.fxshard{background:#ff8a65}
+.fxdust{position:absolute;width:5.5%;height:2.2%;border-radius:50%;background:rgba(240,235,220,.75);filter:blur(1.5px)}
+.fxpin{position:absolute;width:12.5%;height:12.5%;box-shadow:inset 0 0 0 3px rgba(229,83,75,.95),0 0 14px rgba(229,83,75,.7);border-radius:6px;animation:fxpin .45s ease-in-out 4 alternate}
+@keyframes fxpin{from{opacity:.35}to{opacity:1}}
+.pc.lift{scale:1.14;filter:drop-shadow(0 8px 8px rgba(0,0,0,.35));z-index:6}
+.tg,.tc{animation:fxdot .22s cubic-bezier(.3,1.6,.5,1) both}@keyframes fxdot{from{scale:0}to{scale:1}}
 </style>
 <div class="rev" id="rev"></div>
 <div class="vc" id="vc" aria-modal="true" role="dialog"><div class="vcin">
@@ -1386,6 +1399,26 @@ const fullDraw=()=>{const old=Object.values(els).filter(e=>e.isConnected),used=n
     el.classList.remove("drag");els[id]=el;ids[i]=id}
   for(const e of old)if(!used.has(e)){if(flip){e.remove();continue}e.classList.add("gone");setTimeout(()=>e.remove(),260)}
   requestAnimationFrame(()=>pcs.querySelectorAll(".pc.born").forEach(e=>e.classList.remove("born")))};
+// EFECTOS (DISENO 1.12): golpe al capturar, polvo al aterrizar, pieza clavada que tiembla, rey que cae en el mate
+const FXOK=()=>!matchMedia("(prefers-reduced-motion: reduce)").matches;
+function fxLayer(B){let L=B.querySelector(":scope>.fxl");if(!L){L=document.createElement("div");L.className="fxl";B.appendChild(L)}return L}
+function fxImpact(B,x,y,big){if(!B||!FXOK())return;const L=fxLayer(B),cx=(x+.5)*12.5,cy=(y+.5)*12.5;
+  const ring=document.createElement("i");ring.className="fxring"+(big?" big":"");ring.style.left=cx+"%";ring.style.top=cy+"%";L.appendChild(ring);setTimeout(()=>ring.remove(),600);
+  const n=big?14:9;for(let k=0;k<n;k++){const sh=document.createElement("i");sh.className="fxshard";sh.style.left=cx+"%";sh.style.top=cy+"%";const a=Math.PI*2*k/n+Math.random()*.5,d=(big?9:6)+Math.random()*5;
+    sh.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d*8}px),calc(-50% + ${Math.sin(a)*d*8}px)) scale(.2) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:520+Math.random()*200,easing:"cubic-bezier(.2,.7,.3,1)"});L.appendChild(sh);setTimeout(()=>sh.remove(),760)}
+  const m=big?6:3;B.animate([{transform:"translate(0,0)"},{transform:`translate(${-m}px,${m/2}px)`},{transform:`translate(${m}px,${-m/2}px)`},{transform:`translate(${-m/2}px,${-m/2}px)`},{transform:"translate(0,0)"}],{duration:big?320:220,easing:"ease-out"})}
+function fxDust(B,x,y){if(!B||!FXOK())return;const L=fxLayer(B);for(const s of[-1,1]){const d=document.createElement("i");d.className="fxdust";d.style.left=(x+.5)*12.5+"%";d.style.top=(y+.92)*12.5+"%";
+  d.animate([{transform:"translate(-50%,-50%) scale(.4)",opacity:.55},{transform:`translate(calc(-50% + ${s*14}px),-60%) scale(1.3)`,opacity:0}],{duration:420,easing:"ease-out"});L.appendChild(d);setTimeout(()=>d.remove(),440)}}
+function fxTremble(el,B,x,y){if(!el||!FXOK()||!el.animate)return;const base=getComputedStyle(el).transform;const t=d=>`${base==="none"?"":base} translate(${d}%,0) rotate(${d*1.2}deg)`;
+  el.animate([0,-4,4,-4,3,-3,2,-2,1,0].map(d=>({transform:t(d)})),{duration:900,iterations:2,easing:"linear"});
+  if(B){const L=fxLayer(B),r=document.createElement("i");r.className="fxpin";r.style.left=x*12.5+"%";r.style.top=y*12.5+"%";L.appendChild(r);setTimeout(()=>r.remove(),1900)}}
+function fxTopple(el){if(!el||!el.animate||!FXOK())return;const base=getComputedStyle(el).transform;el.animate([{transform:base},{transform:`${base} rotate(-12deg)`,offset:.3},{transform:`${base} translate(18%,10%) rotate(84deg)`}],{duration:900,easing:"cubic-bezier(.5,0,.75,0)",fill:"forwards"})}
+// ¿la pieza que acaba de mover (en t) clava algo? devuelve la casilla clavada (contra el rey o la dama)
+function pinOf(P,t){const pc=P.b[t];if(!pc||pc===".")return -1;const up=pc.toUpperCase(),me=pc===up,dirs=[];if(up==="B"||up==="Q")dirs.push([1,1],[1,-1],[-1,1],[-1,-1]);if(up==="R"||up==="Q")dirs.push([1,0],[-1,0],[0,1],[0,-1]);
+  for(const[dr,dc]of dirs){let r=(t>>3)+dr,c=(t&7)+dc,first=-1;while(r>=0&&r<8&&c>=0&&c<8){const i=r*8+c,q=P.b[i];if(q!=="."){const mine=q===q.toUpperCase();if(mine===me)break;
+        if(first<0){if(q.toUpperCase()==="K")break;first=i}else{const Q=q.toUpperCase();if(Q==="K"||(Q==="Q"&&up!=="Q"&&"NB".includes(P.b[first].toUpperCase())))return first;break}}r+=dr;c+=dc}}return -1}
+function fxShake(el){if(!el||!el.animate||!FXOK())return;const base=getComputedStyle(el).transform,b=base==="none"?"":base;el.animate([0,-7,7,-5,5,-2,0].map(d=>({transform:`${b} rotate(${d}deg)`})),{duration:420,easing:"ease-out"})}
+const isMate=P=>{try{return inCheck(P)&&!legal(P).length}catch(e){return false}};
 // MOVIMIENTO DE VIDEOJUEGO (DISENO 1.11): la pieza se agacha, se levanta con sombra, viaja con cadencia y aterriza con rebote.
 // El caballo salta en L: primero el tramo de 2 casillas y luego el de 1. x,y en casillas (0–7) de pantalla.
 function gameMove(el,x0,y0,x1,y1,knight,spd=1){if(!el||!el.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return null;
@@ -1396,21 +1429,24 @@ function gameMove(el,x0,y0,x1,y1,knight,spd=1){if(!el||!el.animate||matchMedia("
        {transform:T(c[0],c[1],lift+.05),filter:sh(1),offset:.55,easing:"cubic-bezier(.4,0,.2,1)"},{transform:T(x1,y1,lift),filter:sh(1),offset:.8,easing:"ease-in"},{transform:T(x1,y1,1.1,.88),filter:sh(.2),offset:.9,easing:"ease-out"},{transform:T(x1,y1),filter:sh(0),offset:1}]}
   else k=[{transform:T(x0,y0),filter:sh(0),offset:0},{transform:T(x0,y0,1.06,.92),filter:sh(.1),offset:.1,easing:"ease-out"},{transform:T(x0+(x1-x0)*.08,y0+(y1-y0)*.08,lift),filter:sh(1),offset:.26,easing:"cubic-bezier(.45,.05,.25,1)"},
        {transform:T(x1,y1,lift),filter:sh(1),offset:.8,easing:"ease-in"},{transform:T(x1,y1,1.08,.9),filter:sh(.2),offset:.9,easing:"ease-out"},{transform:T(x1,y1),filter:sh(0),offset:1}];
-  el.style.zIndex=9;const a=el.animate(k,{duration:dur,easing:"linear"});a.onfinish=a.oncancel=()=>{el.style.zIndex=""};return a}
+  el.style.zIndex=9;const a=el.animate(k,{duration:dur,easing:"linear"});a.onfinish=a.oncancel=()=>{el.style.zIndex=""};
+  const B=el.closest(".board,#vcB");if(B)setTimeout(()=>fxDust(B,x1,y1),dur*.84);return a}
 const isKnightMove=(f,t)=>{const dx=Math.abs((f&7)-(t&7)),dy=Math.abs((f>>3)-(t>>3));return dx*dy===2};
 const animMove=(prev,m)=>{const mv=(f,t)=>{const id=ids[f];if(!id)return;ids[f]=null;ids[t]=id;const el=els[id],a=disp(f),b=disp(t);place(el,t);
     if(!el.dataset.nogame){el.style.transition="none";const an=gameMove(el,a&7,a>>3,b&7,b>>3,isKnightMove(f,t)&&/n/i.test(prev.b[f]||""));if(an)an.finished.finally(()=>{el.style.transition=""});else el.style.transition=""}};
-  const kill=i=>{const id=ids[i];if(!id)return;const el=els[id];delete els[id];ids[i]=null;setTimeout(()=>{el.classList.add("gone");if(el.animate)el.animate([{transform:getComputedStyle(el).transform,opacity:1},{transform:getComputedStyle(el).transform+" scale(.3) rotate(25deg)",opacity:0}],{duration:260,easing:"ease-in"});setTimeout(()=>el.remove(),260)},360)};
+  const kill=i=>{const id=ids[i];if(!id)return;const el=els[id];delete els[id];ids[i]=null;{const d=disp(i),big=/[qr]/i.test(el.dataset.p||"");setTimeout(()=>fxImpact(board,d&7,d>>3,big),330)}setTimeout(()=>{if(!el.animate)el.classList.add("gone");if(el.animate){const dd=disp(i),T=`translate(${(dd&7)*100}%,${(dd>>3)*100}%)`;el.animate([{transform:T+" scale(1)",opacity:1},{transform:T+" scale(1.35) rotate(-8deg)",opacity:.9,offset:.25},{transform:T+" scale(.2) rotate(40deg)",opacity:0}],{duration:300,easing:"ease-in",fill:"forwards"})}setTimeout(()=>el.remove(),260)},360)};
   const u=prev.b[m.f].toUpperCase();
   if(u==="P"&&m.t===prev.ep)kill(m.t+(prev.w?8:-8));
   kill(m.t);mv(m.f,m.t);
   if(u==="K"&&Math.abs(m.t-m.f)===2){const rf=m.t>m.f?m.f+3:m.f-4,rt=m.t>m.f?m.f+1:m.f-1;mv(rf,rt)}
-  const np=pos.b[m.t],el=els[ids[m.t]];if(el&&el.dataset.p!==np){el.dataset.p=np;el.innerHTML=svgOf(np)}};
+  const np=pos.b[m.t],el=els[ids[m.t]];if(el&&el.dataset.p!==np){el.dataset.p=np;el.innerHTML=svgOf(np)}
+  setTimeout(()=>{try{const pn=pinOf(pos,m.t);if(pn>=0){const d=disp(pn);fxTremble(els[ids[pn]],board,d&7,d>>3)}if(isMate(pos)){const k=kingOf(pos.b,pos.w),e=els[ids[k]];fxTopple(e)}else if(inCheck(pos)){const k=kingOf(pos.b,pos.w);fxShake(els[ids[k]])}}catch(e){}},560)};
 const marks=()=>{const L=sel>=0?legal(pos).filter(m=>m.f===sel).map(m=>m.t):[],chk=inCheck(pos)?kingOf(pos.b,pos.w):-1;
   cells.forEach((c,k)=>{const i=S.flip?63-k:k,r=k>>3,f=k&7;
     c.className="sq"+((r+f)%2?" d":"")+(last&&(last.f===i||last.t===i)?" last":"")+(i===sel?" sel":"")+(i===chk?" chk":"")+(i===hintSq?" hint":"");
     let h="";if(L.includes(i))h+=pos.b[i]!=="."?'<span class="tc"></span>':'<span class="tg"></span>';
-    if(f===0)h+=`<i class="r">${S.flip?r+1:8-r}</i>`;if(r===7)h+=`<i class="f">${S.flip?FILES[7-f]:FILES[f]}</i>`;c.innerHTML=h})};
+    if(f===0)h+=`<i class="r">${S.flip?r+1:8-r}</i>`;if(r===7)h+=`<i class="f">${S.flip?FILES[7-f]:FILES[f]}</i>`;c.innerHTML=h});
+  document.querySelectorAll(".pc.lift").forEach(e=>e.classList.remove("lift"));if(sel>=0){const pe=document.querySelector(`.pc[data-sq="${sel}"]`);if(pe)pe.classList.add("lift")}};
 const celebrate=()=>{setTimeout(()=>snd("ok"),120);board.classList.remove("win");void board.offsetWidth;board.classList.add("win")};
 const toast=(t,ms=1300)=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),ms)};
 const status=()=>{const L=legal(pos),chk=inCheck(pos),side=pos.w?"blancas":"negras";if(S.mode==="pz"&&S.pz&&S.pz.done||exDone())return"¡Resuelto!";
@@ -1668,7 +1704,7 @@ function vcDraw(P,anim=true){const pl=$("vcPcs"),old=VC.els,nw={};const want={};
   for(const i in want){if(old[i]&&old[i].dataset.p===want[i]){nw[i]=old[i];keep.add(old[i])}}
   for(const i in want){if(nw[i])continue;let best=null,bd=99;for(const[j,e]of free){if(keep.has(e)||e.dataset.p!==want[i])continue;const d=Math.abs((j>>3)-(i>>3))+Math.abs((j&7)-(i&7));if(d<bd){bd=d;best=e}}
     if(best){keep.add(best);nw[i]=best}else{const e=document.createElement("div");e.className="vcp born";e.dataset.p=want[i];e.innerHTML=svgOf(want[i]);pl.appendChild(e);nw[i]=e}}
-  for(const e of Object.values(old))if(!keep.has(e)){const d=anim?Math.round(380/(VC.spd||1)):0;setTimeout(()=>{e.classList.add("gone");if(anim&&e.animate)e.animate([{opacity:1,filter:"brightness(1)"},{opacity:0,filter:"brightness(2.2)"}],{duration:260})},d);setTimeout(()=>e.remove(),d+300)}
+  for(const e of Object.values(old))if(!keep.has(e)){const d=anim?Math.round(380/(VC.spd||1)):0;setTimeout(()=>{e.classList.add("gone");if(anim){const[gx,gy]=vcSqXY(+e.dataset.sq);fxImpact($("vcB"),gx/12.5,gy/12.5,/[qr]/i.test(e.dataset.p||""));if(e.animate)e.animate([{opacity:1,filter:"brightness(1)"},{opacity:0,filter:"brightness(2.2)"}],{duration:260})}},d);setTimeout(()=>e.remove(),d+300)}
   for(const i in nw){const e=nw[i],[x,y]=vcSqXY(+i),was=e.dataset.sq;const moved=anim&&was!=null&&+was!==+i;
     if(moved){const[x0,y0]=vcSqXY(+was);e.style.transition="none";e.style.transform=`translate(${x*8}%,${y*8}%)`;const an=gameMove(e,x0/12.5,y0/12.5,x/12.5,y/12.5,isKnightMove(+was,+i)&&/n/i.test(e.dataset.p),VC.spd||1);if(an)an.finished.finally(()=>{e.style.transition=""});else e.style.transition=""}
     else{e.style.transition=anim?"":"none";e.style.transform=`translate(${x*8}%,${y*8}%)`;if(!anim)void e.offsetWidth;e.style.transition=""}e.dataset.sq=i}
@@ -1705,7 +1741,7 @@ function vcKara(ms){const c=$("vcCap");if(!c||!ms||!isFinite(ms))return;const no
   const words=[];nodes.forEach(n=>{const f=document.createElement("span");f.className="kwrap";n.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}const sp=document.createElement("span");sp.className="kw";sp.textContent=w;f.appendChild(sp);words.push(sp)});n.replaceWith(f)});
   const tot=words.reduce((a,w)=>a+w.textContent.length+1,0),tok=VC.tok;let acc=0;words.forEach(w=>{const at=acc/tot*ms*.92;acc+=w.textContent.length+1;setTimeout(()=>{if(tok===VC.tok)w.classList.add("on")},at)});c.classList.add("kara")}
 // barra de evaluación: lo blanco crece hacia la derecha cuando van mejor las blancas
-function vcEv(cp){const e=$("vcEv");if(!e)return;if(cp==null){e.classList.remove("on");return}const x=Math.max(-999,Math.min(999,cp)),w=50+50*(2/(1+Math.exp(-x/250))-1);e.classList.add("on");e.firstChild.style.width=w+"%";
+function vcEv(cp){const e=$("vcEv");if(!e)return;if(cp==null){e.classList.remove("on");VC.lastEv=null;return}if(VC.lastEv!=null&&Math.abs(cp-VC.lastEv)>=150&&e.animate)e.animate([{boxShadow:"0 0 0 0 rgba(255,200,90,0)"},{boxShadow:"0 0 12px 3px rgba(255,200,90,.9)"},{boxShadow:"0 0 0 0 rgba(255,200,90,0)"}],{duration:700});VC.lastEv=cp;const x=Math.max(-999,Math.min(999,cp)),w=50+50*(2/(1+Math.exp(-x/250))-1);e.classList.add("on");e.firstChild.style.width=w+"%";
   e.title=Math.abs(x)>=990?(x>0?"Mate de las blancas":"Mate de las negras"):(x>=0?"+":"")+(x/100).toFixed(1)}
 // capítulos tocables en la barra de arriba
 function vcChaps(){const ch=[];VC.steps.forEach((s,i)=>{if(s.k==="pick")return;const nuevo=!ch.length||s.k==="card"||s.k==="tu"||s.k==="ysi"||(s.k==="plan"&&VC.steps[i-1]&&VC.steps[i-1].k!=="plan")||s.k==="exam";if(nuevo)ch.push({i,n:0});ch[ch.length-1].n++});return ch}
@@ -1865,6 +1901,7 @@ async function vcRun(tok){while(VC.on&&tok===VC.tok&&VC.i<VC.steps.length){if(VC
     if(s.ev!=null)vcEv(s.ev);if(!s.quiet&&s.base&&VC.fam&&VC.fam.k!=="Celadas clásicas")vcPeople(s.base,s.u).then(pc=>{if(pc!=null&&tok===VC.tok&&VC.steps[VC.i]===s){$("vcN").textContent=$("vcN").textContent.replace(/ · \d+%.*$/,"")+" · "+pc+"% la juega"}});const m=vcFindMove(VC.P,s.u);if(m){try{moveSnd(VC.P,m)}catch(e){}vcDraw(play(VC.P,m));vcHL(m.f,m.t);$("vcHl").classList.toggle("err",!!s.err);
       if(s.badge)setTimeout(()=>{if(tok===VC.tok)vcBadge(m.t,s.badge[0],s.badge[1])},380);else{$("vcBd").innerHTML="";if(s.an)setTimeout(()=>{if(tok===VC.tok)vcAnShow(s.an,m.t)},380)}
       if(s.flash){vcFlash();try{snd("bad")}catch(e){}}
+      {const P2=VC.P,tk=tok;setTimeout(()=>{if(tk!==VC.tok)return;try{const pn=pinOf(P2,m.t);if(pn>=0){const[px,py]=vcSqXY(pn);fxTremble(VC.els[pn],$("vcB"),px/12.5,py/12.5)}if(isMate(P2)){fxTopple(VC.els[kingOf(P2.b,P2.w)])}else if(inCheck(P2))fxShake(VC.els[kingOf(P2.b,P2.w)])}catch(e){}},Math.round(600/(VC.spd||1)))}
       if(s.zoom){setTimeout(()=>{if(tok!==VC.tok)return;vcZoom(s.zoom);try{snd("brilliant")}catch(e){}
         $("vcHl").insertAdjacentHTML("beforeend",(s.rz||[]).map(i=>{const[x,y]=vcSqXY(i);return`<i class="rz" style="left:${x}%;top:${y}%"></i>`}).join(""));if(s.fl&&s.fl.length)vcArrows(s.fl,"red")},450)}}
     await Promise.all([sp,vcWait(950)]);await vcWait(160)}
@@ -3468,7 +3505,7 @@ function progOpen(){const sh=$("prSheet"),A=rpAll(),recs=Object.values(A),dom=re
   const pr=sh.querySelector("#prRep");if(pr)pr.onclick=()=>{sh.classList.remove("on");const d=rpDue();if(d.length)rpStart(d[0][0])};
   const pm=sh.querySelector("#prMom");if(pm)pm.onclick=()=>{sh.classList.remove("on");vcMoments()};
   const pe=sh.querySelector("#prErr");if(pe)pe.onclick=()=>{sh.classList.remove("on");const d=errDue();if(d.length)loadPuzzle(errMake(d[0]))}}
-window.__lr={tr:()=>VC.try?[VC.try.from,document.getElementById("vcB").className]:null,any:()=>uci(legal(VC.P).find(m=>VC.P.b[m.f].toLowerCase()==="n")||legal(VC.P)[0]),st:()=>[VC.i,VC.steps.map(x=>x.k).join(",")],alt:a=>{const L=legal(VC.P).filter(m=>uci(m).slice(0,2)===a.slice(0,2)&&uci(m)!==a.slice(0,4));return L.length?uci(L[0]):null},vq:()=>{const s=VC.steps[VC.i];return s&&(s.k==="quiz"||s.k==="play")?s.ans:null},rpAll,rpDue,hoyGet,racha,errDue,mv:u=>{const m=legal(pos).find(x=>uci(x)===u);if(m)tryUser(m);return!!m},line:()=>line(),n:()=>hist.length,color:()=>S.color,mode:()=>S.mode,op:()=>opNow()&&opNow().n};
+window.__lr={pin:(fen,t)=>pinOf(fromFen(fen),t),mate:fen=>isMate(fromFen(fen)),tr:()=>VC.try?[VC.try.from,document.getElementById("vcB").className]:null,any:()=>uci(legal(VC.P).find(m=>VC.P.b[m.f].toLowerCase()==="n")||legal(VC.P)[0]),st:()=>[VC.i,VC.steps.map(x=>x.k).join(",")],alt:a=>{const L=legal(VC.P).filter(m=>uci(m).slice(0,2)===a.slice(0,2)&&uci(m)!==a.slice(0,4));return L.length?uci(L[0]):null},vq:()=>{const s=VC.steps[VC.i];return s&&(s.k==="quiz"||s.k==="play")?s.ans:null},rpAll,rpDue,hoyGet,racha,errDue,mv:u=>{const m=legal(pos).find(x=>uci(x)===u);if(m)tryUser(m);return!!m},line:()=>line(),n:()=>hist.length,color:()=>S.color,mode:()=>S.mode,op:()=>opNow()&&opNow().n};
 hoyPaint();
 homeOpen();
 setTimeout(()=>{vozCheck(["kokoro-dora"]).then(()=>{const R=vozResolve();if(R.k==="piper")return vozCheck([R.id]).then(vzPaint);vzPaint()})},2500);
@@ -3488,7 +3525,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="78";
+const APPV="79";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}

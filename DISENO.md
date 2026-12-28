@@ -195,6 +195,20 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   tablero; destello en los videos).
 - Si el teléfono pide "reducir movimiento", se mueve sin la animación.
 
+### 1.12 Detalles que se sienten (28-dic)
+- **Captura con impacto**: al aterrizar, anillo de luz, chispas que salen volando y un sacudón corto
+  del tablero; si cae una torre o la dama, todo más fuerte (anillo rojo, más chispas, más sacudón).
+  La pieza capturada se infla, gira y desaparece en su casilla.
+- **Polvo al aterrizar**: dos nubecitas bajo la pieza en cada jugada.
+- **Pieza clavada que tiembla**: si la jugada clava una pieza contra su rey (o un caballo/alfil
+  contra la dama), esa pieza tiembla y su casilla parpadea en rojo.
+- **Jaque**: el rey se sacude un instante. **Mate**: el rey se cae de lado.
+- **Pieza tocada se levanta** (crece y hace sombra) y los puntos de jugadas posibles aparecen con
+  un pequeño rebote.
+- **Barra de evaluación** brilla cuando la ventaja cambia mucho (1,5 peones o más).
+- El sacudón del tablero es a propósito: la prueba de "video quieto" puede ver 1 px de diferencia.
+- Con "reducir movimiento" en el teléfono, nada de esto se anima.
+
 ### 1.9 Celular en horizontal (revisión obligatoria)
 - Al voltear el celular, **todas** las pantallas usan dos columnas: el tablero a la izquierda a
   toda la altura y el resto (título, planilla, tarjetas, botones) a la derecha, con su propio
@@ -809,6 +823,8 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   y momentos difíciles (5.4m).
 - **28-dic-2026** · Dora grabada para los videos (5.4n), primera tanda.
 - **28-dic-2026** · Piezas con movimiento de videojuego y caballo en L (1.11).
+- **28-dic-2026** · Detalles: captura con impacto, polvo, clavada que tiembla, jaque y mate, pieza
+  que se levanta (1.12).
 
 ---
 
