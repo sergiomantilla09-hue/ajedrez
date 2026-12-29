@@ -2,7 +2,7 @@
 // La página principal se pide a internet con un tope de 3 s (si la red está lenta, sale la guardada al instante);
 // los demás archivos salen de lo guardado y se actualizan por detrás. Así la app nunca se queda esperando a la red.
 const CACHE = "ajedrez-v89";
-const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./openings.json", "./estudios.json", "./stockfish-19-lite-single.js","./lozza.js","./wintr.js","./rough.js","./foto.js","./foto-modelo.bin", "./stockfish-19-lite-single.wasm"];
+const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./openings.json", "./estudios.json", "./camino.json", "./stockfish-19-lite-single.js","./lozza.js","./wintr.js","./rough.js","./foto.js","./foto-modelo.bin", "./stockfish-19-lite-single.wasm"];
 // al instalar se pide todo SIN la caché del navegador (GitHub guarda las páginas 10 min y si no, llegaba la versión vieja)
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" }))))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && !k.startsWith("voz-")).map(k => caches.delete(k))))); self.clients.claim(); });

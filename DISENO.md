@@ -635,6 +635,34 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - En un gambito, nuestras jugadas de apuesta pueden perder algo según el motor: se anotan en
   `apuesta` y el texto lo dice con honestidad.
 
+### 5.4p El camino: el plan de estudio hacia 2200 (29-dic)
+- **Estudiar abre el camino**: 212 peldaños en 6 tramos, de la fila 2 a la 8, como un peón que sube a coronar. Diez por página,
+  de abajo hacia arriba y en zigzag; nunca desliza. Cuatro pestañas: Camino, Refuerzo, Tu día y Lecciones (5.4o).
+- El plan escrito, aprobado por Sergio, manda sobre todos los hilos: https://claude.ai/artifact/1cferpQEoMtHr8JDXBEa1C .
+- **Subir es difícil a propósito** (pedido de Sergio: "que no sea por darme gusto"). No se ablanda sin que él lo pida:
+  - Ver la lección **no aprueba**. Se puede ver siempre, también con el peldaño cerrado, y repetir todas las veces.
+  - El reto depende del peldaño (`cmTipo`): `pz` 5 de 6 ejercicios del tema al primer intento; `du` finales contra Stockfish a
+    toda fuerza; `li` dos líneas seguidas de memoria; `gu` partida comentada de 20 jugadas con límite de errores; `tr` las dos caras de
+    una trampa. Pista, demostración o deshacer no valen.
+  - Repasos a los 3, 10 y 30 días. Fallar uno reabre el peldaño. **Dominado** = pasó los dos primeros. Con 3 vencidos no hay retos nuevos.
+  - Hay 5 retos abiertos a la vez, y al aprobar uno se abre otro: **5 lecciones al día es el ritmo, no un tope**. Desde 15, "Tu día"
+    aconseja pasar a partidas lentas y análisis.
+  - Examen por tramo: todos los retos, 80 % dominados, 8 de 10 ejercicios mezclados y las partidas de `CMX` a 15+10. Dejar una partida a
+    medias la pierde. Se puede empezar el tramo siguiente, pero no el que viene después, sin aprobarlo.
+- **Refuerzo** junta los fallos de retos, repasos, ejercicios por tema y partidas analizadas, cada uno **con su razón**.
+- **Aperturas: siempre los dos lados**, castigar el error típico y no caer en la trampa. Si Castígalos ya tiene esa trampa, se enlaza.
+- **La fuente está en `plan/`** y `camino.json` se genera, no se edita: `peldanos.txt` (un peldaño por línea), `posiciones.py`, `duelos.py`
+  (finales para jugar), `trampas.py`, `construir.py`.
+- **Agregar un peldaño o un material que comparta Sergio:** escribir su línea donde toque en `peldanos.txt` (la última columna dice de dónde
+  salió) → sus datos si son final o trampa → `python3 plan/construir.py --comprobar`. Stockfish tiene que estar de acuerdo o no se
+  escribe nada; solo revisa lo que cambió (`plan/revisado.json`).
+- **El id de un peldaño no cambia ni se reutiliza nunca**: con él se guarda el progreso (`ajedrez-camino`), que entra en la copia de seguridad.
+  Mover o insertar peldaños no lo toca. La reserva de ejercicios (`ajedrez-camino-reserva`) no se copia.
+- Los ejercicios por tema vienen de Lichess; sin internet se avisa y **no cuenta como fallo**.
+- La lección animada se busca con `window.LECCION.tiene(id)` y se abre con `LECCION.abrir(id, alCerrar)`. Si aún no existe: la trampa de
+  Castígalos o la videoclase de la apertura, y si no, "Lección en camino".
+- El libro de Sergio solo se cita por su página. **No se copia su texto ni se sube el PDF**, y su usuario de Chess.com no se escribe aquí.
+
 ### 5.4f Video quieto: nada se mueve mientras pasa el video
 - **El tablero tampoco se acerca ni se aleja** (29-dic, lo pidió Sergio): en el golpe solo se oscurece
   lo que está lejos. Se mueven las piezas, nunca la cámara. Vale también para las lecciones en 3D.
@@ -946,6 +974,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v85): 11 niveles de la máquina con Elo aproximado, calibrados con partidas (5.4b2).
 - 29-dic (v88): el caballo en todas las pantallas, más grande y con los colores de cada estilo (1.12b). Mi progreso en pestañas,
   listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
+- 29-dic (v89): el camino hacia 2200 (5.4p): 212 peldaños con retos, repasos, refuerzo y examen por tramo; 12 lecciones de trampas con las dos caras. Junta v83 a v88.
 - 29-dic (v87): sección "Estudiar" (5.4o): tres lecciones propias con 20 patrones y práctica en la que el rival elige al azar por dónde seguir. El inicio en horizontal y computador pasa a cuatro tarjetas por fila.
 
 ## 9. Pendientes
