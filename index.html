@@ -174,7 +174,7 @@ body.open #panel{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:
 .ib.main{background:linear-gradient(180deg,#8cc152,#76a944);color:#fff;box-shadow:0 3px 10px rgba(129,182,76,.4)}
 
 .icr2{display:flex;gap:5px;flex:none}.icr2 .ib{width:44px;flex:none}
-.dd{flex:1;min-width:0;height:42px;border-radius:12px;border:0;background:var(--panel2);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:0 4px 0 7px}
+.dd.niv{width:100%;flex:none;min-height:40px}.dd{flex:1;min-width:0;height:42px;border-radius:12px;border:0;background:var(--panel2);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:0 4px 0 7px}
 .lpw{position:fixed;inset:0;z-index:85;display:none;align-items:flex-end;justify-content:center;background:rgba(10,12,10,.55);padding:12px 10px calc(env(safe-area-inset-bottom) + 10px)}
 .lpw.on{display:flex;animation:fadein .2s}.lpc{width:100%;max-width:560px;max-height:86dvh;display:flex;flex-direction:column;gap:10px;background:var(--panel);border-radius:22px;padding:14px 16px;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:up .32s cubic-bezier(.2,.85,.25,1)}
 .lph{display:flex;align-items:center;gap:8px}.lph b{flex:1;font-size:18px}.lph .close{width:36px;height:36px;border-radius:50%;background:var(--panel2)}
@@ -829,7 +829,7 @@ body.study .evb{display:none}@media (max-width:899px){body.study.ana .app{--bs:m
   .tabs{width:min(440px,calc(100% - 48px))}
 }
 
-.gurow{display:grid;grid-template-columns:2fr 3fr;gap:6px}.gurow .seg button{min-height:36px;font-size:12.5px;padding:0 2px}
+.gurow{display:grid;grid-template-columns:3fr 5fr;gap:6px}.gurow .seg button{min-height:36px;font-size:12.5px;padding:0 2px}
 .coach{border-radius:14px;padding:10px 12px;font-size:14.5px;line-height:1.38;color:var(--ink);background:var(--panel2);border-left:5px solid var(--acc);animation:fadeup .3s both}
 .coach b{display:block;font-size:15px;margin-bottom:2px}
 .coach.c-best{border-color:#2f9e6b}.coach.c-best b{color:#2f9e6b}.coach.c-bri{border-color:#1fa7b8}.coach.c-bri b{color:#1fa7b8}
@@ -1197,6 +1197,30 @@ const ab=(P,d,a,b,ply)=>{if(d<=0)return qs(P,a,b,4);nodes++;let any=false;
   if(!any)return inCheck(P)?-99999+ply:0;return a};
 const think=(P,depth,noise)=>{nodes=0;let best=null,bv=-1e9;const L=order(P,legal(P));
   for(const m of L){const v=-ab(play(P,m),depth-1,-1e9,1e9,1)+(noise?Math.random()*noise:0);if(v>bv){bv=v;best=m}}return best};
+// ---------- niveles de la máquina ----------
+// Cada nivel se guarda por su Elo aproximado (S.level). Cómo se calibró: niveles/README.md. Si cambias un número de aquí, vuelve a calibrar.
+//   d: jugadas que mira Stockfish · t: cuánto se equivoca (reparte entre todas las legales según los centipeones que pierde cada una; más t = más errores)
+//   sk: nivel de habilidad propio de Stockfish (elige en la profundidad sk+1; con tope de 1,5 s) · ms: tiempo, solo el Máximo
+// Todo menos el Máximo va por profundidad y no por tiempo: así juega igual en un teléfono lento que en uno rápido.
+const NIV=[
+  {e:400,n:"Novato",d:2,t:230},
+  {e:600,n:"Principiante",d:2,t:185},
+  {e:800,n:"Aprendiz",d:2,t:152},
+  {e:1000,n:"Casual",d:3,t:136},
+  {e:1300,n:"Aficionado",d:4,t:100},
+  {e:1500,n:"Intermedio",d:4,t:76},
+  {e:1700,n:"Club",sk:2},
+  {e:1900,n:"Avanzado",sk:4},
+  {e:2200,n:"Experto",sk:7},
+  {e:2500,n:"Maestro",sk:10},
+  {e:3200,n:"Máximo",sk:20,ms:800}];
+// las partidas y preferencias de antes guardaban 1 (Fácil), 2 (Media) o 3 (Fuerte): pasan al nivel que midió una fuerza parecida
+const NIV_OLD={1:1000,2:1500,3:3200};
+const nivOf=v=>{const e=NIV_OLD[v]||+v||1500;return NIV.reduce((a,b)=>Math.abs(b.e-e)<Math.abs(a.e-e)?b:a)};
+const nivGo=(N,legales)=>N.sk==null?{go:"go depth "+N.d,multi:legales,skill:20}:{go:N.ms?"go movetime "+N.ms:"go depth "+(N.sk+1)+" movetime 1500",multi:1,skill:N.sk};
+const nivPick=(r,N,rnd=Math.random)=>{if(N.sk!=null||!r.lines.length)return r.best||"";
+  const v=r.lines.map(l=>l.mate!=null?(l.mate>0?3000-l.mate*10:-3000-l.mate*10):Math.max(-2500,Math.min(2500,l.cp))),top=Math.max(...v),w=v.map(x=>Math.exp((x-top)/N.t));
+  let x=rnd()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.length;i++)if((x-=w[i])<=0)return r.lines[i].pv[0];return r.lines[v.indexOf(top)].pv[0]};
 // ---------- datos ----------
 // Repertorio: 58 líneas comentadas, cotejadas con la base de aperturas de Lichess (ECO y nombre oficial de cada una).
 const OPS=[
@@ -1276,7 +1300,7 @@ const svgOf=p=>{const u=p.toUpperCase(),w=isW(p),eye=u==="N"?`<circle cx="44" cy
 // ---------- estado ----------
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},lock:false,set(k,v){if(store.lock)return;const t=JSON.stringify(v);try{localStorage.setItem(k,t)}catch(e){try{localStorage.removeItem("ajedrez-cache");localStorage.setItem(k,t)}catch(e2){}}}};
-const fresh=()=>({start:START,moves:[],all:[],depth:14,ana:null,mode:"free",rival:"none",level:2,op:null,color:"w",demo:false,ex:0,errs:0,flip:false,rec:false});
+const fresh=()=>({start:START,moves:[],all:[],depth:14,ana:null,mode:"free",rival:"none",level:1500,op:null,color:"w",demo:false,ex:0,errs:0,flip:false,rec:false});
 const PRE={key:null,guide:null,mom:{}};
 const VM={on:false,rec:null,prop:null,t:null,n:0,talk:true,mute:false,lastSay:""},VM_SECS=5;
 // ---------- aviso de espera ("Pensando…"): frase de ajedrez y tiempo; nunca bloquea la pantalla ----------
@@ -1293,7 +1317,7 @@ function waitPaint(){const e=document.getElementById("wait");if(!e)return;const 
 // red de seguridad para pedidos a internet: con tope de tiempo
 const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,bad)=>setTimeout(()=>bad(new Error("tiempo")),ms))]);
 const fetchT=(u,ms=12000,o={})=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{...o,signal:c.signal}).finally(()=>clearTimeout(t))};
-let S=Object.assign(fresh(),window.claude?.hot?.data?.S||store.get("ajedrez-v1",{}));if(S.ana&&(S.ana.state==="run"||S.ana.state==="pos"&&!S.ana.lines))S.ana={state:"input"};
+let S=Object.assign(fresh(),window.claude?.hot?.data?.S||store.get("ajedrez-v1",{}));S.level=nivOf(S.level).e;if(S.guiaLevel)S.guiaLevel=nivOf(S.guiaLevel).e;if(S.ana&&(S.ana.state==="run"||S.ana.state==="pos"&&!S.ana.lines))S.ana={state:"input"};
 let mine=store.get("ajedrez-lineas",[]),solved=store.get("ajedrez-resueltos",[]),sound=store.get("ajedrez-sonido",true);
 let pos,hist,sel=-1,last=null,ids=[],els={},nid=0,busy=false,busyAt=0,demoT=null,hintSq=-1,drag=null;
 const allOps=()=>OPS.concat(mine);
@@ -1514,8 +1538,11 @@ const auto=()=>{if(S.demo||busy||browsing()||(typeof T!=="undefined"&&T.on))retu
   if(S.mode==="ex")return;busy=true;busyAt=Date.now();$("ttext").textContent="Pensando…";const wId=waitOn("Pensando",{exp:2,after:3500});setTimeout(()=>waitOff(wId),60000);const off=()=>waitOff(wId);
   // la máquina se toma su tiempo como una persona: entre 1 y 2 s (un poco más si hay muchas opciones)
   const t0=Date.now(),pausa=900+Math.random()*700+Math.min(500,legal(pos).length*12),jugar=(m)=>{const k=keyOf(pos);setTimeout(()=>{if(keyOf(pos)===k&&!browsing())doMove(m)},Math.max(0,t0+pausa-Date.now()))};
-  const anaBg=anaRun&&S.ana&&S.ana.state==="run",useSf=(S.level===3||S.mode==="open")&&!anaBg;if(useSf&&sfStart()){const fen=toFen(pos),key=keyOf(pos),sk=S.mode==="open"?(S.sfSkill??8):20;sfRun(fen,"go movetime "+(sk>=20?800:500),1,12000,sk).then(r=>{off();setTimeout(()=>busy=false,Math.max(0,t0+pausa-Date.now()));if(keyOf(pos)!==key)return;if(!r){const m=think(pos,2,8);if(m)jugar(m);return}const u=r.best||"",m=legal(pos).find(x=>uci(x)===u.slice(0,4));if(m){if(u[4])m.p=u[4].toUpperCase();jugar(m)}});return}
-  setTimeout(()=>{const m=think(pos,S.level>2?2:S.level,S.level===1?60:8);off();setTimeout(()=>busy=false,Math.max(0,t0+pausa-Date.now()));if(m)jugar(m)},30)};
+  const anaBg=anaRun&&S.ana&&S.ana.state==="run",N=S.mode==="open"?null:nivOf(S.level),propio=()=>N&&N.e<1300?think(pos,1,60):think(pos,2,8);
+  // si Stockfish está ocupado analizando o no carga, juega el motor propio, que no espera a nadie; en los niveles bajos tampoco se le esperan más de 5 s
+  if(!anaBg){const fen=toFen(pos),key=keyOf(pos),sk=S.sfSkill??8,g=N?nivGo(N,legal(pos).length):{go:"go movetime "+(sk>=20?800:500),multi:1,skill:sk};
+    const pide=sfRun(fen,g.go,g.multi,12000,g.skill);(N&&N.sk==null?Promise.race([pide,new Promise(z=>setTimeout(z,5000))]):pide).then(r=>{off();setTimeout(()=>busy=false,Math.max(0,t0+pausa-Date.now()));if(keyOf(pos)!==key)return;if(!r){const m=propio();if(m)jugar(m);return}const u=(N?nivPick(r,N):r.best)||"",m=legal(pos).find(x=>uci(x)===u.slice(0,4));if(m){if(u[4])m.p=u[4].toUpperCase();jugar(m)}});return}
+  setTimeout(()=>{const m=propio();off();setTimeout(()=>busy=false,Math.max(0,t0+pausa-Date.now()));if(m)jugar(m)},30)};
 const tryUser=m=>{if(S.mode==="open"&&!S.rec&&hist.length<line().length){const bm=bookMove();
     if(bm&&uci(bm)!==uci(m)){S.errs++;try{rpFail(hist.length)}catch(e){}sel=-1;board.classList.remove("shake");void board.offsetWidth;board.classList.add("shake");
       snd("bad");if(S.errs>=2){hintSq=bm.f;toast("Esa no es. Mira la casilla azul")}else toast("Esa no es la jugada de la línea");fullDraw();drawAll();return}
@@ -1562,6 +1589,7 @@ const btSig=id=>`<button class="btn dos" id="${id}">Siguiente${IC.next}</button>
 const OPK={"oPrac":"paso","oUndo":"deshacer","oHint":"pista","oStudy":"estudio","oVid":"explica","oSurp":"sorpresa","oPlan":"estudio","aBoard":"analizar","oList":"lista","oFlip":"girar","oSnd":"sonido","oMic":"mic"};
 const cerrar=(id,at="")=>`<button class="close k k-cerrar"${id?` id="${id}"`:""}${at?" "+at:""} aria-label="Cerrar">${IC.x}</button>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nivSel=id=>`<select class="dd niv" id="${id}" aria-label="Nivel de la máquina (Elo aproximado)">${NIV.map((n,i)=>`<option value="${n.e}"${n.e===nivOf(S.level).e?" selected":""}>${i+1} · ${n.n} · Elo ${n.ms?"3000+":"≈ "+n.e}</option>`).join("")}</select>`;
 const seg=(id,opts,val)=>`<div class="seg" id="${id}">${opts.map(([v,t])=>`<button data-v="${v}" class="${String(v)===String(val)?"on":""}">${t}</button>`).join("")}</div>`;
 function anaLayout(){const A=S.ana,a=S.mode==="ana",inp=a&&(!A||A.state==="input"||A.state==="error"||(pendingG&&A.state!=="run")),done=(a&&!inp&&A&&A.state==="done")||S.mode==="study",B=document.body,was=B.classList.contains("anain");
   B.classList.toggle("anain",inp);B.classList.toggle("anadone",!!done);if(!a)B.classList.remove("kb");B.classList.toggle("study",S.mode==="study");if(was&&!inp)requestAnimationFrame(()=>{try{fullDraw()}catch(e){}})}
@@ -2013,7 +2041,7 @@ const coScore=l=>!l?null:l.mate!=null?(l.mate>0?1:-1)*(10000-Math.abs(l.mate)*10
 const coMinorsHome=(P,w)=>(w?[["N",57],["B",58],["B",61],["N",62]]:[["n",1],["b",2],["b",5],["n",6]]).filter(([pc,i])=>P.b[i]===pc).length;
 const coMat=(P,w)=>{let t=0;for(const c of P.b)if(c!=="."&&isW(c)===w&&c.toUpperCase()!=="K")t+=VAL[c.toUpperCase()];return t};
 const coQueens=P=>[...P.b].filter(c=>c==="Q"||c==="q").length;
-function guiaStart(){stopDemo();if(T.on)tourStop();br=null;S.mode="guia";S.rec=false;S.color=S.guiaColor||"w";S.rival=S.color==="w"?"b":"w";S.level=S.guiaLevel||2;S.flip=S.color==="b";
+function guiaStart(){stopDemo();if(T.on)tourStop();br=null;S.mode="guia";S.rec=false;S.color=S.guiaColor||"w";S.rival=S.color==="w"?"b":"w";S.level=nivOf(S.guiaLevel).e;S.flip=S.color==="b";
   CO.tok++;CO.last=null;CO.list=[];CO.flags={};newGame()}
 async function coachMove(P0,m){const tok=++CO.tok,me=P0.w,P1=play(P0,m),pc=P0.b[m.f].toUpperCase(),capC=P0.b[m.t]!=="."?P0.b[m.t].toUpperCase():(pc==="P"&&m.t===P0.ep?"P":null);
   CO.last={cls:"wait",t:"Mirando tu jugada…"};drawAll();
@@ -2069,10 +2097,10 @@ async function coachMove(P0,m){const tok=++CO.tok,me=P0.w,P1=play(P0,m),pc=P0.b[
   drawAll();anuncia(lab+". "+t)}
 function guiaPanel(){const c=CO.last,started=hist.length>0;
   const card=c?`<div class="coach c-${c.cls}">${c.cls==="wait"?`<span class="cdot"></span>${c.t}`:`<b>${c.lab}${c.san?" · "+esc(c.san):""}</b> ${esc(c.t)}`}</div>`:`<div class="coach c-ok"><b>Juega tú</b> Comento cada jugada tuya, sin adelantarte nada.</div>`;
-  return`${card}${started?"":`<div class="gurow">${seg("guCol",[["w","Blancas"],["b","Negras"]],S.color)}${seg("guLv",[[1,"Fácil"],[2,"Media"],[3,"Fuerte"]],S.level)}</div>`}
+  return`${card}${started?"":`<div class="gurow">${seg("guCol",[["w","Blancas"],["b","Negras"]],S.color)}${nivSel("guLv")}</div>`}
   <div class="fila">${bt("guNew","restart","Nueva","paso")}${bt("aSaved","carpeta","Guardadas","estudio")}${btAna()}</div>`}
 function guiaBind(){const sg=(id,f)=>{const e=$(id);if(e)e.onclick=ev=>{const b=ev.target.closest("button");if(b)f(b.dataset.v)}};
-  sg("guCol",v=>{S.guiaColor=v;guiaStart()});sg("guLv",v=>{S.guiaLevel=+v;S.level=+v;drawAll()});const e=$("guNew");if(e)e.onclick=()=>guiaStart()}
+  sg("guCol",v=>{S.guiaColor=v;guiaStart()});{const e=$("guLv");if(e)e.onchange=()=>{S.guiaLevel=S.level=+e.value;drawAll()}}const e=$("guNew");if(e)e.onclick=()=>guiaStart()}
 // ---------- partidas y posiciones guardadas ----------
 const GD_K="ajedrez-guardadas",gdAll=()=>store.get(GD_K,[]),gdPut=L=>store.set(GD_K,L);let gdPage=0;
 async function gdSave(isPos){const ahora=new Date(),f=ahora.toLocaleDateString("es-CO",{day:"numeric",month:"short"})+" "+ahora.toLocaleTimeString("es-CO",{hour:"2-digit",minute:"2-digit"});
@@ -2083,10 +2111,10 @@ async function gdSave(isPos){const ahora=new Date(),f=ahora.toLocaleDateString("
   const L=gdAll();L.unshift({id:Date.now(),n:(nombre.trim()||(isPos?"Posición ":"Partida ")+f).slice(0,60),start,moves,at,how,flip,d:ahora.toISOString(),k:isPos?"pos":"game"});gdPut(L.slice(0,200));
   snd("ok");toast("Guardada. Para seguirla: Jugar → Guardadas",2200)}
 function gdOpen(g){$("gdSheet").classList.remove("on");stopDemo();if(T.on)tourStop();br=null;const h=g.how||{};S.mode=h.mode==="guia"?"guia":"free";S.rec=false;S.rival="none";S.flip=!!g.flip;
-  if(S.mode==="guia"){S.color=h.color||"w";S.level=h.level||2;CO.tok++;CO.last={cls:"ok",lab:"Partida retomada",san:"",t:"Sigue desde aquí: comento cada jugada tuya."};CO.list=[];CO.flags={}}
+  if(S.mode==="guia"){S.color=h.color||"w";S.level=nivOf(h.level).e;CO.tok++;CO.last={cls:"ok",lab:"Partida retomada",san:"",t:"Sigue desde aquí: comento cada jugada tuya."};CO.list=[];CO.flags={}}
   newGame(g.start);
   if(g.moves&&g.moves.length){const at=g.at==null?g.moves.length:Math.min(g.at,g.moves.length);S.all=g.moves.slice();S.moves=g.moves.slice(0,at);rebuild();if(at<S.all.length)S.all=S.moves.slice();fullDraw();drawAll()}
-  if(h.rival&&h.rival!=="none"){S.rival=h.rival;S.level=h.level||S.level;S.flip=h.rival==="w";fullDraw();drawAll();setTimeout(auto,500)}
+  if(h.rival&&h.rival!=="none"){S.rival=h.rival;S.level=nivOf(h.level||S.level).e;S.flip=h.rival==="w";fullDraw();drawAll();setTimeout(auto,500)}
   toast("Abierta: "+g.n+". Sigue desde donde la dejaste",1800)}
 function gdHtml(){const L=gdAll(),per=innerHeight<720?5:7,pages=Math.max(1,Math.ceil(L.length/per));gdPage=Math.min(gdPage,pages-1);
   const it=L.slice(gdPage*per,gdPage*per+per).map(g=>{const d=new Date(g.d),n=g.moves.length,j=Math.ceil(n/2);
@@ -2128,7 +2156,7 @@ function panel(){requestAnimationFrame(cabe);anaLayout();const p=$("panel");let 
     <div class="fila">${bt("xPrev","prev","Anterior","paso")}${bt("xSol","ojo","Solución","solucion")}${btSig("xNext")}${btAna()}</div>
     <div class="pzmeta"><small>Mate en 1 · ${S.ex+1} de ${PUZ.length} · resueltos: ${solved.length}</small></div>`}
   else{h=`${seg("rivSeg",[["none","Yo muevo ambos"],["b","Máquina negras"],["w","Máquina blancas"]],S.rival)}
-    ${S.rival!=="none"?seg("lvSeg",[[1,"Fácil"],[2,"Media"],[3,"Fuerte"]],S.level):""}
+    ${S.rival!=="none"?nivSel("lvSeg"):""}
     <div class="fila">${foIs()?bt("foBack","foto","Volver","foto"):bt("aFoto","foto","Foto","foto")}${bt("aEdit","lapiz","Editar","editar")}${bt("aSaved","carpeta","Guardadas","estudio")}${btAna()}</div>`}
   document.body.classList.toggle("editing",S.mode==="edit");if(S.mode==="edit")h=editPanel();
   if(S.mode==="ana")h=anaPanel();if(S.mode==="plan")h=planPanel();if(S.mode==="tr")h=trPanel();if(S.mode==="pz")h=pzPanel();if(S.mode==="guia")h=guiaPanel();
@@ -2147,7 +2175,7 @@ function panel(){requestAnimationFrame(cabe);anaLayout();const p=$("panel");let 
   const sg=(id,f)=>{const e=$(id);if(e)e.onclick=ev=>{const b=ev.target.closest("button");if(b)f(b.dataset.v)}};
   on("aFoto",()=>foOpen(S.mode==="ana"?"ana":"free"));on("foBack",foResult);on("aEdit",()=>{S.edFo=false;editOpen(true)});on("aSave",()=>gdSave(false));on("aSaved",()=>gdSheet());if(S.mode==="edit")editBind();
   sg("rivSeg",v=>{S.rival=v;if(v!=="none")S.flip=v==="w";fullDraw();drawAll();setTimeout(auto,300)});
-  sg("lvSeg",v=>{S.level=+v;drawAll()});}
+  {const e=$("lvSeg");if(e)e.onchange=()=>{S.level=+e.value;drawAll()}}}
 // cuadrícula paginada: muestra solo lo que cabe y pasa de página, nunca obliga a deslizar
 const PG={};
 function pgGrid(el,items,key,nc=0,vacio="No hay resultados."){const page=PG[key]||0;el.innerHTML="";if(!items.length){el.innerHTML=`<p class="pgempty">${vacio}</p>`;return}if(!el.clientHeight)return;
@@ -3549,7 +3577,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="82";
+const APPV="85";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}

@@ -304,7 +304,7 @@ errores, Estudio). Todos usan la misma forma de explicar cada jugada. En las dem
 
 ### 2.5 El análisis: siempre el más fuerte y en todos los menús
 - **El análisis usa siempre el motor a su máxima fuerza** (Stockfish, profundidad 17). Los niveles
-  (fácil, media, fuerte) son solo para jugar contra la máquina, nunca para analizar. Lo mismo
+  (de Novato a Máximo) son solo para jugar contra la máquina, nunca para analizar. Lo mismo
   para "Cómo seguir" y la comprobación de "Corrige tus errores".
 - **Analizar está en todos los menús con tablero**: Jugar, Aperturas, Castígalos, Estudio
   (analiza la línea completa, para aprender por qué cada jugada es buena), Ejercicios
@@ -613,6 +613,15 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   Cada una se comprobó con Stockfish: la jugada marcada como error cambia la evaluación a
   favor de quien castiga y la posición final es ganadora (o mate).
 
+### 5.4b2 Niveles de la máquina
+- **11 niveles**, los mismos en Jugar y en Juego guiado, en una sola lista: número, nombre y Elo.
+  El Elo **siempre se presenta como aproximado** ("≈"): sale de partidas entre motores.
+- Todos usan Stockfish. Los bajos miran pocas jugadas y se equivocan más; los altos ven más lejos.
+  Menos el Máximo, van **por profundidad y no por tiempo**, para jugar igual en cualquier teléfono.
+- Se guarda el Elo del nivel, no su número. Lo guardado antes se convierte solo: Fácil → Casual
+  (≈ 1000), Media → Intermedio (≈ 1500), Fuerte → Máximo.
+- Si se cambia un parámetro, **se vuelve a calibrar** (`niveles/README.md`).
+
 ### 5.4c Juego guiado (reemplaza a "Mi plan")
 - Juegas contra la máquina (eliges color y nivel antes de la primera jugada). **Después de
   cada jugada tuya** el entrenador dice, en una tarjeta y en voz, qué tal fue y por qué.
@@ -848,6 +857,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 
 ---
 - 29-dic (v82): cadencias de movimiento al azar, piezas capturadas que se rompen en pedazos y arreglo del rey que quedaba tildado tras un jaque o mate.
+- 29-dic (v85): 11 niveles de la máquina con Elo aproximado, calibrados con partidas (5.4b2).
 
 ## 9. Pendientes
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.
