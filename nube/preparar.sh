@@ -7,7 +7,7 @@ sueltos=$(git ls-files -o --exclude-standard)
 [ -z "$sueltos" ] || { echo "Hay archivos sin agregar a git, que no se publicarían: $sueltos" >&2; exit 1; }
 rm -rf dist; mkdir dist
 # solo archivos de git, sin las herramientas con las que se construye la app
-git ls-files -z | grep -zvE '^(nube|pruebas|niveles|estudio|foto|\.github)/|\.(py|sh|md|jsonc|jsonl)$|^\.gitignore$' \
+git ls-files -z | grep -zvE '^(nube|pruebas|niveles|estudio|foto|plan|\.github)/|\.(py|sh|md|jsonc|jsonl)$|^\.gitignore$' \
   | grep -zvE "^($(paste -sd'|' nube/audio.txt))/" | xargs -0 cp --parents -t dist
 grande=$(find dist -type f -size +26214400c)
 [ -z "$grande" ] || { echo "Pasan de 25 MiB (van a R2, ver nube/audio.txt): $grande" >&2; exit 1; }
