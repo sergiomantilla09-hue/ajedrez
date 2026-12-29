@@ -2310,7 +2310,7 @@ function cmFlojo(){const c=cmGet(),o=new Map(),pon=(s,why,w)=>{if(s&&!cmFinal(s)
 const cmIc=e=>({dom:IC.estrella,ok:IC.check,vence:IC.restart,falla:IC.restart}[e]||"");
 const cmAnim=id=>{try{return!!(window.LECCION&&LECCION.tiene(id))}catch(e){return false}},cmVideo=e=>cmAnim(e.id)||!!(ESD&&ESD.some(x=>x.id===e.est));
 function cmCab(t,ic=CM.sec==="ej"?"puzzle":"plan"){return`<div class="shh">${CAB}<h2 class="k-${CM.sec==="ej"?"ejercicio":"plan"}">${IC[ic]}${t}</h2>${cerrar("cmX")}</div>`}
-const cmVerT=e=>cmAnim(e.id)||e.est===e.id?"Ver el estudio":"Ver "+estOf(e.est).t;
+const cmVerT=e=>cmAnim(e.id)?"Ver la videoclase":e.est===e.id?"Ver el estudio":"Ver "+estOf(e.est).t;
 const cmDice={dom:"dominado",ok:"aprobado",vence:"toca repasarlo",falla:"hay que repetirlo",abre:"abierto",cierra:"todavía cerrado",prep:"en preparación"};
 function cmMapa(){const ej=CM.sec==="ej",c=cmGet(),A=cmAbiertos(c),v=cmVence(c).length,P=[];let sg=cmSigue(c);
   if(ej){CMD.forEach(t=>{for(let i=0;i<t.ej.length;i+=10)P.push([t,t.ej.slice(i,i+10)])});if(sg.e||cmFinal(sg))sg=cmVence(c).find(s=>!s.e)||A.find(s=>!s.e)||null}

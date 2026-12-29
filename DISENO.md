@@ -669,7 +669,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - Si un estudio tiene animación propia, se busca con `window.LECCION.tiene(id)` y se abre con `LECCION.abrir(id, alCerrar)`.
 - El libro de Sergio solo se cita por su página. **No se copia su texto ni se sube el PDF**, y su usuario de Chess.com no se escribe aquí.
 
-### 5.4q El video de un estudio, en 3D (29-dic, v91)
+### 5.4q La videoclase de un estudio, en 3D (29-dic, v91)
+- Se llama **videoclase** (palabra de Sergio) en todos los botones y portadas, para que se sepa dónde hay una clase para aprender.
 - **Un estudio = un solo video** que agota un tema: "si juega esto, respondes esto, y si después esto otro...". Dura lo que pida el tema
   (el Sistema Colle, 12:33). No se hacen lecciones de una sola jugada: un golpe suelto es un ejercicio y va al tablero normal (5.4p).
 - **Se hace uno, se muestra y se espera el visto bueno de Sergio** antes de empezar otro. Calidad, no cantidad.
