@@ -1,0 +1,20 @@
+# Posiciones propias de los peldaños. id: (FEN, solución en notación inglesa). construir.py --comprobar las revisa con Stockfish.
+P={
+"primero-jaques":("r5k1/p5pp/2n2p2/8/2P5/3Q4/PP3PPP/6K1 w - - 0 1","Qd5+ Kh8 Qxc6"),
+"doble-caballo":("r1q3k1/1p3ppp/p7/3N4/8/1P2Q1P1/P4P1P/6K1 w - - 0 1","Ne7+ Kf8 Nxc8"),
+"clavada":("4k2r/ppp2ppp/8/4n3/8/8/PPP2PPP/3R1RK1 w - - 0 1","Rfe1 f6 f4 Kf7 fxe5"),
+"pasillo":("3r2k1/2q2ppp/p7/8/Q7/8/5PPP/4R1K1 w - - 0 1","Qe8+ Rxe8 Rxe8#"),
+"oposicion":("8/8/4k3/8/4K3/8/4P3/8 w - - 0 1","e3 Kd6 Kf5 Ke7 Ke5 Kd7 Kf6 Kd6 e4"),
+"descubierto":("3q1rk1/pp3ppp/8/8/8/3B4/PP3PPP/3RQ1K1 w - - 0 1","Bxh7+ Kxh7 Rxd8 Rxd8"),
+"desviacion":("3r2k1/pp3pp1/7p/3q4/8/7P/PP1Q1PP1/4R1K1 w - - 0 1","Re8+ Rxe8 Qxd5"),
+"atraccion":("6k1/p4p2/3q2p1/6N1/8/2Q5/P4PP1/6K1 w - - 0 1","Qh8+ Kxh8 Nxf7+ Kg7 Nxd6"),
+"mate-coz":("5r1k/p5pp/8/6N1/2Q5/8/1q3PPP/6K1 w - - 0 1","Nf7+ Kg8 Nh6+ Kh8 Qg8+ Rxg8 Nf7#"),
+"regla-cuadro":("8/8/8/2k4P/8/8/8/K7 w - - 0 1","h6 Kd6 h7 Ke7 h8=Q"),
+"ensarte":("8/5p2/4k2r/8/8/8/R4PPP/6K1 w - - 0 1","Ra6+ Kf5 Rxh6"),
+"defensor":("r4rk1/pbq2ppp/1p2pn2/6B1/7Q/3B4/PP3PPP/4R1K1 w - - 0 1","Bxf6 gxf6 Qxh7#"),
+"tres-peones":("6k1/ppp5/8/PPP5/8/8/8/6K1 w - - 0 1","b6 cxb6 a6 bxa6 c6 Kf7 c7"),
+"anastasia":("q4rk1/1b3ppp/p7/3N3Q/8/4R3/PP3PPP/6K1 w - - 0 1","Ne7+ Kh8 Qxh7+ Kxh7 Rh3#"),
+"lucena":("6K1/3k2P1/8/8/8/8/7r/4R3 w - - 0 1","Re4 Rh1 Kf7 Rf1+ Kg6 Rg1+ Kf6 Rf1+ Kg5 Rg1+ Rg4"),
+"philidor":("4k3/7R/1r2P3/3K4/8/8/8/8 b - - 0 1","Rb1 Kd6 Rd1+ Ke5 Re1+"),
+"regalo-griego":("r1bq1rk1/pppn1ppp/2n1p3/3pP3/1b1P4/2NB1N2/PPP2PPP/R1BQK2R w KQ - 0 1","Bxh7+ Kxh7 Ng5+ Kg8 Qh5 Re8 Qxf7+ Kh8 Qh5+ Kg8 Qh7+ Kf8 Qh8+ Ke7 Qxg7#"),
+}

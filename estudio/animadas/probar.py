@@ -9,7 +9,7 @@ try:
   b=p.chromium.launch(executable_path=os.environ.get('CHROME'),args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']);c=b.new_context(viewport={'width':W,'height':H},service_workers='block');g=c.new_page();g.on('pageerror',lambda e:mal.append('página: '+str(e)[:200]))
   g.goto(f'http://localhost:{P}/index.html');g.wait_for_function('window.LECCION&&LECCION.tiene("'+I[0]['id']+'")',timeout=40000);g.wait_for_timeout(600)
   foto=lambda n:F and g.screenshot(path=f'{F}/{W}_{n}.png')
-  g.click('#home [data-go=bEst]');g.wait_for_selector('.lcr',timeout=15000);g.wait_for_timeout(500);foto('hoja')
+  g.click('#home [data-go=bEst]');g.wait_for_selector('#cmTab [data-v=les]',timeout=15000);g.wait_for_timeout(500);g.click('#cmTab [data-v=les]');g.wait_for_selector('.lcr',timeout=15000);g.wait_for_timeout(500);foto('hoja')
   d=g.evaluate("(()=>{const s=document.querySelector('#esSheet .sh'),r=s.getBoundingClientRect();return[s.scrollHeight-s.clientHeight,r.top,r.bottom,innerHeight]})()")
   if d[0]>1 or d[1]<0 or d[2]>d[3]+1:mal.append(f'la hoja no cabe {d}')
   st=lambda:g.evaluate('l3e()')

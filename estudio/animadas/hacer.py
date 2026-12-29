@@ -1,4 +1,4 @@
-# Fábrica de lecciones animadas (DISENO 5.4p). Uso: python hacer.py [--jugadas] <id> [...]
+# Fábrica de lecciones animadas (DISENO 5.4q). Uso: python hacer.py [--jugadas] <id> [...]
 # Lee guiones/<id>.json y deja <id>.json y <id>.m4a en TRABAJO/salida; publicar.py las pasa a la app.
 # --jugadas solo comprueba con Stockfish, sin gastar voz. Necesita: pip install chess numpy soundfile, node y ffmpeg.
 # Pasos: 1) Stockfish comprueba las jugadas  2) voz (Gemini TTS, voz Puck)  3) reparte la voz por frases y la vuelve a oír para compararla

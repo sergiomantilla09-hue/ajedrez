@@ -40,9 +40,15 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
   inicio) todo cabe sin deslizar.
 - **Cómo se hace caber un texto largo:** se compacta por pasos (`cabe()` en index.html). Si ni así
   entra, la pantalla se reparte en pestañas o se pagina. Nunca se deja deslizando.
+- **Una hoja nunca desliza ni esconde nada, en ninguna medida**, tampoco en Safari con sus barras. Listas largas:
+  por páginas con `pgGrid()` (también las de los videos, con `vcLista()`, que abre en la página de lo que sigue).
+  Hojas con varios temas: en pestañas. Mi progreso tiene tres: Resumen, Aperturas y Repertorio.
+- Con la voz encendida, en el teléfono se guarda el selector de nivel para que todo quepa; al apagarla vuelve.
 - Medidas de prueba: iPhone **390×844** con sus bordes reales (47 px arriba, 34 abajo), 375×812,
   430×932, 375×667 y computador 1440×900, **siempre en claro y en oscuro**.
-  `auditoria-pantallas.py` recorre más de 70 vistas en cada una; todas deben salir `OK`.
+  `auditoria-pantallas.py` hace unas 130 revisiones en cada una; todas deben salir `OK`. Corre sola en
+  GitHub con cada cambio (`.github/workflows/pantallas.yml`). Los detalles de diseño que ya se conocían
+  están en `PENDIENTES`, dentro del archivo: se muestran siempre y se borran de ahí al arreglarlos.
 - **Pantalla o ventana nueva = se agrega a la auditoría en el mismo cambio.** Si no está ahí, no
   está revisada.
 
@@ -118,6 +124,11 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 | Otra de la lista | lista | `k-lista` violeta |
 | Sorpresa | dado de línea | `k-sorpresa` morado |
 | Borrar | caneca | `k-borrar` rojo |
+| Partida (reloj, PGN, rendirse) | deslizadores | `k-jugar` azul |
+| Rendirse | bandera | `k-borrar` rojo |
+| Copiar PGN | dos hojas | `k-lista` violeta |
+| Guardar PGN en un archivo | flecha hacia abajo | `k-guardar` verde |
+| Ir al inicio (y volver) | el caballo | `CAB` (1.12b) |
 | Cerrar, cancelar | equis | `k-cerrar` gris |
 
 - `‹ ›` avanza una jugada; el triángulo reproduce solo. No se usan uno por otro.
@@ -228,6 +239,19 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 - Regla para lo nuevo: nada de colores sueltos; todo con las variables, para que funcione en
   los dos estilos.
 
+### 1.12b El caballo: el botón de siempre (29-dic)
+- El cuadro con el caballo es la **marca de la app y el camino al inicio**. Está **en todas las pantallas y
+  ventanas**: tablero, hojas (Aperturas, Castígalos, Guardadas, Voz, Foto, Partida, Mi progreso, preguntas),
+  resumen de partida, videos e inicio. Siempre arriba a la izquierda, primero en el encabezado; la equis va a la
+  derecha. Única excepción: el aviso de Sorpresa, que dura dos segundos.
+- **Qué hace:** cierra lo que esté abierto (como si tocaras la equis) y va al inicio, sin perder la partida.
+  Desde el inicio, regresa a donde ibas. Al tocarlo, el caballo da un saltico.
+- **Tamaño:** 46 px en el teléfono, 56 en el computador, 42 en las hojas y 38 en los videos. Nunca menos de 36.
+- **Cambia con el estilo** (variables `--cab-…`): *Clásico*, verde brillante con caballo marfil; *Suave*, morado
+  del acento, en relieve; *Noche*, oscuro con borde y brillo violeta y caballo lila. Un estilo nuevo define las suyas.
+- Es el mismo caballo Staunton de la mascota (`#i-cab`). En una pantalla nueva se pone con `${CAB}`; no se dibuja otro.
+- La auditoría falla si en alguna pantalla falta, queda tapado, se sale de su cuadro o no cambia con el estilo.
+
 ### 1.13 Cadencias al azar, piezas que se rompen y nada se queda pegado (29-dic)
 - **Cadencias:** cada jugada elige al azar una de cuatro formas de moverse: *deslizar*
   (rápida, se pasa un poquito y vuelve), *salto* (arco alto), *flotar* (lenta y suave)
@@ -304,7 +328,7 @@ errores, Estudio). Todos usan la misma forma de explicar cada jugada. En las dem
 
 ### 2.5 El análisis: siempre el más fuerte y en todos los menús
 - **El análisis usa siempre el motor a su máxima fuerza** (Stockfish, profundidad 17). Los niveles
-  (fácil, media, fuerte) son solo para jugar contra la máquina, nunca para analizar. Lo mismo
+  (de Novato a Máximo) son solo para jugar contra la máquina, nunca para analizar. Lo mismo
   para "Cómo seguir" y la comprobación de "Corrige tus errores".
 - **Analizar está en todos los menús con tablero**: Jugar, Aperturas, Castígalos, Estudio
   (analiza la línea completa, para aprender por qué cada jugada es buena), Ejercicios
@@ -611,8 +635,36 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - En un gambito, nuestras jugadas de apuesta pueden perder algo según el motor: se anotan en
   `apuesta` y el texto lo dice con honestidad.
 
-### 5.4p Lecciones animadas en 3D (29-dic)
-- Están en Estudiar, pestaña **"Lecciones del día"**: la fecha y las que se hicieron ese día, con su nombre,
+### 5.4p El camino: el plan de estudio hacia 2200 (29-dic)
+- **Estudiar abre el camino**: 212 peldaños en 6 tramos, de la fila 2 a la 8, como un peón que sube a coronar. Diez por página,
+  de abajo hacia arriba y en zigzag; nunca desliza. Cuatro pestañas: Camino, Refuerzo, Tu día y Lecciones (5.4o).
+- El plan escrito, aprobado por Sergio, manda sobre todos los hilos: https://claude.ai/artifact/1cferpQEoMtHr8JDXBEa1C .
+- **Subir es difícil a propósito** (pedido de Sergio: "que no sea por darme gusto"). No se ablanda sin que él lo pida:
+  - Ver la lección **no aprueba**. Se puede ver siempre, también con el peldaño cerrado, y repetir todas las veces.
+  - El reto depende del peldaño (`cmTipo`): `pz` 5 de 6 ejercicios del tema al primer intento; `du` finales contra Stockfish a
+    toda fuerza; `li` dos líneas seguidas de memoria; `gu` partida comentada de 20 jugadas con límite de errores; `tr` las dos caras de
+    una trampa. Pista, demostración o deshacer no valen.
+  - Repasos a los 3, 10 y 30 días. Fallar uno reabre el peldaño. **Dominado** = pasó los dos primeros. Con 3 vencidos no hay retos nuevos.
+  - Hay 5 retos abiertos a la vez, y al aprobar uno se abre otro: **5 lecciones al día es el ritmo, no un tope**. Desde 15, "Tu día"
+    aconseja pasar a partidas lentas y análisis.
+  - Examen por tramo: todos los retos, 80 % dominados, 8 de 10 ejercicios mezclados y las partidas de `CMX` a 15+10. Dejar una partida a
+    medias la pierde. Se puede empezar el tramo siguiente, pero no el que viene después, sin aprobarlo.
+- **Refuerzo** junta los fallos de retos, repasos, ejercicios por tema y partidas analizadas, cada uno **con su razón**.
+- **Aperturas: siempre los dos lados**, castigar el error típico y no caer en la trampa. Si Castígalos ya tiene esa trampa, se enlaza.
+- **La fuente está en `plan/`** y `camino.json` se genera, no se edita: `peldanos.txt` (un peldaño por línea), `posiciones.py`, `duelos.py`
+  (finales para jugar), `trampas.py`, `construir.py`.
+- **Agregar un peldaño o un material que comparta Sergio:** escribir su línea donde toque en `peldanos.txt` (la última columna dice de dónde
+  salió) → sus datos si son final o trampa → `python3 plan/construir.py --comprobar`. Stockfish tiene que estar de acuerdo o no se
+  escribe nada; solo revisa lo que cambió (`plan/revisado.json`).
+- **El id de un peldaño no cambia ni se reutiliza nunca**: con él se guarda el progreso (`ajedrez-camino`), que entra en la copia de seguridad.
+  Mover o insertar peldaños no lo toca. La reserva de ejercicios (`ajedrez-camino-reserva`) no se copia.
+- Los ejercicios por tema vienen de Lichess; sin internet se avisa y **no cuenta como fallo**.
+- La lección animada se busca con `window.LECCION.tiene(id)` y se abre con `LECCION.abrir(id, alCerrar)`. Si aún no existe: la trampa de
+  Castígalos o la videoclase de la apertura, y si no, "Lección en camino".
+- El libro de Sergio solo se cita por su página. **No se copia su texto ni se sube el PDF**, y su usuario de Chess.com no se escribe aquí.
+
+### 5.4q Lecciones animadas en 3D (29-dic)
+- Se abren desde cada peldaño del camino y en Estudiar → Lecciones, pestaña **"Lecciones del día"**: la fecha y las que se hicieron ese día, con su nombre,
   la apertura o la página del libro, y si está vista o resuelta. "Contra la máquina" guarda las de 5.4o.
 - **El tablero no se mueve nunca**: se ve entero y siempre desde el mismo sitio. Se mueven las piezas,
   los brillos y los pedazos. Sin acercamientos, giros ni sacudidas (lo pidió Sergio).
@@ -635,6 +687,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - **Voz**: Gemini, voz Puck. El plan gratis da unas 10 tomas al día por modelo.
 - **Para otras partes de la app**: `LECCION.tiene(id)`, `lista()`, `vista(id)` (0 sin ver, 1 vista,
   2 resuelta) y `abrir(id, alCerrar)`. El progreso está en `ajedrez-animadas`.
+
 
 ### 5.4f Video quieto: nada se mueve mientras pasa el video
 - **El tablero tampoco se acerca ni se aleja** (29-dic, lo pidió Sergio): en el golpe solo se oscurece
@@ -663,6 +716,15 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   Cada una se comprobó con Stockfish: la jugada marcada como error cambia la evaluación a
   favor de quien castiga y la posición final es ganadora (o mate).
 
+### 5.4b2 Niveles de la máquina
+- **11 niveles**, los mismos en Jugar y en Juego guiado, en una sola lista: número, nombre y Elo.
+  El Elo **siempre se presenta como aproximado** ("≈"): sale de partidas entre motores.
+- Todos usan Stockfish. Los bajos miran pocas jugadas y se equivocan más; los altos ven más lejos.
+  Menos el Máximo, van **por profundidad y no por tiempo**, para jugar igual en cualquier teléfono.
+- Se guarda el Elo del nivel, no su número. Lo guardado antes se convierte solo: Fácil → Casual
+  (≈ 1000), Media → Intermedio (≈ 1500), Fuerte → Máximo.
+- Si se cambia un parámetro, **se vuelve a calibrar** (`niveles/README.md`).
+
 ### 5.4c Juego guiado (reemplaza a "Mi plan")
 - Juegas contra la máquina (eliges color y nivel antes de la primera jugada). **Después de
   cada jugada tuya** el entrenador dice, en una tarjeta y en voz, qué tal fue y por qué.
@@ -684,6 +746,31 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   "para" la cancela; si no se dice nada, se juega.
 
 ---
+
+### 5.6 Cómo termina una partida
+- Termina sola en: **jaque mate**, **ahogado**, **material insuficiente**, **repetición** (la misma
+  posición tres veces) y **50 jugadas** de cada bando sin capturas ni movimientos de peón. Las tablas
+  no se reclaman: la app las pone.
+- Repetición como la FIDE: cuentan el turno, los enroques y la captura al paso solo si se puede hacer.
+- Material insuficiente: solo cuando **ninguno** puede dar mate ni con ayuda (rey solo, rey y una pieza
+  menor, alfiles todos del mismo color). Dos caballos contra rey siguen jugando.
+- Vale en Jugar, Juego guiado y lo que sigue tras una línea completa. **Nunca** corta un ejercicio, un
+  análisis ni una línea que se está grabando.
+- Se anuncia igual siempre: aviso sobre el tablero, estado de arriba, voz y, en Jugar, una tarjeta con
+  el motivo y el resultado en el lugar de las opciones de rival (Otra, PGN, Guardadas, Analizar).
+- Deshacer, o mover desde una jugada anterior, reabre la partida.
+
+### 5.7 Hoja "Partida": reloj, PGN y rendirse
+- **Rendirse** pide confirmar. Contra la máquina te rindes tú; moviendo los dos, el que tiene el turno.
+- **PGN** estándar (jugadas en inglés, fecha, resultado, y FEN si no empezó en la posición inicial):
+  se copia o se guarda en un archivo (en el teléfono, con la hoja de compartir).
+
+### 5.8 Reloj (opcional, solo en Jugar)
+- 1 min, 3 + 2, 5 min, 10 min y 15 + 10. Se recuerda para la partida siguiente; de fábrica, sin reloj.
+- Arranca con la primera jugada. Se para si la app no está a la vista, con una ventana encima, o al
+  repasar jugadas mientras piensa la máquina. Deshacer devuelve también el tiempo.
+- Con menos de 20 s muestra décimas en rojo, y la máquina se apura cuando le queda poco.
+- Si se acaba el tiempo gana el rival, salvo que no le queden piezas para dar mate: tablas.
 
 ## 5c. Aprender: que la app se acuerde de ti
 Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez-repaso`,
@@ -774,9 +861,10 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
    cada jugada nombrada se juega, después de que la voz la dice, las variantes salen con
    borde naranja, y ningún paso repite a otro (regla 2.4b).
 3. Prueba de "tareas largas": nada de más de 150 ms al analizar ni al abrir explicaciones.
+3b. `node pruebas/finales.js`: finales de partida, rendirse, PGN y reloj (reglas 5.6 a 5.8).
 4. Si se tocó la voz o los sonidos: que carguen y suenen en el navegador de prueba.
 5. Subir la versión del service worker (`sw.js`) para que el teléfono tome lo nuevo.
-6. Auditoría en horizontal (844×390 y 667×375) de todas las secciones y de un video: todo `OK`
+6. `auditoria-horizontal.py` (844×390 y 667×375) de todas las secciones y de un video: todo `OK`
    (regla 1.9).
 6b. Si se tocaron los videos: `prueba-video-quieto.py` en las cuatro medidas (regla 5.4f).
 7. Anotar el cambio en el "Registro de cambios".
@@ -823,6 +911,13 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   inicio mide 100lvh y el fondo de la página se pone oscuro mientras está abierto.
 - En Ejercicios había que deslizar para llegar a "Siguiente": la fuente, los temas y el nivel
   iban antes que los botones → regla 1.2 (lo que se usa primero; lo que se configura en ⚙).
+
+- **Lo «pendiente» se quedaba pendiente.** Mi progreso medía el doble de la pantalla y la auditoría solo lo anotaba.
+  Un deslizamiento en una hoja ya no se admite como pendiente: se arregla.
+- **La excepción de Safari tapaba botones perdidos.** En pantallas bajas la auditoría pasaba por alto lo cortado, y en
+  Voz del entrenador había voces que no se podían tocar. La excepción ya no vale dentro de las hojas.
+- **Un dibujo con tamaño en % dentro de una cuadrícula se salió de su botón** (el caballo quedó abajo del cuadro). El
+  tamaño va en px con `--cab`, y la auditoría mira que el dibujo quede adentro.
 
 ---
 
@@ -895,10 +990,18 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - **28-dic-2026** · Detalles: captura con impacto, polvo, clavada que tiembla, jaque y mate, pieza
   que se levanta (1.12).
 - **28-dic-2026** · Estela al mover y la pieza tocada ya no se sale de su casilla (1.11).
+- **29-dic-2026** · Castígalos vuelve a mostrar su lista de trampas: el botón de las celadas en
+  video ocupaba su lugar.
 
 ---
 - 29-dic (v82): cadencias de movimiento al azar, piezas capturadas que se rompen en pedazos y arreglo del rey que quedaba tildado tras un jaque o mate.
-- 29-dic (v87): lecciones animadas en 3D (5.4p), con las 5 primeras; el tablero ya no se acerca en los videos.
+- 29-dic (v84): tablas por repetición, material insuficiente y 50 jugadas; rendirse, PGN y reloj opcional (5.6 a 5.8).
+- 29-dic (v86): el buscador de Aperturas vuelve a mostrar resultados, "Muéstramelo" ya no deja el panel en blanco y los botones de Mi progreso abren lo que dicen.
+- 29-dic (v85): 11 niveles de la máquina con Elo aproximado, calibrados con partidas (5.4b2).
+- 29-dic (v88): el caballo en todas las pantallas, más grande y con los colores de cada estilo (1.12b). Mi progreso en pestañas,
+  listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
+- 29-dic (v89): el camino hacia 2200 (5.4p): 212 peldaños con retos, repasos, refuerzo y examen por tramo; 12 lecciones de trampas con las dos caras. Junta v83 a v88.
+- 29-dic (v90): lecciones animadas en 3D (5.4q), con las 5 primeras; el tablero ya no se acerca en los videos.
 - 29-dic (v87): sección "Estudiar" (5.4o): tres lecciones propias con 20 patrones y práctica en la que el rival elige al azar por dónde seguir. El inicio en horizontal y computador pasa a cuatro tarjetas por fila.
 
 ## 9. Pendientes
