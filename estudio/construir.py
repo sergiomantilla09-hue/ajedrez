@@ -1,11 +1,12 @@
 # Comprueba con Stockfish cada jugada de lecciones.py y escribe ../estudios.json (DISENO 5.4o).
-# Uso: python3 estudio/construir.py [profundidad]   · necesita: pip install chess, y node para el Stockfish de la app
+# Uso: python3 estudio/construir.py [profundidad] [id ...]   · necesita: pip install chess, y node para el Stockfish de la app
 # Falla si: una jugada es ilegal, una jugada TUYA pierde más de lo permitido, el "error" del rival no lo es, o el final no te favorece.
 import json, os, sys, chess, chess.engine
 from concurrent.futures import ThreadPoolExecutor
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(AQUI); sys.path.insert(0, AQUI)
 from lecciones import LECCIONES
 D = int(sys.argv[1]) if len(sys.argv) > 1 else 18
+if len(sys.argv) > 2: LECCIONES = [L for L in LECCIONES if L["id"] in sys.argv[2:]]  # solo esas; las demás quedan como estaban
 def motor(fens):
     e = chess.engine.SimpleEngine.popen_uci(["node", os.path.join(RAIZ, "stockfish-19-lite-single.js")], timeout=60); r = {}
     for f in fens:
@@ -64,4 +65,6 @@ for L in LECCIONES:
     sal.append(o)
 print("\n".join(mal) or "todo comprobado")
 if mal: sys.exit(1)
+F = os.path.join(RAIZ, "estudios.json")
+if len(sys.argv) > 2: ya = json.load(open(F)); N = {x["id"]: x for x in sal}; sal = [N.pop(x["id"], x) for x in ya] + list(N.values())
 json.dump(sal, open(os.path.join(RAIZ, "estudios.json"), "w"), ensure_ascii=False, separators=(",", ":"))

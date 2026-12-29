@@ -1,5 +1,6 @@
 # Fábrica del video de un ESTUDIO (DISENO 5.4q): un tema completo, con todos sus caminos, en un solo video con capítulos.
 # Uso: python estudio.py [--jugadas] <id>   · lee guiones/<id>.txt y deja <id>.json y <id>.m4a en TRABAJO/salida
+# Un ^ dentro de la frase marca el punto exacto en que cae la jugada (si no, cae al nombrar la casilla).
 # Formato del guion: "# capítulo" · "= nombre del camino | posición de partida (SAN o @base)" · "frase | jugadas con ! ? !! ?? | r:de a color, l:casilla color, gol"
 import json,os,re,sys,wave,zlib,subprocess,base64,chess,chess.engine,numpy as np,soundfile as sf
 import hacer as H
@@ -17,7 +18,7 @@ def lee(i):
             a,b=(l[1:].split('|')+[''])[:2];b=b.strip();S={'n':a.strip(),'base':B.get(b,b),'esc':[]};C['seg'].append(S)
         elif C is None:a,b=l.split(':',1);G[a]=b.strip()
         else:
-            v,m,x=([p.strip() for p in l.split('|')]+['',''])[:3];E={'v':v,'m':[],'k':[],'r':[],'l':[],'n':n}
+            v,m,x=([p.strip() for p in l.split('|')]+['',''])[:3];i=[k-n for n,k in enumerate(k for k,c in enumerate(v) if c=='^')];v=v.replace('^','');E={'v':v,'pos':i,'m':[],'k':[],'r':[],'l':[],'n':n}
             for t in m.split():
                 q=re.match(r'^([^!?]+)([!?]*)$',t);E['m'].append(q[1]);E['k'].append(q[2])
             for t in filter(None,(t.strip() for t in x.split(','))):
@@ -61,8 +62,8 @@ def frases(v):   # trozos cortos para los subtítulos
     return o
 NOM={'K':'rey','Q':'dama','R':'torre','B':'alfil','N':'caballo'}
 def cuando(E,L):   # la jugada cae cuando la voz la nombra
-    v=E['v'].lower();pos=0;t=[]
-    for s in E['m']:
+    v=E['v'].lower();t=list(E['pos'][:len(E['m'])]);pos=t[-1]+1 if t else 0   # con ^ en el guion se fija a mano
+    for s in E['m'][len(t):]:
         q='enroc' if s[0]=='O' else re.sub('[+#]','',s)[-2:];i=v.find(q,pos)
         if i<0 and s[0]!='O':i=v.find('come',pos)
         t.append(i if i>=0 else None);pos=i+1 if i>=0 else pos
@@ -70,7 +71,7 @@ def cuando(E,L):   # la jugada cae cuando la voz la nombra
     for i,x in enumerate(t):
         if x is None:
             a=next((t[j] for j in range(i-1,-1,-1) if t[j] is not None),0);z=next((t[j] for j in range(i+1,n) if t[j] is not None),len(v)*.9);c=sum(1 for j in range(i,n) if t[j] is None and all(t[k] is None for k in range(i,j+1)));x=a+(z-a)/(c+1);t[i]=x
-        o.append(x/max(1,len(v))*L+.15)
+        o.append(x/max(1,len(v))*L+.15);E.setdefault('px',[]).append(int(x))
     return o
 def voces(G):
     for i,C in enumerate(G['caps']):

@@ -1,7 +1,3 @@
 [
-{"id":"doble-caballo","n":"Ataque doble de caballo","f":"2026-12-29","s":21,"o":"","p":97,"q":"Llevar la dama enemiga a una casilla donde el caballo ataca al rey y a la dama.","h":"b619d8f3ae"},
-{"id":"clavada","n":"La clavada: mate de Légal","f":"2026-12-29","s":28,"o":"Defensa Philidor","p":97,"q":"Una clavada a la dama se puede romper si hay mate.","h":"6fe538e770"},
-{"id":"descubierto","n":"Jaque descubierto en la Petrov","f":"2026-12-29","s":23,"o":"Defensa Petrov, variante Damiano","p":98,"q":"Mover una pieza para que otra dé jaque: dos amenazas en una jugada.","h":"827d5d0a41"},
-{"id":"pasillo","n":"Mate del pasillo","f":"2026-12-29","s":19,"o":"","p":99,"q":"El rey encerrado por sus propios peones cae en la última fila.","h":"a3056eb1c2"},
-{"id":"mate-coz","n":"Mate de la coz, o de Lucena","f":"2026-12-29","s":22,"o":"","p":88,"q":"El caballo da mate a un rey rodeado por sus propias piezas.","h":"583e8f7a44"}
+{"id":"colle","n":"Sistema Colle","f":"2026-12-29","s":753,"o":"","p":null,"q":"","h":"b2b1586c8e","e":1}
 ]

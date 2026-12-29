@@ -1,0 +1,38 @@
+# Los estudios: temas completos, en orden, uno por línea. Lo que está en peldanos.txt y no aparece aquí es ejercicio suelto (DISENO.md 5.4p).
+# El id no se cambia nunca. Las prácticas son ids de peldanos.txt; si se repite el tipo de reto dentro de un estudio, se juntan en uno solo.
+# tramo | id | título (21 letras como mucho) | clase | qué recorre | páginas del libro | prácticas | video y caminos (id en estudios.json, cuando exista)
+1 | colle | Sistema Colle | Apertura, blancas | c5, Af5, Ag4, g6, cambio en d4, Cb4, Ce4 y rival que copia |  |  | colle
+1 | pensar | Cómo pensar | Método | Qué amenaza, jaques y capturas, candidatas, cálculo, última mirada y reloj | 87, 101 | primero-jaques cuanto-pienso que-amenaza candidatas arbol control errores-tiempo comparar anticipar critica | pensar
+1 | rey-peon | Finales de peones | Final | Regla del cuadro, oposición, rey delante, peón de torre, triangular, peón lejano, carrera, casillas clave | 109 a 112, 205 | regla-cuadro oposicion rey-delante peon-torre triangula peon-lejano peones-calc finales-peon-2 rey-activo | rey-peon
+1 | negras-e4 | Dos Caballos | Apertura, negras contra 1.e4 | Cg5, d4, d3, Cc3, dama temprana y gambitos | 131 | dos-caballos trampas-cg5 trampas-dama contra-gambito trampas-rey | ulvestad
+1 | negras-d4 | Defensa Ortodoxa | Apertura, negras contra 1.d4 | Ag5, Af4, cambio en d5, sistema Colle y Catalana | 105 | gd-idea trampas-gd | negras-d4
+2 | italiana | Italiana | Apertura, blancas | Ac5, Cf6, d6, h6, ruptura d5 y gambito Evans | 130 | italiana-idea italiana-c3d3 italiana-d5 trampas-italiana trampas-raras d4-ruptura gambito-real | higado
+2 | ataque-enroque | Ataque al enroque | Medio juego | Golpe en h7, g7 y f7; columna h; enroque sin alfil; qué hacer si el rival se defiende bien | 171 a 199 | regalo-griego h-abierta g7-ataque sac-f7 blackburne demolicion fianchetto falso-refugio | ataque-enroque
+2 | torres-1 | Finales de torre 1 | Final | Puente de Lucena, Philidor, jaques de lado, torre activa, detrás del peón, corte del rey | 207 a 209 | lucena philidor philidor-2 lado-corto activa-torre torre-peon torre-corta | torres-1
+2 | abiertas-n | Francesa y Caro-Kann | Apertura, blancas | Avance, cambio y ruptura c5 en cada una | 131 | francesa trampas-francesa caro-kann trampas-caro | abiertas-n
+2 | siciliana | Contra la Siciliana | Apertura, blancas | Rival con d6, Cc6, e6 y g6 | 131, 154 | siciliana-abta trampas-sicil sicil-dragon | siciliana
+2 | rey-centro-e | Rey en el centro | Medio juego | Abrir columnas, golpe en e6, sacar al rey, enrocar a tiempo | 92, 136, 192 | rey-centro enroca-ya morphy-opera sac-e6 extraccion rey-camina | rey-centro-e
+2 | convertir | Ganar lo ganado | Técnica | Pieza de más, cambios correctos, sin contrajuego, no ahogar | 68 | en-ventaja cambia-ganando ahogado contrajuego conversion dos-peones | convertir
+2 | analizar | Analiza tus partidas | Método | Primera jugada donde cambió, análisis sin motor, informe de tus fallos, rutina antes de jugar |  | revisa psico modelo-propio torneo analiza-hondo preparar resistencia | analizar
+3 | carlsbad | Estructura Carlsbad | Estructura | Ataque de minoría, ruptura e4, ataque al rey y defensa de las negras | 105 | gd-carlsbad minoria gd-minoria | carlsbad
+3 | aislado | Peón aislado | Estructura | Atacar con él, bloquearlo, cambiar piezas, avance d5 |  | peon-aislado peon-colgante bloqueo isla-peones | aislado
+3 | cadenas | Centro cerrado | Estructura | Atacar la base, elegir flanco, ganar espacio, momento de romper | 123, 126 | cadena cierre espacio tension ruptura | cadenas
+3 | piezas-menores | Buenas y malas | Estrategia | Alfil malo, casilla fuerte, pareja de alfiles, casillas débiles, cambio justo |  | alfil-malo casilla-fuerte caballo-alfil pareja debil-color cambio-bueno coord | piezas-menores
+3 | columnas | Columnas y torres | Estrategia | Ocupar, doblar, séptima fila y torre contra torre | 100 | columna-abierta septima torre-dos | columnas
+3 | alfiles-f | Alfiles y caballos | Final | Alfiles iguales, color opuesto, caballos, alfil contra caballo | 211, 214 | alfiles-iguales opuesto opuestos-2 caballos-final alfil-caballo | alfiles-f
+3 | planear | Hacer un plan | Estrategia | Tres preguntas, frenar el plan rival, dos debilidades, evaluar sin motor |  | plan-3 profilaxis dos-debilidades evaluar restriccion maniobra | planear
+3 | petrov-e | Contra la Petrov | Apertura, blancas | Línea principal, copia de jugadas y gambito Stafford | 130 | petrov trampas-petrov | stafford
+4 | espanola-e | La Española | Apertura, blancas | a6, Cf6, d6, cambio en c6 y gambito Marshall | 131 | espanola trampas-espanola repertorio-2 | espanola-e
+4 | india-e | India de Rey | Apertura, blancas | Centro clásico, ruptura c5 y ataque negro con f5 | 120 | india-rey | india-e
+4 | nimzo-e | Nimzo-India | Apertura, negras | e3, Dc2, a3 y peones doblados |  | nimzo erizo | nimzo-e
+4 | catalana-e | La Catalana | Apertura, blancas | Negras toman en c4, cierran con c6 o rompen con c5 | 121 | catalana trampas-gd2 | catalana-e
+4 | abierta-e | Siciliana abierta | Apertura, blancas | Enroques opuestos y golpes en d5, e6 y b5 |  | najdorf-plan siciliana-sac | abierta-e
+4 | torres-2 | Finales de torre 2 | Final | Defensa lateral, cuatro contra tres, peón en quinta, pasado con torre | 208 | vancura torre-4v3 torre-cortada torre-pasado torres-activas torres-teor | torres-2
+4 | iniciativa-e | Iniciativa | Medio juego | Peón por juego, calidad en c3, dama por piezas, ataque largo | 102, 121 | iniciativa sac-posicional sac-calidad sac-c3 sac-calidad-2 sac-dama sac-intuitivo ataque-largo dinamico | iniciativa-e
+4 | defender | Defender y salvar | Defensa | Defensa activa, fortalezas, tablas y complicar | 113 | defensa-activa tablas-rapidas defensa-fria defensa-peor fortaleza defensa-larga ataque-defensa | defender
+5 | damas-f | Finales de dama | Final | Dama contra peón, dama contra torre, damas con peones, dama y torre | 115, 118 | dama-peon damas-final dama-torre tecnica-damas damas-torres | damas-f
+5 | torre-alfil-e | Torre y alfil | Final | Rincón seguro, segunda fila y método para ganar | 118 | torre-alfil torre-alfil-2 finales-comp | torre-alfil-e
+5 | estructuras | Diez estructuras | Estructura | Una estructura por capítulo, con su plan y su final |  | estructura-10 flanco-dama peon-pasado-2 transpone | estructuras
+5 | preparacion | Tu repertorio | Repertorio | Unir lo aprendido, preparar un rival y arma sorpresa | 130 | repertorio-b repertorio-n novedad anti-prep sorpresa | preparacion
+6 | transformacion | Cambia tu ventaja | Estrategia | Pasar al final, desequilibrios, presión sin riesgo, cambio de flanco |  | transformar simplificar desequilibrio presion dos-resultados cambio-ritmo anti-tablas | transformacion
+6 | campeon | Un campeón a fondo | Partidas modelo | Capablanca: sus partidas comentadas por tema | 31 | clasicos-1 | campeon

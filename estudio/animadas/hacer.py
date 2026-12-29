@@ -13,7 +13,7 @@ habla=lambda v:re.sub(r'\b([a-h])([1-8])\b',lambda m:LET[m[1]]+' '+NUM[int(m[2])
 class Mal(Exception):pass
 class Cupo(Mal):pass   # el cupo gratis de hoy de ese modelo se acabó
 GUIA='[extremely fast] [excited] '
-TTS=['gemini-3.8-flash-tts','gemini-3.1-flash-tts-preview','gemini-2.5-flash-preview-tts'];OIDO=['gemini-3.6-flash','gemini-3.7-flash','gemini-3-flash-preview','gemini-3.5-flash-lite']
+TTS=['gemini-3.8-flash-tts','gemini-3.1-flash-tts-preview','gemini-2.5-flash-preview-tts'];OIDO=['gemini-3.5-flash-lite','gemini-3.6-flash','gemini-3.7-flash','gemini-3-flash-preview']
 def alguno(L,cuerpo):   # cada modelo tiene su cupo diario; se usa el primero que quede
     for m in L:
         try:return pide(m,cuerpo,4)
