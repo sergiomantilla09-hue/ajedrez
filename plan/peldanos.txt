@@ -1,0 +1,215 @@
+# El plan de estudio: un peldaño por línea, en orden. Se agrega o se mueve una línea donde haga falta y se corre plan/construir.py.
+# El id no se cambia nunca: con él se guarda el progreso de Sergio. Regla completa: DISENO.md 5.4p
+# id | título (16 letras como mucho) | qué se aprende | tema | práctica (vacío = la del tema) | página del libro | material (de dónde salió, si es nuevo)
+
+== 1 | Fila 2 a 3 | 1120 a 1300 | Deja de regalar piezas
+primero-jaques | Primero jaques | Antes de mover, mira en orden los jaques, las capturas y las amenazas. | calculo | short | 101
+doble-caballo | Doble de caballo | Un caballo que da jaque y ataca otra pieza gana material. | tactica | fork | 97
+pieza-suelta | Piezas sueltas | Antes de soltar la pieza cuenta atacantes y defensores: lo que no está defendido cae. | habito | hangingPiece
+pasillo | Mate del pasillo | Un rey sin salida en la última fila es un blanco: entrega la dama si la torre remata. | mate | backRankMate | 99
+cuanto-pienso | Usa tu reloj | En cada jugada crítica gasta tiempo; en las obvias, no. | habito |  | 87
+clavada | Clava y remata | Una pieza clavada no se mueve: atácala otra vez, mejor con un peón. | tactica | pin | 97
+que-amenaza | ¿Qué amenaza? | Después de cada jugada del rival, di qué ataca ahora antes de pensar en lo tuyo. | habito
+descubierto | Descubierto | Mueve una pieza con jaque y deja que ataque la que estaba detrás. | tactica | discoveredAttack | 98
+regla-cuadro | Regla del cuadro | Saber sin calcular si el rey alcanza a un peón pasado. | final | pawnEndgame | 109
+desviacion | Desvía la torre | Saca de su puesto a la pieza que defiende y lo que cuidaba cae. | tactica | deflection | 97
+mate-coz | Mate de la coz | Jaque doble, dama a g8 y mate con el caballo: el rey ahogado por sus piezas. | mate | smotheredMate | 88
+gd-idea | Contra 1.d4 | Defensa ortodoxa: centro firme, enroque y ruptura con c5. | apertura | ap=Gambito de Dama | 105
+oposicion | La oposición | En rey y peón contra rey gana quien logra poner los reyes de frente sin tener que mover. | final | pawnEndgame | 205
+tres-peones | Calcula tres | Ve tres jugadas tuyas por adelantado: un peón entregado abre paso a otro. | calculo | advancedPawn | 101
+en-ventaja | Con pieza de más | Para la amenaza rival antes de buscar el golpe final. | habito
+defensor | Sin defensor | Si una pieza evita el mate, elimínala primero. | tactica | capturingDefender | 100
+dos-caballos | Cg5 y f7 | Defenderte del ataque a f7 en la Italiana sin perder la torre. | apertura | ap=Dos Caballos | 131
+anastasia | Mate Anastasia | Caballo en e7 y torre en la columna h encierran al rey en la banda. | mate | anastasiaMate | 89
+ensarte | El ensarte | Jaque al rey: cuando se aparta, cae la pieza que tenía detrás. | tactica | skewer
+lucena | El puente | Con peón en séptima y tu rey delante, la torre hace un puente y corona. | final | rookEndgame | 207
+italiana-idea | Italiana: idea | Saca caballo y alfil hacia el centro, enroca pronto y prepara d4. | apertura | ap=Italiana | 130
+atraccion | Atrae al rey | Entrega material para llevar al rey a la casilla donde lo atacas doble. | tactica | attraction | 99
+regalo-griego | Regalo griego | Cuándo funciona el sacrificio de alfil en h7: alfil, caballo a g5 y dama a h5. | mate | kingsideAttack | 179
+philidor | Defensa Philidor | Torre en tu tercera fila hasta que avance el peón; después, jaques desde atrás. | final | rookEndgame | 208
+intermedia | Jaque intermedio | No recaptures en automático: busca antes un jaque o una amenaza mayor. | calculo | intermezzo | 99
+morphy-opera | Ópera de Morphy | Desarrollar todas las piezas gana más que comer peones. | estrategia |  | 92
+mate-morphy | Mate de Morphy | Torre y alfil contra el rey encerrado detrás de sus peones. | mate | mateIn2 | 91
+rey-delante | Rey por delante | En rey y peón contra rey, el rey camina delante del peón. | final | pawnEndgame | 111
+septima | Torre en séptima | Una torre en la séptima fila ata al rey y come peones. | tactica | rookEndgame | 100
+damiano | Mate de Damiano | Sacrificar torres en h8 para que la dama llegue con jaque. | mate | mateIn3 | 90
+peon-torre | Peón de torre | Con el peón de la columna a o h, el rey en el rincón hace tablas. | final | pawnEndgame | 112
+enroca-ya | Enroca a tiempo | Un rey en el centro con columnas abiertas recibe ataques cada jugada. | estrategia |  | 136
+rayos-x | Rayos X | Una pieza actúa a través de otra: cuenta también lo que está detrás. | tactica | xRayAttack | 98
+boden | Mate de Boden | Dos alfiles cruzados castigan el enroque largo abierto. | mate | bodenMate | 93
+ahogado | Que no se ahogue | Con ventaja decisiva, deja siempre una jugada al rival. | final |  | 68
+coord | Peor pieza | Si no hay táctica, mejora la pieza que menos hace. | estrategia
+sobrecarga | Defensor cansado | Una pieza que defiende dos cosas no puede con las dos. | tactica | deflection
+dama-peon | Dama contra peón | Acerca la dama con jaques y gana tiempo para traer al rey. | final | queenEndgame | 115
+cambia-ganando | Cambia si ganas | Con pieza de más cambia piezas; con menos, cambia peones. | estrategia
+examen-1 | Cuatro golpes | Cuatro posiciones mezcladas sin avisar el tema: reconoce el patrón tú solo. | calculo | mix
+
+== 2 | Fila 3 a 4 | 1300 a 1500 | Remata y no aflojes
+doble-golpe | Dos temas juntos | Desvía primero y ataca doble después: casi todo golpe combina dos ideas. | tactica | long
+candidatas | Tres candidatas | Escribe tres jugadas posibles antes de calcular la primera. | calculo
+italiana-c3d3 | Italiana lenta | c3, d3 y maniobra Cbd2-f1-g3 antes de romper con d4. | apertura | ap=Italiana | 130
+activa-torre | Torre activa | En los finales de torre vale más la actividad que un peón. | final | rookEndgame | 208
+columna-abierta | Columna abierta | Ocupa la columna abierta, dobla torres y entra en séptima. | estrategia
+molino | El molino | Descubiertos en cadena: torre y alfil barren la séptima fila. | tactica | discoveredAttack | 98
+greco | Mate de Greco | Alfil que corta la salida y dama o torre por la columna h. | mate | mateIn2
+lado-corto | Lado largo | Coloca la torre del lado largo para dar jaques desde lejos. | final | rookEndgame | 209
+d4-ruptura | La ruptura d4 | Abrir el centro cuando tu rey ya está seguro y el del rival no. | estrategia |  | 123
+visualiza-2 | Tablero mental | Sigue cuatro jugadas sin mover piezas y di dónde quedó todo. | calculo
+intercepta | Corta la línea | Pon una pieza en medio y la defensa deja de funcionar. | tactica | interference | 98
+obstruye | Tapa la salida | Obliga al rival a ocupar la casilla por donde escapaba su rey. | tactica | mateIn2 | 98
+arabian | Mate árabe | Torre y caballo dan mate en el rincón. | mate | arabianMate | 96
+peon-lejano | Peón lejano | Un peón pasado lejos distrae al rey mientras el tuyo come del otro lado. | final | pawnEndgame | 206
+siciliana-abta | Contra Siciliana | Un sistema sólido con desarrollo rápido y ataque en el flanco de rey. | apertura | ap=Siciliana | 131
+peon-aislado | Peón aislado | Bloquéalo con un caballo, cambia piezas menores y atácalo. | estrategia
+sac-f7 | Golpe en f7 | Cuándo entregar pieza en f7 y cuándo no alcanza. | mate | attackingF2F7 | 171
+torre-peon | Detrás del peón | La torre va detrás del peón pasado, sea tuyo o del rival. | final | rookEndgame
+defensa-activa | Defiende activo | Ante un ataque busca primero contraataque, después cambio y solo al final defensa pasiva. | defensa
+revisa | Tu derrota | Busca en cada derrota la primera jugada donde cambió la partida. | habito
+despeje | Despeja la línea | Sacrifica la pieza propia que estorba en la casilla o la línea. | tactica | clearance
+blackburne | Alfiles y h7 | Dos alfiles y caballo contra el enroque sin defensores. | mate
+francesa | Contra Francesa | Variante del avance: cuida d4 y juega en el flanco de rey. | apertura | ap=Francesa | 131
+triangula | Triangular | El rey pierde un tiempo a propósito para pasarle el turno al rival. | final | pawnEndgame
+casilla-fuerte | Casilla fuerte | Un caballo que ningún peón puede echar vale casi una torre. | estrategia
+fin-linea | Mira el final | No pares de calcular en la recaptura: busca el jaque que viene después. | calculo |  | 102
+h-abierta | Ataque por la h | Enroques opuestos: lanza el peón h y abre la columna. | mate |  | 163
+tablas-rapidas | Salva las tablas | Con menos material, busca ahogado, jaque continuo o el rincón correcto. | defensa | equality | 113
+caro-kann | Contra Caro-Kann | Avance o cambio: desarrollo sencillo y plan claro. | apertura | ap=Caro-Kann | 131
+alfil-malo | Alfil malo | No pongas tus peones en el color de tu alfil. | estrategia
+g7-ataque | Golpe en g7 | Destruye el enroque sacrificando en g7 cuando dama y torre llegan. | mate |  | 185
+torre-corta | Corta al rey | La torre deja al rey rival a dos columnas del peón. | final | rookEndgame
+sac-calidad | Torre por alfil | Cuando la pieza menor domina, la calidad de menos no importa. | estrategia
+petrov | Contra Petrov | Comer bien en e5 y no caer en trucos por la columna e. | apertura | ap=Petrov | 130
+tension | La tensión | Deja que el rival cambie primero en el centro si a ti te sirve esperar. | estrategia
+rey-centro | Rey en el centro | Abre la columna e antes de que el rival enroque. | mate | exposedKing | 136
+damas-final | Final de damas | El peón más avanzado manda; esconde el rey de los jaques. | final | queenEndgame
+contra-gambito | Come y devuelve | Toma el peón del gambito y devuélvelo para terminar el desarrollo. | apertura | ap=Gambito de Rey
+pillsbury | Mate Pillsbury | Torre en la columna g y alfil en la gran diagonal. | mate | mateIn2 | 94
+examen-2 | Partida modelo 1 | Une apertura, plan y remate en una partida propia comentada. | calculo | mix
+
+== 3 | Fila 4 a 5 | 1500 a 1700 | Juega con un plan
+plan-3 | Tres preguntas | Qué amenaza el rival, cuál es mi peor pieza y qué ruptura tengo. | estrategia
+arbol | Ramas, no saltos | Calcula cada candidata una vez hasta el final y compara. | calculo
+minoria | La minoría | Avanza dos peones contra tres para dejar una debilidad. | estrategia
+isla-peones | Islas de peones | Menos grupos de peones, menos debilidades en el final. | estrategia
+philidor-2 | Philidor fallida | Qué hacer si no alcanzas la tercera fila: jaques laterales. | final | rookEndgame
+jugada-quieta | Jugada tranquila | A veces gana una jugada sin jaque ni captura. | calculo | quietMove
+extraccion | Saca al rey | Sacrificio para llevar al rey rival a campo abierto. | mate | exposedKing | 192
+alfiles-iguales | Alfiles iguales | El rey pasa por el color que el alfil no controla. | final | bishopEndgame | 211
+italiana-d5 | Italiana con d5 | Cómo responder cuando las negras rompen primero en el centro. | apertura | ap=Italiana | 130
+dos-debilidades | Dos debilidades | Una se defiende; dos en flancos distintos, no. | estrategia
+demolicion | Rompe el enroque | Sacrificio en g7, h7 o f7 según qué defensor falta. | mate |  | 199
+opuesto | Color opuesto | Alfiles de distinto color: tablas en el final, ataque en el medio juego. | final | bishopEndgame | 214
+peon-colgante | Peones colgantes | Avanza en el momento justo o prepárate para defenderlos. | estrategia
+gd-carlsbad | Plan Carlsbad | La estructura del cambio en d5 y el plan de cada bando. | apertura | ap=Gambito de Dama
+profilaxis | Frena su plan | Antes de tu plan, impide el del rival con una jugada útil. | estrategia
+sac-e6 | Golpe en e6 | Contra el rey en el centro, una pieza por peones y columna abierta. | mate | sacrifice | 136
+vancura | Defensa lateral | Torre de lado contra el peón de torre: tablas teóricas. | final | rookEndgame
+caballo-alfil | Caballo o alfil | Posición cerrada, caballo; peones en dos flancos, alfil. | estrategia
+pareja | Los dos alfiles | Abre el juego poco a poco y quita casillas a los caballos. | estrategia
+errores-tiempo | Apuro de reloj | Con poco tiempo juega seguro y mejora piezas. | habito
+sicil-dragon | Ataque yugoslavo | Contra el fianchetto: alfil a h6, h4-h5 y mate por la h. | apertura | ap=Siciliana Dragón | 154
+sac-c3 | Calidad en c3 | La torre por el caballo que sostiene el centro y el enroque. | estrategia
+falso-refugio | Sacrificio falso | Cómo comprobar que un sacrificio no funciona. | calculo | sacrifice
+torre-4v3 | Cuatro vs. tres | Peones en un solo flanco: cómo se defiende el bando débil. | final | rookEndgame
+espacio | Más espacio | Con espacio evita cambios; sin él, cámbialos. | estrategia |  | 123
+rey-activo | Rey al combate | En el final el rey es una pieza de ataque. | final | pawnEndgame | 205
+india-rey | Contra India Rey | Centro firme y ruptura con c5. | apertura | ap=India de Rey | 120
+cambio-bueno | El cambio justo | Cambia la pieza rival que mejor defiende. | estrategia
+defensa-fria | Defensa fría | Come el sacrificio solo si ves la salida; si no, devuélvelo. | defensa
+examen-3 | Partida modelo 2 | Encuentra el plan en cinco posiciones sin golpe táctico. | estrategia | gui
+
+== 4 | Fila 5 a 6 | 1700 a 1850 | Tu repertorio y tus finales
+repertorio-b | Tus blancas | Une tus líneas de 1.e4 y conoce el plan de cada estructura. | apertura | ap=Italiana | 130
+repertorio-n | Tus negras | Respuestas a 1.e4 y 1.d4 que llegan a posiciones que entiendes. | apertura | ap=Gambito de Dama | 130
+calculo-5 | Cinco jugadas | Calcula variantes forzadas de cinco jugadas y evalúa la posición final. | calculo
+torre-cortada | Peón en quinta | Final de torres: cuándo gana y cuándo es tablas. | final | rookEndgame | 208
+bloqueo | El bloqueo | Frena el peón pasado con caballo y quita vida a las demás piezas. | estrategia
+espanola | La Española | Aumenta presión sobre e5 sin prisa. | apertura | ap=Española | 131
+iniciativa | Iniciativa | Convierte tiempo en ataque antes de que el rival se organice. | estrategia |  | 121
+caballos-final | Solo caballos | Se juegan casi como los de peones: el pasado lejano decide. | final | knightEndgame
+defensa-inter | Defensa oculta | Busca la jugada intermedia de tu rival antes de sacrificar. | calculo | intermezzo | 99
+flanco-dama | Mayoría de dama | Crea un pasado lejano mientras el rey rival está al otro lado. | estrategia
+najdorf-plan | Sicil. abierta | Enroques opuestos: quién llega primero y qué tiempos cuentan. | apertura | ap=Siciliana Najdorf
+sac-posicional | Peón por juego | Entrega un peón por casillas, columnas y tiempo. | estrategia
+torre-alfil | Torre y alfil | Defiéndete en el rincón del color contrario al alfil. | final |  | 118
+zugzwang | Zugzwang | Gana haciendo que el rival tenga que mover. | final | zugzwang | 119
+cadena | Cadena de peones | Ataca la base y elige el flanco hacia donde apunta. | estrategia |  | 126
+catalana | Alfil en g2 | Presión larga sobre la diagonal y el flanco de dama. | apertura | ap=Catalana | 121
+red-mate | Red de mate | Quita casillas de huida antes de dar jaque. | mate | exposedKing
+transformar | Cambia ventaja | Pasa de ataque a final ganado en el momento correcto. | estrategia
+dos-peones | Dos de más | Técnica: rey activo, torres detrás y sin prisa. | final | rookEndgame
+defensa-peor | Peor pero vivo | Crea problemas: complica, activa piezas y evita el final perdido. | defensa
+nimzo | Nimzo-India | Controla e4 con piezas y daña los peones de c. | apertura | ap=Nimzo-India
+erizo | Posición erizo | Espera sin debilidades y rompe con b5 o d5. | estrategia
+evaluar | Evalúa sin motor | Rey, piezas, peones y espacio: decide quién está mejor. | calculo | gui
+torre-pasado | Pasado y torre | Corre con el peón y usa el rey como escudo. | final | rookEndgame | 208
+dama-torre | Dama vs. torre | Domina con jaques y zugzwang. | final | queenRookEndgame | 118
+anti-prep | Fuera de libro | Qué hacer cuando el rival se sale de tu preparación. | apertura | gui
+ruptura | Hora de romper | Reconoce el momento en que esperar empeora tu posición. | estrategia
+fianchetto | Sin su alfil | Ataca las casillas débiles cuando falta el alfil del enroque. | mate |  | 185
+serie | Diez aciertos | Resuelve diez seguidos sin fallar; la constancia vale más que la velocidad. | habito | mix
+examen-4 | Partida modelo 3 | Convierte una ventaja pequeña hasta el final. | estrategia
+
+== 5 | Fila 6 a 7 | 1850 a 2000 | Precisión y profundidad
+calculo-7 | Siete jugadas | Calcula hasta una posición tranquila y vuelve sin perderte. | calculo
+comparar | Elige entre dos | Dos jugadas buenas: compara la mejor respuesta del rival a cada una. | calculo
+estructura-10 | Diez estructuras | Asocia cada estructura con su plan y su final típico. | estrategia
+torres-activas | Torre activa II | Entrega un peón para activar la torre a tiempo. | final | rookEndgame | 208
+novedad | Prepara un rival | Estudia sus partidas y elige una línea incómoda para él. | apertura | gui
+sac-dama | Dama por piezas | Cuándo tres piezas coordinadas valen más que la dama. | estrategia |  | 102
+restriccion | Quita casillas | Limita las piezas rivales antes de atacar. | estrategia
+alfil-caballo | Pieza menor | Finales de pieza menor con peones en ambos flancos. | final | bishopEndgame
+anticipar | Su mejor jugada | Calcula desde el lado del rival y busca su recurso. | calculo
+cierre | Cierra el centro | Con centro cerrado ataca por el flanco de tu cadena. | estrategia |  | 126
+fortaleza | Fortalezas | Posiciones que no se ganan aunque falte material. | defensa |  | 113
+siciliana-sac | Golpe en d5 | Los golpes típicos contra la Siciliana en d5, e6 y b5. | mate | sacrifice
+peones-calc | La carrera | Cuenta tiempos y prevé el jaque al coronar. | final | pawnEndgame | 206
+simplificar | Simplifica bien | Entra al final de peones solo si lo calculaste entero. | calculo
+dinamico | Ventaja fugaz | Distingue la ventaja que se gasta de la que dura. | estrategia
+gd-minoria | Minoría a fondo | Cuándo contraatacar en el flanco de rey. | apertura | ap=Gambito de Dama
+torre-dos | Torres dobles | Con cuatro torres importa más la seguridad del rey. | estrategia
+opuestos-2 | Opuesto y torre | Los alfiles de distinto color favorecen a quien ataca. | final | bishopEndgame | 214
+control | Última mirada | Última mirada de cinco segundos antes de soltar la pieza. | habito
+ataque-largo | Sacrificio largo | Ataque sin mate inmediato: basta con que sus piezas no lleguen. | mate | sacrifice
+transpone | Transposiciones | Reconoce la misma posición por otro orden de jugadas. | apertura | gui
+debil-color | Casillas débiles | Domina un color cuando falta el alfil que lo cuidaba. | estrategia
+tecnica-damas | Damas con peones | Rey seguro primero, peón pasado después. | final | queenEndgame
+contrajuego | Sin contrajuego | Con ventaja, elimina su única fuente de actividad. | estrategia
+visualiza-3 | A ciegas | Juega diez jugadas sin mirar el tablero. | calculo | veryLong
+maniobra | Maniobra larga | Lleva una pieza a su mejor casilla en tres o cuatro pasos. | estrategia
+psico | Tras un error | Respira, reevalúa y juega la posición nueva. | habito
+torre-alfil-2 | Torre y alfil II | Contra torre: conoce el método y la defensa. | final
+gambito-real | Gambitos serios | Qué compensación basta contra una defensa correcta. | apertura | ap=Gambito Evans
+examen-5 | Partida modelo 4 | Analiza una partida tuya sin motor y compara después. | calculo | gui
+
+== 6 | Fila 7 a 8 | 2000 a 2200 | La coronación
+profundo | Más hondo | Calcula hasta diez jugadas en líneas forzadas y descarta rápido. | calculo | veryLong
+intuicion | Decide rápido | Elige en un minuto y revisa después por qué. | calculo
+sac-calidad-2 | Da la calidad | Entrega torre por pieza menor sin táctica inmediata. | estrategia
+torres-teor | Torres exactas | Repasa las diez posiciones de torre que hay que saber de memoria. | final | rookEndgame | 208
+repertorio-2 | Repertorio hondo | Líneas principales, finales a los que llegan y sus ideas. | apertura | ap=Española
+estudios | Estudios | Resuelve composiciones para entrenar precisión. | calculo | quietMove | 114
+desequilibrio | Desequilibrios | Material distinto: qué bando necesita cambios y cuál tiempo. | estrategia
+presion | Ganar iguales | Mantén presión en posiciones parejas sin riesgo. | estrategia
+dos-resultados | Dos resultados | Busca posiciones donde solo tú puedes ganar. | estrategia
+finales-comp | Final complejo | Torre y pieza menor con peones: plan antes que cálculo. | final
+modelo-propio | Tus partidas | Haz un informe de tus veinte últimas y ataca el fallo más repetido. | habito
+defensa-larga | Aguanta | Defiende una posición mala cuarenta jugadas. | defensa
+sorpresa | Arma sorpresa | Una segunda apertura para rivales preparados. | apertura | ap=Escocesa
+torneo | Partidas lentas | Ritmo, descanso y alimentación en un torneo de verdad. | habito
+clasicos-1 | Un campeón | Estudia veinte partidas de un jugador y roba sus planes. | estrategia
+tactica-real | Sin aviso | Encuentra si hay golpe o no: a veces no hay. | calculo | mix
+cambio-ritmo | Cambia de flanco | Ataca en un lado para ganar en el otro. | estrategia
+damas-torres | Piezas pesadas | El rey más seguro gana los finales de dama y torre. | final | queenRookEndgame
+rey-camina | El rey viaja | Lleva el rey a un lugar seguro antes de abrir la posición. | estrategia
+critica | Momento crítico | Reconoce la jugada que decide y gasta ahí tu tiempo. | calculo | gui
+analiza-hondo | Análisis propio | Escribe tus variantes antes de encender el motor. | habito
+peon-pasado-2 | Pasado central | Apóyalo con piezas y cambia las que bloquean. | estrategia
+ataque-defensa | Doble función | Una jugada que hace las dos cosas. | defensa
+finales-peon-2 | Casillas clave | Casillas conjugadas en finales de peones. | final | pawnEndgame | 205
+preparar | Antes de jugar | Rutina de quince minutos antes de una partida seria. | habito
+sac-intuitivo | Sacrificio a ojo | Cuando no se puede calcular todo: cuenta atacantes y defensores. | mate | sacrifice
+conversion | A rematar | De mejor a ganado en veinte jugadas. | final
+anti-tablas | Rival cerrado | Crea lucha contra quien solo busca tablas. | estrategia
+resistencia | Cinco horas | Mantén la concentración hasta la última jugada. | habito
+coronacion | La coronación | Una partida larga contra el nivel 2200 de la máquina, sin ayudas. | calculo | gui
