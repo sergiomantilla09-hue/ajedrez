@@ -2081,9 +2081,12 @@ async function vcOpen(name,moves){try{await vcData()}catch(e){toast("No pude car
   VC.legShown=0;VC.hoyV=0;VC.seenNow=new Set();if(T.on)tourStop();stopDemo();VC.el=VC.el||new Audio();VC.el.src=SIL;VC.el.play().catch(()=>{});
   VC.fam=f;VC.on=true;VC.paused=false;VC.mode="auto";const tok=++VC.tok;$("vc").classList.add("on");$("vcPcs").innerHTML="";VC.els={};vcDraw(fromFen(START),false);vcHL();vcArrows([]);vcHdr("","");$("vcCap").textContent="";
   vcCard(`<h1>${esc(f.t)}</h1><p>${f.v.length>3?f.v.length+" variantes · las 3 principales primero":f.v.length+(f.v.length===1?" variante":" variantes")} · hasta la jugada 10</p><small>${esc(f.s||"")}</small>`);
-  const M=await Promise.race([vcCounts(f),vcWait(1800).then(()=>null)]);if(tok!==VC.tok)return;VC.cnt=M;
+  const t0=performance.now(),M=await Promise.race([vcCounts(f),vcWait(1800).then(()=>null)]);if(tok!==VC.tok)return;VC.cnt=M;
   {const RG=repGet(),rk=Object.keys(RG).find(n=>famKey(n)===famKey(f.t||f.k)),rc=rk&&RG[rk];VC.flip=f.k!=="Celadas clásicas"&&vcMe(f)==="b";VC.j0=0;if(rc){const sn=vcSeen(f);const u=f.v.findIndex((_,j)=>!sn.includes(j));VC.j0=u>0?u:0}}
-VC.steps=vcSteps(f,M);VC.i=0;vcEv(null);vcBar();vcRun(tok)}
+VC.steps=vcSteps(f,M);VC.i=0;vcEv(null);vcBar();
+  // la portada se alcanza a leer aunque los datos lleguen al instante
+  if(VC.steps[0]&&VC.steps[0].k!=="title"){await vcWait(Math.max(0,1500-(performance.now()-t0)));if(tok!==VC.tok)return}
+  vcRun(tok)}
 // el texto del video siempre cabe en su caja: si no cabe, se achica la letra (nunca se mueve el tablero)
 function vcFit(){const c=$("vcCap");if(!c)return;c.style.fontSize="";if(c.scrollHeight<=c.clientHeight+1)return;let f=parseFloat(getComputedStyle(c).fontSize)||18;
   while(f>11&&c.scrollHeight>c.clientHeight+1){f-=1;c.style.fontSize=f+"px"}}

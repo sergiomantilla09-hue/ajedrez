@@ -285,9 +285,9 @@ async def t_video_castigos(r):
     await r.clic("#vcNext"); await r.hasta("#vc:not(:has(#vcCard.on))", 9000); await r.ver("video-castigos-jugada", "#vcCap", asienta=600)
     await r.clic("#vcNext"); await r.ver("video-castigos-lista", "#vcCard .vcrow", 9000); await r.clic("#vcX")
     await r.ir("bCas")
-    await r.clic("#bCelVid"); await r.hasta("#vc.on #vcCard h1", 15000)
-    # la portada pasa rápido: se detienen las esperas de la página para que un equipo lento alcance a revisarla
-    await r.js("()=>{const n=setTimeout(()=>{},0);for(let i=1;i<=n;i++)clearTimeout(i);window.setTimeout=()=>0}")
+    # la portada pasa rápido: las esperas de la página se detienen en cuanto aparece, desde la propia página, para que un equipo lento alcance a revisarla
+    await r.js("()=>{const c=document.querySelector('#vcCard'),h=c.querySelector('h1'),o=new MutationObserver(()=>{const x=c.querySelector('h1');if(!c.classList.contains('on')||!x||x===h)return;o.disconnect();const n=setTimeout(()=>{},0);for(let i=1;i<=n;i++)clearTimeout(i);window.setTimeout=()=>0});o.observe(c,{attributes:true,childList:true})}")
+    await r.clic("#bCelVid"); await r.hasta("#vc.on #vcCard.on h1", 15000)
     await r.ver("video-celadas", "#vc.on #vcCard h1", 15000, 150); await r.clic("#vcX")
 async def t_video_apertura(r):
     await r.abre(RAPIDO); await r.entra("bOp"); await r.clic("#bVcR"); await r.ver("video-portada", "#vc.on #vcCard h1", 15000, 150); await r.clic("#vcX")
