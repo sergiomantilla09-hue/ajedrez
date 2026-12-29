@@ -1,4 +1,4 @@
-# Arma camino.json (lo que usa la app) y la lista de lecciones para grabar, a partir de peldanos.txt y posiciones.py (DISENO.md 5.4p).
+# Arma camino.json (lo que usa la app) a partir de estudios.txt, peldanos.txt y posiciones.py (DISENO.md 5.4p).
 # Uso: python3 plan/construir.py [--comprobar] [--lista ruta/lecciones.json]      · necesita: pip install chess, y node para comprobar
 import hashlib, json, os, sys, chess
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(AQUI); sys.path.insert(0, AQUI)
@@ -82,7 +82,20 @@ for i, (a, c, _) in TR.items():
 def par(i):  # [jugadas hasta el reto, solución o jugadas buenas, nombre, (jugada que pierde, cómo la castigan)]
     a, c, cas = TR[i]; ap = lambda s: ucis(s); u, v = ap(a[1]), ap(c[1]); m = ap(c[1] + " " + c[2] + " " + c[3])
     return {"cas": cas, "a": [" ".join(u), " ".join(ap(a[1] + " " + a[2])[len(u):]), a[0]], "c": [" ".join(v), OKT[i], c[0], " ".join(m[len(v):])]}
-json.dump([{**{k: t[k] for k in ("n", "filas", "elo", "nombre")}, "l": [[x["id"], x["titulo"], x["aprende"], x["tema"], x["pagina"] or 0, x["practica"], (x["eco"] + " · " if x["eco"] else "") + x["nombre"],
-  [[" ".join(f.split()[:4]), int(m == "gana")] for f, m in D.get(x["id"], [])] or (par(x["id"]) if x["id"] in TR else [("b" if x["id"] in NEGRAS else "w"), x["linea"]] if x["id"] in AP else 0)] for x in t["l"]]} for t in T], open(os.path.join(RAIZ, "camino.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+# estudios: cada uno junta sus prácticas; las que piden el mismo reto (misma partida comentada o mismo tema de ejercicios) quedan en una
+TODO = {x["id"]: x for t in T for x in t["l"]}; EST = []; usados = set()
+datos = lambda x: [[" ".join(f.split()[:4]), int(m == "gana")] for f, m in D.get(x["id"], [])] or (par(x["id"]) if x["id"] in TR else [("b" if x["id"] in NEGRAS else "w"), x["linea"]] if x["id"] in AP else 0)
+fila = lambda x, junta=(), ti=None: [x["id"], ti or x["titulo"], x["aprende"], x["tema"], x["pagina"] or 0, x["practica"], (x["eco"] + " · " if x["eco"] else "") + x["nombre"], datos(x), list(junta)]
+for l in open(os.path.join(AQUI, "estudios.txt"), encoding="utf8"):
+    if not l.strip() or l[0] == "#": continue
+    t, i, ti, k, rec, pag, hijos, est = [x.strip() for x in l.split("|")]; hijos = hijos.split()
+    assert len(ti) <= 21, f"título largo ({len(ti)}): {ti}"; assert i not in TODO and i not in [e["id"] for e in EST], "id repetido: " + i
+    mal = [h for h in hijos if h not in TODO or h in usados]; assert not mal, f"{i}: prácticas que no existen o ya están en otro estudio: {mal}"; usados |= set(hijos)
+    G = {}
+    for h in hijos: G.setdefault(h if datos(TODO[h]) else TODO[h]["practica"], []).append(h)
+    EST.append({"t": int(t), "id": i, "ti": ti, "k": k, "rec": rec, "pag": pag, "est": est, "p": [fila(TODO[g[0]], g[1:], None if len(g) == 1 else "Partida comentada" if c == "gui" else "Cálculo largo" if c == "long" else TEMA_N[c]) for c, g in G.items()]})
+assert not [t["l"][-1]["id"] for t in T if t["l"][-1]["id"] in usados], "el último de cada tramo es el examen y va suelto"
+SUELTOS = [x for x in TODO if x not in usados]
+json.dump([{**{k: t[k] for k in ("n", "filas", "elo", "nombre")}, "e": [{k: v for k, v in e.items() if k != "t"} for e in EST if e["t"] == t["n"]], "l": [fila(x) for x in t["l"] if x["id"] not in usados]} for t in T], open(os.path.join(RAIZ, "camino.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
 if "--lista" in sys.argv: json.dump([x for t in T for x in t["l"]], open(sys.argv[sys.argv.index("--lista") + 1], "w", encoding="utf8"), ensure_ascii=False, indent=1)
-print(n, "peldaños en", len(T), "tramos ·", -(-n // POR_DIA), "días de lecciones")
+print(len(EST), "estudios,", len(SUELTOS) - len(T), "temas de ejercicio y", len(T), "exámenes")
