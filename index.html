@@ -3593,10 +3593,7 @@ const recentItems=()=>store.get("ajedrez-recientes",[]).map((A,i)=>({A,i})).reve
   return`<button class="op" data-rc="${i}"><div><b>${esc(A.H.White||"Blancas")} – ${esc(A.H.Black||"Negras")}</b><small>${A.when?esc(fechaCorta(A.when)):""}${acc!=null?" · tu precisión "+acc+"%":""}</small></div></button>`});
 const chessItems=()=>{const me=(store.get("ajedrez-usuario","")||"").toLowerCase();return(chessList||[]).map((g,i)=>{const w=g.white||{},b=g.black||{},youW=(w.username||"").toLowerCase()===me,res=(youW?w.result:b.result)||"",d=g.end_time?fechaCorta(g.end_time*1000):"";
   return`<button class="op" data-gi="${i}"><div><b>${esc(w.username||"?")} – ${esc(b.username||"?")}</b><small>${esc(d)} · ${esc(g.time_class||"")} · ${res==="win"?"ganaste":["checkmated","resigned","timeout","abandoned"].includes(res)?"perdiste":"tablas"}</small></div></button>`})};
-function anaListas(){const g=$("gList"),c=$("rcList");
-  // si la pantalla todavía no tiene su tamaño (equipo ocupado), la lista quedaría vacía para siempre: se vuelve a llenar cuando lo tenga
-  if(window.ResizeObserver)[g,c].forEach(e=>{if(e&&!e.clientHeight&&!e.ob){e.ob=new ResizeObserver(()=>{if(e.clientHeight){e.ob.disconnect();e.ob=null;if(!e.childElementCount)anaListas()}});e.ob.observe(e)}});
-  if(g)pgGrid(g,chessItems(),"chess",1,chessList?"No hay partidas recientes.":"Escribe tu usuario y toca Buscar.");if(c)pgGrid(c,recentItems(),"rec",1,"Aquí quedan las partidas que analices.")}
+function anaListas(){const g=$("gList"),c=$("rcList");if(g)pgGrid(g,chessItems(),"chess",1,chessList?"No hay partidas recientes.":"Escribe tu usuario y toca Buscar.");if(c)pgGrid(c,recentItems(),"rec",1,"Aquí quedan las partidas que analices.")}
 // en el teléfono las ramas ocupan el lugar del texto; se abren con su botón. En el computador hay espacio para las dos cosas
 const ramasOn=()=>S.ramas===true||(S.ramas!==false&&innerWidth>=900)||!!br;
 function anaPanel(){const A=S.ana;
@@ -3640,7 +3637,7 @@ function anaBind(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   $("panel").querySelectorAll("[data-me]").forEach(b=>b.onclick=()=>{const g=pendingG;pendingG=null;g.me=b.dataset.me;store.set("ajedrez-usuario",g.me==="w"?g.H.White:g.H.Black);startAnalysis(g)});
   on("aGo",()=>goText($("pgnIn").value));
   clearInterval(tipT);if(S.ana&&S.ana.state==="run")tipT=setInterval(()=>{const e=$("tipT");if(!e){clearInterval(tipT);return}tipI++;e.classList.remove("in");void e.offsetWidth;e.textContent=TIPS[tipI%TIPS.length];e.classList.add("in")},7000);
-  {const t=$("anTab");if(t){t.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;S.anTab=b.dataset.v;$("panel").querySelectorAll(".as").forEach(x=>x.classList.toggle("on",x.classList.contains("as-"+S.anTab)));t.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));snd("tap");anaListas()};requestAnimationFrame(anaListas);$("rcList").onclick=ev=>{const b=ev.target.closest("[data-rc]");if(b)openRecent(+b.dataset.rc)}}}
+  {const t=$("anTab");if(t){t.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;S.anTab=b.dataset.v;$("panel").querySelectorAll(".as").forEach(x=>x.classList.toggle("on",x.classList.contains("as-"+S.anTab)));t.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));snd("tap");anaListas()};anaListas();requestAnimationFrame(anaListas);$("rcList").onclick=ev=>{const b=ev.target.closest("[data-rc]");if(b)openRecent(+b.dataset.rc)}}}
   ["pgnIn","cUser"].forEach(id=>{const e=$(id);if(e){e.onfocus=()=>document.body.classList.add("kb");e.onblur=()=>setTimeout(()=>{if(!document.activeElement||!["pgnIn","cUser"].includes(document.activeElement.id))document.body.classList.remove("kb")},150)}});
   on("aPaste",async()=>{try{const t=await navigator.clipboard.readText();$("pgnIn").value=t;if(t.trim())goText(t)}catch(e){toast("Mantén presionado el cuadro y elige Pegar",2200)}});
   const d=$("dSeg");if(d)d.onclick=ev=>{const b=ev.target.closest("button");if(b){S.depth=+b.dataset.v;panel()}};
