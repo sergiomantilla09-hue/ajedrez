@@ -503,8 +503,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - **Insignias en la casilla de llegada**: "??" roja en el error, "!" verde en el castigo, "★"
   naranja en la jugada que tiende la celada.
 - **Destello rojo** en los bordes de la pantalla y sonido de error cuando se juega el error.
-- **Foco sin acercamiento**: en el castigo, el tablero no se mueve; se oscurece lo que está lejos de la pieza que golpea y de lo que
-  ataca, con el resto oscurecido; vuelve al tamaño normal en el paso siguiente.
+- **Foco sin acercamiento**: en el castigo el tablero no se mueve; se oscurece todo menos la pieza que golpea y lo que
+  ataca, y vuelve a la normalidad en el paso siguiente.
 - **Casillas rojas y flechas rojas** sobre lo que se ataca (las dos piezas del ataque doble, la
   pieza sin defensa, la atrapada…).
 - **Tentación con flecha amarilla punteada** antes de jugar el error: "parece natural porque…".
@@ -640,13 +640,17 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   razonables del rival. Lo suelto (golpes, mates, desvíos, cálculo) es **ejercicio** y se resuelve en el tablero normal. Un material nuevo
   entra como estudio solo si da para agotar un tema; si no, va a Ejercicios. Calidad, no cantidad: no hay cuota de videos al día.
 - El plan escrito, aprobado por Sergio, manda sobre todos los hilos: https://claude.ai/artifact/1cferpQEoMtHr8JDXBEa1C .
-- **Estudiar** (`openCam`): 35 estudios en 6 tramos, una página por tramo, de abajo hacia arriba y en zigzag; nunca desliza. Pestañas: Estudios,
-  Refuerzo y Tu día. La ficha del estudio dice qué recorre, abre su video y lista sus prácticas.
+- **Estudiar** (`openCam`) es un **caminito** (pedido de Sergio, v92): las paradas van en orden, de arriba hacia abajo (de izquierda a derecha en
+  pantallas anchas), unidas por un sendero que se pinta hasta donde vas. Cinco paradas por página como mucho; nunca desliza.
+  La que toca lleva el peón y dice "Sigue aquí".
+- **Se sabe sin abrirla si una parada tiene videoclase**: etiqueta azul "Videoclase" con su duración y un botón de video en el círculo. Si no la
+  tiene, dice "Videoclase pronto". Al lado van sus prácticas. A los videos de Estudiar se les dice **videoclase**, nunca solo "video" o "lección".
+- Pestañas: Estudios, Refuerzo y Tu día. La ficha del estudio dice qué recorre, abre su videoclase y lista sus prácticas.
 - **Ejercicios** (`openCam(null,null,"ej")`): 40 temas sueltos con su reto, y "Mezclados, a tu nivel" (`exGo`) para resolver sin tema.
 - **Un estudio = un solo video con todos sus caminos**, con capítulos marcados para volver a ver una parte, y al terminar se juega.
   Orden del video: la foto, las reglas, los caminos, castiga y cuídate, el plan con una partida modelo, el final, tu turno.
 - **Publicar un estudio:** ponerlo en `estudios.json` (5.4o) con el id de la última columna de `plan/estudios.txt`. La app lo detecta sola: se
-  enciende "Ver el estudio" y aparece la práctica de los caminos. Mientras no tenga video ni prácticas sale "En preparación" y no frena el tramo.
+  enciende "Ver la videoclase" y aparece la práctica de los caminos. Mientras no tenga video ni prácticas sale "En preparación" y no frena el tramo.
 - **Subir es difícil a propósito** (pedido de Sergio: "que no sea por darme gusto"). No se ablanda sin que él lo pida:
   - Ver **no aprueba**. El estudio se puede ver siempre y repetir todas las veces.
   - El reto depende de la práctica (`cmTipo`): `es` todos los caminos, cada uno dos veces seguidas sin error ni pista, con el rival al azar
@@ -668,6 +672,32 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - Los ejercicios por tema vienen de Lichess; sin internet se avisa y **no cuenta como fallo**.
 - Si un estudio tiene animación propia, se busca con `window.LECCION.tiene(id)` y se abre con `LECCION.abrir(id, alCerrar)`.
 - El libro de Sergio solo se cita por su página. **No se copia su texto ni se sube el PDF**, y su usuario de Chess.com no se escribe aquí.
+
+### 5.4q La videoclase de un estudio, en 3D (29-dic, v91)
+- Se llama **videoclase** (palabra de Sergio) en todos los botones y portadas, para que se sepa dónde hay una clase para aprender.
+- **Un estudio = un solo video** que agota un tema: "si juega esto, respondes esto, y si después esto otro...". Dura lo que pida el tema
+  (el Sistema Colle, 12:33). No se hacen lecciones de una sola jugada: un golpe suelto es un ejercicio y va al tablero normal (5.4p).
+- **Se hace uno, se muestra y se espera el visto bueno de Sergio** antes de empezar otro. Calidad, no cantidad.
+- **Capítulos y caminos**: un capítulo por tipo de respuesta del rival; dentro, cada camino vuelve a la posición de la que sale y su nombre se
+  ve sobre el tablero. Botón de capítulos, barra marcada, "Seguir en m:ss" si se dejó a medias.
+- **"Ver otra vez"** siempre a la vista y con su letrero: repite el camino que se está viendo; si acaba de empezar, el anterior.
+- **Tono de clase**: con calma, el porqué de cada jugada, un solo acorde suave de fondo. La jugada cae cuando la voz la nombra.
+- **Honesto**: si la posición queda pareja o una defensa es buena, se dice. Se enseña también el error propio más común.
+- **Las piezas se distinguen de un vistazo**: silueta propia, crema contra casi negro, y un detalle de otro color (cruz del rey, corona de bolas
+  de la dama, corte del alfil, crin del caballo, almenas de la torre). El tablero se ve desde arriba (66°) para que no se tapen.
+- **El tablero no se mueve nunca**: sin acercamientos, giros ni sacudidas. La barra nunca queda encima de él.
+- **La práctica es en el tablero normal**, nunca en el 3D: "Practicar en el tablero" abre el reto de todos los caminos (5.4p) con las líneas de
+  `estudios.json` (5.4o, `video=1`). Si el usuario juega otra jugada casi igual de buena (`tb`, a menos de 0,25) se le dice y no cuenta como error.
+- **Hacer un estudio**: guion en `estudio/animadas/guiones/<id>.txt` (formato explicado en `estudio.py`) → `estudio.py --jugadas <id>` (Stockfish:
+  tus jugadas buenas, los errores del rival de verdad, nada sin marcar) → `estudio.py <id>` (voz por capítulo, transcrita y comparada con el guion)
+  → `publicar.py AAAA-MM-DD <id>` → sus caminos en `estudio/lecciones.py` y `construir.py 17 <id>` → `probar.py` (390x760, 844x390 y una vez
+  `--entero`). El motor se junta con `motor.sh`.
+- **Archivos**: `animadas/indice.json`, `animadas/<id>-<resumen>.json` y `voz/lecciones/<id>-<resumen>.m4a` (56 kbps, unos 0,4 MB por minuto). El
+  resumen cambia con el contenido: nunca se reusa un nombre. La base del audio está en una sola constante, `VOZ_LECC`, siempre relativa.
+- **Voz**: Gemini, voz Puck; el plan gratis da unas 10 tomas al día por modelo y un estudio usa una por capítulo.
+- Guion, voz y dibujo propios: de los canales y del libro se toma el tema, no el material.
+- **Para otras partes de la app**: `LECCION.tiene(id)`, `lista()`, `vista(id)` y `abrir(id, alCerrar)`. Visto en `ajedrez-animadas`; por dónde iba, en
+  `ajedrez-video`.
 
 ### 5.4f Video quieto: nada se mueve mientras pasa el video
 - **El tablero tampoco se acerca ni se aleja** (29-dic, lo pidió Sergio): en el golpe solo se oscurece
@@ -980,6 +1010,8 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v85): 11 niveles de la máquina con Elo aproximado, calibrados con partidas (5.4b2).
 - 29-dic (v88): el caballo en todas las pantallas, más grande y con los colores de cada estilo (1.12b). Mi progreso en pestañas,
   listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
+- 29-dic (v92): Estudiar es un caminito con las videoclases marcadas en cada parada (5.4p).
+- 29-dic (v91): primer estudio completo, el Sistema Colle (5.4q): un video de 12:33 con 10 capítulos y 26 caminos para practicar en el tablero normal. Piezas 3D nuevas. El tablero ya no se acerca en los videos.
 - 29-dic (v90): Estudiar pasa a 35 estudios completos y los 40 temas sueltos van a Ejercicios (5.4p). Reto nuevo: todos los caminos de un estudio.
 - 29-dic (v89): el camino hacia 2200 (5.4p): 212 peldaños con retos, repasos, refuerzo y examen por tramo; 12 lecciones de trampas con las dos caras. Junta v83 a v88.
 - 29-dic (v87): sección "Estudiar" (5.4o): tres lecciones propias con 20 patrones y práctica en la que el rival elige al azar por dónde seguir. El inicio en horizontal y computador pasa a cuatro tarjetas por fila.

@@ -10,7 +10,7 @@ try:
         b = p.chromium.launch(executable_path=os.environ.get("CHROME") or None); pg = b.new_page()
         pg.route("**/*", lambda r: r.continue_() if "localhost" in r.request.url else r.abort())
         pg.goto(f"http://localhost:{puerto}/index.html"); pg.wait_for_timeout(500)
-        t = pg.evaluate("""async()=>{const D=await __est.data(),o=new Set();for(const L of D){for(const s of [__est.steps(L),...L.l.map((_,j)=>__est.steps(L,j))].flat()){const x=s.k==="quiz"?s.q:s.say;if(x)o.add(__vcx.hab(x))}}return[...o]}""")
+        t = pg.evaluate("""async()=>{const D=await __est.data(),o=new Set();for(const L of D.filter(x=>!x.video)){for(const s of [__est.steps(L),...L.l.map((_,j)=>__est.steps(L,j))].flat()){const x=s.k==="quiz"?s.q:s.say;if(x)o.add(__vcx.hab(x))}}return[...o]}""")
         b.close()
 finally: srv.kill()
 json.dump(t, open(sys.argv[1], "w"), ensure_ascii=False, indent=0); print(len(t), "textos")

@@ -18,9 +18,9 @@ PGN = '[White "Sergio"]\n[Black "Rival con nombre largo"]\n[WhiteElo "1180"]\n[B
 REVISA = r"""()=>{
 const out=[],H=innerHeight,W=innerWidth,n=e=>(e.id?'#'+e.id:e.tagName.toLowerCase()+'.'+[...e.classList].slice(0,2).join('.'))+' "'+(e.innerText||'').trim().replace(/\s+/g,' ').slice(0,22)+'"';
 const vis=e=>{let o=1,p=e;while(p&&p.nodeType===1){const c=getComputedStyle(p);if(c.display==='none'||c.visibility==='hidden')return false;o*=+c.opacity;p=p.parentElement}return o>.15};
-const capas=[...document.querySelectorAll('.home.on,.rev.on,.sheet.on,.surp.on,.vc.on')].filter(vis),alto=capas.sort((a,b)=>(+getComputedStyle(b).zIndex||0)-(+getComputedStyle(a).zIndex||0))[0];
+const capas=[...document.querySelectorAll('.home.on,.rev.on,.sheet.on,.surp.on,.vc.on,#l3.on')].filter(vis),alto=capas.sort((a,b)=>(+getComputedStyle(b).zIndex||0)-(+getComputedStyle(a).zIndex||0))[0];
 const raiz=alto||(document.body.classList.contains('menu')?document.querySelector('.tabs'):document.body);
-const todo=[...raiz.querySelectorAll('*')].filter(e=>{if(!alto&&raiz===document.body&&e.closest('.home,.rev,.sheet,.surp,.vc,.tabs,.wait,.toast'))return false;const r=e.getBoundingClientRect();return r.width>3&&r.height>3&&vis(e)});
+const todo=[...raiz.querySelectorAll('*')].filter(e=>{if(!alto&&raiz===document.body&&e.closest('.home,.rev,.sheet,.surp,.vc,#l3,.tabs,.wait,.toast'))return false;const r=e.getBoundingClientRect();return r.width>3&&r.height>3&&vis(e)});
 for(const e of todo){const c=getComputedStyle(e);
   if(!e.matches('.pl')&&/(auto|scroll)/.test(c.overflowY)&&e.scrollHeight>e.clientHeight+3)out.push('desliza '+n(e)+' '+e.scrollHeight+'>'+e.clientHeight);
   if(c.overflowY==='hidden'&&e.closest('.dock,.sh,.rv2')&&!e.closest('svg,.pl,.board,.bar,.pbar')&&e.scrollHeight>e.clientHeight+4&&c.webkitLineClamp==='none'&&!/ellipsis/.test(c.textOverflow))out.push('escondido '+n(e)+' '+e.scrollHeight+'>'+e.clientHeight)}
@@ -36,7 +36,7 @@ for(const e of bt){const r=e.getBoundingClientRect();
     if(q.width&&pc.textOverflow!=='ellipsis'&&pc.webkitLineClamp==='none'&&(q.right>r.right-2||q.left<r.left+2||q.bottom>r.bottom+2||q.top<r.top-2))out.push('texto se sale '+n(e)+' '+Math.round(q.width)+' en '+Math.round(r.width))}}}
 for(let i=0;i<bt.length;i++)for(let j=i+1;j<bt.length;j++){const a=bt[i],b=bt[j];if(a.contains(b)||b.contains(a)||a.closest('.foimg')||b.closest('.foimg'))continue;const p=a.getBoundingClientRect(),q=b.getBoundingClientRect(),w=Math.min(p.right,q.right)-Math.max(p.left,q.left),h=Math.min(p.bottom,q.bottom)-Math.max(p.top,q.top);if(w>2&&h>2)out.push('encima '+n(a)+' y '+n(b))}
 const EM=/[\u{1F000}-\u{1FAFF}\u2600-\u26FF\u2700-\u2712\u2714\u2716-\u27BF\u23E9-\u23FA\u25B6\u25C0\u2B00-\u2BFF\uFE0F\u21BA\u21C5\u26F6]/u,tw=document.createTreeWalker(raiz,4);let x;
-while(x=tw.nextNode())if(EM.test(x.data)&&!x.parentElement.closest('script,style,template,.hbg,.spk')&&vis(x.parentElement)&&(alto||raiz!==document.body||!x.parentElement.closest('.home,.rev,.sheet,.surp,.vc,.tabs')))out.push('emoji "'+x.data.trim().slice(0,24)+'"');
+while(x=tw.nextNode())if(EM.test(x.data)&&!x.parentElement.closest('script,style,template,.hbg,.spk')&&vis(x.parentElement)&&(alto||raiz!==document.body||!x.parentElement.closest('.home,.rev,.sheet,.surp,.vc,#l3,.tabs')))out.push('emoji "'+x.data.trim().slice(0,24)+'"');
 const bo=document.querySelector('.board').getBoundingClientRect();if(!alto&&vis(document.querySelector('.stage'))&&W<900&&bo.width<Math.min(W-46,620)-2)out.push('tablero chico '+Math.round(bo.width));
 for(const e of todo)if(e.matches('.a3'))out.push('letra al mínimo '+n(e));
 if(document.documentElement.scrollHeight>H+2&&!alto)out.push('desliza la página');
@@ -209,6 +209,8 @@ async def t_caballo(r):
     await r.clic("#home .hcab"); await r.espera(400); await r.ver("caballo-regresa", ".top .logo"); await r.clic(".top .logo"); await r.hasta(inicio)
     await r.entra("bOp"); await r.clic("#sheet [data-cab]"); await r.hasta(inicio)
     await r.entra("cas"); await r.clic("#bCasVid"); await r.hasta("#vc.on"); await r.clic("#vc [data-cab]"); await r.hasta(inicio)
+    await r.clic("#hCont"); await r.espera(400); await r.js("()=>{LECCION.abrir('colle')}"); await r.hasta("#l3 [data-a=ver]:not([disabled])", 40000); await r.clic("#l3 [data-cab]"); await r.hasta(inicio)
+    if await r.js("()=>!!document.querySelector('#l3')"): r.anota("caballo", ["dejó abierto el video del estudio"])
     if await r.js("()=>document.querySelectorAll('.sheet.on,.vc.on').length"): r.anota("caballo", ["dejó una ventana abierta detrás del inicio"])
     await r.entra("bReset"); await r.casilla("e2", "e4"); await r.clic("#bSave"); await r.clic("#prSheet [data-cab]"); await r.hasta(inicio)
     await r.clic("#home .hcab"); await r.espera(400)
@@ -333,17 +335,19 @@ async def t_camino(r):
     # el plan de estudio (DISENO.md 5.4p): estudios, refuerzo, tu día, fichas y cada clase de reto
     ya = time.time() * 1000; paso = lambda ok, r, d: {"ok": ok, "r": r, "f": 0 if ok else 2, "due": ya + d * DIA}
     await r.abre({**RAPIDO, "ajedrez-camino": {"p": {"doble-caballo": paso(1, 2, 5), "clavada": paso(1, 1, 3), "descubierto": paso(1, 0, -1), "pasillo": paso(1, 3, 0), "mate-coz": paso(0, 0, 0)}, "e": {"1": {"pz": 1, "g": [1]}}}})
-    await r.entra("bEst"); await r.ver("camino", "#cmSheet .cmgo"); await r.clic('#cmSheet [data-pag="1"]'); await r.ver("camino-pagina-2", '#cmSheet [data-es="italiana"]')
+    await r.entra("bEst"); await r.ver("camino", "#cmSheet .cmgo"); await r.clic('#cmSheet [data-pag="1"]'); await r.ver("camino-examen", '#cmSheet [data-cm="examen-1"]'); await r.clic('#cmSheet [data-pag="1"]'); await r.ver("camino-pagina-2", '#cmSheet [data-es="italiana"]')
     for v, debe in (("ref", ".cmr [data-cm]"), ("dia", '[data-dia="par"]')): await r.clic(f'#cmTab [data-v="{v}"]'); await r.ver("camino-" + v, "#cmSheet " + debe)
     await r.clic('#cmTab [data-v="cam"]')
-    for i, nombre in (("colle", "estudio-en-preparacion"), ("rey-peon", "estudio-practicas"), ("negras-e4", "estudio-con-video"), ("e-ulvestad", "ficha-caminos"), ("trampas-raras", "ficha-trampas"), ("examen-1", "ficha-examen"), ("clavada", "ficha-repaso")):
+    for i, nombre in (("abiertas-n", "estudio-en-preparacion"), ("colle", "estudio-completo"), ("rey-peon", "estudio-practicas"), ("negras-e4", "estudio-con-video"), ("e-ulvestad", "ficha-caminos"), ("trampas-raras", "ficha-trampas"), ("examen-1", "ficha-examen"), ("clavada", "ficha-repaso")):
         await r.js("i=>__cm.open(i)", i); await r.ver(nombre, "#cmVuelve")
     await r.js("()=>__cm.open('trampas-dama')"); await r.espera(200); await r.clic("#cmX")
-    for i, nombre, debe in (("trampas-dama", "reto-trampa", "#pzHint"), ("lucena", "reto-final", "#cmRinde"), ("italiana-idea", "reto-linea", ".opb"), ("cuanto-pienso", "reto-guiada", "#cmLec"), ("e-ulvestad", "reto-caminos", "#cmLec"), ("examen-1", "examen-partida", "#cmRinde"), ("clavada", "reto-sin-internet", "#cmSheet .coach")):
+    for i, nombre, debe in (("trampas-dama", "reto-trampa", "#pzHint"), ("lucena", "reto-final", "#cmRinde"), ("italiana-idea", "reto-linea", ".opb"), ("cuanto-pienso", "reto-guiada", "#cmLec"), ("e-ulvestad", "reto-caminos", "#cmLec"), ("e-colle", "reto-caminos-largo", "#cmLec"), ("examen-1", "examen-partida", "#cmRinde"), ("clavada", "reto-sin-internet", "#cmSheet .coach")):
         await r.js("i=>{__cm.reto(i)}", i); await r.ver(nombre, debe, 15000, 2600)
 async def t_estudiar(r):
     await r.abre({**RAPIDO}); await r.entra("bEst"); await r.clic("#cmX"); await r.js("()=>__est.play('ulvestad')"); await r.espera(600); await r.clic("#esLs"); await r.ver("lecciones", "#esSheet [data-ver]")
     await r.clic("#esSheet [data-jug]"); await r.ver("leccion-jugar", "#esVer", 15000, 900); await r.clic("#esLs"); await r.clic("#esSheet [data-ver]"); await r.ver("leccion-video", "#vc.on #vcCap", 15000); await r.clic("#vcX")
+    # el video 3D de un estudio (5.4q): portada y capítulos
+    await r.js("()=>{LECCION.abrir('colle')}"); await r.ver("estudio-portada", "#l3 [data-a=ver]:not([disabled])", 40000); await r.clic("#l3 [data-a=lista]"); await r.ver("estudio-capitulos", "#l3 .ct-m.on")
 async def t_guiado(r):
     await r.abre(); await r.entra("bPlan"); await r.ver("juego-guiado", "#guCol"); await r.espera(500)
     await r.casilla("e2", "e4"); await r.ver("juego-guiado-comentario", ".coach b", 40000)
