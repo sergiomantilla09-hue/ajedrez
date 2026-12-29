@@ -3,7 +3,7 @@
 # Falla si algo pasa de los límites de Cloudflare (25 MiB por archivo; 20.000 archivos en el plan gratis).
 set -e
 cd "$(dirname "$0")/.."
-sueltos=$(git ls-files -o --exclude-standard)
+sueltos=$(git ls-files -o --exclude-standard -x dist -x .wrangler -x node_modules)
 [ -z "$sueltos" ] || { echo "Hay archivos sin agregar a git, que no se publicarían: $sueltos" >&2; exit 1; }
 rm -rf dist; mkdir dist
 # solo archivos de git, sin las herramientas con las que se construye la app
