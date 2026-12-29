@@ -346,8 +346,9 @@ async def t_camino(r):
 async def t_estudiar(r):
     await r.abre({**RAPIDO}); await r.entra("bEst"); await r.clic("#cmX"); await r.js("()=>__est.play('ulvestad')"); await r.espera(600); await r.clic("#esLs"); await r.ver("lecciones", "#esSheet [data-ver]")
     await r.clic("#esSheet [data-jug]"); await r.ver("leccion-jugar", "#esVer", 15000, 900); await r.clic("#esLs"); await r.clic("#esSheet [data-ver]"); await r.ver("leccion-video", "#vc.on #vcCap", 15000); await r.clic("#vcX")
-    # el video 3D de un estudio (5.4q): portada y capítulos
+    # la videoclase de un estudio (5.4q): portada, capítulos y estilos
     await r.js("()=>{LECCION.abrir('colle')}"); await r.ver("estudio-portada", "#l3 [data-a=ver]:not([disabled])", 40000); await r.clic("#l3 [data-a=lista]"); await r.ver("estudio-capitulos", "#l3 .ct-m.on")
+    await r.clic("#l3 [data-a=lista]"); await r.clic("#l3 [data-a=estilo]"); await r.ver("estudio-estilos", "#l3 .ct-e.on"); await r.clic('#l3 [data-e="libro"]'); await r.clic("#l3 [data-a=estilo]"); await r.ver("estudio-libro", "#l3 .papel")
 async def t_guiado(r):
     await r.abre(); await r.entra("bPlan"); await r.ver("juego-guiado", "#guCol"); await r.espera(500)
     await r.casilla("e2", "e4"); await r.ver("juego-guiado-comentario", ".coach b", 40000)

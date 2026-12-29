@@ -2261,13 +2261,13 @@ function estPanel(){const c=estCtx();if(!c){if(!ESD)estData().then(()=>{if(S.mod
   <div class="fila">${c.done&&!mate?bt("esSeg","peon","Seguir jugando","jugar"):bt("esRe","restart","Repetir","paso")}${bt("esAz","dado","Otra al azar","sorpresa")}${bt("esVer","play","Ver lección","explica")}${bt("esLs","list","Lecciones","lista")}</div>`}
 function estBind(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f},e=S.est;on("esLs",openEst);if(!e)return;on("esAz",()=>estPlay(e.id));on("esRe",()=>estPlay(e.id,e.j));on("esVer",()=>estOpen(e.id));
   on("esSeg",()=>{e.free=true;e.msg="";drawAll();setTimeout(auto,300)})}
-// ---- lecciones animadas (DISENO 5.4q): el motor 3D se baja solo al abrir la primera ----
+// ---- lecciones animadas (DISENO 5.4q): el motor se baja solo al abrir la primera ----
 const VOZ_LECC="voz/lecciones/";let LAS=null;const lecData=()=>LAS?Promise.resolve(LAS):fetchT("animadas/indice.json",9000).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>LAS=d);
 const lecVio=id=>store.get("ajedrez-animadas",{})[id]||0;
 let lecCorre=null;const LECCION=window.LECCION={tiene:id=>!!(LAS&&LAS.some(x=>x.id===id)),lista:lecData,vista:lecVio,motor:()=>lecCorre,cerrar(){if(lecCorre){try{lecCorre.cierra()}catch(e){}lecCorre=null}const c=$("l3");if(c)c.remove()},
   async abrir(id,al){try{await lecData()}catch(e){toast("No pude cargar la lección. Revisa la conexión.",2200);return false}const L=LAS.find(x=>x.id===id);if(!L)return false;
     LECCION.cerrar();if(T.on)tourStop();stopDemo();try{speechSynthesis.cancel()}catch(e){}const c=document.createElement("div");c.id="l3";c.className="on";c.setAttribute("role","dialog");c.setAttribute("aria-label",L.n);c.innerHTML=`${CAB}<p>Preparando el tablero…</p>${cerrar("l3X")}`;document.body.appendChild(c);const fuera=()=>{LECCION.cerrar();if(al)al(lecVio(id))},jugar=()=>{LECCION.cerrar();if($("home").classList.contains("on"))homeClose();$("esSheet").classList.remove("on");$("cmSheet").classList.remove("on");cmData().then(()=>cmDe("e-"+id)?cmReto("e-"+id):estPlay(id)).catch(()=>estPlay(id))};$("l3X").onclick=fuera;
-    try{const[m,d]=await Promise.all([import("./animadas/motor.js"),fetchT("animadas/"+id+"-"+L.h+".json",12000).then(r=>{if(!r.ok)throw 0;return r.json()})]);if(!c.isConnected)return false;const k=await m.abrir(c,d,{audio:VOZ_LECC+id+"-"+L.h+".m4a",cerrar:fuera,marca:CAB,...(L.e?{fin:[{t:"Practicar en el tablero",f:jugar}],desde:(store.get("ajedrez-video",{}))[id]||0,avance:t=>{const A=store.get("ajedrez-video",{});A[id]=Math.round(t);store.set("ajedrez-video",A)}}:{}),alTerminar:g=>{const A=store.get("ajedrez-animadas",{});A[id]=Math.max(A[id]||0,g?2:1);store.set("ajedrez-animadas",A)}});if(!c.isConnected){k.cierra();return false}lecCorre=k;c.querySelector("p").remove();$("l3X").remove();c.querySelector(":scope>.logo").remove();return true}
+    try{const[m,d]=await Promise.all([import("./animadas/motor.js"),fetchT("animadas/"+id+"-"+L.h+".json",12000).then(r=>{if(!r.ok)throw 0;return r.json()})]);if(!c.isConnected)return false;const k=await m.abrir(c,d,{audio:VOZ_LECC+id+"-"+L.h+".m4a",cerrar:fuera,marca:CAB,piezas:{arte:ART,detalle:DET},estilo:store.get("ajedrez-video-estilo","clasico"),alEstilo:n=>store.set("ajedrez-video-estilo",n),...(L.e?{fin:[{t:"Practicar en el tablero",f:jugar}],desde:(store.get("ajedrez-video",{}))[id]||0,avance:t=>{const A=store.get("ajedrez-video",{});A[id]=Math.round(t);store.set("ajedrez-video",A)}}:{}),alTerminar:g=>{const A=store.get("ajedrez-animadas",{});A[id]=Math.max(A[id]||0,g?2:1);store.set("ajedrez-animadas",A)}});if(!c.isConnected){k.cierra();return false}lecCorre=k;c.querySelector("p").remove();$("l3X").remove();c.querySelector(":scope>.logo").remove();return true}
     catch(e){console.error(e);if(c.isConnected)c.querySelector("p").textContent="No pude abrir la lección. Revisa la conexión y prueba otra vez.";return false}}};
 lecData().catch(()=>{});
 async function openEst(){try{await estData()}catch(e){toast("No pude cargar las lecciones. Revisa la conexión.",2200);return}
@@ -4031,7 +4031,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="92";
+const APPV="93";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}

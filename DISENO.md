@@ -673,7 +673,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - Si un estudio tiene animación propia, se busca con `window.LECCION.tiene(id)` y se abre con `LECCION.abrir(id, alCerrar)`.
 - El libro de Sergio solo se cita por su página. **No se copia su texto ni se sube el PDF**, y su usuario de Chess.com no se escribe aquí.
 
-### 5.4q La videoclase de un estudio, en 3D (29-dic, v91)
+### 5.4q La videoclase de un estudio, en 2D (29-dic, v93)
 - Se llama **videoclase** (palabra de Sergio) en todos los botones y portadas, para que se sepa dónde hay una clase para aprender.
 - **Un estudio = un solo video** que agota un tema: "si juega esto, respondes esto, y si después esto otro...". Dura lo que pida el tema
   (el Sistema Colle, 12:33). No se hacen lecciones de una sola jugada: un golpe suelto es un ejercicio y va al tablero normal (5.4p).
@@ -683,15 +683,21 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - **"Ver otra vez"** siempre a la vista y con su letrero: repite el camino que se está viendo; si acaba de empezar, el anterior.
 - **Tono de clase**: con calma, el porqué de cada jugada, un solo acorde suave de fondo. La jugada cae cuando la voz la nombra.
 - **Honesto**: si la posición queda pareja o una defensa es buena, se dice. Se enseña también el error propio más común.
-- **Las piezas se distinguen de un vistazo**: silueta propia, crema contra casi negro, y un detalle de otro color (cruz del rey, corona de bolas
-  de la dama, corte del alfil, crin del caballo, almenas de la torre). El tablero se ve desde arriba (66°) para que no se tapen.
+- **Tablero plano, en 2D** (Sergio: en 3D las piezas "no se ven muy bien"; la voz y los efectos sí le encantan): las mismas piezas de la app
+  (`ART` y `DET`), vistas de frente. Se quedan los efectos: casilla encendida, onda, estela, flechas, sellos y piezas que se rompen.
+- **Cuatro estilos para elegir** (le gustaron todos): Clásico, Neón, Madera y Libro. Botón de la paleta, arriba; se cambia con el video andando,
+  cada opción se enseña con un trozo de su tablero y la app recuerda la elegida (`ajedrez-video-estilo`). Son la única excepción a los colores
+  de 1.7. Un estilo nuevo es una entrada más en `ESTILOS` (`animadas/motor.js`), y las piezas claras y oscuras se tienen que distinguir en él.
+- **El audio nunca se mueve solo** (falló en el iPhone de Sergio: la voz se devolvía cada dos segundos). Algunos iPhone dejan pegado
+  `currentTime` aunque la voz siga; el video lleva su propio reloj, que arranca cuando suena el audio y solo se corrige con una hora nueva.
+  Solo la persona mueve el audio. Se comprueba con `probar-audio.py`, que imita ese iPhone.
 - **El tablero no se mueve nunca**: sin acercamientos, giros ni sacudidas. La barra nunca queda encima de él.
-- **La práctica es en el tablero normal**, nunca en el 3D: "Practicar en el tablero" abre el reto de todos los caminos (5.4p) con las líneas de
+- **La práctica es en el tablero normal**, nunca dentro del video: "Practicar en el tablero" abre el reto de todos los caminos (5.4p) con las líneas de
   `estudios.json` (5.4o, `video=1`). Si el usuario juega otra jugada casi igual de buena (`tb`, a menos de 0,25) se le dice y no cuenta como error.
 - **Hacer un estudio**: guion en `estudio/animadas/guiones/<id>.txt` (formato explicado en `estudio.py`) → `estudio.py --jugadas <id>` (Stockfish:
   tus jugadas buenas, los errores del rival de verdad, nada sin marcar) → `estudio.py <id>` (voz por capítulo, transcrita y comparada con el guion)
   → `publicar.py AAAA-MM-DD <id>` → sus caminos en `estudio/lecciones.py` y `construir.py 17 <id>` → `probar.py` (390x760, 844x390 y una vez
-  `--entero`). El motor se junta con `motor.sh`.
+  `--entero`) y `probar-audio.py`. El motor es `animadas/motor.js`, a mano y sin librerías: no hay que juntar nada.
 - **Archivos**: `animadas/indice.json`, `animadas/<id>-<resumen>.json` y `voz/lecciones/<id>-<resumen>.m4a` (56 kbps, unos 0,4 MB por minuto). El
   resumen cambia con el contenido: nunca se reusa un nombre. La base del audio está en una sola constante, `VOZ_LECC`, siempre relativa.
 - **Voz**: Gemini, voz Puck; el plan gratis da unas 10 tomas al día por modelo y un estudio usa una por capítulo.
@@ -701,7 +707,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 
 ### 5.4f Video quieto: nada se mueve mientras pasa el video
 - **El tablero tampoco se acerca ni se aleja** (29-dic, lo pidió Sergio): en el golpe solo se oscurece
-  lo que está lejos. Se mueven las piezas, nunca la cámara. Vale también para las lecciones en 3D.
+  lo que está lejos. Se mueven las piezas, nunca la cámara. Vale también para las videoclases.
 - Cada zona del video tiene **alto fijo**: barra de arriba (38 px), nombre de la variante y
   jugada (30 px, una sola línea; si el nombre es largo se corta con "…"), tablero, caja del texto
   y botones (52 px). El tablero se calcula con el alto de la pantalla y **no depende del texto**.
@@ -1010,6 +1016,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v85): 11 niveles de la máquina con Elo aproximado, calibrados con partidas (5.4b2).
 - 29-dic (v88): el caballo en todas las pantallas, más grande y con los colores de cada estilo (1.12b). Mi progreso en pestañas,
   listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
+- 29-dic (v93): la videoclase pasa a 2D con cuatro estilos para elegir, y la voz ya no se devuelve en el iPhone (5.4q).
 - 29-dic (v92): Estudiar es un caminito con las videoclases marcadas en cada parada (5.4p).
 - 29-dic (v91): primer estudio completo, el Sistema Colle (5.4q): un video de 12:33 con 10 capítulos y 26 caminos para practicar en el tablero normal. Piezas 3D nuevas. El tablero ya no se acerca en los videos.
 - 29-dic (v90): Estudiar pasa a 35 estudios completos y los 40 temas sueltos van a Ejercicios (5.4p). Reto nuevo: todos los caminos de un estudio.
