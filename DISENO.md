@@ -845,6 +845,8 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - **28-dic-2026** · Detalles: captura con impacto, polvo, clavada que tiembla, jaque y mate, pieza
   que se levanta (1.12).
 - **28-dic-2026** · Estela al mover y la pieza tocada ya no se sale de su casilla (1.11).
+- **29-dic-2026** · Castígalos vuelve a mostrar su lista de trampas: el botón de las celadas en
+  video ocupaba su lugar.
 
 ---
 - 29-dic (v82): cadencias de movimiento al azar, piezas capturadas que se rompen en pedazos y arreglo del rey que quedaba tildado tras un jaque o mate.
