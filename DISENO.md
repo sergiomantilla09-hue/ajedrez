@@ -228,6 +228,18 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 - Regla para lo nuevo: nada de colores sueltos; todo con las variables, para que funcione en
   los dos estilos.
 
+### 1.13 Cadencias al azar, piezas que se rompen y nada se queda pegado (29-dic)
+- **Cadencias:** cada jugada elige al azar una de cuatro formas de moverse: *deslizar*
+  (rápida, se pasa un poquito y vuelve), *salto* (arco alto), *flotar* (lenta y suave)
+  y *golpe* (rápida, aterriza con fuerza). El caballo siempre hace la L.
+- **Captura que rompe:** la pieza tomada se parte en 7 a 9 pedazos de su propio dibujo
+  que salen volando, giran, caen con gravedad y se desvanecen (`fxShatter`). Pasa igual en el
+  tablero y en los videos. Si el teléfono pide menos movimiento, solo desaparece.
+- **Regla: ningún efecto sobrevive a la partida.** El rey que cae en el mate y los
+  temblores usan animaciones que se quedan puestas; al empezar otra partida, rehacer el tablero
+  o saltar en un video, `fxReset` las cancela y limpia los pedazos. (Error: el rey quedaba
+  "tildado" en la partida siguiente.)
+
 ## 2. Explicaciones y análisis (el entrenador)
 
 ### 2.1 Todo movimiento que se menciona se juega en el tablero
@@ -835,6 +847,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - **28-dic-2026** · Estela al mover y la pieza tocada ya no se sale de su casilla (1.11).
 
 ---
+- 29-dic (v82): cadencias de movimiento al azar, piezas capturadas que se rompen en pedazos y arreglo del rey que quedaba tildado tras un jaque o mate.
 
 ## 9. Pendientes
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.
