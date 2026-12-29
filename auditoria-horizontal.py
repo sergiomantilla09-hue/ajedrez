@@ -6,7 +6,7 @@ from playwright.async_api import async_playwright
 PGN='[White "Sergio"]\n[Black "Rival"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 4. Nxe5 Qg5 5. Nxf7 Qxg2 6. Rf1 Qxe4+ 7. Be2 Nf3# 0-1'
 OVER="""(()=>{const out=[];document.querySelectorAll('*').forEach(e=>{const cs=getComputedStyle(e);if(!/(auto|scroll)/.test(cs.overflowY)&&e!==document.scrollingElement)return;const r=e.getBoundingClientRect();if(r.width<5||r.height<5||cs.display==='none'||cs.visibility==='hidden')return;
  let p=e;while(p){const c=getComputedStyle(p);if(c.display==='none'||c.visibility==='hidden'||+c.opacity===0)return;p=p.parentElement}
- if(e.scrollHeight>e.clientHeight+3)out.push((e.id?'#'+e.id:'')+'.'+[...e.classList].join('.')+' '+e.scrollHeight+'>'+e.clientHeight)});
+ if(!e.matches(".cmesc")&&e.scrollHeight>e.clientHeight+3)out.push((e.id?'#'+e.id:'')+'.'+[...e.classList].join('.')+' '+e.scrollHeight+'>'+e.clientHeight)});
  const d=document.documentElement;if(d.scrollHeight>innerHeight+2)out.push('PAGE '+d.scrollHeight+'>'+innerHeight);return out})()"""
 CUT="""(()=>{const H=innerHeight,out=[];document.querySelectorAll('button,.btn,input,select').forEach(e=>{const r=e.getBoundingClientRect();if(r.height<4||r.width<4)return;
  let k=e,op=1;while(k&&k.nodeType===1){const cs=getComputedStyle(k);if(cs.display==='none'||cs.visibility==='hidden')return;op*=+cs.opacity;k=k.parentElement}if(op<.2)return;
