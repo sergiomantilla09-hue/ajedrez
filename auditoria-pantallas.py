@@ -323,26 +323,26 @@ async def t_hoy(r):
         await r.ir("bInicio"); await r.clic(f'#home [data-hoy="{k}"]'); await r.ver("hoy-" + k, debe, 15000)
         if k == "vid": await r.clic("#vcX")
 async def t_ejercicios(r):
-    await r.abre({"ajedrez-pz-rating": 1200}); await r.entra("bEx"); await r.ver("ejercicio", "#pzHint", 15000, 1800)
+    await r.abre({"ajedrez-pz-rating": 1200}); await r.entra("bEx"); await r.ver("ejercicios-temas", "#ejNivel"); await r.clic("#ejNivel"); await r.ver("ejercicio", "#pzHint", 15000, 1800)
     await r.clic("#pzLvB"); await r.ver("nivel", "#pzSheet #bkS")
     copia = json.dumps({"app": "ajedrez-progreso", "fecha": "2026-12-20T10:00:00Z", "nivel": 1200, "datos": {}})
     await r.pg.set_input_files("#bkF", {"name": "copia.txt", "mimeType": "text/plain", "buffer": copia.encode()}); await r.ver("nivel-recuperar-copia", "#prSheet #prSi"); await r.clic("#prNo"); await r.clic("#lvX")
     await r.clic("#pzHint"); await r.ver("ejercicio-pista", "#pzSol", asienta=150); await r.clic("#pzSol"); await r.ver("ejercicio-resuelto", "#pzExp", 40000)
     await r.clic("#pzExp"); await r.ver("ejercicio-explicado", "#tourBar.on", 15000); await r.clic("#tbClose")
 async def t_camino(r):
-    # el plan de estudio (DISENO.md 5.4p): camino, refuerzo, tu día, fichas y cada clase de reto
+    # el plan de estudio (DISENO.md 5.4p): estudios, refuerzo, tu día, fichas y cada clase de reto
     ya = time.time() * 1000; paso = lambda ok, r, d: {"ok": ok, "r": r, "f": 0 if ok else 2, "due": ya + d * DIA}
     await r.abre({**RAPIDO, "ajedrez-camino": {"p": {"doble-caballo": paso(1, 2, 5), "clavada": paso(1, 1, 3), "descubierto": paso(1, 0, -1), "pasillo": paso(1, 3, 0), "mate-coz": paso(0, 0, 0)}, "e": {"1": {"pz": 1, "g": [1]}}}})
-    await r.entra("bEst"); await r.ver("camino", "#cmSheet .cmgo"); await r.clic('#cmSheet [data-pag="1"]'); await r.ver("camino-pagina-2", '#cmSheet [data-cm="trampas-dama"]')
+    await r.entra("bEst"); await r.ver("camino", "#cmSheet .cmgo"); await r.clic('#cmSheet [data-pag="1"]'); await r.ver("camino-pagina-2", '#cmSheet [data-es="italiana"]')
     for v, debe in (("ref", ".cmr [data-cm]"), ("dia", '[data-dia="par"]')): await r.clic(f'#cmTab [data-v="{v}"]'); await r.ver("camino-" + v, "#cmSheet " + debe)
     await r.clic('#cmTab [data-v="cam"]')
-    for i, nombre in (("trampas-raras", "ficha-trampas"), ("examen-1", "ficha-examen"), ("clavada", "ficha-repaso")):
+    for i, nombre in (("colle", "estudio-en-preparacion"), ("rey-peon", "estudio-practicas"), ("negras-e4", "estudio-con-video"), ("e-ulvestad", "ficha-caminos"), ("trampas-raras", "ficha-trampas"), ("examen-1", "ficha-examen"), ("clavada", "ficha-repaso")):
         await r.js("i=>__cm.open(i)", i); await r.ver(nombre, "#cmVuelve")
     await r.js("()=>__cm.open('trampas-dama')"); await r.espera(200); await r.clic("#cmX")
-    for i, nombre, debe in (("trampas-dama", "reto-trampa", "#pzHint"), ("lucena", "reto-final", "#cmRinde"), ("italiana-idea", "reto-linea", ".opb"), ("cuanto-pienso", "reto-guiada", "#cmLec"), ("examen-1", "examen-partida", "#cmRinde"), ("clavada", "reto-sin-internet", "#cmSheet .coach")):
+    for i, nombre, debe in (("trampas-dama", "reto-trampa", "#pzHint"), ("lucena", "reto-final", "#cmRinde"), ("italiana-idea", "reto-linea", ".opb"), ("cuanto-pienso", "reto-guiada", "#cmLec"), ("e-ulvestad", "reto-caminos", "#cmLec"), ("examen-1", "examen-partida", "#cmRinde"), ("clavada", "reto-sin-internet", "#cmSheet .coach")):
         await r.js("i=>{__cm.reto(i)}", i); await r.ver(nombre, debe, 15000, 2600)
 async def t_estudiar(r):
-    await r.abre({**RAPIDO}); await r.entra("bEst"); await r.clic('#cmTab [data-v="les"]'); await r.ver("lecciones", "#esSheet [data-ver]")
+    await r.abre({**RAPIDO}); await r.entra("bEst"); await r.clic("#cmX"); await r.js("()=>__est.play('ulvestad')"); await r.espera(600); await r.clic("#esLs"); await r.ver("lecciones", "#esSheet [data-ver]")
     await r.clic("#esSheet [data-jug]"); await r.ver("leccion-jugar", "#esVer", 15000, 900); await r.clic("#esLs"); await r.clic("#esSheet [data-ver]"); await r.ver("leccion-video", "#vc.on #vcCap", 15000); await r.clic("#vcX")
 async def t_guiado(r):
     await r.abre(); await r.entra("bPlan"); await r.ver("juego-guiado", "#guCol"); await r.espera(500)

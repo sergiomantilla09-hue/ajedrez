@@ -635,32 +635,38 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - En un gambito, nuestras jugadas de apuesta pueden perder algo según el motor: se anotan en
   `apuesta` y el texto lo dice con honestidad.
 
-### 5.4p El camino: el plan de estudio hacia 2200 (29-dic)
-- **Estudiar abre el camino**: 212 peldaños en 6 tramos, de la fila 2 a la 8, como un peón que sube a coronar. Diez por página,
-  de abajo hacia arriba y en zigzag; nunca desliza. Cuatro pestañas: Camino, Refuerzo, Tu día y Lecciones (5.4o).
+### 5.4p Estudiar y Ejercicios: el plan hacia 2200 (29-dic, v90)
+- **Estudio es estudio, ejercicio es ejercicio** (pedido de Sergio). Un **estudio** es un tema completo que agota las respuestas
+  razonables del rival. Lo suelto (golpes, mates, desvíos, cálculo) es **ejercicio** y se resuelve en el tablero normal. Un material nuevo
+  entra como estudio solo si da para agotar un tema; si no, va a Ejercicios. Calidad, no cantidad: no hay cuota de videos al día.
 - El plan escrito, aprobado por Sergio, manda sobre todos los hilos: https://claude.ai/artifact/1cferpQEoMtHr8JDXBEa1C .
+- **Estudiar** (`openCam`): 35 estudios en 6 tramos, una página por tramo, de abajo hacia arriba y en zigzag; nunca desliza. Pestañas: Estudios,
+  Refuerzo y Tu día. La ficha del estudio dice qué recorre, abre su video y lista sus prácticas.
+- **Ejercicios** (`openCam(null,null,"ej")`): 40 temas sueltos con su reto, y "Mezclados, a tu nivel" (`exGo`) para resolver sin tema.
+- **Un estudio = un solo video con todos sus caminos**, con capítulos marcados para volver a ver una parte, y al terminar se juega.
+  Orden del video: la foto, las reglas, los caminos, castiga y cuídate, el plan con una partida modelo, el final, tu turno.
+- **Publicar un estudio:** ponerlo en `estudios.json` (5.4o) con el id de la última columna de `plan/estudios.txt`. La app lo detecta sola: se
+  enciende "Ver el estudio" y aparece la práctica de los caminos. Mientras no tenga video ni prácticas sale "En preparación" y no frena el tramo.
 - **Subir es difícil a propósito** (pedido de Sergio: "que no sea por darme gusto"). No se ablanda sin que él lo pida:
-  - Ver la lección **no aprueba**. Se puede ver siempre, también con el peldaño cerrado, y repetir todas las veces.
-  - El reto depende del peldaño (`cmTipo`): `pz` 5 de 6 ejercicios del tema al primer intento; `du` finales contra Stockfish a
-    toda fuerza; `li` dos líneas seguidas de memoria; `gu` partida comentada de 20 jugadas con límite de errores; `tr` las dos caras de
-    una trampa. Pista, demostración o deshacer no valen.
-  - Repasos a los 3, 10 y 30 días. Fallar uno reabre el peldaño. **Dominado** = pasó los dos primeros. Con 3 vencidos no hay retos nuevos.
-  - Hay 5 retos abiertos a la vez, y al aprobar uno se abre otro: **5 lecciones al día es el ritmo, no un tope**. Desde 15, "Tu día"
-    aconseja pasar a partidas lentas y análisis.
-  - Examen por tramo: todos los retos, 80 % dominados, 8 de 10 ejercicios mezclados y las partidas de `CMX` a 15+10. Dejar una partida a
-    medias la pierde. Se puede empezar el tramo siguiente, pero no el que viene después, sin aprobarlo.
+  - Ver **no aprueba**. El estudio se puede ver siempre y repetir todas las veces.
+  - El reto depende de la práctica (`cmTipo`): `es` todos los caminos, cada uno dos veces seguidas sin error ni pista, con el rival al azar
+    (un error devuelve ese camino a cero; el avance se guarda); `du` finales contra Stockfish a toda fuerza; `li` dos líneas seguidas de
+    memoria; `gu` partida comentada de 20 jugadas con límite de errores; `tr` las dos caras de una trampa; `pz` 5 de 6 ejercicios al primer intento.
+  - Repasos a los 3, 10 y 30 días. Fallar uno reabre esa práctica. **Dominado** = pasó los dos primeros. Con 3 vencidos no hay retos nuevos.
+  - Hay 2 estudios y 5 ejercicios abiertos a la vez; al aprobar uno se abre otro.
+  - Examen por tramo: todos los estudios aprobados, 80 % de los ejercicios dominados, 8 de 10 ejercicios mezclados y las partidas de `CMX` a
+    15+10. Dejar una partida a medias la pierde. Se puede empezar el tramo siguiente, pero no el que viene después, sin aprobarlo.
 - **Refuerzo** junta los fallos de retos, repasos, ejercicios por tema y partidas analizadas, cada uno **con su razón**.
 - **Aperturas: siempre los dos lados**, castigar el error típico y no caer en la trampa. Si Castígalos ya tiene esa trampa, se enlaza.
-- **La fuente está en `plan/`** y `camino.json` se genera, no se edita: `peldanos.txt` (un peldaño por línea), `posiciones.py`, `duelos.py`
-  (finales para jugar), `trampas.py`, `construir.py`.
-- **Agregar un peldaño o un material que comparta Sergio:** escribir su línea donde toque en `peldanos.txt` (la última columna dice de dónde
-  salió) → sus datos si son final o trampa → `python3 plan/construir.py --comprobar`. Stockfish tiene que estar de acuerdo o no se
-  escribe nada; solo revisa lo que cambió (`plan/revisado.json`).
-- **El id de un peldaño no cambia ni se reutiliza nunca**: con él se guarda el progreso (`ajedrez-camino`), que entra en la copia de seguridad.
-  Mover o insertar peldaños no lo toca. La reserva de ejercicios (`ajedrez-camino-reserva`) no se copia.
+- **La fuente está en `plan/`** y `camino.json` se genera, no se edita: `estudios.txt` (un estudio por línea y sus prácticas), `peldanos.txt` (cada
+  práctica o ejercicio), `posiciones.py`, `duelos.py` (finales para jugar), `trampas.py`, `construir.py`. Lo que está en `peldanos.txt` y no
+  aparece en `estudios.txt` es ejercicio; el último de cada tramo es su examen. Si dos prácticas de un estudio piden el mismo reto, se juntan.
+- **Agregar algo:** su línea en `peldanos.txt` o `estudios.txt` → sus datos si es final o trampa → `python3 plan/construir.py --comprobar`.
+  Stockfish tiene que estar de acuerdo o no se escribe nada; solo revisa lo que cambió (`plan/revisado.json`).
+- **Los ids no cambian ni se reutilizan nunca**: con ellos se guarda el progreso (`ajedrez-camino`), que entra en la copia de seguridad.
+  Mover una práctica de un estudio a otro no lo toca. La reserva de ejercicios (`ajedrez-camino-reserva`) no se copia.
 - Los ejercicios por tema vienen de Lichess; sin internet se avisa y **no cuenta como fallo**.
-- La lección animada se busca con `window.LECCION.tiene(id)` y se abre con `LECCION.abrir(id, alCerrar)`. Si aún no existe: la trampa de
-  Castígalos o la videoclase de la apertura, y si no, "Lección en camino".
+- Si un estudio tiene animación propia, se busca con `window.LECCION.tiene(id)` y se abre con `LECCION.abrir(id, alCerrar)`.
 - El libro de Sergio solo se cita por su página. **No se copia su texto ni se sube el PDF**, y su usuario de Chess.com no se escribe aquí.
 
 ### 5.4f Video quieto: nada se mueve mientras pasa el video
@@ -974,6 +980,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v85): 11 niveles de la máquina con Elo aproximado, calibrados con partidas (5.4b2).
 - 29-dic (v88): el caballo en todas las pantallas, más grande y con los colores de cada estilo (1.12b). Mi progreso en pestañas,
   listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
+- 29-dic (v90): Estudiar pasa a 35 estudios completos y los 40 temas sueltos van a Ejercicios (5.4p). Reto nuevo: todos los caminos de un estudio.
 - 29-dic (v89): el camino hacia 2200 (5.4p): 212 peldaños con retos, repasos, refuerzo y examen por tramo; 12 lecciones de trampas con las dos caras. Junta v83 a v88.
 - 29-dic (v87): sección "Estudiar" (5.4o): tres lecciones propias con 20 patrones y práctica en la que el rival elige al azar por dónde seguir. El inicio en horizontal y computador pasa a cuatro tarjetas por fila.
 
