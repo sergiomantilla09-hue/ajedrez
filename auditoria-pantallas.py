@@ -1,9 +1,14 @@
 # Recorre TODAS las pantallas y ventanas de la app y revisa las reglas de DISENO.md en cada una:
 #   desliza · cortado (botón por debajo del borde) · texto (que se sale de su botón o caja) · emoji (dibujo realista)
-#   · encima (botones montados) · chico (botón de menos de 30 px)
-# Uso: python3 auditoria-pantallas.py [tamaño] [claro|oscuro] [carpeta de capturas]
+#   · encima (botones montados) · chico (botón de menos de 30 px) · gigante (botón estirado) · lista vacía o sin espacio
+# También falla si una pantalla no abre, si un botón del recorrido ya no está, no se ve o quedó tapado, si la página da
+# un error, o si la app tiene una ventana o una entrada de menú que este recorrido no visita.
+# Uso: python3 auditoria-pantallas.py [tamaño] [claro|oscuro] [tramo] [carpeta/de/capturas]
 #   tamaño: iphone (390x844 con las barras del iPhone) · se · mini · max · pc   (por defecto, todos)
-import asyncio, subprocess, time, sys, os, json, socket
+#   tramo: una parte del recorrido (ver TRAMOS, al final), para revisar rápido lo que se está cambiando
+# Los tramos son independientes y corren a la vez (A_LA_VEZ=4 por defecto): si uno se rompe, los demás siguen.
+# En GitHub corre sola con cada cambio: .github/workflows/pantallas.yml
+import asyncio, contextlib, re, subprocess, time, sys, os, json, socket
 from playwright.async_api import async_playwright
 AQUI = os.path.dirname(os.path.abspath(__file__))
 # (ancho, alto, borde de arriba, borde de abajo): la app instalada usa toda la pantalla y respeta esos bordes
@@ -13,160 +18,419 @@ PGN = '[White "Sergio"]\n[Black "Rival con nombre largo"]\n[WhiteElo "1180"]\n[B
 REVISA = r"""()=>{
 const out=[],H=innerHeight,W=innerWidth,n=e=>(e.id?'#'+e.id:e.tagName.toLowerCase()+'.'+[...e.classList].slice(0,2).join('.'))+' "'+(e.innerText||'').trim().replace(/\s+/g,' ').slice(0,22)+'"';
 const vis=e=>{let o=1,p=e;while(p&&p.nodeType===1){const c=getComputedStyle(p);if(c.display==='none'||c.visibility==='hidden')return false;o*=+c.opacity;p=p.parentElement}return o>.15};
-const capas=[...document.querySelectorAll('.home.on,.rev.on,.sheet.on,.surp.on')].filter(vis),alto=capas.sort((a,b)=>(+getComputedStyle(b).zIndex||0)-(+getComputedStyle(a).zIndex||0))[0];
+const capas=[...document.querySelectorAll('.home.on,.rev.on,.sheet.on,.surp.on,.vc.on')].filter(vis),alto=capas.sort((a,b)=>(+getComputedStyle(b).zIndex||0)-(+getComputedStyle(a).zIndex||0))[0];
 const raiz=alto||(document.body.classList.contains('menu')?document.querySelector('.tabs'):document.body);
-const todo=[...raiz.querySelectorAll('*')].filter(e=>{if(!alto&&raiz===document.body&&e.closest('.home,.rev,.sheet,.surp,.tabs,.wait,.toast'))return false;const r=e.getBoundingClientRect();return r.width>3&&r.height>3&&vis(e)});
+const todo=[...raiz.querySelectorAll('*')].filter(e=>{if(!alto&&raiz===document.body&&e.closest('.home,.rev,.sheet,.surp,.vc,.tabs,.wait,.toast'))return false;const r=e.getBoundingClientRect();return r.width>3&&r.height>3&&vis(e)});
 for(const e of todo){const c=getComputedStyle(e);
   if(!e.matches('.pl')&&/(auto|scroll)/.test(c.overflowY)&&e.scrollHeight>e.clientHeight+3)out.push('desliza '+n(e)+' '+e.scrollHeight+'>'+e.clientHeight);
   if(c.overflowY==='hidden'&&e.closest('.dock,.sh,.rv2')&&!e.closest('svg,.pl,.board,.bar,.pbar')&&e.scrollHeight>e.clientHeight+4&&c.webkitLineClamp==='none'&&!/ellipsis/.test(c.textOverflow))out.push('escondido '+n(e)+' '+e.scrollHeight+'>'+e.clientHeight)}
-const bt=todo.filter(e=>e.matches('button,.btn,input:not([hidden]),select,[role=button]')&&!e.closest('.pl'));
+// un botón que hay que deslizar para ver ya queda señalado con el «desliza» de su caja: no se repite botón por botón
+const fuera=e=>{let p=e;while((p=p.parentElement)&&raiz.contains(p)){const c=getComputedStyle(p);if(/(auto|scroll)/.test(c.overflowY)&&p.scrollHeight>p.clientHeight+3){const r=e.getBoundingClientRect(),q=p.getBoundingClientRect();if(r.bottom>Math.min(q.bottom,innerHeight)+1||r.top<q.top-1)return true}if(c.position==='fixed')return false}return false};
+const bt=todo.filter(e=>e.matches('button,.btn,input:not([hidden]),select,[role=button]')&&!e.closest('.pl')&&!fuera(e));
 for(const e of bt){const r=e.getBoundingClientRect();
   if(r.bottom>H+1||r.right>W+1||r.left<-1||r.top<-1)out.push('cortado '+n(e));
-  let p=e.parentElement;while(p&&p!==raiz.parentElement){const c=getComputedStyle(p);if(/(hidden|auto|scroll|clip)/.test(c.overflowY)){const q=p.getBoundingClientRect();if(r.bottom>q.bottom+2||r.top<q.top-2){out.push('cortado '+n(e)+' por '+n(p).slice(0,14));break}}p=p.parentElement}
+  let p=getComputedStyle(e).position==='fixed'?null:e.parentElement;while(p&&p!==raiz.parentElement){const c=getComputedStyle(p);if(p!==e&&/(hidden|auto|scroll|clip)/.test(c.overflowY)){const q=p.getBoundingClientRect();if(r.bottom>q.bottom+2||r.top<q.top-2){out.push('cortado '+n(e)+' por '+n(p).slice(0,14));break}}if(c.position==='fixed')break;p=p.parentElement}
+  if(e.matches('.btn')&&r.height>110)out.push('gigante '+n(e)+' '+Math.round(r.width)+'x'+Math.round(r.height));
   if(!e.matches('.foh')&&(r.height<29||r.width<29))out.push('chico '+n(e)+' '+Math.round(r.width)+'x'+Math.round(r.height));
   if(e.matches('button')){const t=document.createTreeWalker(e,4);let x;while(x=t.nextNode()){if(!x.data.trim())continue;const g=document.createRange();g.selectNodeContents(x);const q=g.getBoundingClientRect(),pe=x.parentElement,pc=getComputedStyle(pe);
     if(q.width&&pc.textOverflow!=='ellipsis'&&pc.webkitLineClamp==='none'&&(q.right>r.right-2||q.left<r.left+2||q.bottom>r.bottom+2||q.top<r.top-2))out.push('texto se sale '+n(e)+' '+Math.round(q.width)+' en '+Math.round(r.width))}}}
 for(let i=0;i<bt.length;i++)for(let j=i+1;j<bt.length;j++){const a=bt[i],b=bt[j];if(a.contains(b)||b.contains(a)||a.closest('.foimg')||b.closest('.foimg'))continue;const p=a.getBoundingClientRect(),q=b.getBoundingClientRect(),w=Math.min(p.right,q.right)-Math.max(p.left,q.left),h=Math.min(p.bottom,q.bottom)-Math.max(p.top,q.top);if(w>2&&h>2)out.push('encima '+n(a)+' y '+n(b))}
 const EM=/[\u{1F000}-\u{1FAFF}\u2600-\u26FF\u2700-\u2712\u2714\u2716-\u27BF\u23E9-\u23FA\u25B6\u25C0\u2B00-\u2BFF\uFE0F\u21BA\u21C5\u26F6]/u,tw=document.createTreeWalker(raiz,4);let x;
-while(x=tw.nextNode())if(EM.test(x.data)&&!x.parentElement.closest('script,style,template,.hbg,.spk')&&vis(x.parentElement)&&(alto||raiz!==document.body||!x.parentElement.closest('.home,.rev,.sheet,.surp,.tabs')))out.push('emoji "'+x.data.trim().slice(0,24)+'"');
+while(x=tw.nextNode())if(EM.test(x.data)&&!x.parentElement.closest('script,style,template,.hbg,.spk')&&vis(x.parentElement)&&(alto||raiz!==document.body||!x.parentElement.closest('.home,.rev,.sheet,.surp,.vc,.tabs')))out.push('emoji "'+x.data.trim().slice(0,24)+'"');
 const bo=document.querySelector('.board').getBoundingClientRect();if(!alto&&vis(document.querySelector('.stage'))&&W<900&&bo.width<Math.min(W-46,620)-2)out.push('tablero chico '+Math.round(bo.width));
 for(const e of todo)if(e.matches('.a3'))out.push('letra al mínimo '+n(e));
 if(document.documentElement.scrollHeight>H+2&&!alto)out.push('desliza la página');
+// el botón del caballo está en todas las pantallas, a la vista y con buen tamaño (DISENO.md 1.12b); Sorpresa es un aviso de dos segundos
+if(!(alto&&alto.matches('.surp'))){const c=alto?alto.querySelector('[data-cab]'):document.querySelector('.top [data-cab]'),r=c&&c.getBoundingClientRect();
+  if(!c||!vis(c)||r.width<36||r.height<36||r.top<0||r.left<0||r.right>W||r.bottom>H)out.push('falta el caballo');
+  else{const q=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!q||!c.contains(q))out.push('el caballo está tapado por '+(q?n(q):'nada'));
+    const g=c.querySelector('svg').getBoundingClientRect();if(g.width<r.width*.6||g.top<r.top||g.bottom>r.bottom||g.left<r.left||g.right>r.right)out.push('el caballo se sale de su botón')}}
+// listas que se quedaron sin espacio o sin contenido: la ventana abre, pero no hay nada que tocar
+for(const e of raiz.querySelectorAll('.list,.pgl,.gdl,.vclist')){if(!e.parentElement.getClientRects().length||!vis(e))continue;const r=e.getBoundingClientRect();
+  if(r.height<40||r.width<40)out.push('lista sin espacio '+n(e)+' '+Math.round(r.width)+'x'+Math.round(r.height));else if(!e.innerText.trim())out.push('lista vacía '+n(e))}
 return [...new Set(out)]}"""
+# ¿se puede tocar? Devuelve "" o el motivo. Se usa para cada botón del recorrido y para comprobar que cada pantalla abrió
+TOCABLE = r"""([s,tocar,rueda])=>{const e=document.querySelector(s);if(!e)return'falta '+s;if(tocar||rueda)e.scrollIntoView({block:'nearest',inline:'nearest'});
+const r=e.getBoundingClientRect();let p=e;while(p&&p.nodeType===1){const c=getComputedStyle(p);if(c.display==='none'||c.visibility==='hidden'||+c.opacity<.15)return'no se ve '+s;p=p.parentElement}
+if(r.width<4||r.height<4)return'no se ve '+s;const x=r.left+r.width/2,y=r.top+Math.min(r.height/2,innerHeight/2);
+if(x<0||y<0||x>innerWidth||y>innerHeight)return'fuera de la pantalla '+s;const q=document.elementFromPoint(x,y);
+if(!tocar){const c=q&&!e.contains(q)&&q.closest('.home.on,.rev.on,.sheet.on,.surp.on,.vc.on');return c&&!c.contains(e)?'tapado '+s+' por #'+c.id:''}
+if(e.disabled)return'apagado '+s;if(q&&q!==e&&!e.contains(q)&&!q.contains(e))return'tapado '+s+' por '+(q.id?'#'+q.id:q.tagName.toLowerCase()+'.'+[...q.classList].join('.'));return''}"""
+# azar fijo (cada corrida ve lo mismo), un micrófono de mentira que solo escucha, y registro de las ventanas que se abrieron y las entradas que se tocaron
+PREPARA = r"""(()=>{let a=20261229;Math.random=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}})();
+window.SpeechRecognition=window.webkitSpeechRecognition=class{start(){this.onstart&&this.onstart()}stop(){}abort(){}addEventListener(){}};"""
+CAPAS = ".home,.rev,.sheet,.surp,.vc,.lpw,.tourbar,.promo,.cdown,.vmcard"
+ENTRADAS = "#home [data-go],#home [data-hoy],#home #hProg,#home #hEst,.tabs .mb"
+NOMBRE = "e=>e.id?'#'+e.id:e.dataset.go?'inicio '+e.dataset.go:'hoy '+e.dataset.hoy"
+MIRA = """()=>{window.__vistas=new Set();window.__tocadas=new Set();const nom=%s;
+const mira=()=>document.querySelectorAll('%s').forEach(e=>{if(e.classList.contains('on'))window.__vistas.add('#'+e.id)});mira();
+new MutationObserver(mira).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('%s');if(b)window.__tocadas.add(nom(b))},true)}""" % (NOMBRE, CAPAS, ENTRADAS)
 
-async def recorre(nav, puerto, tam, tema, cap):
-    W, H, sa, sb = TAM[tam]; mal = 0; tag = f"{tam}-{tema}"
-    ctx = await nav.new_context(viewport={"width": W, "height": H}, device_scale_factor=1, color_scheme={"claro": "light", "oscuro": "dark"}[tema], has_touch=tam != "pc", reduced_motion="reduce", service_workers="block")
-    pg = await ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
-    cdp = await ctx.new_cdp_session(pg)
-    await cdp.send("Emulation.setSafeAreaInsetsOverride", {"insets": {"top": sa, "bottom": sb}})
-    if FUENTE:
-        await pg.route("**/fonts.googleapis.com/**", lambda r: r.fulfill(content_type="text/css", body="@font-face{font-family:Manrope;font-weight:200 800;src:url(https://fonts.gstatic.com/m.woff2) format('woff2')}"))
-        await pg.route("**/fonts.gstatic.com/**", lambda r: r.fulfill(path=FUENTE, content_type="font/woff2", headers={"Access-Control-Allow-Origin": "*"}))
-    for u in ("huggingface.co", "lichess.org"): await pg.route(f"**/{u}/**", lambda r: r.abort())
-    # partidas de chess.com de mentira, para revisar la lista
-    juego = {"white": {"username": "Sergiomantilla", "result": "win"}, "black": {"username": "UnRivalConNombreLargo", "result": "resigned"}, "end_time": 1766000000, "time_class": "rapid", "pgn": PGN}
-    async def chess(r):
-        await r.fulfill(json={"archives": ["https://api.chess.com/pub/player/x/games/2026/12"]} if r.request.url.endswith("archives") else {"games": [juego] * 12})
-    await pg.route("**/api.chess.com/**", chess)
-    pg.on("dialog", lambda d: asyncio.ensure_future(d.accept(d.default_value or "")))
-    async def ver(nombre, ms=450):
-        nonlocal mal
-        await pg.wait_for_timeout(ms); o = await pg.evaluate(REVISA)
-        # excepción de DISENO.md 1.1: en pantallas de menos de 700 px de alto lo de debajo del tablero puede deslizar
-        if H < 700: o = [x for x in o if not x.startswith(("desliza", "cortado", "encima", "letra", "escondido"))]
-        mal += bool(o)
-        print(f"[{tag}] {nombre}: " + ("OK" if not o else " | ".join(o)), flush=True)
-        if cap: await pg.screenshot(path=f"{cap}/{tag}-{nombre}.png")
-    js = pg.evaluate
-    async def clic(sel): await js("s=>{const e=document.querySelector(s);if(!e)throw new Error('falta '+s);e.click()}", sel)
-    hay = lambda sel: js("s=>!!document.querySelector(s)", sel)
-    async def ir(id, ms=500):
-        await js("()=>{document.querySelectorAll('.sheet.on').forEach(e=>e.classList.remove('on'));document.body.classList.remove('menu')}"); await clic("#" + id); await pg.wait_for_timeout(ms)
-    async def mover(a, b):
-        for q in (a, b):
-            p = await js("q=>{const b=document.querySelector('#board').getBoundingClientRect(),f=document.querySelector('.sq i.f').textContent==='h',x='abcdefgh'.indexOf(q[0]),y=8-+q[1],k=b.width/8;return[b.left+((f?7-x:x)+.5)*k,b.top+((f?7-y:y)+.5)*k]}", q)
-            await pg.mouse.click(*p); await pg.wait_for_timeout(120)
+# Detalles de diseño que ya estaban cuando estas pantallas entraron a la auditoría (29-dic-2026). Se siguen mostrando
+# en cada corrida como PENDIENTE, pero no la hacen fallar. Al arreglar uno, se borra de aquí; no se agregan nuevos.
+# Una pantalla rota (que no abre, tapada, vacía) nunca va en esta lista.   (pantalla, problema)
+PENDIENTES = [
+    (r"estudio-final|juego-guiado|hoy-gui", r'letra al mínimo .*'),
+]
+def pendiente(nombre, x): return any(re.fullmatch(a, nombre) and re.fullmatch(b, x) for a, b in PENDIENTES)
 
-    await pg.goto(f"http://localhost:{puerto}/index.html"); await pg.wait_for_timeout(900)
-    await ver("01-inicio")
-    await clic("#home [data-go=bReset]"); await ver("02-jugar", 900)
-    await clic("#bMenu"); await ver("03-menu"); await clic("#scrim")
-    await clic('#rivSeg [data-v="b"]'); await mover("e2", "e4"); await ver("04-jugar-maquina", 3500)
-    await clic("#bMic"); await ver("05-jugar-voz"); await clic("#bMic")
-    await clic("#aSaved"); await ver("06-guardadas-vacio"); await clic("#gdClose")
-    await js("""()=>{const L=[];for(let i=0;i<17;i++)L.push({id:1000+i,n:i%3?'Partida contra el primo '+i:'Final de torres del libro que me regalaron',start:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq',moves:i%3?['e2e4','e7e5']:[],flip:false,d:'2026-12-20T10:00:00Z',k:i%3?'game':'pos'});localStorage.setItem('ajedrez-guardadas',JSON.stringify(L))}""")
-    await clic("#aSaved"); await ver("07-guardadas"); await clic(".gdx"); await ver("07b-borrar"); await clic("#prNo"); await clic("#gdClose")
-    await clic("#aSave"); await ver("07c-guardar"); await clic("#prNo")
-    await clic("#aEdit"); await ver("08-editor"); await clic('.edp[data-t="m"]'); await ver("09-editor-mover")
-    await clic('.edp[data-t="Q"]'); await clic("#edClear"); await clic('.edp[data-t="x"]'); await mover("e1", "a4"); await ver("10-editor-aviso")
-    await clic("#edInit"); await clic("#edGo"); await pg.wait_for_timeout(300)
-    # foto: se usa un tablero dibujado por la propia app
-    await clic("#aFoto"); await ver("11-foto-elegir")
-    foto = await pg.locator("#board").screenshot() if False else None
-    if os.path.exists(AQUI + "/foto/prueba.png"):
-        await pg.set_input_files("#foGal", AQUI + "/foto/prueba.png")
-        await pg.wait_for_selector(".fotr", timeout=40000); await ver("12-foto-quien-mueve")
-        await clic('[data-f="w"]'); await ver("13-foto-lista"); await clic('[data-f="fix"]'); await ver("14-foto-esquinas")
-        await clic('[data-f="read"]'); await pg.wait_for_selector(".fotr", timeout=40000); await clic('[data-f="w"]')
-        await clic('[data-f="edit"]'); await ver("15-foto-corregir"); await clic("#edGo"); await pg.wait_for_timeout(300)
-        await clic('[data-f="w"]'); await clic('[data-f="play"]'); await ver("16-jugar-desde-foto", 2600)
-        await clic("#aBoard"); await ver("17-posicion-pensando", 60); await pg.wait_for_selector("[data-po]", timeout=60000); await ver("18-posicion")
-        await clic("#aNext"); await ver("19-posicion-jugada")
-    else: await clic('[data-f="x"]')
-    await ir("bOp"); await ver("20-aperturas")
-    for k in await js("()=>[...document.querySelectorAll('#opG button')].map(b=>b.dataset.g)"):
-        await clic(f'#opG [data-g="{k}"]'); await ver("21-aperturas-" + k, 150)
-    await pg.fill("#opQ", "sic"); await ver("22-aperturas-buscar", 1500); await pg.fill("#opQ", "zzz"); await ver("23-aperturas-nada"); await pg.fill("#opQ", "")
-    await clic("#bRec"); await ver("24-grabar-linea"); await mover("e2", "e4"); await clic("#recSave"); await ver("25-linea-mia", 1800)
-    if await hay("#lpw.on"): await clic("#lpClose")
-    await ir("bOp"); await clic('#opG [data-g="Mis líneas"]'); await ver("26-mis-lineas"); await clic('#opG [data-g="e5"]'); await pg.wait_for_timeout(300)
-    await clic("#list button.op[data-id]"); await ver("27-apertura")
-    await clic("#oDemo"); await pg.wait_for_selector("#lpw.on", timeout=90000); await ver("28-tarjeta-idea", 2500)
-    for v, t in (("t", "tablero"), ("p", "plan"), ("v", "voz")): await clic(f'#lpTabs [data-v="{v}"]'); await ver("29-tarjeta-" + t)
-    await clic("#vzOpen"); await ver("30-voces"); await clic("#vzClose")
-    await clic("#lpShow"); await ver("31-explicacion", 2500)
-    for i in range(3):
-        await clic("#tbNext"); await ver(f"32-explicacion-{i+2}", 1200)
-        if not await hay("#tourBar.on"): break
-    if await hay("#tourBar.on"): await clic("#tbClose")
-    if await hay("#lpw.on"): await clic("#lpClose")
-    await ver("33-apertura-completa", 2500)
-    await clic("#oStudy"); await ver("34-estudio", 900)
-    for v in ("g", "p", "c", "v"):
-        if await hay(f'#stTabs [data-v="{v}"]'): await clic(f'#stTabs [data-v="{v}"]'); await ver("35-estudio-" + v)
-    if await hay('#stTabs [data-v="j"]'): await clic('#stTabs [data-v="j"]')
-    await clic("#sNext"); await ver("36-estudio-jugada"); await clic("#sLast"); await ver("37-estudio-final", 900)
-    await ir("bCas"); await ver("38-castigalos"); await clic('[data-cas="0"]'); await ver("39-castigo", 1200)
-    n = await js("()=>document.querySelectorAll('[data-cas]').length")
-    await clic("#oMic"); await ver("40-castigo-voz"); await clic("#oMic")
-    await clic("#oDemo"); await pg.wait_for_selector("#lpw.on", timeout=60000); await ver("41-castigo-tarjeta", 2500); await clic("#lpClose"); await ver("42-castigo-completo", 2500)
-    await ir("bCas"); await clic("#bSurpC"); await ver("43-sorpresa", 900); await pg.wait_for_timeout(2300)
-    await ir("bEx"); await ver("44-ejercicio", 2600)
-    await clic("#pzLvB"); await ver("45-nivel"); await clic("#lvX")
-    await clic("#pzHint"); await ver("46-ejercicio-pista", 200); await clic("#pzSol"); await pg.wait_for_timeout(5000); await ver("47-ejercicio-resuelto")
-    if await hay("#pzExp"): await clic("#pzExp"); await ver("48-ejercicio-explicado", 2500); await clic("#tbClose")
-    await ir("bPlan"); await ver("49-plan-vacio")
-    await ir("bAna"); await ver("50-analizar")
-    await pg.fill("#pgnIn", PGN); await clic("#aGo"); await ver("51-cual-eres")
-    if await hay('[data-me="w"]'): await clic('[data-me="w"]')
-    await ver("52-analizando", 700); await pg.wait_for_selector("#rev.on", timeout=240000); await ver("53-resumen", 1500)
-    await clic("#rvGo"); await ver("54-analisis-jugada", 800)
-    for i in (3, 6, 9, 14):
-        await js("i=>document.querySelectorAll('#moves button')[i-1].click()", i); await ver(f"55-analisis-{i}", 700)
-    await js("()=>document.querySelectorAll('#moves button')[7].click()"); await pg.wait_for_timeout(400)
-    await clic("#aRamas"); await ver("56-analisis-ramas")
-    if await hay("[data-br]"): await clic("[data-br]"); await ver("56b-analisis-rama")
-    await clic("#aFirst"); await clic("#aFirst"); await pg.wait_for_timeout(300)
-    if await hay("#brX"): await clic("#brX")
-    await clic("#aFirst"); await ver("57-analisis-inicio")
-    await clic("#aGuide"); await ver("58-guiado", 3000); await clic("#tbNext"); await ver("59-guiado-2", 1500)
-    if await hay("#tourBar.on"): await clic("#tbClose")
-    # más partidas en el historial, para ver el plan lleno
-    await js("""()=>{const p=JSON.parse(localStorage.getItem('ajedrez-progreso')),r=JSON.parse(localStorage.getItem('ajedrez-recientes'));const P=[],R=[];for(let i=0;i<9;i++){P.push({...p[0],id:'x'+i,pz:(p[0].pz||[]).map((z,j)=>({...z,id:z.id+'x'+i+j}))});R.push({...r[0],id:'x'+i})}
-      localStorage.setItem('ajedrez-progreso',JSON.stringify(P));localStorage.setItem('ajedrez-recientes',JSON.stringify(R.slice(0,8)))}""")
-    await ir("bPlan"); await ver("60-plan")
-    if await hay('#panel [data-go="tr"]'):
-        await clic('#panel [data-go="tr"]'); await ver("61-corrige", 1500); await clic("#tSol"); await ver("62-corrige-resuelto", 3000)
-    await ir("bAna"); await clic('#anTab [data-v="rec"]'); await ver("63-analizar-recientes")
-    await clic('#anTab [data-v="chess"]'); await js("()=>{document.querySelector('#cUser').value='Sergiomantilla'}"); await clic("#cFind"); await ver("64-analizar-chesscom", 1200)
-    await js("()=>document.querySelector('.logo').click()"); await ver("65-inicio-otra-vez")
-    if errs: mal += 1; print(f"[{tag}] errores de la página:", errs[:4])
-    print(f"[{tag}] pantallas con problemas: {mal}", flush=True); await ctx.close(); return mal
+class Falla(Exception): pass
+
+class Rec:
+    """Una app recién abierta, en un tamaño y un tema, para recorrer un tramo."""
+    def __init__(s, nav, puerto, tam, tema, tramo, cap):
+        s.nav, s.puerto, s.tam, s.tema, s.tramo, s.cap = nav, puerto, tam, tema, tramo, cap
+        s.W, s.H, s.sa, s.sb = TAM[tam]; s.tag = f"{tam}-{tema}"; s.malas = []; s.pend = []; s.n = 0; s.errs = []; s.vistas = set(); s.tocadas = set(); s.ult = "inicio"
+    async def abre(s, datos=None):
+        s.ctx = await s.nav.new_context(viewport={"width": s.W, "height": s.H}, device_scale_factor=1, color_scheme={"claro": "light", "oscuro": "dark"}[s.tema], has_touch=s.tam != "pc", reduced_motion="reduce", service_workers="block", locale="es-CO", timezone_id="America/Bogota")
+        pg = s.pg = await s.ctx.new_page(); pg.on("pageerror", lambda e: s.errs.append(str(e)))
+        cdp = await s.ctx.new_cdp_session(pg)
+        await cdp.send("Emulation.setSafeAreaInsetsOverride", {"insets": {"top": s.sa, "bottom": s.sb}})
+        # de afuera solo entra la letra; lo demás se corta para que el resultado no dependa de otros servicios
+        await pg.route(lambda u: not u.startswith((f"http://localhost:{s.puerto}/", "blob:", "data:", "https://fonts.")), lambda r: r.abort())
+        if FUENTE:
+            await pg.route("**/fonts.googleapis.com/**", lambda r: r.fulfill(content_type="text/css", body="@font-face{font-family:Manrope;font-weight:200 800;src:url(https://fonts.gstatic.com/m.woff2) format('woff2')}"))
+            await pg.route("**/fonts.gstatic.com/**", lambda r: r.fulfill(path=FUENTE, content_type="font/woff2", headers={"Access-Control-Allow-Origin": "*"}))
+        # partidas de chess.com de mentira, para revisar la lista
+        juego = {"white": {"username": "Sergiomantilla", "result": "win"}, "black": {"username": "UnRivalConNombreLargo", "result": "resigned"}, "end_time": 1766000000, "time_class": "rapid", "url": "https://www.chess.com/game/live/123", "pgn": PGN}
+        async def chess(r):
+            await r.fulfill(json={"archives": ["https://api.chess.com/pub/player/x/games/2026/12"]} if r.request.url.endswith("archives") else {"games": [juego] * 12})
+        await pg.route("**/api.chess.com/**", chess)
+        pg.on("dialog", lambda d: asyncio.ensure_future(d.accept(d.default_value or "")))
+        await pg.add_init_script(PREPARA)
+        if datos: await pg.add_init_script("(()=>{if(sessionStorage.getItem('aud'))return;sessionStorage.setItem('aud',1);const d=%s;for(const k in d)localStorage.setItem(k,JSON.stringify(d[k]))})()" % json.dumps(datos))
+        await pg.goto(f"http://localhost:{s.puerto}/index.html"); await s.js(MIRA)
+        await s.hasta("#home.on [data-go]", 15000)
+        if not await s.js("()=>Promise.race([document.fonts.load('700 16px Manrope').then(f=>f.length>0,()=>false),new Promise(r=>setTimeout(()=>r(false),15000))])"):
+            s.anota("letra", ["no cargó la letra Manrope: los anchos no son los reales"])
+        await s.js("()=>window.dispatchEvent(new Event('resize'))")
+    async def js(s, f, a=None): return await s.pg.evaluate(f, a)
+    async def espera(s, ms): await s.pg.wait_for_timeout(ms)
+    async def hay(s, sel): return not await s.js(TOCABLE, [sel, False])
+    async def hasta(s, sel, ms=6000, tocar=False):
+        # en pantallas bajas se permite deslizar hasta lo que se busca (DISENO.md 1.1)
+        fin = time.monotonic() + ms / 1000
+        while True:
+            m = await s.js(TOCABLE, [sel, tocar, s.H < 700])
+            if not m: return
+            if time.monotonic() > fin: raise Falla(m)
+            await s.espera(80)
+    async def clic(s, sel, ms=6000):
+        """Toca un botón solo si una persona podría tocarlo."""
+        await s.hasta(sel, ms, True); await s.js("s=>document.querySelector(s).click()", sel)
+    def anota(s, nombre, o):
+        s.n += 1; pend = [x for x in o if pendiente(nombre, x)]; o = [x for x in o if x not in pend]
+        if o: s.malas.append((s.tag, nombre, o))
+        if pend: s.pend.append((s.tag, nombre, pend))
+        print(f"[{s.tag}] {nombre}: " + (" | ".join(o) or "OK") + (" | PENDIENTE: " + " | ".join(pend) if pend else ""), flush=True)
+    async def foto(s, nombre):
+        if s.cap: await s.pg.screenshot(path=f"{s.cap}/{s.tag}-{nombre}.png")
+    async def ver(s, nombre, debe, ms=6000, asienta=350):
+        """Comprueba que la pantalla abrió (debe: lo que tiene que verse en ella) y revisa las reglas."""
+        s.ult = nombre
+        try: await s.hasta(debe, ms)
+        except Falla as e: s.anota(nombre, [f"la pantalla no abrió bien: {e}"]); await s.foto(nombre); return False
+        for intento in range(2):  # si algo sale mal se mira otra vez: puede ser una animación a medias
+            await s.espera(asienta if not intento else 900); o = await s.js(REVISA)
+            # excepción de DISENO.md 1.1: en pantallas de menos de 700 px de alto lo de debajo del tablero puede deslizar
+            if s.H < 700 and not await s.js("()=>!!document.querySelector('.sheet.on')"): o = [x for x in o if not x.startswith(("desliza", "cortado", "encima", "letra", "escondido"))]
+            if m := await s.js(TOCABLE, [debe, False, s.H < 700]): o.append(f"la pantalla se abrió y desapareció: {m}")
+            if not o: break
+        n = len(s.malas); s.anota(nombre, o); await s.foto(nombre); return len(s.malas) == n
+    async def ir(s, id):
+        """Cambia de sección como lo haría una persona: por el menú (en el teléfono, antes hay que abrirlo)."""
+        if not await s.hay("#" + id): await s.clic("#bMenu"); await s.espera(250)
+        await s.clic("#" + id); await s.espera(300)
+    async def fuera_del_menu(s):
+        """En el teléfono, toca fuera del menú para cerrarlo."""
+        if await s.js("()=>document.body.classList.contains('menu')"): await s.clic("#scrim"); await s.espera(300)
+    async def entra(s, go):
+        await s.clic(f'#home [data-go="{go}"]'); await s.espera(450)
+    async def a_inicio(s):
+        if not await s.hay("#home.on"): await s.ir("bInicio")
+    async def casilla(s, *qs):
+        for q in qs:
+            p = await s.js("q=>{const b=document.querySelector('#board').getBoundingClientRect(),f=document.querySelector('.sq i.f').textContent==='h',x='abcdefgh'.indexOf(q[0]),y=8-+q[1],k=b.width/8;return[b.left+((f?7-x:x)+.5)*k,b.top+((f?7-y:y)+.5)*k]}", q)
+            await s.pg.mouse.click(*p); await s.espera(120)
+    async def jugada(s, i):
+        """Toca la jugada número i en la planilla."""
+        await s.js("i=>{const b=document.querySelectorAll('#moves button')[i-1];if(!b)throw new Error('falta la jugada '+i);b.click()}", i); await s.espera(250)
+    async def cierra(s):
+        with contextlib.suppress(Exception): s.vistas = set(await s.js("()=>[...window.__vistas]")); s.tocadas = set(await s.js("()=>[...window.__tocadas]"))
+        with contextlib.suppress(Exception): await s.ctx.close()
+
+# ---------- datos de ejemplo ----------
+DIA = 864e5
+def guardadas(): return [{"id": 1000 + i, "n": f"Partida contra el primo {i}" if i % 3 else "Final de torres del libro que me regalaron", "start": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq", "moves": ["e2e4", "e7e5"] if i % 3 else [], "flip": False, "d": "2026-12-20T10:00:00Z", "k": "game" if i % 3 else "pos"} for i in range(17)]
+def avance():
+    """Alguien que lleva semanas usando la app: Mi progreso con todo lleno."""
+    ya = time.time() * 1000; rep = {}
+    for i, (n, v, m) in enumerate([("Apertura Italiana", "Giuoco Piano", "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5"), ("Defensa Siciliana", "Najdorf", "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6"), ("Gambito de Dama", "Rehusado", "d2d4 d7d5 c2c4 e7e6 b1c3 g8f6"), ("Defensa Francesa", "Avance", "e2e4 e7e6 d2d4 d7d5 e4e5 c7c5")]):
+        rep["w|" + m] = {"n": n, "v": v, "c": "w", "m": m, "box": i + 1, "runs": 4, "ok": 3, "fails": {}, "due": ya - DIA if i < 2 else ya + DIA, "last": ya}
+    return {"ajedrez-repaso": rep, "ajedrez-repertorio": {"Apertura Italiana": "w"}, "ajedrez-pz-hist": [{"w": i % 4 > 0, "th": ["fork", "pin"]} for i in range(30)],
+        "ajedrez-momentos": [{"k": "m1", "fam": "Apertura Italiana", "base": ["e2e4", "e7e5", "g1f3", "b8c6"], "u": "f1c4", "say": "Alfil a c4, mira a f7.", "due": ya - DIA}],
+        "ajedrez-mis-errores": [{"id": "vq-1", "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1", "sol": ["h5f7"], "title": "Del video: Apertura Italiana"}]}
+RAPIDO = {"ajedrez-vc-vel": 1.5, "ajedrez-sonido": False}  # videos sin voz y a más velocidad
+
+# ---------- tramos ----------
+async def t_jugar(r):
+    await r.abre()
+    await r.ver("inicio", '#home.on [data-go="bPlan"]')
+    for e in ("suave", "noche"): await r.clic("#hEst"); await r.ver("inicio-estilo-" + e, "#home.on.home")
+    await r.clic("#hEst"); await r.clic("#hProg"); await r.ver("progreso-vacio", "#prSheet .prk")
+    for v in ("ape", "rep"): await r.clic(f'#prTab [data-v="{v}"]'); await r.ver("progreso-vacio-" + v, f'#prSheet .prb.on[data-p="{v}"]')
+    await r.clic("#prX")
+    await r.entra("bReset"); await r.ver("jugar", "#rivSeg")
+    if await r.hay("#bMenu"): await r.clic("#bMenu"); await r.ver("menu", ".tabs .mb"); await r.fuera_del_menu()
+    for e in ("suave", "noche", "clasico"):
+        await r.ir("bEstilo"); await r.fuera_del_menu()
+        if e != "clasico": await r.ver("jugar-estilo-" + e, "#rivSeg")
+    await r.ir("bPant")
+    await r.ir("bVozM"); await r.ver("voces", "#vzSheet #vzClose"); await r.clic("#vzClose"); await r.fuera_del_menu()
+    await r.clic('#rivSeg [data-v="b"]'); await r.casilla("e2", "e4"); await r.ver("jugar-maquina", "#lvSeg"); await r.pg.wait_for_function("()=>document.querySelectorAll('#moves button').length>1", timeout=30000)
+    await r.clic("#bMic"); await r.ver("jugar-voz", "#vmCard.on #vmTalk");  await r.clic("#vmOff")
+    await r.clic("#bSave"); await r.ver("guardar-partida", "#prSheet #prV"); await r.clic("#prNo")
+    await r.ir("bInicio"); await r.ver("inicio-otra-vez", "#home.on #hCont")
+async def t_partida(r):
+    """Hoja Partida, reloj, rendirse y tarjeta del final (DISENO.md 5.6 a 5.8)."""
+    await r.abre(); await r.entra("bReset"); await r.clic('#rivSeg [data-v="b"]'); await r.casilla("e2", "e4")
+    await r.pg.wait_for_function("()=>document.querySelectorAll('#moves button').length>1", timeout=30000)
+    await r.clic("#aPar"); await r.ver("partida-hoja", "#prSheet #prX"); await r.clic('[data-v="15+10"]'); await r.clic("#prX"); await r.ver("partida-reloj", "#aPar")
+    await r.clic("#aPar"); await r.clic("#parRen"); await r.ver("partida-rendirse", "#prSheet #prSi"); await r.clic("#prSi"); await r.ver("partida-final", "#finNew", asienta=2600)
+    await r.js("()=>{const s=window.__fin.S();s.fin={t:'tiempotab',g:null}}"); await r.clic("#bFlip"); await r.ver("partida-final-largo", "#finNew"); await r.clic("#bFlip")
+    await r.clic("#finNew"); await r.ver("partida-otra", "#rivSeg")
+async def t_caballo(r):
+    """El caballo lleva al inicio desde cualquier parte y, en el inicio, regresa a donde ibas (DISENO.md 1.12b)."""
+    await r.abre(RAPIDO); fondos = []
+    for _ in range(3): fondos.append(await r.js("()=>getComputedStyle(document.querySelector('.hcab')).backgroundImage")); await r.clic("#hEst")
+    if len(set(fondos)) < 3: r.anota("caballo", ["no cambia con el estilo"])
+    inicio = "#home.on .hcab"
+    await r.clic("#home .hcab"); await r.espera(400); await r.ver("caballo-regresa", ".top .logo"); await r.clic(".top .logo"); await r.hasta(inicio)
+    await r.entra("bOp"); await r.clic("#sheet [data-cab]"); await r.hasta(inicio)
+    await r.entra("cas"); await r.clic("#bCasVid"); await r.hasta("#vc.on"); await r.clic("#vc [data-cab]"); await r.hasta(inicio)
+    if await r.js("()=>document.querySelectorAll('.sheet.on,.vc.on').length"): r.anota("caballo", ["dejó una ventana abierta detrás del inicio"])
+    await r.entra("bReset"); await r.casilla("e2", "e4"); await r.clic("#bSave"); await r.clic("#prSheet [data-cab]"); await r.hasta(inicio)
+    await r.clic("#home .hcab"); await r.espera(400)
+    if await r.js("()=>document.querySelectorAll('#moves button').length") != 1: r.anota("caballo", ["al regresar se perdió la partida"])
+async def t_guardadas(r):
+    await r.abre(); await r.entra("bReset")
+    await r.clic("#aSaved"); await r.ver("guardadas-vacio", "#gdSheet .gde"); await r.clic("#gdClose")
+    await r.js("L=>localStorage.setItem('ajedrez-guardadas',JSON.stringify(L))", guardadas())
+    await r.clic("#aSaved"); await r.ver("guardadas", "#gdSheet .gdr"); await r.clic("#gdNext"); await r.ver("guardadas-pagina-2", "#gdPrev:not([disabled])")
+    await r.clic(".gdx"); await r.ver("guardadas-borrar", "#prSheet #prSi"); await r.clic("#prNo")
+    await r.clic(".gdo"); await r.ver("guardada-abierta", "#rivSeg")
+    # peón que corona: hay que elegir la pieza
+    await r.js("""()=>localStorage.setItem('ajedrez-guardadas',JSON.stringify([{id:1,n:'Corona',start:'7k/4P3/8/8/8/8/8/K7 w -',moves:[],flip:false,d:'2026-12-20T10:00:00Z',k:'pos'}]))""")
+    await r.clic("#aSaved"); await r.clic(".gdo"); await r.espera(400); await r.casilla("e7", "e8"); await r.ver("coronar", "#promo.on [data-x=Q]"); await r.clic("#promo [data-x=Q]")
+    await r.ver("coronado", "#rivSeg")
+async def t_editor(r):
+    await r.abre(); await r.entra("bReset")
+    await r.clic("#aEdit"); await r.ver("editor", ".edpal"); await r.clic('.edp[data-t="m"]'); await r.ver("editor-mover", '.edp.on[data-t="m"]')
+    await r.clic("#edFen"); await r.ver("editor-fen", "#prSheet #prV"); await r.clic("#prNo")
+    await r.clic("#edSave"); await r.ver("editor-guardar", "#prSheet #prV"); await r.clic("#prNo")
+    await r.clic("#edClear"); await r.clic('.edp[data-t="x"]'); await r.casilla("e1"); await r.ver("editor-aviso", ".edmsg.bad")
+    await r.clic("#edInit"); await r.clic("#edGo"); await r.ver("editor-jugar", "#rivSeg")
+async def t_foto(r):
+    await r.abre(); await r.entra("bReset")
+    await r.clic("#aFoto"); await r.ver("foto-elegir", '#foSheet [data-f="gal"]')
+    await r.pg.set_input_files("#foGal", AQUI + "/foto/prueba.png")
+    if not await r.ver("foto-quien-mueve", ".fotr", 60000): raise Falla("no se leyó la foto de prueba")
+    await r.clic('[data-f="w"]'); await r.ver("foto-lista", '[data-f="play"]:not([disabled])'); await r.clic('[data-f="fix"]'); await r.ver("foto-esquinas", "#foBox .foh")
+    await r.clic('[data-f="read"]'); await r.hasta(".fotr", 60000); await r.clic('[data-f="w"]')
+    await r.clic('[data-f="edit"]'); await r.ver("foto-corregir", ".edpal"); await r.clic("#edGo")
+    await r.clic('[data-f="w"]'); await r.clic('[data-f="play"]'); await r.ver("foto-jugar", "#foBack")
+    await r.clic("#aBoard"); await r.ver("posicion-pensando", "#panel h2, [data-po]", asienta=30); await r.hasta("[data-po]", 90000); await r.ver("posicion", "[data-po]")
+    await r.clic("#aNext"); await r.ver("posicion-jugada", "#poPl")
+async def t_aperturas(r):
+    await r.abre(); await r.entra("bOp"); await r.ver("aperturas", "#list button.op")
+    for k in await r.js("()=>[...document.querySelectorAll('#opG button')].map(b=>b.dataset.g)"):
+        await r.clic(f'#opG [data-g="{k}"]'); await r.ver("aperturas-" + k.replace(" ", "-"), f'#opG [data-g="{k}"]')
+    await r.clic('#colorSeg [data-c="b"]'); await r.ver("aperturas-negras", '#colorSeg .on[data-c="b"]'); await r.clic('#colorSeg [data-c="w"]')
+    await r.pg.fill("#opQ", "sic"); await r.ver("aperturas-buscar", "#list button.op", 15000); await r.pg.fill("#opQ", "zzz"); await r.ver("aperturas-nada", "#list .pgempty"); await r.pg.fill("#opQ", "")
+    await r.clic("#bRec"); await r.ver("grabar-linea", "#recSave"); await r.casilla("e2", "e4"); await r.clic("#recSave"); await r.ver("linea-mia", "#lpw.on, .opb", asienta=1800)
+    await r.ir("bOp"); await r.clic('#opG [data-g="Mis líneas"]'); await r.ver("mis-lineas", "#list [data-del]"); await r.clic("#bSurp"); await r.ver("sorpresa-apertura", "#surp.on .sc", asienta=250)
+    await r.ver("sorpresa-abierta", ".opb", 9000)
+async def abre_apertura(r):
+    await r.abre(); await r.entra("bOp"); await r.clic('#opG [data-g="e5"]'); await r.clic("#list button.op[data-id]")
+async def t_apertura(r):
+    await abre_apertura(r); await r.ver("apertura", "#oDemo")
+    await r.clic("#oDemo"); await r.hasta("#lpw.on", 90000); await r.ver("tarjeta-idea", "#lpShow", asienta=1200)
+    for v, t in (("t", "tablero"), ("p", "plan"), ("v", "voz")): await r.clic(f'#lpTabs [data-v="{v}"]'); await r.ver("tarjeta-" + t, f'#lpTabs .on[data-v="{v}"]')
+    await r.clic("#vzOpen"); await r.ver("tarjeta-voces", "#vzSheet #vzClose"); await r.clic("#vzClose")
+    await r.clic("#lpClose"); await r.ver("apertura-completa", "#oPlan"); await r.clic("#oPlan")
+    await r.clic("#lpShow"); await r.ver("explicacion-cuenta", "#cdown.on", asienta=50); await r.ver("explicacion", "#tourBar.on #tbNext", 15000)
+    for i in range(2, 5):
+        await r.clic("#tbNext")
+        if not await r.ver(f"explicacion-{i}", "#tourBar.on #tbNext", 3000, 1000): return
+    await r.clic("#tbClose"); await r.ver("explicacion-cerrada", "#oPlan")
+async def t_estudio(r):
+    await abre_apertura(r); await r.clic("#oStudy"); await r.ver("estudio", "#stTabs", 15000)
+    for v in ("g", "p", "c", "v"): await r.clic(f'#stTabs [data-v="{v}"]'); await r.ver("estudio-" + v, f'#stTabs .on[data-v="{v}"]')
+    await r.clic('#stTabs [data-v="j"]'); await r.clic("#sNext"); await r.ver("estudio-jugada", "#sNext"); await r.clic("#sLast"); await r.ver("estudio-final", ".casn.fin")
+async def t_castigalos(r):
+    # se entra por el botón de la pantalla de inicio y por el del menú
+    await r.abre(); await r.entra("cas"); ok = await r.ver("castigalos", '#casSheet [data-cas="0"]')
+    if ok:
+        await r.clic('[data-cas="0"]'); await r.ver("castigo", ".opb")
+    else:  # la lista está rota: queda señalada, y el resto se revisa entrando por Sorpresa
+        await r.clic("#bSurpC"); await r.ver("castigo", ".opb", 9000)
+    await r.clic("#oMic"); await r.ver("castigo-voz", "#vmCard.on"); await r.clic("#oMic")
+    await r.clic("#oDemo"); await r.hasta("#lpw.on", 90000); await r.ver("castigo-tarjeta", "#lpClose", asienta=1200); await r.clic("#lpClose"); await r.ver("castigo-completo", "#oPlan")
+    await r.ir("bCas"); await r.clic("#bSurpC"); await r.ver("castigo-sorpresa", "#surp.on .sc", asienta=250)
+async def t_video_castigos(r):
+    await r.abre(RAPIDO); await r.entra("cas"); await r.clic("#bCasVid"); await r.ver("video-castigos-portada", "#vc.on #vcCard h1", asienta=150)
+    await r.clic("#vcNext"); await r.hasta("#vc:not(:has(#vcCard.on))", 9000); await r.ver("video-castigos-jugada", "#vcCap", asienta=600)
+    await r.clic("#vcNext"); await r.ver("video-castigos-lista", "#vcCard .vcrow", 9000); await r.clic("#vcX")
+    await r.ir("bCas")
+    await r.clic("#bCelVid"); await r.hasta("#vc.on #vcCard h1", 15000)
+    # la portada pasa rápido: se detienen las esperas de la página para que un equipo lento alcance a revisarla
+    await r.js("()=>{const n=setTimeout(()=>{},0);for(let i=1;i<=n;i++)clearTimeout(i);window.setTimeout=()=>0}")
+    await r.ver("video-celadas", "#vc.on #vcCard h1", 15000, 150); await r.clic("#vcX")
+async def t_video_apertura(r):
+    await r.abre(RAPIDO); await r.entra("bOp"); await r.clic("#bVcR"); await r.ver("video-portada", "#vc.on #vcCard h1", 15000, 150); await r.clic("#vcX")
+    await r.ir("bOp"); await r.clic('#opG [data-g="e5"]'); await r.clic("#list button.op[data-id]"); await r.clic("#oVid"); await r.hasta("#vcBar [data-ch]", 15000)
+    await r.hasta("#vc:not(:has(#vcCard.on))", 30000); await r.ver("video-jugada", "#vcCap", asienta=600)
+    await r.clic("#vcPause"); await r.ver("video-probar", "#vcB.try"); await r.clic("#vcPause")
+    for _ in range(8):
+        if await r.hay("#vcExam"): break
+        await r.clic("#vcNext"); await r.espera(500)
+    await r.ver("video-variantes", "#vcExam", 9000)
+    await r.clic("#vcExam"); await r.ver("video-resumen", ".vcideas, #vcCard h1", asienta=200)
+    await r.ver("video-pregunta", "#vcB.ask", 30000)
+    for _ in range(12):
+        if await r.js("()=>/^\\d+\\/\\d+$/.test(document.querySelector('#vcCard.on .vcnum')?.textContent||'')"): break
+        if await r.hay("#vcB.ask"): await r.clic("#vcNext")
+        await r.espera(400)
+    await r.ver("video-nota", "#vcCard.on .vcnum", asienta=100); await r.clic("#vcX")
+async def t_progreso(r):
+    await r.abre({**avance(), **RAPIDO, "ajedrez-racha": {"n": 0, "last": ""}}); await r.ver("inicio-con-avance", "#hoy [data-hoy]")
+    await r.clic("#hProg"); await r.ver("progreso", "#prMom")
+    await r.clic('#prTab [data-v="ape"]'); await r.ver("progreso-aperturas", "#prRep"); await r.clic('#prTab [data-v="rep"]'); await r.ver("progreso-repertorio", "#prSheet .prrep [data-rep]")
+    await r.clic("#prSheet [data-pg='1']"); await r.clic(".prrep [data-rep]"); await r.ver("progreso-repertorio-2", ".prrep .on .cdot"); await r.clic('#prTab [data-v="res"]')
+    await r.clic("#prMom")
+    if not await r.ver("progreso-momentos", "#vc.on #vcCap"): await r.clic("#hCont")  # se abrió detrás del inicio: se quita el inicio para poder revisarla
+    await r.ver("video-momentos", "#vc.on #vcCap", 15000); await r.ver("video-ahora-tu", "#vcB.play", 30000); await r.clic("#vcX")
+    for boton, nombre, debe in (("prErr", "progreso-mis-errores", "#pzHint"), ("prRep", "progreso-repasar", ".opb")):
+        await r.a_inicio(); await r.clic("#hProg")
+        if boton == "prRep": await r.clic('#prTab [data-v="ape"]')
+        await r.clic("#" + boton)
+        if not await r.ver(nombre, debe): await r.clic("#hCont"); await r.ver(nombre + "-detras", debe)
+async def t_hoy(r):
+    # las cuatro tarjetas de Hoy llevan a algún lado
+    await r.abre({**avance(), **RAPIDO}); await r.clic('#home [data-hoy="rep"]'); await r.ver("hoy-repasar", ".opb")
+    for k, debe in (("vid", "#vc.on"), ("ej", "#pzHint"), ("gui", "#guNew")):
+        await r.ir("bInicio"); await r.clic(f'#home [data-hoy="{k}"]'); await r.ver("hoy-" + k, debe, 15000)
+        if k == "vid": await r.clic("#vcX")
+async def t_ejercicios(r):
+    await r.abre({"ajedrez-pz-rating": 1200}); await r.entra("bEx"); await r.ver("ejercicio", "#pzHint", 15000, 1800)
+    await r.clic("#pzLvB"); await r.ver("nivel", "#pzSheet #bkS")
+    copia = json.dumps({"app": "ajedrez-progreso", "fecha": "2026-12-20T10:00:00Z", "nivel": 1200, "datos": {}})
+    await r.pg.set_input_files("#bkF", {"name": "copia.txt", "mimeType": "text/plain", "buffer": copia.encode()}); await r.ver("nivel-recuperar-copia", "#prSheet #prSi"); await r.clic("#prNo"); await r.clic("#lvX")
+    await r.clic("#pzHint"); await r.ver("ejercicio-pista", "#pzSol", asienta=150); await r.clic("#pzSol"); await r.ver("ejercicio-resuelto", "#pzExp", 40000)
+    await r.clic("#pzExp"); await r.ver("ejercicio-explicado", "#tourBar.on", 15000); await r.clic("#tbClose")
+async def t_camino(r):
+    # el plan de estudio (DISENO.md 5.4p): camino, refuerzo, tu día, fichas y cada clase de reto
+    ya = time.time() * 1000; paso = lambda ok, r, d: {"ok": ok, "r": r, "f": 0 if ok else 2, "due": ya + d * DIA}
+    await r.abre({**RAPIDO, "ajedrez-camino": {"p": {"doble-caballo": paso(1, 2, 5), "clavada": paso(1, 1, 3), "descubierto": paso(1, 0, -1), "pasillo": paso(1, 3, 0), "mate-coz": paso(0, 0, 0)}, "e": {"1": {"pz": 1, "g": [1]}}}})
+    await r.entra("bEst"); await r.ver("camino", "#cmSheet .cmgo"); await r.clic('#cmSheet [data-pag="1"]'); await r.ver("camino-pagina-2", '#cmSheet [data-cm="trampas-dama"]')
+    for v, debe in (("ref", ".cmr [data-cm]"), ("dia", '[data-dia="par"]')): await r.clic(f'#cmTab [data-v="{v}"]'); await r.ver("camino-" + v, "#cmSheet " + debe)
+    await r.clic('#cmTab [data-v="cam"]')
+    for i, nombre in (("trampas-raras", "ficha-trampas"), ("examen-1", "ficha-examen"), ("clavada", "ficha-repaso")):
+        await r.js("i=>__cm.open(i)", i); await r.ver(nombre, "#cmVuelve")
+    await r.js("()=>__cm.open('trampas-dama')"); await r.espera(200); await r.clic("#cmX")
+    for i, nombre, debe in (("trampas-dama", "reto-trampa", "#pzHint"), ("lucena", "reto-final", "#cmRinde"), ("italiana-idea", "reto-linea", ".opb"), ("cuanto-pienso", "reto-guiada", "#cmLec"), ("examen-1", "examen-partida", "#cmRinde"), ("clavada", "reto-sin-internet", "#cmSheet .coach")):
+        await r.js("i=>{__cm.reto(i)}", i); await r.ver(nombre, debe, 15000, 2600)
+async def t_estudiar(r):
+    await r.abre({**RAPIDO}); await r.entra("bEst"); await r.clic('#cmTab [data-v="les"]'); await r.ver("lecciones", "#esSheet [data-ver]")
+    await r.clic("#esSheet [data-jug]"); await r.ver("leccion-jugar", "#esVer", 15000, 900); await r.clic("#esLs"); await r.clic("#esSheet [data-ver]"); await r.ver("leccion-video", "#vc.on #vcCap", 15000); await r.clic("#vcX")
+async def t_guiado(r):
+    await r.abre(); await r.entra("bPlan"); await r.ver("juego-guiado", "#guCol"); await r.espera(500)
+    await r.casilla("e2", "e4"); await r.ver("juego-guiado-comentario", ".coach b", 40000)
+    await r.hasta("#aBoard:not([disabled])", 20000)
+async def t_analizar(r):
+    await r.abre(); await r.entra("bAna"); await r.ver("analizar", "#pgnIn")
+    async def pestana(v):  # en el computador las tres partes se ven a la vez, sin pestañas
+        if await r.hay("#anTab"): await r.clic(f'#anTab [data-v="{v}"]')
+    await pestana("rec"); await r.ver("analizar-recientes-vacio", "#rcList .pgempty")
+    await pestana("chess"); await r.ver("analizar-chesscom-vacio", "#gList .pgempty")
+    await r.pg.fill("#cUser", "Sergiomantilla"); await r.clic("#cFind"); await r.ver("analizar-chesscom", "#gList [data-gi]", 9000)
+    await pestana("pega"); await r.js("()=>localStorage.removeItem('ajedrez-usuario')")
+    await r.pg.fill("#pgnIn", "https://www.chess.com/game/live/123 Sergiomantilla vs UnRivalConNombreLargo"); await r.clic("#aGo"); await r.ver("cual-eres", '[data-me="w"]'); await r.clic('[data-me="w"]')
+    await r.ver("analizando", "#aStop"); await r.clic("#aStop"); await r.ver("analizar-cancelado", "#pgnIn")
+async def analizada(r):
+    """Abre la partida de ejemplo ya analizada. El motor la analiza una sola vez por corrida; después se usa lo guardado."""
+    async with ANALISIS["llave"]:
+        await r.abre(ANALISIS["datos"]); await r.entra("bAna"); await r.pg.fill("#pgnIn", PGN); await r.clic("#aGo")
+        await r.hasta("#rev.on", 300000)
+        if not ANALISIS["datos"]: ANALISIS["datos"] = await r.js("()=>Object.fromEntries(['ajedrez-cache'].map(k=>[k,JSON.parse(localStorage.getItem(k))]))")
+async def t_resumen(r):
+    await analizada(r); await r.ver("resumen", "#rev.on #rvGuide", asienta=1000)
+    await r.clic("#rvGo"); await r.ver("analisis-jugada", ".anab .ah")
+    for i in (3, 6, 9, 14): await r.jugada(i); await r.ver(f"analisis-{i}", ".anab .ah")
+    await r.jugada(8)
+    if not await r.hay(".anab.conramas"): await r.clic("#aRamas")  # en el computador ya están a la vista
+    await r.ver("analisis-ramas", ".anab.conramas [data-br]"); await r.clic("[data-br]"); await r.ver("analisis-rama", "#brX"); await r.clic("#brX")
+    await r.clic("#aFirst"); await r.ver("analisis-inicio", ".anab .ah")
+    await r.clic("#aSave"); await r.ver("analisis-guardar", "#prSheet #prV"); await r.clic("#prNo")
+    await r.ir("bAna")
+    if await r.hay("#anTab"): await r.clic('#anTab [data-v="rec"]')
+    await r.ver("analizar-recientes", "#rcList [data-rc]"); await r.clic("#rcList [data-rc]"); await r.ver("reciente-abierta", "#rev.on #rvGuide")
+async def t_analisis_guiado(r):
+    await analizada(r); await r.clic("#rvGuide"); await r.ver("guiado", "#tourBar.on #tbNext", 20000); await r.clic("#tbNext"); await r.ver("guiado-2", "#tourBar.on", asienta=900); await r.clic("#tbClose")
+    await r.jugada(await r.js("()=>{const b=[...document.querySelectorAll('#moves button')];return b.length>7?8:b.length}"))
+    if await r.hay("#aExp"): await r.clic("#aExp"); await r.ver("explicame-jugada", "#tourBar.on", 20000); await r.clic("#tbClose")
+    await r.clic("#aErr"); await r.clic("#aWhy"); await r.ver("ver-por-que", "#whyCap.card", asienta=600)
+async def t_version_nueva(r):
+    await r.abre(); await r.entra("bReset"); await r.pg.route("**/version.txt*", lambda q: q.fulfill(body="9999"))
+    await r.js("()=>document.dispatchEvent(new Event('visibilitychange'))"); await r.ver("version-nueva", ".updbar")
+
+TRAMOS = {k[2:].replace("_", "-"): f for k, f in list(globals().items()) if k.startswith("t_")}
+ANALISIS = {"datos": None, "llave": None}
+
+async def corre(nav, puerto, tam, tema, tramo, cap, fila):
+    async with fila:
+        r = Rec(nav, puerto, tam, tema, tramo, cap)
+        try: await asyncio.wait_for(TRAMOS[tramo](r), 420)
+        except Exception as e:
+            motivo = str(e) if isinstance(e, Falla) else "tardó más de 7 minutos" if isinstance(e, asyncio.TimeoutError) else f"{type(e).__name__}: {str(e).splitlines()[0] if str(e) else ''}"
+            r.anota(f"{tramo}: el recorrido se cortó después de «{r.ult}»", [motivo])
+            with contextlib.suppress(Exception): await r.foto(tramo + "-cortado")
+        if r.errs: r.anota(f"{tramo}: errores de la página", sorted(set(r.errs))[:4])
+        await r.cierra(); return r
 
 async def main():
-    a = sys.argv[1:]; tams = [x for x in a if x in TAM] or list(TAM); temas = [x for x in a if x in ("claro", "oscuro")] or ["claro", "oscuro"]
+    a = sys.argv[1:]; tams = [x for x in a if x in TAM] or list(TAM); temas = [x for x in a if x in ("claro", "oscuro")] or ["claro", "oscuro"]; tramos = [x for x in a if x in TRAMOS] or list(TRAMOS)
+    raro = [x for x in a if x not in TAM and x not in TRAMOS and x not in ("claro", "oscuro") and "/" not in x]
+    if raro: sys.exit(f"No conozco {', '.join(raro)}. Tamaños: {', '.join(TAM)}. Tramos: {', '.join(TRAMOS)}")
     cap = next((x for x in a if "/" in x), None)
     if cap: os.makedirs(cap, exist_ok=True)
+    ANALISIS["llave"] = asyncio.Lock(); fila = asyncio.Semaphore(int(os.environ.get("A_LA_VEZ", 4))); t0 = time.monotonic()
     with socket.socket() as s: s.bind(("", 0)); puerto = s.getsockname()[1]
     srv = subprocess.Popen([sys.executable, "-m", "http.server", str(puerto)], cwd=AQUI, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
     try:
         async with async_playwright() as p:
             nav = await p.chromium.launch(executable_path=os.environ.get("CHROME") or None)
-            mal = 0
-            for t in tams:
-                for c in temas: mal += await recorre(nav, puerto, t, c, cap)
+            rs = await asyncio.gather(*[corre(nav, puerto, t, c, x, cap, fila) for t in tams for c in temas for x in tramos])
+            malas = [m for r in rs for m in r.malas]
+            if len(tramos) == len(TRAMOS):  # recorrido completo: nada de la app puede quedar sin visitar
+                r = Rec(nav, puerto, tams[0], temas[0], "", None); await r.abre()
+                todas = set(await r.js("s=>[...document.querySelectorAll(s)].map(e=>'#'+e.id)", CAPAS)); puertas = set(await r.js("s=>[...document.querySelectorAll(s)].map(%s)" % NOMBRE, ENTRADAS)); await r.cierra()
+                faltan = sorted(todas - set().union(*[r.vistas for r in rs])) + sorted(puertas - set().union(*[r.tocadas for r in rs]))
+                if faltan: malas.append(("todas", "sin revisar", ["la auditoría no visita: " + ", ".join(faltan) + ". Agrégalo a un tramo"]))
             await nav.close()
     finally: srv.kill()
-    sys.exit(1 if mal else 0)
-asyncio.run(main())
+    def lista(m):
+        junto = {}
+        for tag, nombre, o in m:
+            for x in o: junto.setdefault((nombre, re.sub(r"\d+", "#", x)), (x, []))[1].append(tag)
+        return [f"- {nombre}: {x} ({', '.join(t)})" for (nombre, _), (x, t) in junto.items()]
+    n = sum(r.n for r in rs); pend = [m for r in rs for m in r.pend]; peor = lista(malas); leve = lista(pend)
+    cab = f"{n} revisiones en {time.monotonic() - t0:.0f} s. " + (f"FALLA: {len(malas)} pantallas con problemas" if malas else "Todo OK") + (f" · {len(pend)} con detalles pendientes" if pend else "")
+    print("\n".join(["", cab, *peor, *(["", "Pendientes que ya se conocían (no hacen fallar):", *leve] if leve else [])]))
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        limpio = lambda L: "\n".join(x.replace("<", "&lt;") for x in L)
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as f:
+            f.write(f"### {'❌' if malas else '✅'} {', '.join(tams)}\n{cab}\n\n{limpio(peor)}\n" + (f"\n<details><summary>Pendientes que ya se conocían</summary>\n\n{limpio(leve)}\n</details>\n" if leve else ""))
+    sys.exit(1 if malas else 0)
+if __name__ == "__main__": asyncio.run(main())
