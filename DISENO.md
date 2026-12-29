@@ -648,8 +648,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   - Colores: naranja, donde vas; verde con chulo, aprobado; verde con estrella, dominado; rojo, hay que repetirlo; amarillo, examen.
   - Cada nivel (antes "tramo") tiene su letrero y su ambiente (`MNV`): prado, bosque, lago, desierto, nieve y castillo. A los lados van piezas,
     relojes, libros, el árbol de aperturas y grandes jugadores. `cmPlano` acomoda todo según el ancho, sin tapar nunca un escaque.
-  - **Grandes jugadores: solo fotos reales y de uso libre**, sin retocarlas y con su procedencia en `grandes/CREDITOS.md`. Si no hay foto, no
-    hay cuadro: nunca un retrato inventado.
+  - **Grandes jugadores: caricaturas propias, no fotos** (pedido de Sergio, 29-dic). Uno por nivel, en `grandes/*.svg`, dibujados desde cero con el
+    trazo del mapa y un rasgo que los distinga (la barba de Steinitz, el gato de Alekhine). Con respeto: simpáticas, nunca burlonas.
 - **Se sabe sin abrirlo si un escaque tiene videoclase**: etiqueta azul "Videoclase" (con chulo si ya la viste). La duración va en el botón de la
   ficha. A los videos de Estudiar se les dice **videoclase**, nunca solo "video" o "lección".
 - Pestañas: Estudios, Refuerzo y Tu día. La ficha del estudio dice qué recorre, abre su videoclase y lista sus prácticas.
@@ -1023,6 +1023,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v85): 11 niveles de la máquina con Elo aproximado, calibrados con partidas (5.4b2).
 - 29-dic (v88): el caballo en todas las pantallas, más grande y con los colores de cada estilo (1.12b). Mi progreso en pestañas,
   listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
+- 29-dic (v96): caricaturas propias de seis grandes jugadores en el camino de Estudiar, en lugar de las fotos (5.4p).
 - 29-dic (v95): la videoclase pasa a 2D con cuatro estilos para elegir, y la voz ya no se devuelve en el iPhone (5.4q).
 - 29-dic (v94): Estudiar es un mapa de escaques que se desliza y sube hasta 2200, con seis ambientes (5.4p).
 - 29-dic (v92): Estudiar es un caminito con las videoclases marcadas en cada parada (5.4p).
