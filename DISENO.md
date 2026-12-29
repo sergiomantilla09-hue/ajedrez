@@ -479,7 +479,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - **Insignias en la casilla de llegada**: "??" roja en el error, "!" verde en el castigo, "★"
   naranja en la jugada que tiende la celada.
 - **Destello rojo** en los bordes de la pantalla y sonido de error cuando se juega el error.
-- **Zoom con foco**: en el castigo, el tablero se acerca (×1,4) a la pieza que golpea y a lo que
+- **Foco sin acercamiento**: en el castigo, el tablero no se mueve; se oscurece lo que está lejos de la pieza que golpea y de lo que
   ataca, con el resto oscurecido; vuelve al tamaño normal en el paso siguiente.
 - **Casillas rojas y flechas rojas** sobre lo que se ataca (las dos piezas del ataque doble, la
   pieza sin defensa, la atrapada…).
@@ -554,7 +554,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 
 ### 5.4m Ritmo y enganche (28-dic)
 1. **Gancho**: el video empieza con lo más llamativo de la apertura (la celada o el castigo que
-   más gana, con zoom, casillas y flechas rojas): "Mira esto. En esta apertura vas a aprender a
+   más gana, con foco, casillas y flechas rojas): "Mira esto. En esta apertura vas a aprender a
    ganar la torre así. Al final de la clase lo vas a ver paso a paso."
 2. **Más corto**: después de 14 jugadas explicadas, el resto de la variante pasa rápido y sin voz.
    Arriba a la derecha, el **tiempo que falta** ("3:31"), según la velocidad elegida.
@@ -612,6 +612,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   `apuesta` y el texto lo dice con honestidad.
 
 ### 5.4f Video quieto: nada se mueve mientras pasa el video
+- **El tablero tampoco se acerca ni se aleja** (29-dic, lo pidió Sergio): en el golpe solo se oscurece
+  lo que está lejos. Se mueven las piezas, nunca la cámara. Vale también para las lecciones en 3D.
 - Cada zona del video tiene **alto fijo**: barra de arriba (38 px), nombre de la variante y
   jugada (30 px, una sola línea; si el nombre es largo se corta con "…"), tablero, caja del texto
   y botones (52 px). El tablero se calcula con el alto de la pantalla y **no depende del texto**.
