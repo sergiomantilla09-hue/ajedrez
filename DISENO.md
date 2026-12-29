@@ -878,7 +878,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 
 ---
 - 29-dic (v82): cadencias de movimiento al azar, piezas capturadas que se rompen en pedazos y arreglo del rey que quedaba tildado tras un jaque o mate.
-- 29-dic (v83): tablas por repetición, material insuficiente y 50 jugadas; rendirse, PGN y reloj opcional (5.6 a 5.8).
+- 29-dic (v84): tablas por repetición, material insuficiente y 50 jugadas; rendirse, PGN y reloj opcional (5.6 a 5.8).
 
 ## 9. Pendientes
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.
