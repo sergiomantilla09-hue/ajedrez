@@ -12,6 +12,7 @@ esp=lambda s:s if s[0]=='O' else re.sub('[KQRBN]',lambda m:ES[m[0]],s)
 habla=lambda v:re.sub(r'\b([a-h])([1-8])\b',lambda m:LET[m[1]]+' '+NUM[int(m[2])],v)
 class Mal(Exception):pass
 class Cupo(Mal):pass   # el cupo gratis de hoy de ese modelo se acabó
+GUIA='[extremely fast] [excited] '
 TTS=['gemini-3.8-flash-tts','gemini-3.1-flash-tts-preview','gemini-2.5-flash-preview-tts'];OIDO=['gemini-3.6-flash','gemini-3.7-flash','gemini-3-flash-preview','gemini-3.5-flash-lite']
 def alguno(L,cuerpo):   # cada modelo tiene su cupo diario; se usa el primero que quede
     for m in L:
@@ -75,7 +76,7 @@ def pide(modelo,cuerpo,n=7):
             time.sleep(6+5*i)
     raise Mal('Gemini no respondió: '+err)
 def tts(txt,out):
-    d=alguno(TTS,{'contents':[{'parts':[{'text':'[extremely fast] [excited] '+txt}]}],'generationConfig':{'responseModalities':['AUDIO'],'speechConfig':{'voiceConfig':{'prebuiltVoiceConfig':{'voiceName':'Puck'}}}}})
+    d=alguno(TTS,{'contents':[{'parts':[{'text':GUIA+txt}]}],'generationConfig':{'responseModalities':['AUDIO'],'speechConfig':{'voiceConfig':{'prebuiltVoiceConfig':{'voiceName':'Puck'}}}}})
     try:p=d['candidates'][0]['content']['parts'][0]['inlineData']
     except (KeyError,IndexError):raise Mal('voz vacía')
     a=base64.b64decode(p['data'])
