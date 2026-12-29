@@ -850,6 +850,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 
 ---
 - 29-dic (v82): cadencias de movimiento al azar, piezas capturadas que se rompen en pedazos y arreglo del rey que quedaba tildado tras un jaque o mate.
+- 29-dic (v86): el buscador de Aperturas vuelve a mostrar resultados, "Muéstramelo" ya no deja el panel en blanco y los botones de Mi progreso abren lo que dicen.
 
 ## 9. Pendientes
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.

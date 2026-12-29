@@ -242,7 +242,7 @@ async def t_apertura(r):
     for i in range(2, 5):
         await r.clic("#tbNext")
         if not await r.ver(f"explicacion-{i}", "#tourBar.on #tbNext", 3000, 1000): return
-    await r.clic("#tbClose"); await r.ver("explicacion-cerrada", "#oPlan, #lpClose")
+    await r.clic("#tbClose"); await r.ver("explicacion-cerrada", "#oPlan")
 async def t_estudio(r):
     await abre_apertura(r); await r.clic("#oStudy"); await r.ver("estudio", "#stTabs", 15000)
     for v in ("g", "p", "c", "v"): await r.clic(f'#stTabs [data-v="{v}"]'); await r.ver("estudio-" + v, f'#stTabs .on[data-v="{v}"]')
