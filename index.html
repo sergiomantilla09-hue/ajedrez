@@ -1064,7 +1064,8 @@ html.t-suave .vcev{background:#3a3734}
 @media (orientation:landscape) and (max-height:560px){#cmSheet .cmsh{gap:6px;padding:8px 12px}#cmSheet .cmsh:not(.ficha){height:calc(100dvh - 14px)}#cmTab button{min-height:32px}.cmt small,.cmt br{display:none}.cmt b{font-size:15px}.cmv.v-cam{display:grid;grid-template:auto auto minmax(0,1fr) 42px/auto minmax(0,1fr);gap:6px 10px}.v-cam .cmt,.v-cam .cmbar,.v-cam .cmg,.v-cam .cmca{grid-column:1/-1}.cmst{gap:9px}.v-cam .cmgo,.v-cam .cmp .btn{min-height:42px}.cmc{padding:2px 7px;gap:6px}.cmc i{width:26px;height:26px;font-size:12px}.cmc i .i{width:15px;height:15px}.cmc b{font-size:min(12.5px,1.7vw);line-height:1.1}.cmdl{grid-template-columns:repeat(2,minmax(0,1fr))}.cmf{gap:7px}.cmap{font-size:16px}.cmq{gap:4px}.cmbs .btn{min-height:42px}}
 @media (min-width:900px){.cmc{flex-direction:column;justify-content:center;text-align:center}}
 /* Estudiar (DISENO 5.4o) */
-#esSheet .essh{grid-template-rows:auto auto minmax(0,1fr)!important;height:auto!important;min-height:0!important}.essh>p{margin:0;color:var(--soft);font-size:13.5px;line-height:1.35}
+#esSheet .essh{display:flex!important;flex-direction:column;gap:10px;height:auto!important;min-height:0!important}.essh>p{margin:0;color:var(--soft);font-size:13.5px;line-height:1.35}
+#l3{position:fixed;inset:0;height:100dvh;z-index:400;background:#07090c;color:#fff}#l3>p{position:absolute;inset:0;margin:0;display:grid;place-items:center;padding:24px;text-align:center;font-weight:700;font-size:17px}#l3 .logo{--cab:42px}#l3>.logo{position:absolute;left:16px;top:calc(12px + env(safe-area-inset-top));z-index:2}#l3>.close{position:absolute;right:16px;top:calc(12px + env(safe-area-inset-top));z-index:2}
 /* final del video: todos los patrones a la vista, sin deslizar */
 .vclist.esr{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);gap:5px}.esr .vcrow{margin:0;padding:3px 8px 3px 4px;min-height:0}.esr .vct small{display:none}.esr .vcpl{width:36px;height:36px}
 @media (min-height:860px) and (min-width:900px){.esr .vct small{display:block}}@media (max-height:700px){.esr .vcpl{width:31px;height:31px}.vccard.full:has(.esr) .vcsub{display:none}}@media (orientation:landscape) and (max-height:560px) and (min-width:761px){.vclist.esr{grid-template-columns:1fr 1fr;gap:4px 6px}.esr .vcrow{gap:6px}.esr .vct b{font-size:13px;line-height:1.15}.esr .vcpl{width:32px;height:32px}}
@@ -2215,7 +2216,7 @@ function estSteps(L,solo){const st=[],tr=L.tr.split(" "),nt=tr.length,TL=vcLines
     st.push({k:"fin",seg:1,hdr:"La idea",say:L.porque,ar:[]});
     L.l.forEach((_,j)=>patron(j,j+2))}
   st.push({k:"pick",seg:99,say:"Ahora juégalo tú."});return st}
-async function estOpen(id,solo=null){try{await estData()}catch(e){toast("No pude cargar la lección. Revisa la conexión.",2200);return}
+async function estOpen(id,solo=null){if(solo==null&&LECCION.tiene(id)){$("esSheet").classList.remove("on");return LECCION.abrir(id)}try{await estData()}catch(e){toast("No pude cargar la lección. Revisa la conexión.",2200);return}
   const L=estOf(id);if(!L)return;if(T.on)tourStop();stopDemo();$("esSheet").classList.remove("on");VC.el=VC.el||new Audio();VC.el.src=SIL;VC.el.play().catch(()=>{});
   VC.fam={k:"est:"+id,t:L.t,est:id,v:[]};VC.cnt=null;VC.on=true;VC.paused=false;VC.mode="one";VC.hoyV=0;VC.legShown=1;VC.lastLn="";VC.lnHdr="";VC.flip=L.c==="b";$("vcPause").innerHTML=IC.pause;
   const tok=++VC.tok;$("vc").classList.add("on");$("vcPcs").innerHTML="";VC.els={};vcDraw(fromFen(START),false);vcHL();vcArrows([]);vcEv(null);vcHdr("","");$("vcCap").textContent="";$("vcCard").classList.remove("on");
@@ -2243,6 +2244,7 @@ function estAuto(){const c=estCtx();if(!c)return true;if(c.e.free)return false;c
 function estUser(m){const c=estCtx();if(!c||c.e.free)return false;if(c.done)return true;const want=estNext(),n=play(pos,m),mate=inCheck(n)&&!legal(n).length;
   if(!want)return false;
   if(uci(m)===uci(want)||mate){c.e.bad=0;const t=c.n<c.nt?c.L.ti[c.n]:c.l.i[c.n-c.nt];c.e.msg=t?t.charAt(0).toUpperCase()+t.slice(1)+(/[.!?]$/.test(t)?"":"."):"";c.e.err=0;doMove(m);if(estCtx().done)estWin();return true}
+  if(((c.l.tb||{})[c.n]||[]).includes(uci(m))){c.e.err=0;c.e.msg="También es buena, pero no es la del estudio. Busca la otra.";sel=-1;snd("tap");fullDraw();drawAll();return true}
   const no=(c.L.no[c.n]||{})[uci(m)];cmMal();c.e.bad++;c.e.err=1;c.e.msg=no||"Esa no es la de la lección. Busca otra.";sel=-1;board.classList.remove("shake");void board.offsetWidth;board.classList.add("shake");snd("bad");
   if(c.e.bad>=2){hintSq=want.f;c.e.msg=(no?no+" ":"Todavía no. ")+"Mira la casilla marcada."}fullDraw();drawAll();if(no)anuncia(no);return true}
 function estWin(){const c=estCtx(),A=store.get("ajedrez-estudio",{}),F=A[c.L.id]||[];if(!F.includes(c.e.j)){F.push(c.e.j);A[c.L.id]=F;store.set("ajedrez-estudio",A)}
@@ -2259,6 +2261,15 @@ function estPanel(){const c=estCtx();if(!c){if(!ESD)estData().then(()=>{if(S.mod
   <div class="fila">${c.done&&!mate?bt("esSeg","peon","Seguir jugando","jugar"):bt("esRe","restart","Repetir","paso")}${bt("esAz","dado","Otra al azar","sorpresa")}${bt("esVer","play","Ver lección","explica")}${bt("esLs","list","Lecciones","lista")}</div>`}
 function estBind(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f},e=S.est;on("esLs",openEst);if(!e)return;on("esAz",()=>estPlay(e.id));on("esRe",()=>estPlay(e.id,e.j));on("esVer",()=>estOpen(e.id));
   on("esSeg",()=>{e.free=true;e.msg="";drawAll();setTimeout(auto,300)})}
+// ---- lecciones animadas (DISENO 5.4q): el motor 3D se baja solo al abrir la primera ----
+const VOZ_LECC="voz/lecciones/";let LAS=null;const lecData=()=>LAS?Promise.resolve(LAS):fetchT("animadas/indice.json",9000).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>LAS=d);
+const lecVio=id=>store.get("ajedrez-animadas",{})[id]||0;
+let lecCorre=null;const LECCION=window.LECCION={tiene:id=>!!(LAS&&LAS.some(x=>x.id===id)),lista:lecData,vista:lecVio,motor:()=>lecCorre,cerrar(){if(lecCorre){try{lecCorre.cierra()}catch(e){}lecCorre=null}const c=$("l3");if(c)c.remove()},
+  async abrir(id,al){try{await lecData()}catch(e){toast("No pude cargar la lección. Revisa la conexión.",2200);return false}const L=LAS.find(x=>x.id===id);if(!L)return false;
+    LECCION.cerrar();if(T.on)tourStop();stopDemo();try{speechSynthesis.cancel()}catch(e){}const c=document.createElement("div");c.id="l3";c.className="on";c.setAttribute("role","dialog");c.setAttribute("aria-label",L.n);c.innerHTML=`${CAB}<p>Preparando el tablero…</p>${cerrar("l3X")}`;document.body.appendChild(c);const fuera=()=>{LECCION.cerrar();if(al)al(lecVio(id))},jugar=()=>{LECCION.cerrar();if($("home").classList.contains("on"))homeClose();$("esSheet").classList.remove("on");$("cmSheet").classList.remove("on");cmData().then(()=>cmDe("e-"+id)?cmReto("e-"+id):estPlay(id)).catch(()=>estPlay(id))};$("l3X").onclick=fuera;
+    try{const[m,d]=await Promise.all([import("./animadas/motor.js"),fetchT("animadas/"+id+"-"+L.h+".json",12000).then(r=>{if(!r.ok)throw 0;return r.json()})]);if(!c.isConnected)return false;const k=await m.abrir(c,d,{audio:VOZ_LECC+id+"-"+L.h+".m4a",cerrar:fuera,marca:CAB,...(L.e?{fin:[{t:"Practicar en el tablero",f:jugar}],desde:(store.get("ajedrez-video",{}))[id]||0,avance:t=>{const A=store.get("ajedrez-video",{});A[id]=Math.round(t);store.set("ajedrez-video",A)}}:{}),alTerminar:g=>{const A=store.get("ajedrez-animadas",{});A[id]=Math.max(A[id]||0,g?2:1);store.set("ajedrez-animadas",A)}});if(!c.isConnected){k.cierra();return false}lecCorre=k;c.querySelector("p").remove();$("l3X").remove();c.querySelector(":scope>.logo").remove();return true}
+    catch(e){console.error(e);if(c.isConnected)c.querySelector("p").textContent="No pude abrir la lección. Revisa la conexión y prueba otra vez.";return false}}};
+lecData().catch(()=>{});
 async function openEst(){try{await estData()}catch(e){toast("No pude cargar las lecciones. Revisa la conexión.",2200);return}
   const sh=$("esSheet");sh.querySelector(".sh").innerHTML=`<div class="shh">${CAB}<h2 class="k-recree">${IC.play}Lecciones</h2>${cerrar("esX")}</div><p>Mira la lección y después juégala: el rival elige al azar por dónde seguir.</p>
   <div class="esl">${ESD.map(L=>{const F=estFound(L.id);return`<div class="esc"><b>${esc(L.t)}</b><small>${esc(L.s)}</small><em>Con ${L.c==="w"?"blancas":"negras"} · ${F.length} de ${L.l.length}</em><div class="esb"><button class="btn k k-explica" data-ver="${L.id}">${IC.play}Ver</button><button class="btn k k-jugar" data-jug="${L.id}">${IC.peon}Jugar</button></div></div>`}).join("")}</div>`;
@@ -3582,7 +3593,10 @@ const recentItems=()=>store.get("ajedrez-recientes",[]).map((A,i)=>({A,i})).reve
   return`<button class="op" data-rc="${i}"><div><b>${esc(A.H.White||"Blancas")} – ${esc(A.H.Black||"Negras")}</b><small>${A.when?esc(fechaCorta(A.when)):""}${acc!=null?" · tu precisión "+acc+"%":""}</small></div></button>`});
 const chessItems=()=>{const me=(store.get("ajedrez-usuario","")||"").toLowerCase();return(chessList||[]).map((g,i)=>{const w=g.white||{},b=g.black||{},youW=(w.username||"").toLowerCase()===me,res=(youW?w.result:b.result)||"",d=g.end_time?fechaCorta(g.end_time*1000):"";
   return`<button class="op" data-gi="${i}"><div><b>${esc(w.username||"?")} – ${esc(b.username||"?")}</b><small>${esc(d)} · ${esc(g.time_class||"")} · ${res==="win"?"ganaste":["checkmated","resigned","timeout","abandoned"].includes(res)?"perdiste":"tablas"}</small></div></button>`})};
-function anaListas(){const g=$("gList"),c=$("rcList");if(g)pgGrid(g,chessItems(),"chess",1,chessList?"No hay partidas recientes.":"Escribe tu usuario y toca Buscar.");if(c)pgGrid(c,recentItems(),"rec",1,"Aquí quedan las partidas que analices.")}
+function anaListas(){const g=$("gList"),c=$("rcList");
+  // si la pantalla todavía no tiene su tamaño (equipo ocupado), la lista quedaría vacía para siempre: se vuelve a llenar cuando lo tenga
+  if(window.ResizeObserver)[g,c].forEach(e=>{if(e&&!e.clientHeight&&!e.ob){e.ob=new ResizeObserver(()=>{if(e.clientHeight){e.ob.disconnect();e.ob=null;if(!e.childElementCount)anaListas()}});e.ob.observe(e)}});
+  if(g)pgGrid(g,chessItems(),"chess",1,chessList?"No hay partidas recientes.":"Escribe tu usuario y toca Buscar.");if(c)pgGrid(c,recentItems(),"rec",1,"Aquí quedan las partidas que analices.")}
 // en el teléfono las ramas ocupan el lugar del texto; se abren con su botón. En el computador hay espacio para las dos cosas
 const ramasOn=()=>S.ramas===true||(S.ramas!==false&&innerWidth>=900)||!!br;
 function anaPanel(){const A=S.ana;
@@ -3899,9 +3913,9 @@ const homeClose=f=>{const h=$("home");h.classList.add("out");setTimeout(()=>{h.c
 $("home").onclick=e=>{if(e.target.closest("#hEst")){$("bEstilo").click();return}
   {const hb=e.target.closest("[data-hoy]");if(hb){snd("whoosh");homeClose(()=>hoyGo(hb.dataset.hoy));return}if(e.target.closest("#hProg")){progOpen();return}}const b=e.target.closest("[data-go]");if(b){snd("whoosh");homeClose(()=>b.dataset.go==="cas"?openCas():$(b.dataset.go).click());return}if(e.target.id==="hCont")homeClose(()=>{if(S.mode==="ana"&&S.ana&&S.ana.state==="done"&&S.ana.showRev)revOpen()})};
 // el caballo (DISENO 1.12b): en todas las pantallas; cierra lo que esté abierto y va al inicio. En el inicio, vuelve a donde ibas.
-function cabGo(){const H=$("home"),hoja=[...document.querySelectorAll(".sheet.on")];hoja.forEach(x=>{const c=x.querySelector(".shh .close");c?c.click():x.classList.remove("on")});
-  if(H.classList.contains("on")){if(!hoja.length)$("hCont").click();return}
-  if(VC.on)vcClose();$("rev").classList.remove("on");menuT(false);homeOpen()}
+function cabGo(){const H=$("home"),l3=$("l3"),hoja=[...document.querySelectorAll(".sheet.on")];hoja.forEach(x=>{const c=x.querySelector(".shh .close");c?c.click():x.classList.remove("on")});
+  if(H.classList.contains("on")){if(l3)LECCION.cerrar();else if(!hoja.length)$("hCont").click();return}
+  if(VC.on)vcClose();LECCION.cerrar();$("rev").classList.remove("on");menuT(false);homeOpen()}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cab]");if(!b)return;e.preventDefault();e.stopPropagation();cabGo()},true);
 $("bInicio").onclick=()=>homeOpen();
 $("casClose").onclick=()=>$("casSheet").classList.remove("on");$("casSheet").onclick=e=>{if(e.target.id==="casSheet")e.target.classList.remove("on");const b=e.target.closest("[data-cas]");if(b)startCas(+b.dataset.cas)};
