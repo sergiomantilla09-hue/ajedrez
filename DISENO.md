@@ -66,7 +66,7 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
 
 ### 1.3 Computador: se aprovecha todo el espacio
 Nada de una columna de celular en el medio de la pantalla:
-- Inicio con tarjetas grandes en tres columnas.
+- Inicio con tarjetas grandes, cuatro por fila en dos filas (Analizar ocupa dos lugares).
 - Resumen de partida en dos columnas, con la gráfica grande y los "Momentos clave".
 - Listas (Aperturas, Castígalos) en hojas anchas de tres columnas.
 - Pantallas sin tablero (Mi plan, Analizar) repartidas en dos columnas.
@@ -229,7 +229,7 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 - Al voltear el celular, **todas** las pantallas usan dos columnas: el tablero a la izquierda a
   toda la altura y el resto (título, planilla, tarjetas, botones) a la derecha, con su propio
   desplazamiento. Nada cortado ni escondido.
-- El inicio cabe sin deslizar (tarjetas en tres columnas, mascota pequeña; en pantallas muy
+- El inicio cabe sin deslizar (tarjetas de a cuatro por fila en horizontal, mascota pequeña; en pantallas muy
   bajas se esconde la mascota y las descripciones).
 - Las videoclases y Castígalos en video: tablero a la izquierda; rótulo, texto y controles a la
   derecha. La lista de variantes ocupa la columna derecha.
@@ -503,7 +503,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - **Insignias en la casilla de llegada**: "??" roja en el error, "!" verde en el castigo, "★"
   naranja en la jugada que tiende la celada.
 - **Destello rojo** en los bordes de la pantalla y sonido de error cuando se juega el error.
-- **Zoom con foco**: en el castigo, el tablero se acerca (×1,4) a la pieza que golpea y a lo que
+- **Foco sin acercamiento**: en el castigo, el tablero no se mueve; se oscurece lo que está lejos de la pieza que golpea y de lo que
   ataca, con el resto oscurecido; vuelve al tamaño normal en el paso siguiente.
 - **Casillas rojas y flechas rojas** sobre lo que se ataca (las dos piezas del ataque doble, la
   pieza sin defensa, la atrapada…).
@@ -578,7 +578,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 
 ### 5.4m Ritmo y enganche (28-dic)
 1. **Gancho**: el video empieza con lo más llamativo de la apertura (la celada o el castigo que
-   más gana, con zoom, casillas y flechas rojas): "Mira esto. En esta apertura vas a aprender a
+   más gana, con foco, casillas y flechas rojas): "Mira esto. En esta apertura vas a aprender a
    ganar la torre así. Al final de la clase lo vas a ver paso a paso."
 2. **Más corto**: después de 14 jugadas explicadas, el resto de la variante pasa rápido y sin voz.
    Arriba a la derecha, el **tiempo que falta** ("3:31"), según la velocidad elegida.
@@ -612,7 +612,32 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   videos, hay que volver a sacar los textos y grabar solo los nuevos.
 - El service worker no toca `voz/dora/`.
 
+### 5.4o Estudiar (29-dic): mira la lección y después juégala
+- Se llama **Estudiar** (nombre elegido por Sergio). Para no confundirla, el estudio de una línea de
+  apertura se titula "Línea guiada".
+- Sección propia (inicio y menú). Toma el **formato** de los videos que le gustan a Sergio
+  (gancho, error de novato, "piensa la jugada", variantes numeradas, mejor defensa y a jugar);
+  los textos, las líneas y los dibujos son nuestros. **No se copia el material de ningún canal.**
+- **La lección** usa el motor de videos de siempre (paso nuevo `est` = tarjeta de capítulo).
+  Lo que ya se explicó en un patrón anterior pasa rápido y sin voz. Al final sale
+  "Ahora juégalo tú", y cada patrón se puede ver o jugar suelto.
+- **La práctica** (`S.mode="est"`): el rival elige **al azar** una variante de la lección, con bolsa
+  barajada (no repite hasta pasar por todas). Una jugada distinta no se acepta: se explica por qué
+  si es un error típico (`no`), y al segundo fallo se marca la pieza. Un mate siempre vale.
+  Al completar el patrón se dice su nombre, queda marcado y "Seguir jugando" llama al motor.
+- El nombre de lección o patrón va en el título del video: **16 letras como mucho**, para que
+  quepa junto a la jugada. En la tarjeta de lección: con qué color se juega y cuántos llevas.
+- **Agregar una lección:** escribirla en `estudio/lecciones.py` (notación normal, en español) →
+  `python3 estudio/construir.py 16` (comprueba que cada jugada sea legal y, con Stockfish, que las
+  nuestras sean buenas, que el "error" del rival lo sea y que el final esté ganado; si algo falla
+  no escribe nada) → `estudios.json` → `estudio/textos.py` y `estudio/grabar.py` (voz de Dora solo
+  para las frases nuevas) → `estudio/probar.py` (juega todos los patrones tocando el tablero).
+- En un gambito, nuestras jugadas de apuesta pueden perder algo según el motor: se anotan en
+  `apuesta` y el texto lo dice con honestidad.
+
 ### 5.4f Video quieto: nada se mueve mientras pasa el video
+- **El tablero tampoco se acerca ni se aleja** (29-dic, lo pidió Sergio): en el golpe solo se oscurece
+  lo que está lejos. Se mueven las piezas, nunca la cámara. Vale también para las lecciones en 3D.
 - Cada zona del video tiene **alto fijo**: barra de arriba (38 px), nombre de la variante y
   jugada (30 px, una sola línea; si el nombre es largo se corta con "…"), tablero, caja del texto
   y botones (52 px). El tablero se calcula con el alto de la pantalla y **no depende del texto**.
@@ -921,6 +946,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v85): 11 niveles de la máquina con Elo aproximado, calibrados con partidas (5.4b2).
 - 29-dic (v88): el caballo en todas las pantallas, más grande y con los colores de cada estilo (1.12b). Mi progreso en pestañas,
   listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
+- 29-dic (v87): sección "Estudiar" (5.4o): tres lecciones propias con 20 patrones y práctica en la que el rival elige al azar por dónde seguir. El inicio en horizontal y computador pasa a cuatro tarjetas por fila.
 
 ## 9. Pendientes
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.
