@@ -1,5 +1,7 @@
-import asyncio,subprocess,time,sys,json
-srv=subprocess.Popen(["python3","-m","http.server","8765"],cwd="/home/claude/ajedrez",stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
+# Celular en horizontal (DISENO.md 1.9). Uso: python3 auditoria-horizontal.py 844 390 [completo]   (también 667 375)
+import asyncio,subprocess,time,sys,json,os
+AQUI=os.path.dirname(os.path.abspath(__file__));CAP=os.environ.get('CAPTURAS','/tmp/horizontal');PUERTO=str(8000+int(sys.argv[1]));os.makedirs(CAP,exist_ok=True)
+srv=subprocess.Popen(["python3","-m","http.server",PUERTO],cwd=AQUI,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
 from playwright.async_api import async_playwright
 PGN='[White "Sergio"]\n[Black "Rival"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 4. Nxe5 Qg5 5. Nxf7 Qxg2 6. Rf1 Qxe4+ 7. Be2 Nf3# 0-1'
 OVER="""(()=>{const out=[];document.querySelectorAll('*').forEach(e=>{const cs=getComputedStyle(e);if(!/(auto|scroll)/.test(cs.overflowY)&&e!==document.scrollingElement)return;const r=e.getBoundingClientRect();if(r.width<5||r.height<5||cs.display==='none'||cs.visibility==='hidden')return;
@@ -12,13 +14,13 @@ CUT="""(()=>{const H=innerHeight,out=[];document.querySelectorAll('button,.btn,i
 async def shot(pg,name,tag):
   await pg.wait_for_timeout(700)
   o=await pg.evaluate(OVER)+await pg.evaluate(CUT); print(f'[{tag}] {name}:', 'OK' if not o else o)
-  await pg.screenshot(path=f'/home/claude/audit/{tag}-{name}.png')
+  await pg.screenshot(path=f'{CAP}/{tag}-{name}.png')
 async def main(W,H,tag,deep):
   async with async_playwright() as p:
-    b=await p.chromium.launch(); c=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=1,color_scheme='dark')
+    b=await p.chromium.launch(executable_path=os.environ.get('CHROME') or None); c=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=1,color_scheme='dark')
     pg=await c.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
     await pg.route('**/huggingface.co/**', lambda r: r.abort())
-    await pg.goto('http://localhost:8765/index.html?a=1'); await pg.wait_for_timeout(1500)
+    await pg.goto(f'http://localhost:{PUERTO}/index.html?a=1'); await pg.wait_for_timeout(1500)
     await shot(pg,'01-inicio',tag)
     await pg.evaluate("document.querySelector('#home [data-go=bReset]').click()"); await pg.wait_for_timeout(600); await shot(pg,'02-jugar',tag)
     await pg.evaluate("$=id=>document.getElementById(id);document.getElementById('bOp').click()"); await shot(pg,'03-aperturas-lista',tag)

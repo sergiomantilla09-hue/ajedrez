@@ -40,6 +40,10 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
   inicio) todo cabe sin deslizar.
 - **Cómo se hace caber un texto largo:** se compacta por pasos (`cabe()` en index.html). Si ni así
   entra, la pantalla se reparte en pestañas o se pagina. Nunca se deja deslizando.
+- **Una hoja nunca desliza ni esconde nada, en ninguna medida**, tampoco en Safari con sus barras. Listas largas:
+  por páginas con `pgGrid()` (también las de los videos, con `vcLista()`, que abre en la página de lo que sigue).
+  Hojas con varios temas: en pestañas. Mi progreso tiene tres: Resumen, Aperturas y Repertorio.
+- Con la voz encendida, en el teléfono se guarda el selector de nivel para que todo quepa; al apagarla vuelve.
 - Medidas de prueba: iPhone **390×844** con sus bordes reales (47 px arriba, 34 abajo), 375×812,
   430×932, 375×667 y computador 1440×900, **siempre en claro y en oscuro**.
   `auditoria-pantallas.py` hace unas 130 revisiones en cada una; todas deben salir `OK`. Corre sola en
@@ -124,6 +128,7 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 | Rendirse | bandera | `k-borrar` rojo |
 | Copiar PGN | dos hojas | `k-lista` violeta |
 | Guardar PGN en un archivo | flecha hacia abajo | `k-guardar` verde |
+| Ir al inicio (y volver) | el caballo | `CAB` (1.12b) |
 | Cerrar, cancelar | equis | `k-cerrar` gris |
 
 - `‹ ›` avanza una jugada; el triángulo reproduce solo. No se usan uno por otro.
@@ -233,6 +238,19 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   sale cortado, no se publica.
 - Regla para lo nuevo: nada de colores sueltos; todo con las variables, para que funcione en
   los dos estilos.
+
+### 1.12b El caballo: el botón de siempre (29-dic)
+- El cuadro con el caballo es la **marca de la app y el camino al inicio**. Está **en todas las pantallas y
+  ventanas**: tablero, hojas (Aperturas, Castígalos, Guardadas, Voz, Foto, Partida, Mi progreso, preguntas),
+  resumen de partida, videos e inicio. Siempre arriba a la izquierda, primero en el encabezado; la equis va a la
+  derecha. Única excepción: el aviso de Sorpresa, que dura dos segundos.
+- **Qué hace:** cierra lo que esté abierto (como si tocaras la equis) y va al inicio, sin perder la partida.
+  Desde el inicio, regresa a donde ibas. Al tocarlo, el caballo da un saltico.
+- **Tamaño:** 46 px en el teléfono, 56 en el computador, 42 en las hojas y 38 en los videos. Nunca menos de 36.
+- **Cambia con el estilo** (variables `--cab-…`): *Clásico*, verde brillante con caballo marfil; *Suave*, morado
+  del acento, en relieve; *Noche*, oscuro con borde y brillo violeta y caballo lila. Un estilo nuevo define las suyas.
+- Es el mismo caballo Staunton de la mascota (`#i-cab`). En una pantalla nueva se pone con `${CAB}`; no se dibuja otro.
+- La auditoría falla si en alguna pantalla falta, queda tapado, se sale de su cuadro o no cambia con el estilo.
 
 ### 1.13 Cadencias al azar, piezas que se rompen y nada se queda pegado (29-dic)
 - **Cadencias:** cada jugada elige al azar una de cuatro formas de moverse: *deslizar*
@@ -767,7 +785,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 3b. `node pruebas/finales.js`: finales de partida, rendirse, PGN y reloj (reglas 5.6 a 5.8).
 4. Si se tocó la voz o los sonidos: que carguen y suenen en el navegador de prueba.
 5. Subir la versión del service worker (`sw.js`) para que el teléfono tome lo nuevo.
-6. Auditoría en horizontal (844×390 y 667×375) de todas las secciones y de un video: todo `OK`
+6. `auditoria-horizontal.py` (844×390 y 667×375) de todas las secciones y de un video: todo `OK`
    (regla 1.9).
 6b. Si se tocaron los videos: `prueba-video-quieto.py` en las cuatro medidas (regla 5.4f).
 7. Anotar el cambio en el "Registro de cambios".
@@ -814,6 +832,13 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   inicio mide 100lvh y el fondo de la página se pone oscuro mientras está abierto.
 - En Ejercicios había que deslizar para llegar a "Siguiente": la fuente, los temas y el nivel
   iban antes que los botones → regla 1.2 (lo que se usa primero; lo que se configura en ⚙).
+
+- **Lo «pendiente» se quedaba pendiente.** Mi progreso medía el doble de la pantalla y la auditoría solo lo anotaba.
+  Un deslizamiento en una hoja ya no se admite como pendiente: se arregla.
+- **La excepción de Safari tapaba botones perdidos.** En pantallas bajas la auditoría pasaba por alto lo cortado, y en
+  Voz del entrenador había voces que no se podían tocar. La excepción ya no vale dentro de las hojas.
+- **Un dibujo con tamaño en % dentro de una cuadrícula se salió de su botón** (el caballo quedó abajo del cuadro). El
+  tamaño va en px con `--cab`, y la auditoría mira que el dibujo quede adentro.
 
 ---
 
@@ -894,6 +919,8 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v84): tablas por repetición, material insuficiente y 50 jugadas; rendirse, PGN y reloj opcional (5.6 a 5.8).
 - 29-dic (v86): el buscador de Aperturas vuelve a mostrar resultados, "Muéstramelo" ya no deja el panel en blanco y los botones de Mi progreso abren lo que dicen.
 - 29-dic (v85): 11 niveles de la máquina con Elo aproximado, calibrados con partidas (5.4b2).
+- 29-dic (v88): el caballo en todas las pantallas, más grande y con los colores de cada estilo (1.12b). Mi progreso en pestañas,
+  listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
 
 ## 9. Pendientes
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.

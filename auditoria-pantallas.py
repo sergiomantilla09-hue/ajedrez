@@ -40,6 +40,11 @@ while(x=tw.nextNode())if(EM.test(x.data)&&!x.parentElement.closest('script,style
 const bo=document.querySelector('.board').getBoundingClientRect();if(!alto&&vis(document.querySelector('.stage'))&&W<900&&bo.width<Math.min(W-46,620)-2)out.push('tablero chico '+Math.round(bo.width));
 for(const e of todo)if(e.matches('.a3'))out.push('letra al mínimo '+n(e));
 if(document.documentElement.scrollHeight>H+2&&!alto)out.push('desliza la página');
+// el botón del caballo está en todas las pantallas, a la vista y con buen tamaño (DISENO.md 1.12b); Sorpresa es un aviso de dos segundos
+if(!(alto&&alto.matches('.surp'))){const c=alto?alto.querySelector('[data-cab]'):document.querySelector('.top [data-cab]'),r=c&&c.getBoundingClientRect();
+  if(!c||!vis(c)||r.width<36||r.height<36||r.top<0||r.left<0||r.right>W||r.bottom>H)out.push('falta el caballo');
+  else{const q=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!q||!c.contains(q))out.push('el caballo está tapado por '+(q?n(q):'nada'));
+    const g=c.querySelector('svg').getBoundingClientRect();if(g.width<r.width*.6||g.top<r.top||g.bottom>r.bottom||g.left<r.left||g.right>r.right)out.push('el caballo se sale de su botón')}}
 // listas que se quedaron sin espacio o sin contenido: la ventana abre, pero no hay nada que tocar
 for(const e of raiz.querySelectorAll('.list,.pgl,.gdl,.vclist')){if(!e.parentElement.getClientRects().length||!vis(e))continue;const r=e.getBoundingClientRect();
   if(r.height<40||r.width<40)out.push('lista sin espacio '+n(e)+' '+Math.round(r.width)+'x'+Math.round(r.height));else if(!e.innerText.trim())out.push('lista vacía '+n(e))}
@@ -66,14 +71,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 # en cada corrida como PENDIENTE, pero no la hacen fallar. Al arreglar uno, se borra de aquí; no se agregan nuevos.
 # Una pantalla rota (que no abre, tapada, vacía) nunca va en esta lista.   (pantalla, problema)
 PENDIENTES = [
-    (r"inicio.*", r'chico #hProg .*'),
-    (r"progreso(-vacio)?", r'desliza div\.sh\.prsh .*|emoji "Toca una apertura.*'),
-    (r"video-(castigos-lista|variantes)", r'desliza div\.vclist .*|texto se sale #vcMore .*|gigante #vcExam .*|emoji "\d+ (trampas|variantes).*'),
-    (r"video-(probar|pregunta|resumen)", r'emoji "(Mueve las piezas|Toca la pieza|★).*'),
-    (r"(tarjeta-)?voces", r'escondido div\.vzl .*'),
-    (r"jugar-voz", r'desliza #dock .*'),
     (r"estudio-final|juego-guiado|hoy-gui", r'letra al mínimo .*'),
-    (r"cual-eres", r'(gigante|texto se sale) button\.btn\.k .*'),
 ]
 def pendiente(nombre, x): return any(re.fullmatch(a, nombre) and re.fullmatch(b, x) for a, b in PENDIENTES)
 
@@ -136,7 +134,7 @@ class Rec:
         for intento in range(2):  # si algo sale mal se mira otra vez: puede ser una animación a medias
             await s.espera(asienta if not intento else 900); o = await s.js(REVISA)
             # excepción de DISENO.md 1.1: en pantallas de menos de 700 px de alto lo de debajo del tablero puede deslizar
-            if s.H < 700: o = [x for x in o if not x.startswith(("desliza", "cortado", "encima", "letra", "escondido"))]
+            if s.H < 700 and not await s.js("()=>!!document.querySelector('.sheet.on')"): o = [x for x in o if not x.startswith(("desliza", "cortado", "encima", "letra", "escondido"))]
             if m := await s.js(TOCABLE, [debe, False, s.H < 700]): o.append(f"la pantalla se abrió y desapareció: {m}")
             if not o: break
         n = len(s.malas); s.anota(nombre, o); await s.foto(nombre); return len(s.malas) == n
@@ -180,7 +178,9 @@ async def t_jugar(r):
     await r.abre()
     await r.ver("inicio", '#home.on [data-go="bPlan"]')
     for e in ("suave", "noche"): await r.clic("#hEst"); await r.ver("inicio-estilo-" + e, "#home.on.home")
-    await r.clic("#hEst"); await r.clic("#hProg"); await r.ver("progreso-vacio", "#prSheet .prk"); await r.clic("#prX")
+    await r.clic("#hEst"); await r.clic("#hProg"); await r.ver("progreso-vacio", "#prSheet .prk")
+    for v in ("ape", "rep"): await r.clic(f'#prTab [data-v="{v}"]'); await r.ver("progreso-vacio-" + v, f'#prSheet .prb.on[data-p="{v}"]')
+    await r.clic("#prX")
     await r.entra("bReset"); await r.ver("jugar", "#rivSeg")
     if await r.hay("#bMenu"): await r.clic("#bMenu"); await r.ver("menu", ".tabs .mb"); await r.fuera_del_menu()
     for e in ("suave", "noche", "clasico"):
@@ -200,6 +200,19 @@ async def t_partida(r):
     await r.clic("#aPar"); await r.clic("#parRen"); await r.ver("partida-rendirse", "#prSheet #prSi"); await r.clic("#prSi"); await r.ver("partida-final", "#finNew", asienta=2600)
     await r.js("()=>{const s=window.__fin.S();s.fin={t:'tiempotab',g:null}}"); await r.clic("#bFlip"); await r.ver("partida-final-largo", "#finNew"); await r.clic("#bFlip")
     await r.clic("#finNew"); await r.ver("partida-otra", "#rivSeg")
+async def t_caballo(r):
+    """El caballo lleva al inicio desde cualquier parte y, en el inicio, regresa a donde ibas (DISENO.md 1.12b)."""
+    await r.abre(RAPIDO); fondos = []
+    for _ in range(3): fondos.append(await r.js("()=>getComputedStyle(document.querySelector('.hcab')).backgroundImage")); await r.clic("#hEst")
+    if len(set(fondos)) < 3: r.anota("caballo", ["no cambia con el estilo"])
+    inicio = "#home.on .hcab"
+    await r.clic("#home .hcab"); await r.espera(400); await r.ver("caballo-regresa", ".top .logo"); await r.clic(".top .logo"); await r.hasta(inicio)
+    await r.entra("bOp"); await r.clic("#sheet [data-cab]"); await r.hasta(inicio)
+    await r.entra("cas"); await r.clic("#bCasVid"); await r.hasta("#vc.on"); await r.clic("#vc [data-cab]"); await r.hasta(inicio)
+    if await r.js("()=>document.querySelectorAll('.sheet.on,.vc.on').length"): r.anota("caballo", ["dejó una ventana abierta detrás del inicio"])
+    await r.entra("bReset"); await r.casilla("e2", "e4"); await r.clic("#bSave"); await r.clic("#prSheet [data-cab]"); await r.hasta(inicio)
+    await r.clic("#home .hcab"); await r.espera(400)
+    if await r.js("()=>document.querySelectorAll('#moves button').length") != 1: r.anota("caballo", ["al regresar se perdió la partida"])
 async def t_guardadas(r):
     await r.abre(); await r.entra("bReset")
     await r.clic("#aSaved"); await r.ver("guardadas-vacio", "#gdSheet .gde"); await r.clic("#gdClose")
@@ -269,7 +282,11 @@ async def t_video_castigos(r):
     await r.abre(RAPIDO); await r.entra("cas"); await r.clic("#bCasVid"); await r.ver("video-castigos-portada", "#vc.on #vcCard h1", asienta=150)
     await r.clic("#vcNext"); await r.hasta("#vc:not(:has(#vcCard.on))", 9000); await r.ver("video-castigos-jugada", "#vcCap", asienta=600)
     await r.clic("#vcNext"); await r.ver("video-castigos-lista", "#vcCard .vcrow", 9000); await r.clic("#vcX")
-    await r.ir("bCas"); await r.clic("#bCelVid"); await r.ver("video-celadas", "#vc.on #vcCard h1", 15000, 150); await r.clic("#vcX")
+    await r.ir("bCas")
+    await r.clic("#bCelVid"); await r.hasta("#vc.on #vcCard h1", 15000)
+    # la portada pasa rápido: se detienen las esperas de la página para que un equipo lento alcance a revisarla
+    await r.js("()=>{const n=setTimeout(()=>{},0);for(let i=1;i<=n;i++)clearTimeout(i);window.setTimeout=()=>0}")
+    await r.ver("video-celadas", "#vc.on #vcCard h1", 15000, 150); await r.clic("#vcX")
 async def t_video_apertura(r):
     await r.abre(RAPIDO); await r.entra("bOp"); await r.clic("#bVcR"); await r.ver("video-portada", "#vc.on #vcCard h1", 15000, 150); await r.clic("#vcX")
     await r.ir("bOp"); await r.clic('#opG [data-g="e5"]'); await r.clic("#list button.op[data-id]"); await r.clic("#oVid"); await r.hasta("#vcBar [data-ch]", 15000)
@@ -289,11 +306,15 @@ async def t_video_apertura(r):
 async def t_progreso(r):
     await r.abre({**avance(), **RAPIDO, "ajedrez-racha": {"n": 0, "last": ""}}); await r.ver("inicio-con-avance", "#hoy [data-hoy]")
     await r.clic("#hProg"); await r.ver("progreso", "#prMom")
+    await r.clic('#prTab [data-v="ape"]'); await r.ver("progreso-aperturas", "#prRep"); await r.clic('#prTab [data-v="rep"]'); await r.ver("progreso-repertorio", "#prSheet .prrep [data-rep]")
+    await r.clic("#prSheet [data-pg='1']"); await r.clic(".prrep [data-rep]"); await r.ver("progreso-repertorio-2", ".prrep .on .cdot"); await r.clic('#prTab [data-v="res"]')
     await r.clic("#prMom")
     if not await r.ver("progreso-momentos", "#vc.on #vcCap"): await r.clic("#hCont")  # se abrió detrás del inicio: se quita el inicio para poder revisarla
     await r.ver("video-momentos", "#vc.on #vcCap", 15000); await r.ver("video-ahora-tu", "#vcB.play", 30000); await r.clic("#vcX")
     for boton, nombre, debe in (("prErr", "progreso-mis-errores", "#pzHint"), ("prRep", "progreso-repasar", ".opb")):
-        await r.a_inicio(); await r.clic("#hProg"); await r.clic("#" + boton)
+        await r.a_inicio(); await r.clic("#hProg")
+        if boton == "prRep": await r.clic('#prTab [data-v="ape"]')
+        await r.clic("#" + boton)
         if not await r.ver(nombre, debe): await r.clic("#hCont"); await r.ver(nombre + "-detras", debe)
 async def t_hoy(r):
     # las cuatro tarjetas de Hoy llevan a algún lado
