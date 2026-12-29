@@ -588,7 +588,9 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   videos, hay que volver a sacar los textos y grabar solo los nuevos.
 - El service worker no toca `voz/dora/`.
 
-### 5.4o Estudio y recree (29-dic): mira la lección y después juégala
+### 5.4o Estudiar (29-dic): mira la lección y después juégala
+- Se llama **Estudiar** (nombre elegido por Sergio). Para no confundirla, el estudio de una línea de
+  apertura se titula "Línea guiada".
 - Sección propia (inicio y menú). Toma el **formato** de los videos que le gustan a Sergio
   (gancho, error de novato, "piensa la jugada", variantes numeradas, mejor defensa y a jugar);
   los textos, las líneas y los dibujos son nuestros. **No se copia el material de ningún canal.**
@@ -869,7 +871,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 
 ---
 - 29-dic (v82): cadencias de movimiento al azar, piezas capturadas que se rompen en pedazos y arreglo del rey que quedaba tildado tras un jaque o mate.
-- 29-dic (v87): sección "Estudio y recree" (5.4o): tres lecciones propias con 20 patrones y práctica en la que el rival elige al azar por dónde seguir. El inicio en horizontal y computador pasa a cuatro tarjetas por fila.
+- 29-dic (v87): sección "Estudiar" (5.4o): tres lecciones propias con 20 patrones y práctica en la que el rival elige al azar por dónde seguir. El inicio en horizontal y computador pasa a cuatro tarjetas por fila.
 
 ## 9. Pendientes
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.

@@ -1,4 +1,4 @@
-# Saca de la app todo lo que se dice en "Estudio y recree" (tal como lo lee la voz) y lo deja en un JSON para grabarlo.
+# Saca de la app todo lo que se dice en "Estudiar" (tal como lo lee la voz) y lo deja en un JSON para grabarlo.
 # Uso: python3 estudio/textos.py salida.json   · CHROME=ruta del navegador si hace falta
 import json, os, socket, subprocess, sys, time
 from playwright.sync_api import sync_playwright

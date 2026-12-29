@@ -613,7 +613,7 @@ details.sum{font-size:14px}details.sum summary{font-weight:700;color:var(--soft)
   <button class="mb k k-estudio" id="bOp"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span>Aperturas</span></button>
   <button class="mb k k-ejercicio" id="bEx"><svg class="i" aria-hidden="true"><use href="#i-puzzle"/></svg><span>Ejercicios</span></button>
   <button class="mb k k-castigo" id="bCas"><svg class="i" aria-hidden="true"><use href="#i-diana"/></svg><span>Castígalos</span></button>
-  <button class="mb k k-recree" id="bEst"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Estudio y recree</span></button>
+  <button class="mb k k-recree" id="bEst"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Estudiar</span></button>
   <button class="mb k k-analizar" id="bAna"><svg class="i" aria-hidden="true"><use href="#i-ana"/></svg><span>Analizar</span></button>
   <button class="mb k k-plan" id="bPlan"><svg class="i" aria-hidden="true"><use href="#i-voz"/></svg><span>Juego guiado</span></button>
   <button class="mb k k-voz" id="bVozM"><svg class="i" aria-hidden="true"><use href="#i-voz"/></svg><span>Voz</span></button><button class="mb k k-ojo" id="bEstilo"><svg class="i" aria-hidden="true"><use href="#i-ojo"/></svg><span id="estLbl">Estilo: clásico</span></button><button class="mb k k-ojo" id="bPant"><svg class="i" aria-hidden="true"><use href="#i-ojo"/></svg><span id="pantLbl">Pantalla: siempre encendida</span></button>
@@ -1006,7 +1006,7 @@ html.t-suave .vcev{background:#3a3734}
 .vcspd{font:800 14px/1 system-ui;width:44px!important;height:44px!important}#vcPrev{width:44px;height:44px}
 .vccap.kara .kw{opacity:.5;transition:opacity .18s}.vccap.kara .kw.on{opacity:1}
 .vcideas{text-align:left;margin:8px 0 0;padding-left:18px;font-size:15px;line-height:1.4}.vcideas li{margin:4px 0}
-/* Estudio y recree (DISENO 5.4o) */
+/* Estudiar (DISENO 5.4o) */
 #esSheet .essh{grid-template-rows:auto auto minmax(0,1fr)!important;height:auto!important;min-height:0!important}.essh>p{margin:0;color:var(--soft);font-size:13.5px;line-height:1.35}
 /* final del video: todos los patrones a la vista, sin deslizar */
 .vclist.esr{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);gap:5px}.esr .vcrow{margin:0;padding:3px 8px 3px 4px;min-height:0}.esr .vct small{display:none}.esr .vcpl{width:36px;height:36px}
@@ -1119,7 +1119,7 @@ html.t-suave.t-noche .vcln{color:#b9a4ff}
     <button class="ht" data-go="bOp" style="--c:#a88865"><span class="hi"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span><b>Aperturas</b><small>Practica tus líneas</small></button>
     <button class="ht" data-go="bEx" style="--c:#a466d8"><span class="hi"><svg class="i" aria-hidden="true"><use href="#i-puzzle"/></svg></span><b>Ejercicios</b><small>Problemas que se renuevan</small></button>
     <button class="ht" data-go="cas" style="--c:#e5534b"><span class="hi"><svg class="i" aria-hidden="true"><use href="#i-diana"/></svg></span><b>Castígalos</b><small>Aprende a castigar aperturas malas</small></button>
-    <button class="ht" data-go="bEst" style="--c:#3fa7d6"><span class="hi"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span><b>Estudio y recree</b><small>Mira la lección y juégala contra la máquina</small></button>
+    <button class="ht" data-go="bEst" style="--c:#3fa7d6"><span class="hi"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span><b>Estudiar</b><small>Mira la lección y juégala contra la máquina</small></button>
     <button class="ht" data-go="bPlan" style="--c:#f7a33c"><span class="hi"><svg class="i" aria-hidden="true"><use href="#i-voz"/></svg></span><b>Juego guiado</b><small>Juegas y el entrenador comenta cada jugada</small></button>
   </div>
   <div class="hfoot"><button class="hcont" id="hCont">Seguir donde iba</button><button class="hvoz" id="hVoz" hidden style="display:none"><span id="hVozN">Voz</span></button></div></div></div>
@@ -1492,7 +1492,7 @@ const status=()=>{const L=legal(pos),chk=inCheck(pos),side=pos.w?"blancas":"negr
 const human=()=>S.mode!=="ana"&&S.mode!=="study"&&S.mode!=="plan"&&!(S.mode==="pz"&&(!S.pz||S.pz.done||busy||pos.w!==S.pz.white))&&!(S.mode==="tr"&&(S.trDone||busy))&&(browsing()||!(S.rival!=="none"&&S.rival===(pos.w?"w":"b")))&&!S.demo&&!(S.mode==="ex"&&exDone());
 const exDone=()=>S.mode==="ex"&&hist.length>0&&!legal(pos).length&&inCheck(pos);
 const drawAll=()=>{marks();try{sqBadge()}catch(e){}$("tdot").className="dot"+(pos.w?"":" b");$("ttext").textContent=status();
-  $("title").textContent=S.mode==="study"?"Estudio":S.mode==="open"&&opNow()?opNow().n:S.mode==="ex"?"Mate en 1":S.rec?"Grabar línea":S.mode==="ana"?(S.ana&&S.ana.state==="done"?"Análisis":"Analizar"):S.mode==="tr"?"Corrige":S.mode==="plan"?"Mi plan":S.mode==="guia"?"Juego guiado":S.mode==="est"?"Estudio y recree":S.mode==="pz"?"Ejercicios":S.mode==="edit"?"Editar":"Jugar";document.body.classList.toggle("ana",S.mode==="ana"||S.mode==="study");document.body.classList.toggle("plan",S.mode==="plan");document.body.classList.toggle("open",S.mode==="open"&&!S.rec&&!!opNow());document.body.classList.toggle("strip",["ex","pz","tr"].includes(S.mode));
+  $("title").textContent=S.mode==="study"?"Línea guiada":S.mode==="open"&&opNow()?opNow().n:S.mode==="ex"?"Mate en 1":S.rec?"Grabar línea":S.mode==="ana"?(S.ana&&S.ana.state==="done"?"Análisis":"Analizar"):S.mode==="tr"?"Corrige":S.mode==="plan"?"Mi plan":S.mode==="guia"?"Juego guiado":S.mode==="est"?"Estudiar":S.mode==="pz"?"Ejercicios":S.mode==="edit"?"Editar":"Jugar";document.body.classList.toggle("ana",S.mode==="ana"||S.mode==="study");document.body.classList.toggle("plan",S.mode==="plan");document.body.classList.toggle("open",S.mode==="open"&&!S.rec&&!!opNow());document.body.classList.toggle("strip",["ex","pz","tr"].includes(S.mode));
   sheetDraw();anaMarks();
   $("bUndo").disabled=!hist.length||S.demo||["ana","tr","plan","pz"].includes(S.mode);$("bHint").disabled=!(S.mode==="open"||S.mode==="ex"||S.mode==="tr"||S.mode==="pz"||S.rival!=="none")||S.demo||S.mode==="ana";
   {const cas=S.mode==="open"&&opNow()&&opNow().cas;["bReset","bEx","bOp","bAna","bPlan"].forEach((b,j)=>$(b).classList.toggle("on",["free","ex","open","ana","guia"][j]===(S.mode==="edit"?"free":S.mode)&&!S.rec&&!(b==="bOp"&&cas)||(b==="bPlan"&&S.mode==="tr")||(b==="bEx"&&S.mode==="pz")));$("bCas").classList.toggle("on",!!cas);$("bEst").classList.toggle("on",S.mode==="est")}
@@ -2021,7 +2021,7 @@ function vcCasOpen(i){if(T.on)tourStop();stopDemo();VC.el=VC.el||new Audio();VC.
   VC.i=0;vcBar();vcRun(tok)}
 function vcCasBlock(a){const tok=++VC.tok;VC.mode="one";VC.paused=false;$("vcCard").classList.remove("on");VC.steps=vcCasSteps(a,1);VC.next=Math.min(a+1,CAS.length);
   VC.steps.push({k:"pick",seg:4,say:VC.next<CAS.length?`Toca «Continuar» para ver: ${CAS[VC.next][2]}.`:"Ya repasaste todas las trampas."});VC.i=0;vcBar();vcRun(tok)}
-// ---------- Estudio y recree (DISENO 5.4o): lección en video por patrones y, al terminar, la juegas; el rival elige al azar una variante de la lección ----------
+// ---------- Estudiar (DISENO 5.4o): lección en video por patrones y, al terminar, la juegas; el rival elige al azar una variante de la lección ----------
 let ESD=null,esLoading=null;const estData=()=>ESD?Promise.resolve(ESD):esLoading||(esLoading=fetchT("estudios.json",9000).then(r=>r.json()).then(d=>ESD=d).finally(()=>esLoading=null));
 const estOf=id=>ESD&&ESD.find(x=>x.id===id),estFound=id=>store.get("ajedrez-estudio",{})[id]||[];
 const estSeq=(L,j)=>L.tr.split(" ").concat(L.l[j].m.split(" "));
@@ -2084,7 +2084,7 @@ function estUser(m){const c=estCtx();if(!c||c.e.free)return false;if(c.done)retu
   if(c.e.bad>=2){hintSq=want.f;c.e.msg=(no?no+" ":"Todavía no. ")+"Mira la casilla marcada."}fullDraw();drawAll();if(no)anuncia(no);return true}
 function estWin(){const c=estCtx(),A=store.get("ajedrez-estudio",{}),F=A[c.L.id]||[];if(!F.includes(c.e.j)){F.push(c.e.j);A[c.L.id]=F;store.set("ajedrez-estudio",A)}
   drawAll();setTimeout(()=>{snd("brilliant");celebrate()},300);anuncia(`${c.l.n}. ${c.l.fin}`)}
-function estPanel(){const c=estCtx();if(!c){if(!ESD)estData().then(()=>{if(S.mode==="est"){drawAll();setTimeout(auto,400)}}).catch(()=>{});return`<div class="coach c-ok"><b>Estudio y recree</b> ${ESD?"Elige una lección.":"Cargando la lección…"}</div><div class="fila">${bt("esLs","list","Lecciones","lista")}</div>`}
+function estPanel(){const c=estCtx();if(!c){if(!ESD)estData().then(()=>{if(S.mode==="est"){drawAll();setTimeout(auto,400)}}).catch(()=>{});return`<div class="coach c-ok"><b>Estudiar</b> ${ESD?"Elige una lección.":"Cargando la lección…"}</div><div class="fila">${bt("esLs","list","Lecciones","lista")}</div>`}
   const{e,L,l,n,nt}=c,F=estFound(L.id),mio=S.rival!==(pos.w?"w":"b"),mate=!legal(pos).length;let card;
   if(c.done)card=`<div class="coach c-best"><b>${esc(l.n)}</b> ${esc(l.fin)}</div>`;
   else if(e.free)card=`<div class="coach c-ok"><b>${esc(l.n)}</b> Ahora juegas contra la máquina. Remata la ventaja.</div>`;
@@ -2096,7 +2096,7 @@ function estPanel(){const c=estCtx();if(!c){if(!ESD)estData().then(()=>{if(S.mod
 function estBind(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f},e=S.est;on("esLs",openEst);if(!e)return;on("esAz",()=>estPlay(e.id));on("esRe",()=>estPlay(e.id,e.j));on("esVer",()=>estOpen(e.id));
   on("esSeg",()=>{e.free=true;e.msg="";drawAll();setTimeout(auto,300)})}
 async function openEst(){try{await estData()}catch(e){toast("No pude cargar las lecciones. Revisa la conexión.",2200);return}
-  const sh=$("esSheet");sh.querySelector(".sh").innerHTML=`<div class="shh"><h2 class="k-recree">${IC.play}Estudio y recree</h2>${cerrar("esX")}</div><p>Mira la lección y después juégala: el rival elige al azar por dónde seguir.</p>
+  const sh=$("esSheet");sh.querySelector(".sh").innerHTML=`<div class="shh"><h2 class="k-recree">${IC.play}Estudiar</h2>${cerrar("esX")}</div><p>Mira la lección y después juégala: el rival elige al azar por dónde seguir.</p>
   <div class="esl">${ESD.map(L=>{const F=estFound(L.id);return`<div class="esc"><b>${esc(L.t)}</b><small>${esc(L.s)}</small><em>Con ${L.c==="w"?"blancas":"negras"} · ${F.length} de ${L.l.length}</em><div class="esb"><button class="btn k k-explica" data-ver="${L.id}">${IC.play}Ver</button><button class="btn k k-jugar" data-jug="${L.id}">${IC.peon}Jugar</button></div></div>`}).join("")}</div>`;
   sh.classList.add("on");sh.onclick=ev=>{if(ev.target===sh||ev.target.closest("#esX")){sh.classList.remove("on");return}const v=ev.target.closest("[data-ver]"),j=ev.target.closest("[data-jug]");if(v)estOpen(v.dataset.ver);else if(j)estPlay(j.dataset.jug)}}
 $("bEst").onclick=openEst;window.__est={data:estData,steps:estSteps,play:estPlay,open:estOpen,next:()=>{const m=estNext();return m&&uci(m)},st:()=>({n:hist.length,mode:S.mode,est:S.est,rival:S.rival,w:pos.w,done:(estCtx()||{}).done})};

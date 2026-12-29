@@ -1,4 +1,4 @@
-# Prueba de "Estudio y recree" (DISENO 5.4o): juega TODOS los patrones tocando el tablero, como lo haría una persona, y revisa que:
+# Prueba de "Estudiar" (DISENO 5.4o): juega TODOS los patrones tocando el tablero, como lo haría una persona, y revisa que:
 #   cada lección abre, el rival sigue la variante, el patrón queda marcado, una jugada equivocada no se acepta y "Seguir jugando" llama al motor.
 # Uso: python3 estudio/probar.py [carpeta de capturas]   · CHROME=ruta si el navegador no está en su sitio
 import asyncio, json, os, socket, subprocess, sys, time

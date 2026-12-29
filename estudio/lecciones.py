@@ -1,4 +1,4 @@
-# Lecciones de "Estudio y recree" (DISENO 5.4o). Textos propios; las jugadas en notación inglesa (SAN).
+# Lecciones de "Estudiar" (DISENO 5.4o). Textos propios; las jugadas en notación inglesa (SAN).
 # apuesta: jugadas tuyas que son un gambito y se permite que el motor no las prefiera
 # tr: tronco común · clave: índice (desde 0) de la jugada del tronco que se pregunta · no: errores típicos TUYOS {índice: {jugada: por qué no}}
 # l: patrones. m = jugadas después del tronco · i = {índice dentro de m: explicación} · q = índice de la jugada que se pregunta
