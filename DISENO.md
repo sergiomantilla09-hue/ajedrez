@@ -42,7 +42,9 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
   entra, la pantalla se reparte en pestañas o se pagina. Nunca se deja deslizando.
 - Medidas de prueba: iPhone **390×844** con sus bordes reales (47 px arriba, 34 abajo), 375×812,
   430×932, 375×667 y computador 1440×900, **siempre en claro y en oscuro**.
-  `auditoria-pantallas.py` recorre más de 70 vistas en cada una; todas deben salir `OK`.
+  `auditoria-pantallas.py` hace unas 130 revisiones en cada una; todas deben salir `OK`. Corre sola en
+  GitHub con cada cambio (`.github/workflows/pantallas.yml`). Los detalles de diseño que ya se conocían
+  están en `PENDIENTES`, dentro del archivo: se muestran siempre y se borran de ahí al arreglarlos.
 - **Pantalla o ventana nueva = se agrega a la auditoría en el mismo cambio.** Si no está ahí, no
   está revisada.
 

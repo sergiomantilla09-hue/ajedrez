@@ -1,0 +1,37 @@
+# Recorre todas las pantallas de la app con cada cambio y falla si alguna está rota (ver auditoria-pantallas.py)
+name: Pantallas
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pantallas-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pantallas:
+    name: Pantallas (${{ matrix.tam }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        tam: [iphone, se, mini, max, pc]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright==1.66.1
+      - run: python -m playwright install --with-deps chromium
+      - name: Recorrer las pantallas en claro y en oscuro
+        run: python auditoria-pantallas.py ${{ matrix.tam }} capturas/
+      - name: Guardar las capturas
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas-${{ matrix.tam }}
+          path: capturas/
+          retention-days: 7
