@@ -640,13 +640,17 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   razonables del rival. Lo suelto (golpes, mates, desvíos, cálculo) es **ejercicio** y se resuelve en el tablero normal. Un material nuevo
   entra como estudio solo si da para agotar un tema; si no, va a Ejercicios. Calidad, no cantidad: no hay cuota de videos al día.
 - El plan escrito, aprobado por Sergio, manda sobre todos los hilos: https://claude.ai/artifact/1cferpQEoMtHr8JDXBEa1C .
-- **Estudiar** (`openCam`): 35 estudios en 6 tramos, una página por tramo, de abajo hacia arriba y en zigzag; nunca desliza. Pestañas: Estudios,
-  Refuerzo y Tu día. La ficha del estudio dice qué recorre, abre su video y lista sus prácticas.
+- **Estudiar** (`openCam`) es un **caminito** (pedido de Sergio, v92): las paradas van en orden, de arriba hacia abajo (de izquierda a derecha en
+  pantallas anchas), unidas por un sendero que se pinta hasta donde vas. Cinco paradas por página como mucho; nunca desliza.
+  La que toca lleva el peón y dice "Sigue aquí".
+- **Se sabe sin abrirla si una parada tiene videoclase**: etiqueta azul "Videoclase" con su duración y un botón de video en el círculo. Si no la
+  tiene, dice "Videoclase pronto". Al lado van sus prácticas. A los videos de Estudiar se les dice **videoclase**, nunca solo "video" o "lección".
+- Pestañas: Estudios, Refuerzo y Tu día. La ficha del estudio dice qué recorre, abre su videoclase y lista sus prácticas.
 - **Ejercicios** (`openCam(null,null,"ej")`): 40 temas sueltos con su reto, y "Mezclados, a tu nivel" (`exGo`) para resolver sin tema.
 - **Un estudio = un solo video con todos sus caminos**, con capítulos marcados para volver a ver una parte, y al terminar se juega.
   Orden del video: la foto, las reglas, los caminos, castiga y cuídate, el plan con una partida modelo, el final, tu turno.
 - **Publicar un estudio:** ponerlo en `estudios.json` (5.4o) con el id de la última columna de `plan/estudios.txt`. La app lo detecta sola: se
-  enciende "Ver el estudio" y aparece la práctica de los caminos. Mientras no tenga video ni prácticas sale "En preparación" y no frena el tramo.
+  enciende "Ver la videoclase" y aparece la práctica de los caminos. Mientras no tenga video ni prácticas sale "En preparación" y no frena el tramo.
 - **Subir es difícil a propósito** (pedido de Sergio: "que no sea por darme gusto"). No se ablanda sin que él lo pida:
   - Ver **no aprueba**. El estudio se puede ver siempre y repetir todas las veces.
   - El reto depende de la práctica (`cmTipo`): `es` todos los caminos, cada uno dos veces seguidas sin error ni pista, con el rival al azar
@@ -980,6 +984,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v85): 11 niveles de la máquina con Elo aproximado, calibrados con partidas (5.4b2).
 - 29-dic (v88): el caballo en todas las pantallas, más grande y con los colores de cada estilo (1.12b). Mi progreso en pestañas,
   listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
+- 29-dic (v92): Estudiar es un caminito con las videoclases marcadas en cada parada (5.4p).
 - 29-dic (v90): Estudiar pasa a 35 estudios completos y los 40 temas sueltos van a Ejercicios (5.4p). Reto nuevo: todos los caminos de un estudio.
 - 29-dic (v89): el camino hacia 2200 (5.4p): 212 peldaños con retos, repasos, refuerzo y examen por tramo; 12 lecciones de trampas con las dos caras. Junta v83 a v88.
 - 29-dic (v87): sección "Estudiar" (5.4o): tres lecciones propias con 20 patrones y práctica en la que el rival elige al azar por dónde seguir. El inicio en horizontal y computador pasa a cuatro tarjetas por fila.

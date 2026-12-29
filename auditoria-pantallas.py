@@ -333,7 +333,7 @@ async def t_camino(r):
     # el plan de estudio (DISENO.md 5.4p): estudios, refuerzo, tu día, fichas y cada clase de reto
     ya = time.time() * 1000; paso = lambda ok, r, d: {"ok": ok, "r": r, "f": 0 if ok else 2, "due": ya + d * DIA}
     await r.abre({**RAPIDO, "ajedrez-camino": {"p": {"doble-caballo": paso(1, 2, 5), "clavada": paso(1, 1, 3), "descubierto": paso(1, 0, -1), "pasillo": paso(1, 3, 0), "mate-coz": paso(0, 0, 0)}, "e": {"1": {"pz": 1, "g": [1]}}}})
-    await r.entra("bEst"); await r.ver("camino", "#cmSheet .cmgo"); await r.clic('#cmSheet [data-pag="1"]'); await r.ver("camino-pagina-2", '#cmSheet [data-es="italiana"]')
+    await r.entra("bEst"); await r.ver("camino", "#cmSheet .cmgo"); await r.clic('#cmSheet [data-pag="1"]'); await r.ver("camino-examen", '#cmSheet [data-cm="examen-1"]'); await r.clic('#cmSheet [data-pag="1"]'); await r.ver("camino-pagina-2", '#cmSheet [data-es="italiana"]')
     for v, debe in (("ref", ".cmr [data-cm]"), ("dia", '[data-dia="par"]')): await r.clic(f'#cmTab [data-v="{v}"]'); await r.ver("camino-" + v, "#cmSheet " + debe)
     await r.clic('#cmTab [data-v="cam"]')
     for i, nombre in (("colle", "estudio-en-preparacion"), ("rey-peon", "estudio-practicas"), ("negras-e4", "estudio-con-video"), ("e-ulvestad", "ficha-caminos"), ("trampas-raras", "ficha-trampas"), ("examen-1", "ficha-examen"), ("clavada", "ficha-repaso")):
