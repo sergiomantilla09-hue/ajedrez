@@ -29,7 +29,7 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
 ### 1.1 Nada se desliza y nada queda escondido
 - Ninguna pantalla obliga a deslizar. Si algo no cabe: se compacta, se pasa a iconos, se
   reparte en pestañas o se pagina (‹ 1/3 ›). Única excepción: la planilla, que corre de lado
-  en su propia franja.
+  en su propia franja, y el camino de Estudiar, que Sergio pidió deslizar (5.4p).
 - **Ningún botón queda cortado abajo.** Una pantalla puede "no deslizar" y aun así esconder
   botones: la auditoría lo revisa con las opciones que más ocupan (p. ej. Jugar contra la
   máquina, que agrega el selector de nivel).
@@ -40,7 +40,7 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
   inicio) todo cabe sin deslizar.
 - **Cómo se hace caber un texto largo:** se compacta por pasos (`cabe()` en index.html). Si ni así
   entra, la pantalla se reparte en pestañas o se pagina. Nunca se deja deslizando.
-- **Una hoja nunca desliza ni esconde nada, en ninguna medida**, tampoco en Safari con sus barras. Listas largas:
+- **Una hoja nunca desliza ni esconde nada, en ninguna medida** (salvo el camino de Estudiar), tampoco en Safari con sus barras. Listas largas:
   por páginas con `pgGrid()` (también las de los videos, con `vcLista()`, que abre en la página de lo que sigue).
   Hojas con varios temas: en pestañas. Mi progreso tiene tres: Resumen, Aperturas y Repertorio.
 - Con la voz encendida, en el teléfono se guarda el selector de nivel para que todo quepa; al apagarla vuelve.
@@ -640,11 +640,18 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   razonables del rival. Lo suelto (golpes, mates, desvíos, cálculo) es **ejercicio** y se resuelve en el tablero normal. Un material nuevo
   entra como estudio solo si da para agotar un tema; si no, va a Ejercicios. Calidad, no cantidad: no hay cuota de videos al día.
 - El plan escrito, aprobado por Sergio, manda sobre todos los hilos: https://claude.ai/artifact/1cferpQEoMtHr8JDXBEa1C .
-- **Estudiar** (`openCam`) es un **caminito** (pedido de Sergio, v92): las paradas van en orden, de arriba hacia abajo (de izquierda a derecha en
-  pantallas anchas), unidas por un sendero que se pinta hasta donde vas. Cinco paradas por página como mucho; nunca desliza.
-  La que toca lleva el peón y dice "Sigue aquí".
-- **Se sabe sin abrirla si una parada tiene videoclase**: etiqueta azul "Videoclase" con su duración y un botón de video en el círculo. Si no la
-  tiene, dice "Videoclase pronto". Al lado van sus prácticas. A los videos de Estudiar se les dice **videoclase**, nunca solo "video" o "lección".
+- **Estudiar** (`openCam`) es un **mapa que se desliza** (pedido y aprobado por Sergio con imagen, v94; `cmPlano` y `cmCamino`): sube de
+  escaque en escaque, uno por estudio y uno por examen, desde abajo hasta el castillo de 2200. Es la única hoja que desliza, y solo por dentro.
+  - Tomó como modelo de avance a Candy Crush y Chess.com, pero **todo el dibujo es propio**. Nada de copiar su arte.
+  - El peón marca dónde vas; el mapa abre ahí y, al aprobar un estudio, salta al escaque siguiente. Si te alejas, el botón de abajo cambia a
+    "Volver a donde voy".
+  - Colores: naranja, donde vas; verde con chulo, aprobado; verde con estrella, dominado; rojo, hay que repetirlo; amarillo, examen.
+  - Cada nivel (antes "tramo") tiene su letrero y su ambiente (`MNV`): prado, bosque, lago, desierto, nieve y castillo. A los lados van piezas,
+    relojes, libros, el árbol de aperturas y grandes jugadores. `cmPlano` acomoda todo según el ancho, sin tapar nunca un escaque.
+  - **Grandes jugadores: solo fotos reales y de uso libre**, sin retocarlas y con su procedencia en `grandes/CREDITOS.md`. Si no hay foto, no
+    hay cuadro: nunca un retrato inventado.
+- **Se sabe sin abrirlo si un escaque tiene videoclase**: etiqueta azul "Videoclase" (con chulo si ya la viste). La duración va en el botón de la
+  ficha. A los videos de Estudiar se les dice **videoclase**, nunca solo "video" o "lección".
 - Pestañas: Estudios, Refuerzo y Tu día. La ficha del estudio dice qué recorre, abre su videoclase y lista sus prácticas.
 - **Ejercicios** (`openCam(null,null,"ej")`): 40 temas sueltos con su reto, y "Mezclados, a tu nivel" (`exGo`) para resolver sin tema.
 - **Un estudio = un solo video con todos sus caminos**, con capítulos marcados para volver a ver una parte, y al terminar se juega.
@@ -1010,6 +1017,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v85): 11 niveles de la máquina con Elo aproximado, calibrados con partidas (5.4b2).
 - 29-dic (v88): el caballo en todas las pantallas, más grande y con los colores de cada estilo (1.12b). Mi progreso en pestañas,
   listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
+- 29-dic (v94): Estudiar es un mapa de escaques que se desliza y sube hasta 2200, con seis ambientes (5.4p).
 - 29-dic (v92): Estudiar es un caminito con las videoclases marcadas en cada parada (5.4p).
 - 29-dic (v91): primer estudio completo, el Sistema Colle (5.4q): un video de 12:33 con 10 capítulos y 26 caminos para practicar en el tablero normal. Piezas 3D nuevas. El tablero ya no se acerca en los videos.
 - 29-dic (v90): Estudiar pasa a 35 estudios completos y los 40 temas sueltos van a Ejercicios (5.4p). Reto nuevo: todos los caminos de un estudio.
