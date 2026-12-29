@@ -337,14 +337,14 @@ async def t_camino(r):
     await r.abre({**RAPIDO, "ajedrez-camino": {"p": {"doble-caballo": paso(1, 2, 5), "clavada": paso(1, 1, 3), "descubierto": paso(1, 0, -1), "pasillo": paso(1, 3, 0), "mate-coz": paso(0, 0, 0)}, "e": {"1": {"pz": 1, "g": [1]}}}})
     await r.entra("bEst"); await r.ver("camino", "#cmSheet .cmgo"); 
     # el camino es un mapa que sí se desliza (excepción de DISENO.md 1.1): se recorre entero, de escaque en escaque, hasta la meta
-    for i, x in enumerate(("[data-cm=examen-1]", "[data-es=italiana]", "[data-es=aislado]", "[data-es=torres-2]", "[data-es=damas-f]", ".cmq1.ex")):
+    for i, x in enumerate((*(f"[data-cm=examen-{n}]" for n in range(1, 11)), "[data-cm=coronacion]", "[data-es=holandesa]")):
         await r.js("s=>document.querySelector('.cmesc '+s).scrollIntoView({block:'center'})", x); await r.ver(f"camino-nivel-{i + 1}", "#cmAca")
     await r.js("()=>{document.querySelector('.cmesc').scrollTop=0}"); await r.ver("camino-meta", "#cmAca"); await r.clic("#cmAca"); await r.ver("camino-vuelve", "#cmSheet .cmgo")
-    fuera = await r.js("()=>{const z=document.querySelector('.cmesc'),y=document.querySelector('.cmq1.yo').getBoundingClientRect(),q=z.getBoundingClientRect(),n=document.querySelectorAll('.cmq1').length;return n!==41?'faltan escaques: '+n:y.top<q.top||y.bottom>q.bottom?'no vuelve a donde vas':z.scrollWidth>z.clientWidth+1?'el mapa se sale de lado':''}")
+    fuera = await r.js("()=>{const z=document.querySelector('.cmesc'),y=document.querySelector('.cmq1.yo').getBoundingClientRect(),q=z.getBoundingClientRect(),n=document.querySelectorAll('.cmq1').length;return document.querySelectorAll('.cmfo').length!==18?'faltan jugadores: '+document.querySelectorAll('.cmfo').length:n!==142?'faltan escaques: '+n:y.top<q.top||y.bottom>q.bottom?'no vuelve a donde vas':z.scrollWidth>z.clientWidth+1?'el mapa se sale de lado':''}")
     if fuera: r.anota("camino-mapa", [fuera])
     for v, debe in (("ref", ".cmr [data-cm]"), ("dia", '[data-dia="par"]')): await r.clic(f'#cmTab [data-v="{v}"]'); await r.ver("camino-" + v, "#cmSheet " + debe)
     await r.clic('#cmTab [data-v="cam"]')
-    for i, nombre in (("abiertas-n", "estudio-en-preparacion"), ("colle", "estudio-completo"), ("rey-peon", "estudio-practicas"), ("negras-e4", "estudio-con-video"), ("e-ulvestad", "ficha-caminos"), ("trampas-raras", "ficha-trampas"), ("examen-1", "ficha-examen"), ("clavada", "ficha-repaso")):
+    for i, nombre in (("londres", "estudio-en-preparacion"), ("evans", "estudio-laboratorio"), ("colle", "estudio-completo"), ("rey-peon", "estudio-practicas"), ("negras-e4", "estudio-con-video"), ("e-ulvestad", "ficha-caminos"), ("trampas-raras", "ficha-trampas"), ("examen-1", "ficha-examen"), ("clavada", "ficha-repaso")):
         await r.js("i=>__cm.open(i)", i); await r.ver(nombre, "#cmVuelve")
     await r.js("()=>__cm.open('trampas-dama')"); await r.espera(200); await r.clic("#cmX")
     for i, nombre, debe in (("trampas-dama", "reto-trampa", "#pzHint"), ("lucena", "reto-final", "#cmRinde"), ("italiana-idea", "reto-linea", ".opb"), ("cuanto-pienso", "reto-guiada", "#cmLec"), ("e-ulvestad", "reto-caminos", "#cmLec"), ("e-colle", "reto-caminos-largo", "#cmLec"), ("examen-1", "examen-partida", "#cmRinde"), ("clavada", "reto-sin-internet", "#cmSheet .coach")):
