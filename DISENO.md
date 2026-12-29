@@ -648,8 +648,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   - Colores: naranja, donde vas; verde con chulo, aprobado; verde con estrella, dominado; rojo, hay que repetirlo; amarillo, examen.
   - Cada nivel (antes "tramo") tiene su letrero y su ambiente (`MNV`): prado, bosque, lago, desierto, nieve y castillo. A los lados van piezas,
     relojes, libros, el árbol de aperturas y grandes jugadores. `cmPlano` acomoda todo según el ancho, sin tapar nunca un escaque.
-  - **Grandes jugadores: solo fotos reales y de uso libre**, sin retocarlas y con su procedencia en `grandes/CREDITOS.md`. Si no hay foto, no
-    hay cuadro: nunca un retrato inventado.
+  - **Grandes jugadores: caricaturas propias, no fotos** (pedido de Sergio, 29-dic). Uno por nivel, en `grandes/*.svg`, dibujados desde cero con el
+    trazo del mapa y un rasgo que los distinga (la barba de Steinitz, el gato de Alekhine). Con respeto: simpáticas, nunca burlonas.
 - **Se sabe sin abrirlo si un escaque tiene videoclase**: etiqueta azul "Videoclase" (con chulo si ya la viste). La duración va en el botón de la
   ficha. A los videos de Estudiar se les dice **videoclase**, nunca solo "video" o "lección".
 - Pestañas: Estudios, Refuerzo y Tu día. La ficha del estudio dice qué recorre, abre su videoclase y lista sus prácticas.
