@@ -24,6 +24,28 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
 - Después de subir, **se comprueba en la dirección pública** que `version.txt` ya diga el
   número nuevo; recién ahí se avisa que está listo.
 
+### 0.1 Mudanza a Cloudflare (preparada el 29-dic, sin ejecutar)
+El plan completo, con la vuelta atrás, está en `nube/MUDANZA.md`. Hasta ese día se publica en GitHub Pages como siempre.
+Estas reglas valen **desde ya**, para que el cambio no rompa nada:
+- **Dónde va cada cosa.** El audio grande va solo en las carpetas de `nube/audio.txt` (`voz/dora/`, `voz/kokoro/`,
+  `voz/lecciones/`), que en Cloudflare viven en R2. Una carpeta nueva de audio se agrega ahí, en `nube/worker.js` y en
+  las excepciones de `sw.js`. Todo lo demás se publica con la app y **ningún archivo pasa de 25 MiB**.
+- **Rutas siempre relativas** (`voz/dora/…`), nunca con el dominio escrito: la app debe abrir igual en cualquier dirección.
+- **Un audio no cambia de contenido con el mismo nombre**: el nombre lleva el resumen del contenido, porque el teléfono y
+  Cloudflare lo guardan un año. Si cambia la frase, cambia el nombre.
+- **Los videos MP4 no van al repositorio.**
+- **Lo que guarda la app empieza por `ajedrez-`**. Con otro nombre no entra en la copia del progreso y se perdería al mudar.
+- **La dirección no se cambia sin pasar antes el progreso** (copia en la vieja, recuperar en la nueva) y la vieja no
+  redirige sola. El ícono viejo se borra solo después de ver el progreso en la nueva.
+- **Ninguna llave en el repositorio ni en el chat**: van en los secretos del entorno.
+
+Desde la mudanza, publicar una versión es:
+1. `./publicar.sh`, como siempre.
+2. Si hay audio nuevo, **primero** `node nube/subir-audio.mjs`: el audio llega antes que la app que lo pide.
+3. Unir a `main` (o `npx wrangler@4 deploy`). `nube/preparar.sh` arma `dist/` y se detiene si algo pasa de los límites,
+   si la versión no coincide o si quedó un archivo sin agregar a git.
+4. Comprobar `version.txt` en la dirección pública. Si salió mal: `npx wrangler@4 rollback`.
+
 ## 1. Pantallas: celular y computador
 
 ### 1.1 Nada se desliza y nada queda escondido
