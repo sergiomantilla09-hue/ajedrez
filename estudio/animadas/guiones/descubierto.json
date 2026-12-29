@@ -1,0 +1,89 @@
+{
+ "id": "descubierto",
+ "titulo": "Jaque descubierto en la Petrov",
+ "aprende": "Mover una pieza para que otra dé jaque: dos amenazas en una jugada.",
+ "pagina": 98,
+ "lado": "w",
+ "intro": "Mueves una pieza y otra da jaque. La dama cae.",
+ "patron": "La pieza de atrás da jaque y la de delante se come lo que quiera.",
+ "cierre": "Vuelve a la posición y gana la dama.",
+ "esc": [
+  {
+   "v": "¡Una jugada, dos amenazas!"
+  },
+  {
+   "v": "Peón e4, peón e5, caballo f3, caballo f6.",
+   "m": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nf6"
+   ]
+  },
+  {
+   "v": "Comes en e5, y te copian en e4.",
+   "m": [
+    "Nxe5",
+    "Nxe4"
+   ]
+  },
+  {
+   "v": "¡Dama e2! Atacas al caballo.",
+   "m": [
+    "Qe2"
+   ],
+   "k": [
+    "!"
+   ],
+   "r": [
+    "e2 e4 cian"
+   ]
+  },
+  {
+   "v": "¿El caballo huye? ¡Error!",
+   "m": [
+    "Nf6"
+   ],
+   "k": [
+    "??"
+   ]
+  },
+  {
+   "v": "Tu dama apunta al rey, y solo estorba tu caballo.",
+   "r": [
+    "e2 e8 rosa"
+   ],
+   "l": [
+    "e5 cian"
+   ]
+  },
+  {
+   "v": "¡Caballo c6! ¡Jaque descubierto!",
+   "m": [
+    "Nc6+"
+   ],
+   "k": [
+    "!!"
+   ],
+   "r": [
+    "e2 e8 rojo",
+    "c6 d8 rojo"
+   ],
+   "p": "Mueve el caballo y la dama da jaque. ¿A dónde va?"
+  },
+  {
+   "v": "Tapan el jaque… ¡y te comes la dama!",
+   "m": [
+    "Be7",
+    "Nxd8"
+   ]
+  },
+  {
+   "v": "Dos amenazas, y solo pueden parar una."
+  },
+  {
+   "v": "¡Te toca a ti!"
+  }
+ ],
+ "apertura": "Defensa Petrov, variante Damiano"
+}

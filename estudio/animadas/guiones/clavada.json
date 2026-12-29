@@ -1,0 +1,99 @@
+{
+ "id": "clavada",
+ "titulo": "La clavada: mate de Légal",
+ "aprende": "Una clavada a la dama se puede romper si hay mate.",
+ "pagina": 97,
+ "lado": "w",
+ "intro": "Te clavan el caballo, entregas la dama y das mate.",
+ "patron": "Caballo por e5, alfil a f7 y caballo a d5: el mate de Légal.",
+ "cierre": "Vuelve a la posición y rompe la clavada.",
+ "esc": [
+  {
+   "v": "¡Esta clavada tiene un truco!"
+  },
+  {
+   "v": "Peón e4, peón e5, caballo f3, peón d6.",
+   "m": [
+    "e4",
+    "e5",
+    "Nf3",
+    "d6"
+   ]
+  },
+  {
+   "v": "Alfil c4, ¡y te clavan con alfil g4!",
+   "m": [
+    "Bc4",
+    "Bg4"
+   ],
+   "r": [
+    "g4 f3 rojo",
+    "f3 d1 rojo"
+   ]
+  },
+  {
+   "v": "Si el caballo se mueve, pierdes la dama.",
+   "l": [
+    "d1 rojo"
+   ]
+  },
+  {
+   "v": "Sacas el otro caballo. ¿Y juegan g6? ¡Error!",
+   "m": [
+    "Nc3",
+    "g6"
+   ],
+   "k": [
+    "",
+    "??"
+   ]
+  },
+  {
+   "v": "¡Caballo por e5! ¡Entregas la dama!",
+   "m": [
+    "Nxe5"
+   ],
+   "k": [
+    "!!"
+   ],
+   "p": "¿De verdad está clavado tu caballo?"
+  },
+  {
+   "v": "¿Se comen la dama? ¡Fatal!",
+   "m": [
+    "Bxd1"
+   ],
+   "k": [
+    "??"
+   ]
+  },
+  {
+   "v": "¡Alfil por f7, jaque!",
+   "m": [
+    "Bxf7+"
+   ],
+   "p": "Tu dama ya no está. Empieza el ataque."
+  },
+  {
+   "v": "El rey solo tiene una casilla.",
+   "m": [
+    "Ke7"
+   ]
+  },
+  {
+   "v": "¡Caballo d5…",
+   "m": [
+    "Nd5#"
+   ],
+   "p": "Remátalo."
+  },
+  {
+   "v": "JAQUE MATE!",
+   "gol": 1
+  },
+  {
+   "v": "Ahora, ¡hazlo tú!"
+  }
+ ],
+ "apertura": "Defensa Philidor"
+}

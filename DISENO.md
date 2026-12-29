@@ -479,8 +479,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - **Insignias en la casilla de llegada**: "??" roja en el error, "!" verde en el castigo, "★"
   naranja en la jugada que tiende la celada.
 - **Destello rojo** en los bordes de la pantalla y sonido de error cuando se juega el error.
-- **Foco sin acercamiento**: en el castigo, el tablero no se mueve; se oscurece lo que está lejos de la pieza que golpea y de lo que
-  ataca, con el resto oscurecido; vuelve al tamaño normal en el paso siguiente.
+- **Foco sin acercamiento**: en el castigo el tablero no se mueve; se oscurece todo menos la pieza que golpea y lo que
+  ataca, y vuelve a la normalidad en el paso siguiente.
 - **Casillas rojas y flechas rojas** sobre lo que se ataca (las dos piezas del ataque doble, la
   pieza sin defensa, la atrapada…).
 - **Tentación con flecha amarilla punteada** antes de jugar el error: "parece natural porque…".
@@ -610,6 +610,31 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   para las frases nuevas) → `estudio/probar.py` (juega todos los patrones tocando el tablero).
 - En un gambito, nuestras jugadas de apuesta pueden perder algo según el motor: se anotan en
   `apuesta` y el texto lo dice con honestidad.
+
+### 5.4p Lecciones animadas en 3D (29-dic)
+- Están en Estudiar, pestaña **"Lecciones del día"**: la fecha y las que se hicieron ese día, con su nombre,
+  la apertura o la página del libro, y si está vista o resuelta. "Contra la máquina" guarda las de 5.4o.
+- **El tablero no se mueve nunca**: se ve entero y siempre desde el mismo sitio. Se mueven las piezas,
+  los brillos y los pedazos. Sin acercamientos, giros ni sacudidas (lo pidió Sergio).
+- **Nombre propio**: en las aperturas, el de la base de datos (`openings.json`), en español; en lo demás,
+  el nombre habitual del patrón. Sin límite de letras: el título baja a otra línea.
+- **Duración libre**: la que pida el tema. No hay medida fija.
+- **Temas**: salen del plan (mismos ids), del libro de Sergio (se cita la página) y de las ideas de los
+  canales que le gustan. Posiciones, guion, voz y dibujo son propios: no se copia ni se sube material ajeno.
+- Se puede pausar, volver atrás, saltar por jugadas y arrastrar la barra. La barra nunca queda encima
+  del tablero (acostado y en computador va a la derecha). Al final se juegan los golpes tocando las piezas.
+- **El golpe que se pide tiene que ser el único bueno.** La fábrica lo comprueba con Stockfish, igual que
+  las jugadas propias, los errores del rival y el final; y vuelve a oír la voz para compararla con el guion.
+  Si algo no cuadra, la lección no sale.
+- **Hacer una lección**: guion en `estudio/animadas/guiones/<id>.json` → `hacer.py --jugadas <id>` (no gasta
+  voz) → `hacer.py <id>` → `publicar.py AAAA-MM-DD <id>` → `probar.py` (la juega tocando el tablero, en
+  390x844, 375x667, 844x390 y 1280x800). El motor se junta con `motor.sh`.
+- **Archivos**: `animadas/indice.json`, `animadas/<id>-<resumen>.json` y `voz/lecciones/<id>-<resumen>.m4a`
+  (56 kbps, unos 200 KB). El resumen cambia con el contenido: nunca se reusa un nombre. La base del audio
+  está en una sola constante, `VOZ_LECC`, siempre relativa.
+- **Voz**: Gemini, voz Puck. El plan gratis da unas 10 tomas al día por modelo.
+- **Para otras partes de la app**: `LECCION.tiene(id)`, `lista()`, `vista(id)` (0 sin ver, 1 vista,
+  2 resuelta) y `abrir(id, alCerrar)`. El progreso está en `ajedrez-animadas`.
 
 ### 5.4f Video quieto: nada se mueve mientras pasa el video
 - **El tablero tampoco se acerca ni se aleja** (29-dic, lo pidió Sergio): en el golpe solo se oscurece
@@ -873,6 +898,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 
 ---
 - 29-dic (v82): cadencias de movimiento al azar, piezas capturadas que se rompen en pedazos y arreglo del rey que quedaba tildado tras un jaque o mate.
+- 29-dic (v87): lecciones animadas en 3D (5.4p), con las 5 primeras; el tablero ya no se acerca en los videos.
 - 29-dic (v87): sección "Estudiar" (5.4o): tres lecciones propias con 20 patrones y práctica en la que el rival elige al azar por dónde seguir. El inicio en horizontal y computador pasa a cuatro tarjetas por fila.
 
 ## 9. Pendientes

@@ -1,0 +1,77 @@
+{
+ "id": "doble-caballo",
+ "titulo": "Ataque doble de caballo",
+ "aprende": "Llevar la dama enemiga a una casilla donde el caballo ataca al rey y a la dama.",
+ "pagina": 97,
+ "lado": "w",
+ "fen": "6k1/3p1ppp/q7/p2N4/1p6/1P5P/P4PP1/2R3K1 w - - 0 1",
+ "intro": "Gana la dama en tres jugadas con el caballo.",
+ "patron": "Lleva la dama a donde el caballo la alcance junto al rey: ese es el patrón.",
+ "cierre": "Vuelve a la posición y gana la dama.",
+ "esc": [
+  {
+   "v": "Esta dama va a caer en tres jugadas.",
+   "l": [
+    "a6 rojo"
+   ]
+  },
+  {
+   "v": "La idea: un caballo que ataque al rey y a la dama a la vez.",
+   "l": [
+    "d5 cian"
+   ]
+  },
+  {
+   "v": "¿Caballo e7 ya? ¡No! La dama está lejos.",
+   "f": [
+    "d5e7"
+   ]
+  },
+  {
+   "v": "Primero la atraes: ¡torre c8, jaque!",
+   "m": [
+    "Rc8+"
+   ],
+   "k": [
+    "!!"
+   ],
+   "en": [
+    1.4
+   ],
+   "p": "La dama está lejos del caballo. ¿Cómo la acercas?"
+  },
+  {
+   "v": "La dama tiene que comer: no hay otra.",
+   "m": [
+    "Qxc8"
+   ]
+  },
+  {
+   "v": "¡Caballo e7! ¡Ataque doble!",
+   "m": [
+    "Ne7+"
+   ],
+   "k": [
+    "!!"
+   ],
+   "r": [
+    "e7 g8 rojo",
+    "e7 c8 rojo"
+   ],
+   "p": "La dama ya está cerca. Remata la idea."
+  },
+  {
+   "v": "El rey se va… ¡y la dama es tuya!",
+   "m": [
+    "Kf8",
+    "Nxc8"
+   ]
+  },
+  {
+   "v": "Cada jaque de caballo: mira qué más ataca."
+  },
+  {
+   "v": "Ahora, ¡hazlo tú!"
+  }
+ ]
+}
