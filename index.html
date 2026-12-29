@@ -77,6 +77,8 @@ button:active:not(:disabled){transform:scale(.95)}
 .nav button.main{background:linear-gradient(180deg,#8cc152,#76a944);box-shadow:0 3px 10px rgba(129,182,76,.4)}
 .sheet.on{animation:fadein .2s}
 .sheet.on .sh{animation:up .32s cubic-bezier(.2,.85,.25,1)}
+/* al buscar se esconden los grupos: la lista conserva su fila, la que tiene el espacio */
+#sheet #list{grid-row:5}
 @keyframes up{from{transform:translateY(40px);opacity:.3}}
 .toast{box-shadow:0 12px 30px rgba(0,0,0,.35)}
 .op{transition:transform .12s,box-shadow .2s,background-color .2s}
@@ -2190,7 +2192,8 @@ function panel(){requestAnimationFrame(cabe);anaLayout();const p=$("panel");let 
   if(S.rec){h=`<p>Mueve las blancas y las negras como quieras practicarlas. Llevas ${hist.length} jugadas.</p>
     <div class="row"><input class="name" id="recName" maxlength="40" placeholder="Nombre de la línea" value=""><button class="btn" id="recSave">${IC.guardar}Guardar</button></div><button class="btn k k-cerrar" id="recCancel">${IC.x}Cancelar</button>`}
   else if(S.mode==="open"&&opNow()){const o=opNow(),n=line().length,k=Math.min(hist.length,n),cut=n<o.m.length,fam=o.cas?null:famOf(o),G=fam?GUIDE[fam]:null,note=o.cas?casNote(o):"";
-    if(k>=n&&n){const key=o.id+"|"+n+"|"+S.color;if(lpKey!==key){lpKey=key;const P=hist[n-1]?play(hist[n-1].pos,hist[n-1].m):pos;setTimeout(()=>showLinePlan(o,P),o.cas?1400:700)}}else if(k<n&&lpKey.startsWith(o.id+"|"))lpKey="";
+    // durante la explicación el tablero va y vuelve: la tarjeta no debe abrirse encima
+    if(T.on);else if(k>=n&&n){const key=o.id+"|"+n+"|"+S.color;if(lpKey!==key){lpKey=key;const P=hist[n-1]?play(hist[n-1].pos,hist[n-1].m):pos;setTimeout(()=>{if(!T.on)showLinePlan(o,P)},o.cas?1400:700)}}else if(k<n&&lpKey.startsWith(o.id+"|"))lpKey="";
     const ib=(id,ic,lb,x="",dis=false)=>`<button class="ib ${x==="main"?x:"k k-"+OPK[id]+" "+x}" id="${id}" aria-label="${lb}" title="${lb}"${dis?" disabled":""}>${IC[ic]}</button>`;
     const acts=[ib("oDemo",S.demo?"pause":"play",S.demo?"Pausar demostración":"Demostración","main"),ib("oPrac","restart","Practicar desde el inicio"),ib("oUndo","undo","Deshacer","",$("bUndo").disabled),ib("oHint","hint","Pista","",$("bHint").disabled)];
     if(!o.cas)acts.push(ib("oStudy","book","Estudiar la línea con guía"));acts.push(o.cas?ib("oVid","play","La trampa en video"):ib("oVid","ramas","Videoclase de la apertura"));acts.push(ib("oSurp","dado",o.cas?"Sorpresa: otra trampa al azar":"Sorpresa: otra línea al azar"));if(k>=n)acts.push(ib("oPlan","plan","Qué plantea esta línea"));acts.push(ib("aBoard","ana","Analizar esta partida","",!S.all.length));
@@ -3607,9 +3610,9 @@ function progOpen(){const sh=$("prSheet"),A=rpAll(),recs=Object.values(A),dom=re
   sh.classList.add("on");snd("tap");
   sh.querySelector("#prX").onclick=()=>sh.classList.remove("on");sh.onclick=e=>{if(e.target===sh)sh.classList.remove("on");const b=e.target.closest("[data-rep]");
     if(b){const r=repGet(),n=b.dataset.rep;r[n]=!r[n]?"w":r[n]==="w"?"b":undefined;if(!r[n])delete r[n];store.set("ajedrez-repertorio",r);b.className=r[n]?"on":"";b.textContent=(r[n]==="w"?"♔ ":r[n]==="b"?"♚ ":"")+n;snd("tap")}};
-  const pr=sh.querySelector("#prRep");if(pr)pr.onclick=()=>{sh.classList.remove("on");const d=rpDue();if(d.length)rpStart(d[0][0])};
-  const pm=sh.querySelector("#prMom");if(pm)pm.onclick=()=>{sh.classList.remove("on");vcMoments()};
-  const pe=sh.querySelector("#prErr");if(pe)pe.onclick=()=>{sh.classList.remove("on");const d=errDue();if(d.length)loadPuzzle(errMake(d[0]))}}
+  const pr=sh.querySelector("#prRep");if(pr)pr.onclick=()=>{sh.classList.remove("on");homeClose(()=>{const d=rpDue();if(d.length)rpStart(d[0][0])})};
+  const pm=sh.querySelector("#prMom");if(pm)pm.onclick=()=>{sh.classList.remove("on");homeClose(vcMoments)};
+  const pe=sh.querySelector("#prErr");if(pe)pe.onclick=()=>{sh.classList.remove("on");homeClose(()=>{const d=errDue();if(d.length)loadPuzzle(errMake(d[0]))})}}
 window.__fin={tablero:finTablero,pgn:pgnDe,lee:parsePgn,mate:puedeMate,aqui:pgnAqui,ver:finGame,S:()=>S,reloj:(a,b)=>{S.rj.h[S.all.length]=[a,b];S.rj.t=0;rjPinta()}};
 window.__lr={topple:()=>{const k=document.querySelector(".board .pc[data-p=\"K\"]");fxTopple(k);return!!k},kanims:()=>{const k=document.querySelector(".board .pc[data-p=\"K\"]");return k?k.getAnimations().map(a=>(a.constructor.name)+":"+(a.effect.getTiming().fill)+":"+a.playState).join("|"):-1},again:()=>{rebuild()},pin:(fen,t)=>pinOf(fromFen(fen),t),mate:fen=>isMate(fromFen(fen)),tr:()=>VC.try?[VC.try.from,document.getElementById("vcB").className]:null,any:()=>uci(legal(VC.P).find(m=>VC.P.b[m.f].toLowerCase()==="n")||legal(VC.P)[0]),st:()=>[VC.i,VC.steps.map(x=>x.k).join(",")],alt:a=>{const L=legal(VC.P).filter(m=>uci(m).slice(0,2)===a.slice(0,2)&&uci(m)!==a.slice(0,4));return L.length?uci(L[0]):null},vq:()=>{const s=VC.steps[VC.i];return s&&(s.k==="quiz"||s.k==="play")?s.ans:null},rpAll,rpDue,hoyGet,racha,errDue,mv:u=>{const m=legal(pos).find(x=>uci(x)===u);if(m)tryUser(m);return!!m},line:()=>line(),n:()=>hist.length,color:()=>S.color,mode:()=>S.mode,op:()=>opNow()&&opNow().n};
 hoyPaint();
@@ -3631,7 +3634,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="84";
+const APPV="86";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}

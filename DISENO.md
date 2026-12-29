@@ -42,7 +42,9 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
   entra, la pantalla se reparte en pestañas o se pagina. Nunca se deja deslizando.
 - Medidas de prueba: iPhone **390×844** con sus bordes reales (47 px arriba, 34 abajo), 375×812,
   430×932, 375×667 y computador 1440×900, **siempre en claro y en oscuro**.
-  `auditoria-pantallas.py` recorre más de 70 vistas en cada una; todas deben salir `OK`.
+  `auditoria-pantallas.py` hace unas 130 revisiones en cada una; todas deben salir `OK`. Corre sola en
+  GitHub con cada cambio (`.github/workflows/pantallas.yml`). Los detalles de diseño que ya se conocían
+  están en `PENDIENTES`, dentro del archivo: se muestran siempre y se borran de ahí al arreglarlos.
 - **Pantalla o ventana nueva = se agrega a la auditoría en el mismo cambio.** Si no está ahí, no
   está revisada.
 
@@ -881,6 +883,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 ---
 - 29-dic (v82): cadencias de movimiento al azar, piezas capturadas que se rompen en pedazos y arreglo del rey que quedaba tildado tras un jaque o mate.
 - 29-dic (v84): tablas por repetición, material insuficiente y 50 jugadas; rendirse, PGN y reloj opcional (5.6 a 5.8).
+- 29-dic (v86): el buscador de Aperturas vuelve a mostrar resultados, "Muéstramelo" ya no deja el panel en blanco y los botones de Mi progreso abren lo que dicen.
 
 ## 9. Pendientes
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.
