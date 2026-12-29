@@ -178,7 +178,7 @@ LECCIONES = [
     i={0: 'su alfil sigue libre', 1: 'la misma medicina', 2: 'encierran su alfil: es tu señal'},
     fin='Si todavía no jugaron e6, la respuesta es peón a c4.'),
   ]),
- dict(id="pensar", t="Cómo pensar", s="Cinco preguntas antes de cada jugada", c="w", nivel="Estudio completo", video=1,
+ dict(id="pensar", t="Cómo pensar una jugada", s="Cinco preguntas antes de cada jugada", c="w", nivel="Estudio completo", video=1,
   gancho="", porque="Qué amenaza, qué jaques y capturas tengo, cuáles son mis candidatas, qué me contesta y qué dejo solo.",
   tr="e4 e5 Nf3", ti={0: "ocupas el centro", 2: "sacas el caballo y atacas e5"},
   clave=2, pista="", no={},

@@ -1,5 +1,5 @@
 id: pensar
-titulo: Cómo pensar
+titulo: Cómo pensar una jugada
 lado: w
 intro: Cinco preguntas antes de cada jugada, probadas contra cada respuesta del rival.
 patron: Ahora te toca a ti
