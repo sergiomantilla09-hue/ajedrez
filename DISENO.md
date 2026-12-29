@@ -118,6 +118,10 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 | Otra de la lista | lista | `k-lista` violeta |
 | Sorpresa | dado de línea | `k-sorpresa` morado |
 | Borrar | caneca | `k-borrar` rojo |
+| Partida (reloj, PGN, rendirse) | deslizadores | `k-jugar` azul |
+| Rendirse | bandera | `k-borrar` rojo |
+| Copiar PGN | dos hojas | `k-lista` violeta |
+| Guardar PGN en un archivo | flecha hacia abajo | `k-guardar` verde |
 | Cerrar, cancelar | equis | `k-cerrar` gris |
 
 - `‹ ›` avanza una jugada; el triángulo reproduce solo. No se usan uno por otro.
@@ -635,6 +639,31 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 
 ---
 
+### 5.6 Cómo termina una partida
+- Termina sola en: **jaque mate**, **ahogado**, **material insuficiente**, **repetición** (la misma
+  posición tres veces) y **50 jugadas** de cada bando sin capturas ni movimientos de peón. Las tablas
+  no se reclaman: la app las pone.
+- Repetición como la FIDE: cuentan el turno, los enroques y la captura al paso solo si se puede hacer.
+- Material insuficiente: solo cuando **ninguno** puede dar mate ni con ayuda (rey solo, rey y una pieza
+  menor, alfiles todos del mismo color). Dos caballos contra rey siguen jugando.
+- Vale en Jugar, Juego guiado y lo que sigue tras una línea completa. **Nunca** corta un ejercicio, un
+  análisis ni una línea que se está grabando.
+- Se anuncia igual siempre: aviso sobre el tablero, estado de arriba, voz y, en Jugar, una tarjeta con
+  el motivo y el resultado en el lugar de las opciones de rival (Otra, PGN, Guardadas, Analizar).
+- Deshacer, o mover desde una jugada anterior, reabre la partida.
+
+### 5.7 Hoja "Partida": reloj, PGN y rendirse
+- **Rendirse** pide confirmar. Contra la máquina te rindes tú; moviendo los dos, el que tiene el turno.
+- **PGN** estándar (jugadas en inglés, fecha, resultado, y FEN si no empezó en la posición inicial):
+  se copia o se guarda en un archivo (en el teléfono, con la hoja de compartir).
+
+### 5.8 Reloj (opcional, solo en Jugar)
+- 1 min, 3 + 2, 5 min, 10 min y 15 + 10. Se recuerda para la partida siguiente; de fábrica, sin reloj.
+- Arranca con la primera jugada. Se para si la app no está a la vista, con una ventana encima, o al
+  repasar jugadas mientras piensa la máquina. Deshacer devuelve también el tiempo.
+- Con menos de 20 s muestra décimas en rojo, y la máquina se apura cuando le queda poco.
+- Si se acaba el tiempo gana el rival, salvo que no le queden piezas para dar mate: tablas.
+
 ## 5c. Aprender: que la app se acuerde de ti
 Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez-repaso`,
 `ajedrez-hoy`, `ajedrez-racha`, `ajedrez-repertorio`, `ajedrez-mis-errores`, `ajedrez-err-srs`).
@@ -724,6 +753,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
    cada jugada nombrada se juega, después de que la voz la dice, las variantes salen con
    borde naranja, y ningún paso repite a otro (regla 2.4b).
 3. Prueba de "tareas largas": nada de más de 150 ms al analizar ni al abrir explicaciones.
+3b. `node pruebas/finales.js`: finales de partida, rendirse, PGN y reloj (reglas 5.6 a 5.8).
 4. Si se tocó la voz o los sonidos: que carguen y suenen en el navegador de prueba.
 5. Subir la versión del service worker (`sw.js`) para que el teléfono tome lo nuevo.
 6. Auditoría en horizontal (844×390 y 667×375) de todas las secciones y de un video: todo `OK`
@@ -850,6 +880,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 
 ---
 - 29-dic (v82): cadencias de movimiento al azar, piezas capturadas que se rompen en pedazos y arreglo del rey que quedaba tildado tras un jaque o mate.
+- 29-dic (v84): tablas por repetición, material insuficiente y 50 jugadas; rendirse, PGN y reloj opcional (5.6 a 5.8).
 
 ## 9. Pendientes
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.
