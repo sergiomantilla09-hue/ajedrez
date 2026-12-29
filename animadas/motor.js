@@ -141,7 +141,7 @@ ${D.caps ? `<div class="ct-m" role="dialog" aria-label="Capítulos"><h2>Capítul
   // El reloj del video es el del teléfono y arranca cuando el audio de verdad suena. En algunos iPhone currentTime se queda pegado aunque la
   // voz siga: por eso solo se corrige cuando el audio da una hora nueva, y NUNCA se mueve el audio para alcanzar al reloj (eso repetía la voz).
   let aU = -1, suena = false; const ya = () => performance.now() / 1000;
-  const ahora = () => { if (modo !== 'corre') return T0; const p = ya(); if (!suena) { if (au.paused || p - ref < 1.5) return base; arranca(); } const e = base + p - ref, a = au.currentTime; if (au.ended && e > D.dur - 5) return D.dur; if (a !== aU) { aU = a; if (Math.abs(a - e) > .09) { base = a; ref = p; return a; } } return Math.min(e, D.dur); };
+  const ahora = () => { if (modo !== 'corre') return T0; const p = ya(); if (!suena) { if (p - ref > .4 && au.readyState > 2) arranca(); if (!suena) return base; } const e = base + p - ref, a = au.currentTime; if (au.ended && e > D.dur - 5) return D.dur; if (a !== aU) { aU = a; if (Math.abs(a - e) > .09) { base = a; ref = p; return a; } } return Math.min(e, D.dur); };
   function arranca() { if (suena || modo !== 'corre' || au.seeking || au.paused) return; suena = true; ref = ya(); aU = au.currentTime; }
   const frena = () => { if (modo === 'corre' && suena && !au.ended) { base = ahora(); suena = false; ref = ya(); } };
   au.addEventListener('playing', arranca); au.addEventListener('seeked', arranca); au.addEventListener('waiting', frena);

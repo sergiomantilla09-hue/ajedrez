@@ -22,7 +22,7 @@ const capas=[...document.querySelectorAll('.home.on,.rev.on,.sheet.on,.surp.on,.
 const raiz=alto||(document.body.classList.contains('menu')?document.querySelector('.tabs'):document.body);
 const todo=[...raiz.querySelectorAll('*')].filter(e=>{if(!alto&&raiz===document.body&&e.closest('.home,.rev,.sheet,.surp,.vc,#l3,.tabs,.wait,.toast'))return false;const r=e.getBoundingClientRect();return r.width>3&&r.height>3&&vis(e)});
 for(const e of todo){const c=getComputedStyle(e);
-  if(!e.matches('.pl')&&/(auto|scroll)/.test(c.overflowY)&&e.scrollHeight>e.clientHeight+3)out.push('desliza '+n(e)+' '+e.scrollHeight+'>'+e.clientHeight);
+  if(!e.matches('.pl,.cmesc')&&/(auto|scroll)/.test(c.overflowY)&&e.scrollHeight>e.clientHeight+3)out.push('desliza '+n(e)+' '+e.scrollHeight+'>'+e.clientHeight);
   if(c.overflowY==='hidden'&&e.closest('.dock,.sh,.rv2')&&!e.closest('svg,.pl,.board,.bar,.pbar')&&e.scrollHeight>e.clientHeight+4&&c.webkitLineClamp==='none'&&!/ellipsis/.test(c.textOverflow))out.push('escondido '+n(e)+' '+e.scrollHeight+'>'+e.clientHeight)}
 // un botón que hay que deslizar para ver ya queda señalado con el «desliza» de su caja: no se repite botón por botón
 const fuera=e=>{let p=e;while((p=p.parentElement)&&raiz.contains(p)){const c=getComputedStyle(p);if(/(auto|scroll)/.test(c.overflowY)&&p.scrollHeight>p.clientHeight+3){const r=e.getBoundingClientRect(),q=p.getBoundingClientRect();if(r.bottom>Math.min(q.bottom,innerHeight)+1||r.top<q.top-1)return true}if(c.position==='fixed')return false}return false};
@@ -285,9 +285,9 @@ async def t_video_castigos(r):
     await r.clic("#vcNext"); await r.hasta("#vc:not(:has(#vcCard.on))", 9000); await r.ver("video-castigos-jugada", "#vcCap", asienta=600)
     await r.clic("#vcNext"); await r.ver("video-castigos-lista", "#vcCard .vcrow", 9000); await r.clic("#vcX")
     await r.ir("bCas")
-    await r.clic("#bCelVid"); await r.hasta("#vc.on #vcCard h1", 15000)
-    # la portada pasa rápido: se detienen las esperas de la página para que un equipo lento alcance a revisarla
-    await r.js("()=>{const n=setTimeout(()=>{},0);for(let i=1;i<=n;i++)clearTimeout(i);window.setTimeout=()=>0}")
+    # la portada pasa rápido: las esperas de la página se detienen en cuanto aparece, desde la propia página, para que un equipo lento alcance a revisarla
+    await r.js("()=>{const c=document.querySelector('#vcCard'),h=c.querySelector('h1'),o=new MutationObserver(()=>{const x=c.querySelector('h1');if(!c.classList.contains('on')||!x||x===h)return;o.disconnect();const n=setTimeout(()=>{},0);for(let i=1;i<=n;i++)clearTimeout(i);window.setTimeout=()=>0});o.observe(c,{attributes:true,childList:true})}")
+    await r.clic("#bCelVid"); await r.hasta("#vc.on #vcCard.on h1", 15000)
     await r.ver("video-celadas", "#vc.on #vcCard h1", 15000, 150); await r.clic("#vcX")
 async def t_video_apertura(r):
     await r.abre(RAPIDO); await r.entra("bOp"); await r.clic("#bVcR"); await r.ver("video-portada", "#vc.on #vcCard h1", 15000, 150); await r.clic("#vcX")
@@ -335,7 +335,13 @@ async def t_camino(r):
     # el plan de estudio (DISENO.md 5.4p): estudios, refuerzo, tu día, fichas y cada clase de reto
     ya = time.time() * 1000; paso = lambda ok, r, d: {"ok": ok, "r": r, "f": 0 if ok else 2, "due": ya + d * DIA}
     await r.abre({**RAPIDO, "ajedrez-camino": {"p": {"doble-caballo": paso(1, 2, 5), "clavada": paso(1, 1, 3), "descubierto": paso(1, 0, -1), "pasillo": paso(1, 3, 0), "mate-coz": paso(0, 0, 0)}, "e": {"1": {"pz": 1, "g": [1]}}}})
-    await r.entra("bEst"); await r.ver("camino", "#cmSheet .cmgo"); await r.clic('#cmSheet [data-pag="1"]'); await r.ver("camino-examen", '#cmSheet [data-cm="examen-1"]'); await r.clic('#cmSheet [data-pag="1"]'); await r.ver("camino-pagina-2", '#cmSheet [data-es="italiana"]')
+    await r.entra("bEst"); await r.ver("camino", "#cmSheet .cmgo"); 
+    # el camino es un mapa que sí se desliza (excepción de DISENO.md 1.1): se recorre entero, de escaque en escaque, hasta la meta
+    for i, x in enumerate(("[data-cm=examen-1]", "[data-es=italiana]", "[data-es=aislado]", "[data-es=torres-2]", "[data-es=damas-f]", ".cmq1.ex")):
+        await r.js("s=>document.querySelector('.cmesc '+s).scrollIntoView({block:'center'})", x); await r.ver(f"camino-nivel-{i + 1}", "#cmAca")
+    await r.js("()=>{document.querySelector('.cmesc').scrollTop=0}"); await r.ver("camino-meta", "#cmAca"); await r.clic("#cmAca"); await r.ver("camino-vuelve", "#cmSheet .cmgo")
+    fuera = await r.js("()=>{const z=document.querySelector('.cmesc'),y=document.querySelector('.cmq1.yo').getBoundingClientRect(),q=z.getBoundingClientRect(),n=document.querySelectorAll('.cmq1').length;return n!==41?'faltan escaques: '+n:y.top<q.top||y.bottom>q.bottom?'no vuelve a donde vas':z.scrollWidth>z.clientWidth+1?'el mapa se sale de lado':''}")
+    if fuera: r.anota("camino-mapa", [fuera])
     for v, debe in (("ref", ".cmr [data-cm]"), ("dia", '[data-dia="par"]')): await r.clic(f'#cmTab [data-v="{v}"]'); await r.ver("camino-" + v, "#cmSheet " + debe)
     await r.clic('#cmTab [data-v="cam"]')
     for i, nombre in (("abiertas-n", "estudio-en-preparacion"), ("colle", "estudio-completo"), ("rey-peon", "estudio-practicas"), ("negras-e4", "estudio-con-video"), ("e-ulvestad", "ficha-caminos"), ("trampas-raras", "ficha-trampas"), ("examen-1", "ficha-examen"), ("clavada", "ficha-repaso")):
