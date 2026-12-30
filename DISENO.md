@@ -699,6 +699,11 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - **Capítulos y caminos**: un capítulo por tipo de respuesta del rival; dentro, cada camino vuelve a la posición de la que sale y su nombre se
   ve sobre el tablero. Botón de capítulos, barra marcada, "Seguir en m:ss" si se dejó a medias.
 - **"Ver otra vez"** siempre a la vista y con su letrero: repite el camino que se está viendo; si acaba de empezar, el anterior.
+- **"Saltar variante"** (pedido de Sergio: si ya se la sabe, no va jugada por jugada): botón junto al nombre de la variante, sobre el tablero. Va al
+  comienzo de la siguiente y sigue andando; en la última, al final. Con teclado, Mayús + flecha derecha. Hasta 350 px de ancho dice "Saltar".
+- **Botones con el material de su estilo** (Sergio: "no simples flechas sin más"): Clásico, relieve verde; Neón, tubo encendido; Madera, listón con
+  vetas; Libro, grabado a tinta. Llevan las piezas de la app (`ART`): el peón es una jugada, el caballo salta de variante. El color fuerte es solo para
+  pausa, saltar y la acción principal. Todo sale de las variables de `BOTONES` (`animadas/motor.js`): un estilo nuevo trae las suyas.
 - **Tono de clase**: con calma, el porqué de cada jugada, un solo acorde suave de fondo. La jugada cae cuando la voz la nombra.
 - **Honesto**: si la posición queda pareja o una defensa es buena, se dice. Se enseña también el error propio más común.
 - **Tablero plano, en 2D** (Sergio: en 3D las piezas "no se ven muy bien"; la voz y los efectos sí le encantan): las mismas piezas de la app
@@ -712,6 +717,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - **El tablero no se mueve nunca**: sin acercamientos, giros ni sacudidas. La barra nunca queda encima de él.
 - **La práctica es en el tablero normal**, nunca dentro del video: "Practicar en el tablero" abre el reto de todos los caminos (5.4p) con las líneas de
   `estudios.json` (5.4o, `video=1`). Si el usuario juega otra jugada casi igual de buena (`tb`, a menos de 0,25) se le dice y no cuenta como error.
+- **"Saltar" en la práctica**: por tu cuenta lleva a la jugada clave. En el reto solo salta lo que ya jugaste sin error en otro camino, y la clave
+  siempre se juega: así no se repite lo sabido y el reto sigue midiendo de verdad (`estSalto`).
 - **Hacer un estudio**: guion en `estudio/animadas/guiones/<id>.txt` (formato explicado en `estudio.py`) → `estudio.py --jugadas <id>` (Stockfish:
   tus jugadas buenas, los errores del rival de verdad, nada sin marcar) → `estudio.py <id>` (voz por capítulo, transcrita y comparada con el guion)
   → `publicar.py AAAA-MM-DD <id>` → sus caminos en `estudio/lecciones.py` y `construir.py 17 <id>` → `probar.py` (390x760, 844x390 y una vez
@@ -1036,6 +1043,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
 - 29-dic (v97): el plan de 11 escalones y el camino dibujado, con 11 mundos, laboratorio y 18 jugadores (5.4p).
 - 29-dic (v96): caricaturas propias de seis grandes jugadores en el camino de Estudiar, en lugar de las fotos (5.4p).
+- 29-dic (v98): botón "Saltar variante", "Saltar" en la práctica y botones propios de cada estilo en la videoclase (5.4q).
 - 29-dic (v95): la videoclase pasa a 2D con cuatro estilos para elegir, y la voz ya no se devuelve en el iPhone (5.4q).
 - 29-dic (v94): Estudiar es un mapa de escaques que se desliza y sube hasta 2200, con seis ambientes (5.4p).
 - 29-dic (v92): Estudiar es un caminito con las videoclases marcadas en cada parada (5.4p).

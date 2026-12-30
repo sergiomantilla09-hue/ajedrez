@@ -22,12 +22,20 @@ try:
     q('[data-a=lista]');g.wait_for_timeout(300);foto('capitulos');c=g.evaluate("(()=>{const m=document.querySelector('.ct-m'),b=[...m.querySelectorAll('button')].map(x=>x.getBoundingClientRect());return[b[0].top,Math.max(...b.map(x=>x.bottom)),innerHeight,Math.min(...b.map(x=>x.height))]})()");ver(c[0]>=56 and c[1]<=c[2] and c[3]>=40,f'los capítulos no caben {c}')
     q('[data-cap="3"]');g.wait_for_timeout(1500);e=st();ver(abs(e['t']-J['caps'][3]['t'])<3,f'no salta al capítulo {e}');g.keyboard.press('ArrowRight');g.wait_for_timeout(900);foto('camino')
     q('[data-a=rep]');g.wait_for_timeout(700);e=st();ver(abs(e['t']-J['caps'][3]['t'])<4,f'"Ver otra vez" no vuelve al inicio del camino {e}')
+    sg=[x['t'] for x in J['seg']]
+    for _ in range(2):t0=st()['t'];sig=next(x for x in sg if x>t0);q('[data-a=salta]');g.wait_for_timeout(700);e=st();ver(e['modo']=='corre' and sig-.1<=e['t']<sig+3,f'"Saltar variante" no va a {sig}: {e}')
+    c=g.evaluate("(()=>{const r=s=>document.querySelector('#l3 '+s).getBoundingClientRect(),b=r('[data-a=salta]'),t=r('.ct-jt'),x=document.querySelector('.ct-jt small');return[b.height,b.right<=innerWidth-8,t.right<=b.left,x.scrollWidth<=x.clientWidth]})()");ver(c[0]>=44 and all(c[1:]),f'el botón de saltar no cabe {c}')
     q('[data-a=estilo]');g.wait_for_timeout(200);foto('estilos')
-    for k in g.evaluate("[...document.querySelectorAll('.ct-e [data-e]')].map(b=>b.dataset.e)"):t0=st()['t'];q(f'[data-e={k}]');g.wait_for_timeout(500);ver(st()['modo']=='corre' and st()['t']>t0,f'el estilo {k} detiene el video');foto('estilo_'+k)
+    for k in g.evaluate("[...document.querySelectorAll('.ct-e [data-e]')].map(b=>b.dataset.e)"):t0=st()['t'];q(f'[data-e={k}]');g.wait_for_timeout(500);ver(st()['modo']=='corre' and st()['t']>t0,f'el estilo {k} detiene el video');q('[data-a=estilo]');g.wait_for_timeout(150);foto('estilo_'+k);q('[data-a=estilo]')
     q('[data-a=x]');g.wait_for_timeout(500);ver(not g.query_selector('#l3'),'no cierra');g.click('#cmVerE');g.wait_for_selector('#l3 [data-a=sigue]:not([hidden])',timeout=30000);foto('sigue');ver(g.evaluate("document.querySelector('[data-e=libro]').ariaPressed")=='true','no recuerda el estilo');q('[data-a=sigue]');g.wait_for_timeout(1200);ver(st()['t']>J['caps'][3]['t']-3,'no sigue donde iba')
     r=g.evaluate("(()=>{const r=document.querySelector('.ct-pr').getBoundingClientRect();return[r.left,r.top,r.width,r.height]})()");g.mouse.click(r[0]+r[2]*.997,r[1]+r[3]/2);z=time.time()
     while time.time()-z<30 and st()['modo']!='fin':g.wait_for_timeout(300)
   g.wait_for_timeout(400);ver(st()['modo']=='fin',f'no termina {st()}');foto('fin');q('[data-fin="0"]');g.wait_for_function("__est.st().mode==='est'",timeout=15000);g.wait_for_timeout(900);foto('practica');ver(not g.query_selector('#l3'),'el video tapa la práctica')
+  # "Saltar": en el reto, nada que saltar sin caminos limpios; con otros limpios, solo hasta donde se separan. Por tu cuenta, hasta la clave
+  s=g.evaluate("""async()=>{const E=ms=>new Promise(r=>setTimeout(r,ms)),{cmGet,cmPut}=__cm.f,L=(await __est.data()).find(x=>x.id==='%s'),nt=L.tr.split(' ').length,r=__cm.run(),j=1,S=i=>(L.tr+' '+L.l[i].m).split(' '),B=()=>document.querySelector('#esSa'),o={};
+    if(r){const pon=v=>{const c=cmGet();c.p[r.s.id]={r:0,f:0,v};cmPut(c)};pon({});await __cm.es(L.id,j);await E(1200);o.vacio=!!B();pon({0:1});await __cm.es(L.id,j);await E(1200);let k=0;while(S(0)[k]===S(j)[k])k++;o.debe=Math.min(k,nt+L.l[j].q);if(B())B().click();await E(1800);o.va=__est.st().n;o.sigue=!!__cm.run();pon({});__cm.suelta()}
+    await __est.play(L.id,j);await E(1200);o.libre=!!B();if(B())B().click();await E(1200);o.n=__est.st().n;o.q=nt+L.l[j].q;return o}"""%ID);print('saltar en la práctica:',s);foto('salto')
+  ver(s.get('vacio') is False and s.get('sigue') and 0<=s['va']-s['debe']<=1 and s['libre'] and s['n']==s['q'],f'"Saltar" en la práctica {s}')
   # juega todos los caminos en el tablero normal
   n=g.evaluate(f"__est.data().then(d=>d.find(x=>x.id==='{ID}').l.length)");hechos=0
   for j in range(n):
