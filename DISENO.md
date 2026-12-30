@@ -164,7 +164,7 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 ### 1.6b Botones "a punto" (30-dic, v110)
 - Pedido de Sergio: al pasar el mouse, los botones se ven **como que están a punto de activarse**; no "marcados" ni elegidos. Por eso **no
   llevan borde**: el botón toma impulso (crece apenas), se aclara y le sale un resplandor. Al pulsarlo se hunde.
-- **En el celular**, lo mismo mientras el dedo está encima: se enciende de una, se hunde y al soltar se apaga despacio. Nunca se queda pegado.
+- **En el celular**, lo mismo mientras el dedo está encima: se enciende, **se hunde** (pedido de Sergio, 30-dic) y al soltar vuelve y se apaga despacio. Nunca se queda pegado.
 - El color es el de cada estilo: en Clásico, el de la acción; en Suave y Noche, el morado; en la videoclase, el de Clásico, Neón, Madera o Libro.
 - Es **una sola regla** al final de los estilos de index.html y ya cubre todo `button`, `select`, `summary` y `[role=button]`. Un botón nuevo no
   escribe su propio `:hover`: si necesita otro color define `--hv`, y si es muy ancho, `--hve:1.01`. Algo que se toca y no es `button` lleva

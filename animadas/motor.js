@@ -47,7 +47,7 @@ const BOTONES = `
 .ct :is(.ct-b,.ct-g,[data-a=salta]){background:var(--f1)!important;color:var(--t1)!important;border:var(--b1)!important;box-shadow:var(--s1);border-radius:var(--r)!important}
 .ct :is(.ct-k [data-a=pausa],.ct-g:not(.s),[data-a=salta]){background:var(--f2)!important;color:var(--t2)!important;border:var(--b2,var(--b1))!important;box-shadow:var(--s2);--fl:var(--fl2)}
 .ct.neon [data-a=salta]{--ps:#ffb377}.ct.madera [data-a=salta]{--pf:#6b3c1c;--ps:#2b1305;--pd:#f4d6a0}.ct.papel [data-a=salta]{--pf:#1f1c19;--pd:#fbf5e4}
-.ct :is(.ct-b,.ct-g,[data-a=salta]):active{transform:translateY(3px)}
+.ct :is(.ct-b,.ct-g,[data-a=salta]):is(:active,.toc){transform:translateY(3px)}
 /* al pasar el mouse o tocar (DISENO 1.6b): la regla es la de toda la app; aquí solo va el color de cada estilo */
 .ct{--hv:#c4f08f;--hvl:1.12}.ct.neon{--hv:#9fdcff;--hvl:1.3}.ct.madera{--hv:#ffd48a;--hvl:1.15}.ct.papel{--hv:#b0182e;--hvl:1.03}.ct.neon :is(.ct-k [data-a=pausa],.ct-g:not(.s),[data-a=salta]){--hv:#ffc48f}
 .ct .ct-b svg,.ct [data-a=salta] svg{stroke-width:var(--gr);stroke-linecap:var(--ex);filter:var(--ge)}.ct .ct-b svg.lleno{fill:currentColor;stroke:none}

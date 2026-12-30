@@ -475,14 +475,14 @@ async def t_a_punto(r):
     """Todo botón responde antes de activarse (DISENO.md 1.6b): con el mouse encima en el computador, con el dedo encima en el celular."""
     LISTOS = """()=>[...document.querySelectorAll('button,select,[role=button]')].flatMap(e=>{const q=e.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2,d=q.width&&!e.disabled&&document.elementFromPoint(x,y);
 if(!d||d.closest('button,select,[role=button]')!==e)return[];const i=(window.__bt=window.__bt||[]).push(e)-1;return[[i,x,y]]})"""
-    MIDE = "i=>{const e=__bt[i],c=getComputedStyle(e);return/brightness/.test(c.filter)?'':'no responde '+(e.id?'#'+e.id:e.className)}"
+    MIDE = "([i,hun])=>{const e=__bt[i],c=getComputedStyle(e);return/brightness/.test(c.filter)&&(!hun||parseFloat(c.scale)<1)?'':(hun?'no se hunde ':'no responde ')+(e.id?'#'+e.id:e.className)}"
     async def todos(nombre):
         malos = []; L = await r.js(LISTOS)
         if not L: malos.append("no hay botones que revisar")
         for i, x, y in L:
             if r.tam == "pc": await r.pg.mouse.move(x, y)
             else: await dedo.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
-            await r.espera(30); m = await r.js(MIDE, i)
+            await r.espera(30 if r.tam == "pc" else 60); m = await r.js(MIDE, [i, r.tam != "pc"])
             if r.tam != "pc": await dedo.send("Input.dispatchTouchEvent", {"type": "touchCancel", "touchPoints": []})  # sin activar el botón
             if m: malos.append(m)
         if r.tam != "pc":

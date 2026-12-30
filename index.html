@@ -39,7 +39,7 @@ body.plan .app{grid-template-rows:auto minmax(0,1fr) auto}
 /* pulido visual y transiciones */
 body{background:radial-gradient(120% 60% at 50% -10%,light-dark(#ffffff,#1d2620) 0%,transparent 60%),var(--bg)}
 button{transition:transform .12s ease,background-color .2s,color .2s,box-shadow .2s,opacity .2s}
-button:active:not(:disabled){transform:scale(.95)}
+
 .board{outline:1px solid rgba(0,0,0,.1);outline-offset:-1px}
 .pc{transition:transform .19s cubic-bezier(.2,.85,.25,1),scale .15s ease,opacity .15s}
 .pc svg{filter:drop-shadow(0 1.5px 1.2px rgba(0,0,0,.28))}
@@ -496,7 +496,7 @@ body.tour .pc{transition:transform .55s cubic-bezier(.45,.05,.25,1),opacity .3s 
 .hg{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ht{position:relative;display:grid;justify-items:start;gap:3px;text-align:left;padding:14px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);color:#fff;min-height:108px;overflow:hidden;animation:rise .4s cubic-bezier(.2,.8,.2,1) both;transition:transform .12s}
 .ht:nth-child(2){animation-delay:.05s}.ht:nth-child(3){animation-delay:.1s}.ht:nth-child(4){animation-delay:.15s}.ht:nth-child(5){animation-delay:.2s}.ht:nth-child(6){animation-delay:.25s}.hi{font-size:24px;line-height:28px}
-.ht:active{transform:scale(.96)}.ht::after{content:"";position:absolute;right:-30px;bottom:-30px;width:90px;height:90px;border-radius:50%;background:var(--c);opacity:.25}
+.ht::after{content:"";position:absolute;right:-30px;bottom:-30px;width:90px;height:90px;border-radius:50%;background:var(--c);opacity:.25}
 .ht.big{grid-column:1/-1;min-height:96px;background:linear-gradient(135deg,var(--c),#5f9a35);border:0}.ht.big::after{opacity:.2;background:#fff}
 .hi{width:28px;height:28px;display:block}.hi svg{width:100%;height:100%}.ht b{font-size:16px}.ht small{font-size:12.5px;opacity:.75}
 .hcont{color:#cfe3bd;font-weight:700;font-size:14px;padding:10px 16px;border-radius:99px;background:rgba(255,255,255,.06);animation:fadeup .35s .25s both}
@@ -927,7 +927,7 @@ html.t-suave .sq.last::after{background:rgba(108,92,231,.22)!important}html.t-su
 html.t-suave .k,html.t-suave .btn,html.t-suave .btn.k,html.t-suave .ib,html.t-suave .tb,html.t-suave .nav button,html.t-suave .tbc button,html.t-suave .pgr button,html.t-suave .vmtop button,html.t-suave .close,html.t-suave .mb,html.t-suave .pzcfg{
   background:var(--bg)!important;color:var(--ink)!important;border:0!important;box-shadow:var(--nu-s)!important;text-shadow:none!important}
 html.t-suave .k .i,html.t-suave .btn .i,html.t-suave .ib .i,html.t-suave .tb .i,html.t-suave .mb .i{color:#6f727e!important}
-html.t-suave .k:active,html.t-suave .btn:active,html.t-suave .ib:active,html.t-suave .tb:active,html.t-suave .mb:active{box-shadow:var(--nu-in)!important;transform:scale(.98)}
+html.t-suave :is(.k,.btn,.ib,.tb,.mb):is(:active,.toc){box-shadow:var(--nu-in)!important}
 html.t-suave .k.on,html.t-suave .btn.on,html.t-suave .nav button.on,html.t-suave .mb.on{box-shadow:var(--nu-in)!important;color:var(--acc)!important}html.t-suave .k.on .i,html.t-suave .mb.on .i{color:var(--acc)!important}
 html.t-suave .btn:not(.k):not(.q){color:var(--acc)!important}
 html.t-suave .seg{background:var(--bg)!important;box-shadow:var(--nu-in)!important;border:0!important}
@@ -943,7 +943,7 @@ html.t-suave .hm h2{background:linear-gradient(100deg,#33353d 40%,#8c7cf0 48%,#3
 html.t-suave .ht{background:var(--panel)!important;border:0!important;color:var(--ink)!important;box-shadow:var(--nu)!important}
 html.t-suave .ht small{color:var(--soft)!important}html.t-suave .ht::after{opacity:0!important}html.t-suave .ht::before{opacity:.5}
 html.t-suave .ht .hi{background:var(--bg)!important;box-shadow:var(--nu-s)!important;color:var(--acc)!important}
-html.t-suave .ht:active{box-shadow:var(--nu-in)!important}
+html.t-suave .ht:is(:active,.toc){box-shadow:var(--nu-in)!important}
 html.t-suave .hcont{background:var(--bg)!important;color:var(--acc)!important;box-shadow:var(--nu-s)!important}
 html.t-suave .knf svg,html.t-suave .hv svg{filter:drop-shadow(2px 3px 3px rgba(90,86,80,.35))}
 html.t-suave .hsq{box-shadow:var(--nu)}
@@ -1182,17 +1182,18 @@ html.t-suave.t-noche .vcln{color:#b9a4ff}
    crece. Crece desde el centro y no se corre, para que no tiemble bajo el mouse. En el celular, lo mismo mientras el dedo está encima: se
    enciende de una, se hunde, y al soltar se apaga despacio (así se alcanza a ver en un toque corto y nunca se queda pegado). ===== */
 :root{--hv:var(--acc2);--hvl:1.07}html.t-suave{--hvl:1.03}html.t-noche{--hvl:1.2}
-button,select,summary,[role=button]{--hve:1.03}
+button,select,summary,[role=button]{--hve:1.03;--hun:.94}
 .k{--hv:var(--k)}.ht{--hv:var(--c)}.logo{--hv:#8fce4a}html.t-suave :is(.k,.ht,.logo){--hv:var(--acc)}
-.ib,.tb,.mbtn,.close,.logo,.vcc,.vcx,.vcpl{--hve:1.07}.op,.gdo,.vcrow,.accs,.updbar,summary{--hve:1.01}
+.ib,.tb,.mbtn,.close,.logo,.vcc,.vcx,.vcpl{--hve:1.07}.op,.gdo,.vcrow,.accs,.updbar,summary,.ht,.cml{--hun:.97}.op,.gdo,.vcrow,.accs,.updbar,summary{--hve:1.01}
 :is(button,select,summary,[role=button]){transition:filter .35s,scale .18s,transform .1s,box-shadow .15s}
-:is(button,select,summary,[role=button],.cmk):not(:disabled):is(:active,.toc){filter:brightness(calc(var(--hvl) + .05)) drop-shadow(0 0 9px color-mix(in srgb,var(--hv) 85%,transparent));transition:filter 0s,transform .1s}
+:is(button,select,summary,[role=button],.cmk):not(:disabled):is(:active,.toc){filter:brightness(calc(var(--hvl) + .05)) drop-shadow(0 0 9px color-mix(in srgb,var(--hv) 85%,transparent));transition:filter 0s,scale .08s,transform .08s}
+:is(button,select,summary,[role=button]):not(:disabled):is(:active,.toc){scale:var(--hun)}
 @media (hover:hover) and (pointer:fine){
   :is(button,select,summary,[role=button],.cmk):not(:disabled,:active):hover{filter:brightness(var(--hvl)) drop-shadow(0 3px 8px color-mix(in srgb,var(--hv) 55%,transparent));transition:filter .15s,scale .18s cubic-bezier(.3,1.5,.5,1),transform .1s,box-shadow .15s,opacity .3s}
-  :is(button,select,summary,[role=button]):not(:disabled):hover{scale:var(--hve)}
+  :is(button,select,summary,[role=button]):not(:disabled,:active):hover{scale:var(--hve)}
   .vcch i[data-ch]:hover{filter:brightness(1.5)}
 }
-@media (prefers-reduced-motion:reduce){:is(button,select,summary,[role=button]):hover{scale:none!important}}
+@media (prefers-reduced-motion:reduce){:is(button,select,summary,[role=button]):not(:active,.toc):hover{scale:none!important}}
 </style>
 <div class="rev" id="rev"></div>
 <div class="vc" id="vc" aria-modal="true" role="dialog"><div class="vcin">
