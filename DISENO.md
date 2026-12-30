@@ -644,10 +644,14 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   escrito **el plan que enseña** (`pl`), y la ficha lo muestra. Una apertura sin plan no entra.
 - **Estudiar** (`openCam`) es un **mapa dibujado que se desliza** (pedido y aprobado por Sergio con imagen; `cmPlano` y `cmCamino`): sube de
   escaque en escaque, desde abajo hasta el castillo de 2200. Es la única hoja que desliza, y solo por dentro.
-  - Tomó como modelo de avance a Candy Crush y Chess.com, pero **todo el dibujo es propio**: contorno marrón (`MK`), formas un poco torcidas y
-    colores vivos. Nada de copiar su arte.
-  - **Un escalón es un mundo** (`MNV`), con su suelo, sendero, plantas, castillo y jugadores: jardín, bosque, lago, desierto, otoño, nieve,
-    cerezos, volcán, anochecer, noche y coronación. Uno nuevo se agrega con una línea en `MNV`.
+  - Tomó como modelo de avance a Candy Crush y Chess.com, pero **todo el dibujo es propio**: nada de copiar su arte. Se llama **El Ascenso**.
+  - **Un escalón es un mundo y cada mundo va a la manera de un artista** (pedido y aprobado por Sergio, para que no se vea infantil): 1 Pollock,
+    2 Dalí, 3 Van Gogh, 4 Mondrian, 5 Hokusai, 6 Botero, 7 Leonardo, 8 Picasso, 9 Warhol, 10 Magritte y 11 Klimt. Siempre ajedrez y siempre
+    caricatura. Se evoca el estilo con composición propia: no se copia ninguna obra ni firma, y el nombre del artista no sale en la app.
+  - Los dibujos salen de `python3 ascenso/construir.py`: objetos y jugadores (`j-*.svg`), puertas (`p*.svg`), fondos que se repiten sin costura
+    (`f*.webp`) y los escaques `#i-esc1` a `#i-esc11`, que escribe dentro de `index.html`. No se editan a mano. `--rapido` deja los fondos como
+    están. `mFondo` dibuja los paisajes y `MNV` dice qué lleva cada mundo. Un archivo nuevo va también en `FILES` de `sw.js`.
+  - El color de estado del escaque (`--c`, `--b`) es igual en los once mundos: el estilo cambia la forma, nunca lo que el color significa.
   - **El laboratorio** (aperturas para probar) es un escaque morado con un frasco, en un desvío que vuelve al camino. No frena la subida.
   - **El examen es la puerta de un castillo.** En el letrero de cada mundo, dos barras: partidas revisadas (`n[t].j`, sale de Analizar; las
     rápidas con reloj de menos de 10 minutos no cuentan) y ejercicios resueltos (`n[t].z`). Informan, no bloquean.
@@ -656,11 +660,11 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   - Colores: naranja, donde vas; verde con chulo, aprobado; verde con estrella, dominado; rojo con brillo, toca repasarlo; morado, laboratorio.
   - `cmPlano` acomoda todo según el ancho, sin tapar nunca un escaque ni el sendero. El jugador que no cabe baja al mundo anterior. Cada mundo es
     un SVG aparte con `content-visibility`, para que el mapa largo se deslice fluido.
-  - **Grandes jugadores: caricaturas propias, no fotos** (pedido de Sergio). 18 por ahora, y quiere más. En `grandes/*.svg`, sin fondo, porque se
-    asoman detrás de un arbusto; su texto está en `MGR`. Con respeto: simpáticas, nunca burlonas, sin logos ni frases que parezcan un aval.
+  - **Grandes jugadores: caricaturas propias, no fotos** (pedido de Sergio). 18 por ahora, y quiere más. La cara base está en `grandes/*.svg` y
+    `ascenso/construir.py` la pasa al estilo de su mundo; su texto está en `MGR`. Con respeto: simpáticas, nunca burlonas, sin logos ni frases que parezcan un aval.
 - **Se sabe sin abrirlo si un escaque tiene videoclase**: etiqueta azul "Videoclase" (con chulo si ya la viste). La duración va en el botón de la
   ficha. A los videos de Estudiar se les dice **videoclase**, nunca solo "video" o "lección".
-- Pestañas: Estudios, Refuerzo y Tu día. La ficha del estudio dice qué recorre, abre su videoclase y lista sus prácticas.
+- Pestañas: El Ascenso, Refuerzo y Tu día. La ficha del estudio dice qué recorre, abre su videoclase y lista sus prácticas.
 - **Ejercicios** (`openCam(null,null,"ej")`): 32 temas sueltos con su reto, y "Mezclados, a tu nivel" (`exGo`) para resolver sin tema.
 - **Un estudio = un solo video con todos sus caminos**, con capítulos marcados para volver a ver una parte, y al terminar se juega.
   Orden del video: la foto, las reglas, los caminos, castiga y cuídate, el plan con una partida modelo, el final, tu turno.
@@ -1043,6 +1047,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
 - 29-dic (v97): el plan de 11 escalones y el camino dibujado, con 11 mundos, laboratorio y 18 jugadores (5.4p).
 - 29-dic (v96): caricaturas propias de seis grandes jugadores en el camino de Estudiar, en lugar de las fotos (5.4p).
+- 29-dic (v100): El Ascenso, el camino de Estudiar con once mundos a la manera de once artistas (5.4p).
 - 29-dic (v99): el plan arranca con «Cómo pensar». El escalón 1 no lleva laboratorio y tiene una sola apertura de blancas y dos defensas; el Colle y el Stonewall pasan al 2. Una práctica ya empezada sigue abierta aunque el plan mueva su estudio (5.4p).
 - 29-dic (v98): botón "Saltar variante", "Saltar" en la práctica y botones propios de cada estilo en la videoclase (5.4q).
 - 29-dic (v95): la videoclase pasa a 2D con cuatro estilos para elegir, y la voz ya no se devuelve en el iPhone (5.4q).
