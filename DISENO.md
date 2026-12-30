@@ -640,24 +640,32 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   razonables del rival. Lo suelto (golpes, mates, desvíos, cálculo) es **ejercicio** y se resuelve en el tablero normal. Un material nuevo
   entra como estudio solo si da para agotar un tema; si no, va a Ejercicios. Calidad, no cantidad: no hay cuota de videos al día.
 - El plan escrito, aprobado por Sergio, manda sobre todos los hilos: https://claude.ai/artifact/1cferpQEoMtHr8JDXBEa1C .
-- **Estudiar** (`openCam`) es un **mapa que se desliza** (pedido y aprobado por Sergio con imagen, v94; `cmPlano` y `cmCamino`): sube de
-  escaque en escaque, uno por estudio y uno por examen, desde abajo hasta el castillo de 2200. Es la única hoja que desliza, y solo por dentro.
-  - Tomó como modelo de avance a Candy Crush y Chess.com, pero **todo el dibujo es propio**. Nada de copiar su arte.
+- **El plan son 11 escalones de unos 100 puntos** (aprobado por Sergio, v97): 113 videoclases de base y 18 de laboratorio. Cada estudio lleva
+  escrito **el plan que enseña** (`pl`), y la ficha lo muestra. Una apertura sin plan no entra.
+- **Estudiar** (`openCam`) es un **mapa dibujado que se desliza** (pedido y aprobado por Sergio con imagen; `cmPlano` y `cmCamino`): sube de
+  escaque en escaque, desde abajo hasta el castillo de 2200. Es la única hoja que desliza, y solo por dentro.
+  - Tomó como modelo de avance a Candy Crush y Chess.com, pero **todo el dibujo es propio**: contorno marrón (`MK`), formas un poco torcidas y
+    colores vivos. Nada de copiar su arte.
+  - **Un escalón es un mundo** (`MNV`), con su suelo, sendero, plantas, castillo y jugadores: jardín, bosque, lago, desierto, otoño, nieve,
+    cerezos, volcán, anochecer, noche y coronación. Uno nuevo se agrega con una línea en `MNV`.
+  - **El laboratorio** (aperturas para probar) es un escaque morado con un frasco, en un desvío que vuelve al camino. No frena la subida.
+  - **El examen es la puerta de un castillo.** En el letrero de cada mundo, dos barras: partidas revisadas (`n[t].j`, sale de Analizar; las
+    rápidas con reloj de menos de 10 minutos no cuentan) y ejercicios resueltos (`n[t].z`). Informan, no bloquean.
   - El peón marca dónde vas; el mapa abre ahí y, al aprobar un estudio, salta al escaque siguiente. Si te alejas, el botón de abajo cambia a
     "Volver a donde voy".
-  - Colores: naranja, donde vas; verde con chulo, aprobado; verde con estrella, dominado; rojo, hay que repetirlo; amarillo, examen.
-  - Cada nivel (antes "tramo") tiene su letrero y su ambiente (`MNV`): prado, bosque, lago, desierto, nieve y castillo. A los lados van piezas,
-    relojes, libros, el árbol de aperturas y grandes jugadores. `cmPlano` acomoda todo según el ancho, sin tapar nunca un escaque.
-  - **Grandes jugadores: caricaturas propias, no fotos** (pedido de Sergio, 29-dic). Uno por nivel, en `grandes/*.svg`, dibujados desde cero con el
-    trazo del mapa y un rasgo que los distinga (la barba de Steinitz, el gato de Alekhine). Con respeto: simpáticas, nunca burlonas.
+  - Colores: naranja, donde vas; verde con chulo, aprobado; verde con estrella, dominado; rojo con brillo, toca repasarlo; morado, laboratorio.
+  - `cmPlano` acomoda todo según el ancho, sin tapar nunca un escaque ni el sendero. El jugador que no cabe baja al mundo anterior. Cada mundo es
+    un SVG aparte con `content-visibility`, para que el mapa largo se deslice fluido.
+  - **Grandes jugadores: caricaturas propias, no fotos** (pedido de Sergio). 18 por ahora, y quiere más. En `grandes/*.svg`, sin fondo, porque se
+    asoman detrás de un arbusto; su texto está en `MGR`. Con respeto: simpáticas, nunca burlonas, sin logos ni frases que parezcan un aval.
 - **Se sabe sin abrirlo si un escaque tiene videoclase**: etiqueta azul "Videoclase" (con chulo si ya la viste). La duración va en el botón de la
   ficha. A los videos de Estudiar se les dice **videoclase**, nunca solo "video" o "lección".
 - Pestañas: Estudios, Refuerzo y Tu día. La ficha del estudio dice qué recorre, abre su videoclase y lista sus prácticas.
-- **Ejercicios** (`openCam(null,null,"ej")`): 40 temas sueltos con su reto, y "Mezclados, a tu nivel" (`exGo`) para resolver sin tema.
+- **Ejercicios** (`openCam(null,null,"ej")`): 32 temas sueltos con su reto, y "Mezclados, a tu nivel" (`exGo`) para resolver sin tema.
 - **Un estudio = un solo video con todos sus caminos**, con capítulos marcados para volver a ver una parte, y al terminar se juega.
   Orden del video: la foto, las reglas, los caminos, castiga y cuídate, el plan con una partida modelo, el final, tu turno.
 - **Publicar un estudio:** ponerlo en `estudios.json` (5.4o) con el id de la última columna de `plan/estudios.txt`. La app lo detecta sola: se
-  enciende "Ver la videoclase" y aparece la práctica de los caminos. Mientras no tenga video ni prácticas sale "En preparación" y no frena el tramo.
+  enciende "Ver la videoclase" y aparece la práctica de los caminos. Mientras no tenga video ni prácticas sale "En preparación" y no frena el escalón.
 - **Subir es difícil a propósito** (pedido de Sergio: "que no sea por darme gusto"). No se ablanda sin que él lo pida:
   - Ver **no aprueba**. El estudio se puede ver siempre y repetir todas las veces.
   - El reto depende de la práctica (`cmTipo`): `es` todos los caminos, cada uno dos veces seguidas sin error ni pista, con el rival al azar
@@ -665,15 +673,18 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
     memoria; `gu` partida comentada de 20 jugadas con límite de errores; `tr` las dos caras de una trampa; `pz` 5 de 6 ejercicios al primer intento.
   - Repasos a los 3, 10 y 30 días. Fallar uno reabre esa práctica. **Dominado** = pasó los dos primeros. Con 3 vencidos no hay retos nuevos.
   - Hay 2 estudios y 5 ejercicios abiertos a la vez; al aprobar uno se abre otro.
-  - Examen por tramo: todos los estudios aprobados, 80 % de los ejercicios dominados, 8 de 10 ejercicios mezclados y las partidas de `CMX` a
-    15+10. Dejar una partida a medias la pierde. Se puede empezar el tramo siguiente, pero no el que viene después, sin aprobarlo.
+  - Examen por escalón: todos los estudios de base aprobados, 80 % de los ejercicios dominados, **la Rápida real de Chess.com en la meta** (la
+    escribe él, `r`), 15 de 20 ejercicios mezclados y las partidas de `CMX` a 15+10. Dejar una partida a medias la pierde. Se puede empezar el
+    escalón siguiente, pero no el que viene después, sin aprobarlo.
+  - Del plan faltan en la app: explicar el plan en 5 posiciones nuevas, el rival que se desvía en 5 aperturas y los finales del examen.
 - **Refuerzo** junta los fallos de retos, repasos, ejercicios por tema y partidas analizadas, cada uno **con su razón**.
 - **Aperturas: siempre los dos lados**, castigar el error típico y no caer en la trampa. Si Castígalos ya tiene esa trampa, se enlaza.
 - **La fuente está en `plan/`** y `camino.json` se genera, no se edita: `estudios.txt` (un estudio por línea y sus prácticas), `peldanos.txt` (cada
   práctica o ejercicio), `posiciones.py`, `duelos.py` (finales para jugar), `trampas.py`, `construir.py`. Lo que está en `peldanos.txt` y no
-  aparece en `estudios.txt` es ejercicio; el último de cada tramo es su examen. Si dos prácticas de un estudio piden el mismo reto, se juntan.
+  aparece en `estudios.txt` es ejercicio; el último de cada escalón es su examen. Si dos prácticas de un estudio piden el mismo reto, se juntan.
 - **Agregar algo:** su línea en `peldanos.txt` o `estudios.txt` → sus datos si es final o trampa → `python3 plan/construir.py --comprobar`.
   Stockfish tiene que estar de acuerdo o no se escribe nada; solo revisa lo que cambió (`plan/revisado.json`).
+- El progreso guarda su versión (`v:2`). Los seis exámenes viejos valen por los escalones que cubrían (`CMV`).
 - **Los ids no cambian ni se reutilizan nunca**: con ellos se guarda el progreso (`ajedrez-camino`), que entra en la copia de seguridad.
   Mover una práctica de un estudio a otro no lo toca. La reserva de ejercicios (`ajedrez-camino-reserva`) no se copia.
 - Los ejercicios por tema vienen de Lichess; sin internet se avisa y **no cuenta como fallo**.
@@ -1023,6 +1034,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v85): 11 niveles de la máquina con Elo aproximado, calibrados con partidas (5.4b2).
 - 29-dic (v88): el caballo en todas las pantallas, más grande y con los colores de cada estilo (1.12b). Mi progreso en pestañas,
   listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
+- 29-dic (v97): el plan de 11 escalones y el camino dibujado, con 11 mundos, laboratorio y 18 jugadores (5.4p).
 - 29-dic (v96): caricaturas propias de seis grandes jugadores en el camino de Estudiar, en lugar de las fotos (5.4p).
 - 29-dic (v95): la videoclase pasa a 2D con cuatro estilos para elegir, y la voz ya no se devuelve en el iPhone (5.4q).
 - 29-dic (v94): Estudiar es un mapa de escaques que se desliza y sube hasta 2200, con seis ambientes (5.4p).
