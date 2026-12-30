@@ -1,6 +1,6 @@
 # Dibujos de «El Ascenso»: los once mundos del camino de Estudiar, cada uno a la manera de un artista (DISENO 5.4p).
 # Todo es composición propia: se evoca el estilo, no se copia ninguna obra ni firma. Las caras salen de ../grandes/*.svg.
-# python3 ascenso/construir.py  -> *.svg (jugadores j-, puertas p, objetos), f*.webp (fondos) y los escaques dentro de index.html
+# python3 ascenso/construir.py  -> *.svg (jugadores j-, puertas p, objetos), f*.webp (fondos)
 import re,math,random,os,sys
 K='#1b1410';W,H=360,620
 AQ=os.path.dirname(os.path.abspath(__file__));RA=os.path.dirname(AQ)
@@ -230,26 +230,6 @@ puerta(10,fr('#5fa5dc')+R(-90,-34,180,36,'#cfe6f2')+''.join(g(x,y,.42,'<path d="
 _m=''.join(R(a,b,10,10,q.choice([o1,o3,'#f3e8c8','#c0392b','#2f6b8a','#17120c','#3f8f6a',o1,o3]))+(C(a+5,b+5,2.8,q.choice([kK,o3])) if q.random()<.3 else '') for a in range(-88,90,11) for b in range(-110,0,11))
 puerta(11,fr(o1)+_m,kK,'#17120c','#c0392b',3)
 
-# ---- escaques: misma medida que i-esc; --c y --b dicen el estado
-def esq():
-  c,b='var(--c)','var(--b)';S={};q=random.Random(6)
-  bl='M7 5Q20-3 36 2T70 0 102 4Q113 14 107 30T108 62Q92 72 74 66T38 69 8 65Q-3 54 3 38T7 5Z'
-  S[1]=C(96,66,9,'#1a1712')+C(14,70,7,'#1a1712')+P(bl,b,'#1a1712',3,'transform="translate(2 9)"')+P(bl,c,'#1a1712',3)+''.join(C(x,y,r,k) for x,y,r,k in((9,14,3,'#a92c22'),(3,6,2,'#1a1712'),(103,12,3.4,'#2c6f74'),(108,24,1.8,'#1a1712'),(12,58,2.4,'#d6a22a'),(101,56,2.6,'#a92c22'),(94,63,1.6,'#1a1712'),(-1,70,2.4,'#a92c22'),(111,72,2,'#2c6f74')))
-  S[2]=P('M4 9Q54-5 104 5Q113 32 108 54Q110 84 101 84Q93 84 93 64Q70 60 56 65Q50 78 43 77Q37 76 36 66Q18 64 6 63Q-4 34 4 9Z',b,'#6b3f1a',2.4,'transform="translate(0 4)"')+P('M4 7Q54-7 104 3Q113 30 108 50Q110 78 101 78Q93 78 93 62Q70 58 56 64Q50 74 43 73Q37 72 36 63Q18 62 6 61Q-4 32 4 7Z',c,'#6b3f1a',2.4)+P('M12 11Q50 1 92 7','none','#fff',3,'opacity=".6"')
-  S[3]=P('M3 56V73Q56 80 109 73V56Z',b,'#23305e',3)+''.join(trazo(9+i*10.4,72,.05,9,'#23305e',3,0,'opacity=".45"') for i in range(10))+P('M4 4Q56-3 107 3Q113 34 108 63Q56 70 3 64Q-3 34 4 4Z',c,'#23305e',3.2)+''.join(trazo(q.uniform(14,98),q.choice([7,10,13,58,61,34]),.04,15,k,3.6,0,f'opacity="{o}"') for k,o in[('#fff',.42)]*20+[('#c98a1e',.2)]*9)
-  S[4]=R(0,2,112,70,b,'stroke="#141414" stroke-width="5"')+R(0,0,112,64,c,'stroke="#141414" stroke-width="5"')+R(2,2,16,14,'#d8261c')+P('M20 0V18H0','none','#141414',4)
-  S[5]=P('M-1 58q14-12 28 0t28 0 28 0 28 0V76q-14 10-28 0t-28 0-28 0-28 0Z',b,'#17335f',2.2)+P('M2 1H110V62q-13 8-27 0t-27 0-27 0-27 0Z',c,'#17335f',2.6)+P('M9 7H103','none','#c23b22',1.8)
-  S[6]=P('M5 58Q56 90 107 58Q102 82 56 83 10 82 5 58Z',b,kB,2)+P('M8 56Q-8 32 7 9Q56-9 105 9Q120 32 104 56Q98 70 56 71Q14 70 8 56Z',c,kB,2)+P('M17 12Q50 1 84 7','none','#fff',4,'opacity=".6"')
-  S[7]=P('M4 4L108 1L110 74L3 76Z',b,kL,1.8)+P('M4 2L108-1L110 63L3 66Z',c,kL,1.8)+P('M-3 2H115M-3 66H115M4-4V80M109-4V78','none',kL,.8,'opacity=".6"')+''.join(P(f'M{84+i*5} 63l8-10','none',kL,.9,'opacity=".5"') for i in range(5))
-  S[8]=LP([(1,20),(36,8),(110,14),(114,56),(86,80),(6,76)],b)+LP([(-1,12),(34,-3),(108,3),(113,46),(84,69),(4,65)],c)+'<path d="M-1 12L34-3 18 26ZM113 46L84 69 96 44Z" fill="#fff" opacity=".5" stroke="#17130f" stroke-width="1.6"/><path d="M108 3L113 46 100 24ZM4 65L30 67 6 46Z" fill="#17130f" opacity=".14"/>'
-  S[9]=R(6,8,107,70,b,'rx="9"')+R(0,0,106,66,c,'rx="9" stroke="#17131a" stroke-width="3.6"')+''.join(C(x,y,1.5,'#17131a','opacity=".22"') for x in range(9,101,7) for y in(6,60))
-  S[10]=P('M2 64l8 9H113V7l-8-8V64Z',b,kG,2)+P('M2-1H105V64H2Z',c,kG,2)+P('M7 4H100V59H7Z','none',kG,1.3,'opacity=".45"')
-  o=R(-2,-3,116,77,'#17120c','rx="4"');cc=[o1,'#c0392b',o3,'#2f6b8a','#f3e8c8','#3f8f6a',o1,'#7d3f8c',o3]
-  for i in range(11):o+=R(-.5+i*10.3,-1.5,9,7,cc[i%9])+R(-.5+i*10.3,65,9,7.5,cc[(i+4)%9])
-  for j in range(6):o+=R(-.5,7+j*9.7,6,8.4,cc[(j+2)%9])+R(106.500,7+j*9.7,6,8.4,cc[(j+6)%9])
-  S[11]=o+R(7,6,98,58,c)+R(7,58,98,6,b)+R(7,6,98,58,'none',f'stroke="{kK}" stroke-width="1.6"')
-  return ''.join(f'<symbol id="i-esc{i}" viewBox="-3 -5 118 90">{v}</symbol>' for i,v in S.items())
-
 # ---- fondos que se repiten sin costura (se dibujan nueve veces corridos y se recorta el centro)
 def fondos():
   F={};W=440
@@ -309,7 +289,4 @@ if __name__=='__main__':
         t=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1.6);t.set_content(f'<body style="margin:0"><svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="display:block"><defs><g id="a">{s}</g></defs>{R(0,0,w,h,c)}'+''.join(f'<use href="#a" x="{x}" y="{y}"/>' for y in(-h,0,h) for x in(-w,0,w))+'</svg>')
         Image.open(io.BytesIO(t.screenshot())).convert('RGB').save(f'{D}f{n}.webp',quality=62 if n in('1','3a','3b','8','11') else 80,method=6);t.close()
       b.close()
-  f=RA+'/index.html';s=open(f).read();e='<g id="ascenso-ini"></g>'+re.sub(r'(\d+\.\d)\d+',r'\1',esq())+'<g id="ascenso-fin"></g>'
-  s=re.sub(r'<g id="ascenso-ini"></g>.*?<g id="ascenso-fin"></g>',lambda m:e,s,flags=re.S) if 'ascenso-ini' in s else re.sub(r'<symbol id="i-esc" .*?</symbol>',lambda m:e,s,count=1,flags=re.S)
-  open(f,'w').write(s)
   print({n:(w,h) for n,(w,h,_) in SA.items() if n[0] not in 'jp'})
