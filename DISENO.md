@@ -129,7 +129,7 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 | Copiar PGN | dos hojas | `k-lista` violeta |
 | Guardar PGN en un archivo | flecha hacia abajo | `k-guardar` verde |
 | Ir al inicio (y volver) | el caballo | `CAB` (1.12b) |
-| Cerrar, cancelar | equis | `k-cerrar` gris |
+| Cerrar y volver al menú anterior, cancelar | equis | `k-cerrar` gris (1.12c) |
 
 - `‹ ›` avanza una jugada; el triángulo reproduce solo. No se usan uno por otro.
 - Un botón nuevo se hace con `bt(id, ícono, nombre, color)` o la clase `btn k k-…`; no se inventan
@@ -251,6 +251,19 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   del acento, en relieve; *Noche*, oscuro con borde y brillo violeta y caballo lila. Un estilo nuevo define las suyas.
 - Es el mismo caballo Staunton de la mascota (`#i-cab`). En una pantalla nueva se pone con `${CAB}`; no se dibuja otro.
 - La auditoría falla si en alguna pantalla falta, queda tapado, se sale de su cuadro o no cambia con el estilo.
+
+### 1.12c La equis: siempre al menú anterior (29-dic)
+- **Cerrar algo con la equis deja en la pantalla desde donde se abrió**, nunca en un tablero que no se estaba usando.
+  Tocar fuera de la ventana hace lo mismo. El caballo es distinto: cierra todo y va al inicio (1.12b).
+- **Un nivel a la vez.** En Estudiar y Ejercicios: práctica → estudio → El Ascenso → inicio, por donde se bajó y sin
+  perder el punto del camino.
+- Abierta desde el inicio, vuelve al inicio; desde el tablero o el menú +, al tablero como estaba.
+- Un video vuelve a la ventana donde se tocó: Castígalos, Aperturas, Lecciones, la ficha del estudio, Mi progreso u Hoy.
+- El Resumen de una partida vuelve a Analizar, con su lista; el análisis guiado, al Resumen; Esquinas y Otra foto, a
+  «¿Quién mueve?»; Cancelar al grabar una línea, a Aperturas; «El reto», abierto en pleno reto, al reto.
+- **Cómo se hace:** si lo anterior quedó abierto debajo, basta cerrar. Si no, quien abre la ventana guarda en
+  `DE[ventana]` cómo volver (o `null` si viene del tablero), y la equis termina en `equis(ventana)` o `hojaX(ventana)`.
+  En Estudiar se baja de nivel con `cmBaja(id)`. Una ventana nueva hace lo mismo y se agrega al tramo `equis` de la auditoría.
 
 ### 1.13 Cadencias al azar, piezas que se rompen y nada se queda pegado (29-dic)
 - **Cadencias:** cada jugada elige al azar una de cuatro formas de moverse: *deslizar*
@@ -976,6 +989,8 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   Voz del entrenador había voces que no se podían tocar. La excepción ya no vale dentro de las hojas.
 - **Un dibujo con tamaño en % dentro de una cuadrícula se salió de su botón** (el caballo quedó abajo del cuadro). El
   tamaño va en px con `--cab`, y la auditoría mira que el dibujo quede adentro.
+- **La equis dejaba en un tablero cualquiera.** El inicio y las ventanas se cerraban antes de abrir la siguiente, y
+  nadie recordaba de dónde se venía. Ahora cada apertura lo guarda (1.12c) y la auditoría recorre las vueltas.
 
 ---
 
@@ -1060,6 +1075,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
 - 29-dic (v97): el plan de 11 escalones y el camino dibujado, con 11 mundos, laboratorio y 18 jugadores (5.4p).
 - 29-dic (v96): caricaturas propias de seis grandes jugadores en el camino de Estudiar, en lugar de las fotos (5.4p).
+- 29-dic (v101): la equis vuelve siempre al menú anterior, un nivel a la vez (1.12c).
 - 29-dic (v100): El Ascenso, el camino de Estudiar con once mundos a la manera de once artistas (5.4p).
 - 29-dic (v99): el plan arranca con «Cómo pensar». El escalón 1 no lleva laboratorio y tiene una sola apertura de blancas y dos defensas; el Colle y el Stonewall pasan al 2. Una práctica ya empezada sigue abierta aunque el plan mueva su estudio (5.4p).
 - 29-dic (v102): medallas en los retos (5.4p) y el Colle como modelo escrito de toda videoclase (5.4q).
