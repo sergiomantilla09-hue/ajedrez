@@ -161,7 +161,7 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   casillas abajo.
 - La mascota no copia a nadie (ni Duolingo ni otras): es una pieza de caballo con cara.
 
-### 1.6b Botones "a punto" (30-dic, v107)
+### 1.6b Botones "a punto" (30-dic, v110)
 - Pedido de Sergio: al pasar el mouse, los botones se ven **como que están a punto de activarse**; no "marcados" ni elegidos. Por eso **no
   llevan borde**: el botón toma impulso (crece apenas), se aclara y le sale un resplandor. Al pulsarlo se hunde.
 - **En el celular**, lo mismo mientras el dedo está encima: se enciende de una, se hunde y al soltar se apaga despacio. Nunca se queda pegado.
@@ -696,7 +696,13 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   - A Sergio se le dice **nivel**, no "escalón".
 - **Se sabe sin abrirlo si una lección tiene videoclase**: etiqueta azul "Videoclase" (con chulo si ya la viste). La duración va en el botón de la
   ficha. A los videos de Estudiar se les dice **videoclase**, nunca solo "video" o "lección".
-- Pestañas: El Ascenso, Refuerzo y Tu día. La ficha del estudio dice qué recorre, abre su videoclase y lista sus prácticas.
+- Pestañas: El Ascenso, Refuerzo y Tu día.
+- **La ficha de una lección** (`cmFichaE`): a un lado el cuadro, el plan y la videoclase; al otro, las prácticas. **La hoja mide lo que ocupa su contenido: sin
+  espacio vacío** (pedido de Sergio, 30-dic). **Todo dice su estado con palabras** (`cmVa1`, `cmVidE`), nunca solo con un ícono:
+  - **Pendiente** (dorado, borde punteado, "Sin empezar"): no se ha hecho nada. **En curso** (azul): ya hay algo hecho, y dice cuánto falta. **Aprobada** o
+    **Dominada** (verde, con sus medallas y el próximo repaso). **Toca repasar** y **Repetir** (rojo). **Bloqueada** (candado).
+  - La videoclase: Sin ver, Vas en m:ss, Vista o En preparación.
+  - El botón principal dice qué se hará: Empezar, Continuar, Repasar o Repetir. En la lista del nivel, "En curso" solo sale si ya hay algo hecho.
 - **Ejercicios** (`openCam(null,null,"ej")`): 32 temas sueltos con su reto, y "Mezclados, a tu nivel" (`exGo`) para resolver sin tema.
 - **Un estudio = un solo video con todos sus caminos**, con capítulos marcados para volver a ver una parte, y al terminar se juega.
   Orden del video: la foto, las reglas, los caminos, castiga y cuídate, el plan con una partida modelo, el final, tu turno.
@@ -779,6 +785,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   siempre se juega: así no se repite lo sabido y el reto sigue midiendo de verdad (`estSalto`).
 - **Hacer un estudio**: guion en `estudio/animadas/guiones/<id>.txt` (formato explicado en `estudio.py`) → `estudio.py --jugadas <id>` (Stockfish:
   tus jugadas buenas, los errores del rival de verdad, nada sin marcar) y `coherencia.py <id>` (que la voz nombre lo que se mueve y los rayos salgan de una pieza que llega; sus avisos se leen a mano) → `estudio.py <id>` (voz por capítulo, transcrita y comparada con el guion)
+  → `casillas.py <id>` (vuelve a oír cada capítulo y compara las casillas dichas con el guion: así se halló un "efe cinco" por "e cinco")
   → `publicar.py AAAA-MM-DD <id>` → sus caminos en `estudio/lecciones.py` y `construir.py 17 <id>` → `probar.py` (390x760, 844x390 y una vez
   `--entero`) y `probar-audio.py`. El motor es `animadas/motor.js`, a mano y sin librerías: no hay que juntar nada.
 - **Archivos**: `animadas/indice.json`, `animadas/<id>-<resumen>.json` y `voz/lecciones/<id>-<resumen>.m4a` (56 kbps, unos 0,4 MB por minuto). El
@@ -1105,6 +1112,8 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
 - 29-dic (v97): el plan de 11 escalones y el camino dibujado, con 11 mundos, laboratorio y 18 jugadores (5.4p).
 - 29-dic (v96): caricaturas propias de seis grandes jugadores en el camino de Estudiar, en lugar de las fotos (5.4p).
+- 30-dic (v109): la ficha de cada lección aprovecha el espacio y dice con palabras el estado de cada práctica (5.4p). La v108 es del PR 26.
+- 30-dic (v107): videoclase "Cómo pensar" (11:26, 10 capítulos, 17 caminos), la primera de El Ascenso, `casillas.py` (5.4q) y la hoja "Lecciones" en páginas cuando no caben todas.
 - 30-dic (v106): flecha para volver atrás en todas las pantallas con tablero, y la tarjeta de una línea ya no se queda sobre otra (1.12c).
 - 29-dic (v101): la equis vuelve siempre al menú anterior, un nivel a la vez (1.12c).
 - 29-dic (v100): El Ascenso, el camino de Estudiar con once mundos a la manera de once artistas (5.4p).
@@ -1121,7 +1130,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v90): Estudiar pasa a 35 estudios completos y los 40 temas sueltos van a Ejercicios (5.4p). Reto nuevo: todos los caminos de un estudio.
 - 29-dic (v89): el camino hacia 2200 (5.4p): 212 peldaños con retos, repasos, refuerzo y examen por tramo; 12 lecciones de trampas con las dos caras. Junta v83 a v88.
 - 29-dic (v87): sección "Estudiar" (5.4o): tres lecciones propias con 20 patrones y práctica en la que el rival elige al azar por dónde seguir. El inicio en horizontal y computador pasa a cuatro tarjetas por fila.
-- **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v107).
+- **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v110).
 
 ## 9. Pendientes
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.
