@@ -750,7 +750,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - **"Saltar" en la práctica**: por tu cuenta lleva a la jugada clave. En el reto solo salta lo que ya jugaste sin error en otro camino, y la clave
   siempre se juega: así no se repite lo sabido y el reto sigue midiendo de verdad (`estSalto`).
 - **Hacer un estudio**: guion en `estudio/animadas/guiones/<id>.txt` (formato explicado en `estudio.py`) → `estudio.py --jugadas <id>` (Stockfish:
-  tus jugadas buenas, los errores del rival de verdad, nada sin marcar) → `estudio.py <id>` (voz por capítulo, transcrita y comparada con el guion)
+  tus jugadas buenas, los errores del rival de verdad, nada sin marcar) y `coherencia.py <id>` (que la voz nombre lo que se mueve y los rayos salgan de una pieza que llega; sus avisos se leen a mano) → `estudio.py <id>` (voz por capítulo, transcrita y comparada con el guion)
   → `publicar.py AAAA-MM-DD <id>` → sus caminos en `estudio/lecciones.py` y `construir.py 17 <id>` → `probar.py` (390x760, 844x390 y una vez
   `--entero`) y `probar-audio.py`. El motor es `animadas/motor.js`, a mano y sin librerías: no hay que juntar nada.
 - **Archivos**: `animadas/indice.json`, `animadas/<id>-<resumen>.json` y `voz/lecciones/<id>-<resumen>.m4a` (56 kbps, unos 0,4 MB por minuto). El

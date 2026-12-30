@@ -1,8 +1,9 @@
 # Fábrica del video de un ESTUDIO (DISENO 5.4q): un tema completo, con todos sus caminos, en un solo video con capítulos.
 # Uso: python estudio.py [--jugadas] <id>   · lee guiones/<id>.txt y deja <id>.json y <id>.m4a en TRABAJO/salida
 # Un ^ dentro de la frase marca el punto exacto en que cae la jugada (si no, cae al nombrar la casilla).
-# Formato del guion: "# capítulo" · "= nombre del camino | posición de partida (SAN o @base)" · "frase | jugadas con ! ? !! ?? | r:de a color, l:casilla color, gol"
+# Formato del guion: "# capítulo" · "= nombre del camino | posición de partida (SAN, fen:... o @base)" · "frase | jugadas con ! ? !! ?? | r:de a color, l:casilla color, gol"
 import json,os,re,sys,wave,zlib,subprocess,base64,chess,chess.engine,numpy as np,soundfile as sf
+from multiprocessing import Pool
 import hacer as H
 from mezcla import SR,res,pon,filt,knock,whoosh,vidrio,campana,boom,saw
 GUIA='Lee en español neutro, con calma y entusiasmo, como un buen profesor de ajedrez que explica en clase: '
@@ -27,29 +28,33 @@ def lee(i):
                 E[tipo].append(t)
             S['esc'].append(E)
     return G
-def comprueba(G):   # cada jugada es legal; las tuyas son buenas salvo las marcadas ?; los errores del rival (? y ??) lo son de verdad
-    e=chess.engine.SimpleEngine.popen_uci(['node',H.SFISH],timeout=60);lim=chess.engine.Limit(depth=17);mal=[];V={};yo=G['lado']=='w';top=lambda v:max(-900,min(900,v))
+def tramo(a):   # un camino con su propio motor; así los caminos se comprueban a la vez
+    C,S,yo=a;e=chess.engine.SimpleEngine.popen_uci(['node',H.SFISH],timeout=60);lim=chess.engine.Limit(depth=17);mal=[];V={};top=lambda v:max(-900,min(900,v))
     def val(b):
         f=b.fen()
-        if f not in V:V[f]=(-10000 if b.turn else 10000) if b.is_checkmate() else e.analyse(b,lim)['score'].white().score(mate_score=10000)
+        if f not in V:V[f]=(-10000 if b.turn else 10000) if b.is_checkmate() else 0 if b.is_stalemate() else e.analyse(b,lim)['score'].white().score(mate_score=10000)
         return V[f]*(1 if yo else -1)
-    for C in G['caps']:
-        for S in C['seg']:
-            b=chess.Board();[b.push_san(s) for s in S['base'].split()];S['fen']=b.fen();o=[];malo=0
-            for E in S['esc']:
-                E['u']=[];E['san']=[];E['cap']=[]
-                for s,k in zip(E['m'],E['k']):
-                    m=b.parse_san(s);san=b.san(m);w=f"línea {E['n']} {s}{k}"
-                    if san!=s:mal.append(f'{w}: se escribe {san}')
-                    mia=b.turn==yo;a=val(b);E['cap'].append(b.is_capture(m));b.push(m);d=top(val(b))-top(a)
-                    if mia and '?' in k:malo=1
-                    if mia and not malo and d<-(150 if top(a)>550 else 95 if '!' not in k else 75):mal.append(f'{w}: pierde {d}')
-                    if not mia and k=='??' and d<150 and a<9000 or not mia and k=='?' and d<40:mal.append(f'{w}: no es tan malo ({d})')
-                    if not mia and not k and d>130:mal.append(f'{w}: es un error sin marcar ({d})')
-                    E['u'].append(m.uci());E['san'].append(H.esp(san));o.append(s+k)
-                if bool(E.get('gol'))!=('MATE' in E['v']):mal.append(f"línea {E['n']}: mate mal marcado")
-            print(f"{C['n']} / {S['n']}: {' '.join(o)}  → {val(b)/100:+.2f}")
-    e.quit()
+    fen=S['base'][:4]=='fen:';b=chess.Board(S['base'][4:]) if fen else chess.Board();[b.push_san(s) for s in S['base'].split() if not fen];S['fen']=b.fen();o=[];malo=0
+    for E in S['esc']:
+        E['u']=[];E['san']=[];E['cap']=[]
+        for s,k in zip(E['m'],E['k']):
+            w=f"línea {E['n']} {s}{k}"
+            try:m=b.parse_san(s)
+            except ValueError:e.quit();return S,'',[f'{w}: ilegal en {b.fen()}']
+            san=b.san(m)
+            if san!=s:mal.append(f'{w}: se escribe {san}')
+            mia=b.turn==yo;a=val(b);E['cap'].append(b.is_capture(m));b.push(m);d=top(val(b))-top(a)
+            if mia and '?' in k:malo=1
+            if mia and not malo and d<-(150 if top(a)>550 else 95 if '!' not in k else 75):mal.append(f'{w}: pierde {d}')
+            if not mia and k=='??' and d<150 and a<9000 or not mia and k=='?' and d<40:mal.append(f'{w}: no es tan malo ({d})')
+            if not mia and not k and d>130:mal.append(f'{w}: es un error sin marcar ({d})')
+            E['u'].append(m.uci());E['san'].append(H.esp(san));o.append(s+k)
+        if bool(E.get('gol'))!=('MATE' in E['v']):mal.append(f"línea {E['n']}: mate mal marcado")
+    t=f"{C} / {S['n']}: {' '.join(o)}  → {val(b)/100:+.2f}";e.quit();return S,t,mal
+def comprueba(G):   # cada jugada es legal; las tuyas son buenas salvo las marcadas ?; los errores del rival (? y ??) lo son de verdad
+    T=[(C['n'],S,G['lado']=='w') for C in G['caps'] for S in C['seg']];mal=[]
+    with Pool(4) as p:R=p.map(tramo,T,chunksize=1)
+    for (S,t,m),(_,S0,_) in zip(R,T):S0.update(S);mal+=m;print(t)
     if mal:raise H.Mal('\n'.join(mal))
 def frases(v):   # trozos cortos para los subtítulos
     o=[]
