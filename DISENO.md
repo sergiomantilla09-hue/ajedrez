@@ -686,7 +686,13 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   - A Sergio se le dice **nivel**, no "escalón".
 - **Se sabe sin abrirlo si una lección tiene videoclase**: etiqueta azul "Videoclase" (con chulo si ya la viste). La duración va en el botón de la
   ficha. A los videos de Estudiar se les dice **videoclase**, nunca solo "video" o "lección".
-- Pestañas: El Ascenso, Refuerzo y Tu día. La ficha del estudio dice qué recorre, abre su videoclase y lista sus prácticas.
+- Pestañas: El Ascenso, Refuerzo y Tu día.
+- **La ficha de una lección** (`cmFichaE`): a un lado el cuadro, el plan y la videoclase; al otro, las prácticas. **La hoja mide lo que ocupa su contenido: sin
+  espacio vacío** (pedido de Sergio, 30-dic). **Todo dice su estado con palabras** (`cmVa1`, `cmVidE`), nunca solo con un ícono:
+  - **Pendiente** (dorado, borde punteado, "Sin empezar"): no se ha hecho nada. **En curso** (azul): ya hay algo hecho, y dice cuánto falta. **Aprobada** o
+    **Dominada** (verde, con sus medallas y el próximo repaso). **Toca repasar** y **Repetir** (rojo). **Bloqueada** (candado).
+  - La videoclase: Sin ver, Vas en m:ss, Vista o En preparación.
+  - El botón principal dice qué se hará: Empezar, Continuar, Repasar o Repetir. En la lista del nivel, "En curso" solo sale si ya hay algo hecho.
 - **Ejercicios** (`openCam(null,null,"ej")`): 32 temas sueltos con su reto, y "Mezclados, a tu nivel" (`exGo`) para resolver sin tema.
 - **Un estudio = un solo video con todos sus caminos**, con capítulos marcados para volver a ver una parte, y al terminar se juega.
   Orden del video: la foto, las reglas, los caminos, castiga y cuídate, el plan con una partida modelo, el final, tu turno.

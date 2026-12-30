@@ -240,7 +240,7 @@ async def t_equis(r):
     # Estudiar: por donde se bajó se sube, también después de un video
     await r.entra("bEst"); await r.hasta("#cmSheet .cmesc"); await r.clic('[data-niv="2"]'); await r.js("()=>document.querySelector('.cmesc [data-es=colle]').click()"); await r.hasta("#cmVerE")
     await r.clic("#cmVerE"); await r.hasta("#l3 [data-a=ver]:not([disabled])", 40000); await r.clic("#l3 [data-a=x]"); await queda("videoclase", "#cmSheet.on #cmVerE", "#l3")
-    await r.clic("#cmSheet .cmr [data-cm]"); await r.hasta("#cmReto, #cmSheet .cmno"); await r.clic("#cmX"); await queda("practica", "#cmVerE"); await r.clic("#cmX"); await queda("estudio", "#cmSheet .cmesc"); await r.clic("#cmX"); await queda("estudiar", inicio, ".sheet.on")
+    await r.clic("#cmSheet .cmpg [data-cm]"); await r.hasta("#cmReto, #cmSheet .cmno"); await r.clic("#cmX"); await queda("practica", "#cmVerE"); await r.clic("#cmX"); await queda("estudio", "#cmSheet .cmesc"); await r.clic("#cmX"); await queda("estudiar", inicio, ".sheet.on")
     await r.entra("bEst"); await r.clic('#cmTab [data-v="dia"]'); await r.clic('[data-dia="ej"]'); await r.hasta("#ejNivel"); await r.clic("#cmX"); await queda("tu-dia", '#cmSheet [data-dia="ej"]')
     # el caballo cierra todo de una vez y no se confunde con la equis
     await r.clic('[data-dia="ej"]'); await r.hasta("#ejNivel"); await r.clic("#cmSheet [data-cab]"); await queda("caballo", inicio, ".sheet.on")
@@ -420,6 +420,10 @@ async def t_camino(r):
     await r.clic('#cmTab [data-v="cam"]')
     for i, nombre in (("londres", "estudio-en-preparacion"), ("evans", "estudio-laboratorio"), ("colle", "estudio-completo"), ("rey-peon", "estudio-practicas"), ("negras-e4", "estudio-con-video"), ("e-ulvestad", "ficha-caminos"), ("trampas-raras", "ficha-trampas"), ("examen-1", "ficha-examen"), ("clavada", "ficha-repaso")):
         await r.js("i=>__cm.open(i)", i); await r.ver(nombre, "#cmVuelve")
+        # la ficha de una lección: cada práctica dice su estado, todo cabe y no sobra espacio
+        mal = await r.js("""()=>{const f=document.querySelector('#cmSheet .cmfe');if(!f)return'';const T=['Pendiente','En curso','Aprobada','Dominada','Toca repasar','Repetir','Bloqueada'],P=[...f.querySelectorAll('.cmpg [data-cm]')],m=P.filter(b=>!T.includes(b.querySelector('.cmpl').textContent.trim())).map(b=>'sin estado '+b.dataset.cm),
+          z=document.querySelector('#cmSheet .cmbs').getBoundingClientRect().top,u=Math.max(...[...f.querySelectorAll('.cmpr,.cmn')].map(e=>e.getBoundingClientRect().bottom));if(u>z)m.push('las prácticas quedan bajo los botones');if(z-u>60)m.push('sobra espacio '+Math.round(z-u));return m.join(' · ')}""")
+        if mal: r.anota(nombre, [mal])
     await r.js("()=>document.querySelector('#cmSheet').classList.remove('on')")
     for i, nombre, debe in (("trampas-dama", "reto-trampa", "#pzHint"), ("lucena", "reto-final", "#cmRinde"), ("italiana-idea", "reto-linea", ".opb"), ("cuanto-pienso", "reto-guiada", "#cmLec"), ("e-ulvestad", "reto-caminos", "#cmLec"), ("e-colle", "reto-caminos-largo", "#cmLec"), ("examen-1", "examen-partida", "#cmRinde"), ("clavada", "reto-sin-internet", "#cmSheet .coach")):
         await r.js("i=>{__cm.reto(i)}", i); await r.ver(nombre, debe, 15000, 2600)
