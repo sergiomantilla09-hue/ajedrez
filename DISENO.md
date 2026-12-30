@@ -701,14 +701,17 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
     final. Cuenta cada jugada equivocada y cada pista (una vez por jugada). Las jugadas que "también son buenas" no cuentan como error.
   - Un ejercicio es: un camino del estudio, un ejercicio del tema, una cara de la trampa, una línea o un final (cada intento perdido es un error).
     La partida comentada es uno solo: cuentan los errores que marca el entrenador.
-  - **El reto se aprueba cuando todos tienen medalla, y vale lo que el más flojo.** Ya aprobado, "Ir por la plata / el oro" repite solo los que no
-    están en oro. Una medalla ganada nunca baja, tampoco al fallar un repaso, y las de antes de la v103 se respetan (`cmG` las traduce).
-  - **Platino**: el reto entero, seguido y sin un error (la racha, `p.pl`), y otra racha igual al menos 3 días después, en el repaso o por el botón.
-    Si la racha se corta en el repaso con la muestra normal ya limpia, el repaso queda aprobado.
+  - **El reto se aprueba cuando todos tienen medalla, y vale lo que el más flojo.** Una medalla ganada nunca baja, tampoco al fallar un repaso, y las
+    de antes de la v103 se respetan (`cmG` las traduce).
+  - **La ficha muestra un solo total** ("7 de 26 hechos", una casilla por ejercicio pintada con su medalla), nunca "x de 26" por cada medalla: Sergio
+    entendió que había que sacar 26 de cada una (v105). **"Subir N a oro"** repite solo los de plata y bronce, también sin haber terminado el reto.
+  - **Platino** (elegido por Sergio, v105: "Oro a tu ritmo y un examen corto"): todos en oro, sin que sean seguidos, y a los 3 días un examen de 8 al
+    azar (`CMPL`; todos si hay menos) sin un solo error, en el repaso o por el botón. Si falla, los oros se quedan y lo intenta al día siguiente;
+    si ya llevaba limpia la muestra normal del repaso, el repaso queda aprobado.
   - El repaso sigue pidiendo cero errores. Durante el reto, la medalla junto al título dice cuál lleva el ejercicio de ahora.
   - La lección lleva la medalla **más baja** de sus prácticas y, debajo, **cuántos ejercicios van en oro, plata y bronce y de cuántos** (`.cmqt`,
     pedido de Sergio). El examen no lleva.
-  - Se guarda en `p[id].g` (una por ejercicio, 0 a 3), `p[id].pl` y `p[id].m` (4 = platino). Todo pasa por `cmPaso` y `cmPremio`. Se prueba con
+  - Se guarda en `p[id].g` (una por ejercicio, 0 a 3), `p[id].pl` (desde cuándo corren los 3 días) y `p[id].m` (4 = platino). Todo pasa por `cmPaso` y `cmPremio`. Se prueba con
     `plan/probar-medallas.py`. No se ablanda sin que él lo pida.
 - **Refuerzo** junta los fallos de retos, repasos, ejercicios por tema y partidas analizadas, cada uno **con su razón**.
 - **Aperturas: siempre los dos lados**, castigar el error típico y no caer en la trampa. Si Castígalos ya tiene esa trampa, se enlaza.
@@ -1088,6 +1091,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v102): medallas en los retos (5.4p) y el Colle como modelo escrito de toda videoclase (5.4q).
 - 30-dic (v104): El Ascenso rediseñado: franja de once niveles, lecciones en lista y panel del nivel, en los dos estilos (5.4p).
 - 30-dic (v103): la medalla se gana ejercicio por ejercicio y El Ascenso cuenta cuántos van en oro, plata y bronce (5.4p).
+- 30-dic (v105): un solo total de medallas en la ficha, "Subir N a oro" y platino con examen corto (5.4p).
 - 29-dic (v98): botón "Saltar variante", "Saltar" en la práctica y botones propios de cada estilo en la videoclase (5.4q).
 - 29-dic (v95): la videoclase pasa a 2D con cuatro estilos para elegir, y la voz ya no se devuelve en el iPhone (5.4q).
 - 29-dic (v94): Estudiar es un mapa de escaques que se desliza y sube hasta 2200, con seis ambientes (5.4p).
