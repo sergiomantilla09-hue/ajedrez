@@ -110,6 +110,7 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 | Anterior, siguiente, inicio, final, reiniciar | flechas `‹ ›` | `k-paso` azul |
 | Deshacer | flecha que regresa | `k-deshacer` naranja |
 | Girar el tablero | dos flechas | `k-girar` celeste |
+| Volver atrás (arriba, junto al caballo) | flecha a la izquierda | `mbtn` `#bAtras` (1.12c) |
 | Pista | bombillo | `k-pista` amarillo |
 | Solución | ojo | `k-solucion` violeta |
 | Jugar con la voz | micrófono | `k-mic` rojo |
@@ -261,6 +262,13 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 - Un video vuelve a la ventana donde se tocó: Castígalos, Aperturas, Lecciones, la ficha del estudio, Mi progreso u Hoy.
 - El Resumen de una partida vuelve a Analizar, con su lista; el análisis guiado, al Resumen; Esquinas y Otra foto, a
   «¿Quién mueve?»; Cancelar al grabar una línea, a Aperturas; «El reto», abierto en pleno reto, al reto.
+- **En toda pantalla con tablero hay una flecha de volver** (`#bAtras`), arriba, al lado del caballo; nunca se queda uno sin
+  salida (30-dic). Lleva al menú de donde sale lo que se está jugando: el reto, a su ficha; una apertura, a Aperturas; una trampa,
+  a Castígalos; un ejercicio, a Ejercicios; la línea guiada, a su apertura; el editor y el análisis, a la partida tal como
+  estaba; jugar y el juego guiado, al inicio. Después, la equis sigue subiendo hasta el inicio, sin regresar al tablero.
+  Dejar una partida del examen pregunta antes, porque cuenta como perdida. Un modo nuevo se agrega en `atras()`.
+- En el teléfono el turno se abrevia («Blancas») para que quepan la flecha y el título completo.
+- La tarjeta «Qué plantea esta línea» se cierra sola al salir de su línea.
 - **Cómo se hace:** si lo anterior quedó abierto debajo, basta cerrar. Si no, quien abre la ventana guarda en
   `DE[ventana]` cómo volver (o `null` si viene del tablero), y la equis termina en `equis(ventana)` o `hojaX(ventana)`.
   En Estudiar se baja de nivel con `cmBaja(id)`. Una ventana nueva hace lo mismo y se agrega al tramo `equis` de la auditoría.
@@ -997,6 +1005,8 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   tamaño va en px con `--cab`, y la auditoría mira que el dibujo quede adentro.
 - **La equis dejaba en un tablero cualquiera.** El inicio y las ventanas se cerraban antes de abrir la siguiente, y
   nadie recordaba de dónde se venía. Ahora cada apertura lo guarda (1.12c) y la auditoría recorre las vueltas.
+- **Un reto no tenía salida a la vista, y encima quedaba la tarjeta de otra apertura.** La tarjeta salía con un retraso y no
+  miraba si uno ya estaba en otra parte. Ahora comprueba que siga siendo su línea, y la flecha de volver está siempre (1.12c).
 
 ---
 
@@ -1081,6 +1091,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
 - 29-dic (v97): el plan de 11 escalones y el camino dibujado, con 11 mundos, laboratorio y 18 jugadores (5.4p).
 - 29-dic (v96): caricaturas propias de seis grandes jugadores en el camino de Estudiar, en lugar de las fotos (5.4p).
+- 30-dic (v104): flecha para volver atrás en todas las pantallas con tablero, y la tarjeta de una línea ya no se queda sobre otra (1.12c).
 - 29-dic (v101): la equis vuelve siempre al menú anterior, un nivel a la vez (1.12c).
 - 29-dic (v100): El Ascenso, el camino de Estudiar con once mundos a la manera de once artistas (5.4p).
 - 29-dic (v99): el plan arranca con «Cómo pensar». El escalón 1 no lleva laboratorio y tiene una sola apertura de blancas y dos defensas; el Colle y el Stonewall pasan al 2. Una práctica ya empezada sigue abierta aunque el plan mueva su estudio (5.4p).

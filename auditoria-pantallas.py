@@ -45,6 +45,8 @@ if(!(alto&&alto.matches('.surp'))){const c=alto?alto.querySelector('[data-cab]')
   if(!c||!vis(c)||r.width<36||r.height<36||r.top<0||r.left<0||r.right>W||r.bottom>H)out.push('falta el caballo');
   else{const q=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!q||!c.contains(q))out.push('el caballo está tapado por '+(q?n(q):'nada'));
     const g=c.querySelector('svg').getBoundingClientRect();if(g.width<r.width*.6||g.top<r.top||g.bottom>r.bottom||g.left<r.left||g.right>r.right)out.push('el caballo se sale de su botón')}}
+// en toda pantalla con tablero se puede volver atrás (DISENO.md 1.12c)
+if(!alto&&!document.body.classList.contains('menu')){const e=document.querySelector('#bAtras'),r=e.getBoundingClientRect(),q=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!vis(e)||r.width<36||r.top<0||r.right>W||!q||!e.contains(q))out.push('falta volver atrás')}
 // listas que se quedaron sin espacio o sin contenido: la ventana abre, pero no hay nada que tocar
 for(const e of raiz.querySelectorAll('.list,.pgl,.gdl,.vclist')){if(!e.parentElement.getClientRects().length||!vis(e))continue;const r=e.getBoundingClientRect();
   if(r.height<40||r.width<40)out.push('lista sin espacio '+n(e)+' '+Math.round(r.width)+'x'+Math.round(r.height));else if(!e.innerText.trim())out.push('lista vacía '+n(e))}
@@ -244,6 +246,39 @@ async def t_equis(r):
     await r.entra("bReset"); await r.ir("bOp"); await r.clic("#shClose"); await queda("tablero", "#rivSeg", nada); await r.ir("bEst"); await r.clic("#cmX"); await queda("tablero-estudiar", "#rivSeg", nada)
     await r.js("()=>{__cm.reto('lucena')}"); await r.hasta("#cmLec", 15000); await r.espera(600); await r.clic("#cmLec"); await r.hasta("#cmVuelve"); await r.clic("#cmX"); await queda("reto", "#cmRinde", nada)
     await r.ir("bOp"); await r.clic("#bRec"); await r.clic("#recCancel"); await queda("grabar", "#sheet.on #shClose"); await r.clic("#shClose"); await queda("grabar-tablero", "#rivSeg", nada)
+async def t_atras(r):
+    """La flecha de arriba saca de cualquier tablero hacia el menú de donde salió, y de ahí se llega al inicio (DISENO.md 1.12c)."""
+    await r.abre({**avance(), **RAPIDO, "ajedrez-pz-rating": 1200, "ajedrez-camino": {"p": {}, "e": {"1": {"pz": 1, "g": []}}}}); inicio = "#home.on .hcab"
+    async def va(nombre, sel, *equis):
+        await r.clic("#bAtras"); await r.espera(350)
+        try: await r.hasta(sel, 8000); r.anota("atras-" + nombre, [])
+        except Falla as e: r.anota("atras-" + nombre, [f"no volvió: {e}"]); raise
+        for x in equis: await r.clic(x); await r.espera(350)
+        if equis: await r.hasta(inicio, 6000)
+    await r.entra("bReset"); await va("jugar", inicio)
+    await r.entra("bOp"); await r.clic('#opG [data-g="e5"]'); await r.clic("#list button.op[data-id]"); await r.hasta("#oStudy")
+    await r.clic("#oStudy"); await r.hasta("#stTabs", 15000); await va("linea-guiada", "#oStudy"); await va("apertura", "#sheet.on #opG", "#shClose")
+    await r.entra("bOp"); await r.clic("#bRec"); await r.hasta("#recSave"); await va("grabar", "#sheet.on #opG", "#shClose")
+    await r.entra("cas"); await r.clic('[data-cas="0"]'); await r.hasta(".opb"); await va("castigo", "#casSheet.on [data-cas]", "#casClose")
+    await r.entra("bEx"); await r.clic("#ejNivel"); await r.hasta("#pzHint", 15000); await va("ejercicio", "#cmSheet.on #ejNivel", "#cmX")
+    await r.entra("bPlan"); await r.hasta("#guCol"); await va("guiado", inicio)
+    await r.entra("bAna"); await r.hasta("#pgnIn"); await va("analizar", inicio)
+    # analizar y editar vuelven a la partida, con sus jugadas
+    await r.entra("bReset"); await r.casilla("e2", "e4"); await r.casilla("e7", "e5"); jugadas = "()=>document.querySelectorAll('#moves button').length"
+    await r.clic("#aBoard"); await r.hasta("#rev.on, #aStop", 60000)
+    await r.hasta("#rev.on #rvGo", 120000); await r.clic("#rvGo"); await va("analisis", "#rivSeg")
+    if await r.js(jugadas) != 2: r.anota("atras-analisis", ["se perdió la partida"])
+    await r.clic("#aEdit"); await r.hasta(".edpal"); await r.clic("#edClear"); await va("editor", "#rivSeg")
+    if await r.js(jugadas) != 2: r.anota("atras-editor", ["se perdió la partida"])
+    # un reto: a su ficha, al estudio, a El Ascenso y al inicio
+    await r.js("()=>{__cm.reto('e-colle')}"); await r.hasta("#cmLec", 15000); await r.ver("atras-reto", "#bAtras"); await va("reto", "#cmSheet.on #cmReto", "#cmX", "#cmX", "#cmX")
+    await r.js("()=>{__cm.reto('lucena')}"); await r.clic("#home .hcab"); await r.espera(500); await r.hasta("#cmLec", 15000); await va("reto-final", "#cmSheet.on #cmVuelve")
+    await r.js("()=>document.querySelector('#cmSheet').classList.remove('on')"); await r.js("()=>{__cm.reto('examen-1')}"); await r.hasta("#cmRinde", 15000); await va("examen-pregunta", "#prSheet.on #prSi"); await r.clic("#prNo"); await r.hasta("#cmRinde")
+    await va("examen", "#prSheet.on #prSi"); await r.clic("#prSi"); await r.hasta("#cmSheet.on #cmVuelve"); await r.js("()=>document.querySelector('#cmSheet').classList.remove('on')")
+    # la tarjeta de una línea no se queda sobre un reto (30-dic)
+    await r.js("()=>{__cm.suelta();document.querySelector('#bCas').click()}"); await r.clic('[data-cas="0"]'); await r.clic("#oDemo"); await r.hasta("#lpw.on", 90000)
+    await r.js("()=>{__cm.reto('e-colle')}"); await r.hasta("#cmLec", 15000); await r.espera(1800)
+    r.anota("tarjeta-en-reto", ["quedó abierta la tarjeta de otra línea"] if await r.js("()=>document.querySelector('#lpw').classList.contains('on')") else [])
 async def t_guardadas(r):
     await r.abre(); await r.entra("bReset")
     await r.clic("#aSaved"); await r.ver("guardadas-vacio", "#gdSheet .gde"); await r.clic("#gdClose")
