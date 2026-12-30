@@ -31,7 +31,7 @@ for l in open(os.path.join(AQUI, "peldanos.txt"), encoding="utf8"):
     l = l.strip()
     if not l or l[0] == "#": continue
     if l.startswith("=="):
-        k, e, nom, pa, ej = [x.strip() for x in l[2:].split("|")]; T.append({"n": int(k), "elo": e, "nombre": nom, "pa": int(pa), "nz": int(ej), "l": []}); continue  # pa y nz: partidas lentas y ejercicios que pide el escalón
+        k, e, nom, pa, ej, obj = [x.strip() for x in l[2:].split("|")]; T.append({"n": int(k), "elo": e, "nombre": nom, "pa": int(pa), "nz": int(ej), "obj": obj, "l": []}); continue  # pa y nz: partidas lentas y ejercicios que pide el nivel; obj: su objetivo, sale en el panel de Estudiar
     i, t, a, tema, pr, pag, mat = ([x.strip() for x in l.split("|")] + [""] * 4)[:7]; n += 1
     assert i not in ids, "id repetido: " + i; assert len(t) <= 16, f"título largo ({len(t)}): {t}"; assert tema in TEMAS, f"{i}: tema desconocido {tema}"
     ids.add(i); pr = pr or TEMAS[tema]; x = {"n": n, "dia": (n - 1) // POR_DIA + 1, "id": i, "titulo": t, "nombre": None, "eco": None, "nombre_eco": None, "aprende": a, "tema": tema, "bloque": T[-1]["n"], "practica": pr, "pagina": int(pag) if pag else None, "fen": None, "linea": None, "dura": list(DURA[tema]), "material": mat or None}
@@ -96,6 +96,6 @@ for l in open(os.path.join(AQUI, "estudios.txt"), encoding="utf8"):
     EST.append({"t": int(t), "id": i, "ti": ti, "k": k, "pl": pl, "pag": pag, **({"lab": 1} if k.startswith("Laboratorio") else {}), "est": est, "p": [fila(TODO[g[0]], g[1:], None if len(g) == 1 else "Partida comentada" if c == "gui" else "Cálculo largo" if c == "long" else TEMA_N[c]) for c, g in G.items()]})
 assert not [t["l"][-1]["id"] for t in T if t["l"][-1]["id"] in usados], "el último de cada tramo es el examen y va suelto"
 SUELTOS = [x for x in TODO if x not in usados]
-json.dump([{**{k: t[k] for k in ("n", "elo", "nombre", "pa", "nz")}, "e": [{k: v for k, v in e.items() if k != "t"} for e in EST if e["t"] == t["n"]], "l": [fila(x) for x in t["l"] if x["id"] not in usados]} for t in T], open(os.path.join(RAIZ, "camino.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+json.dump([{**{k: t[k] for k in ("n", "elo", "nombre", "pa", "nz", "obj")}, "e": [{k: v for k, v in e.items() if k != "t"} for e in EST if e["t"] == t["n"]], "l": [fila(x) for x in t["l"] if x["id"] not in usados]} for t in T], open(os.path.join(RAIZ, "camino.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
 if "--lista" in sys.argv: json.dump([x for t in T for x in t["l"]], open(sys.argv[sys.argv.index("--lista") + 1], "w", encoding="utf8"), ensure_ascii=False, indent=1)
 print(len(EST), "estudios,", len(SUELTOS) - len(T), "temas de ejercicio y", len(T), "exámenes")

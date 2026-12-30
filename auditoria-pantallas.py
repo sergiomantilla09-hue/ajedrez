@@ -22,11 +22,13 @@ const capas=[...document.querySelectorAll('.home.on,.rev.on,.sheet.on,.surp.on,.
 const raiz=alto||(document.body.classList.contains('menu')?document.querySelector('.tabs'):document.body);
 const todo=[...raiz.querySelectorAll('*')].filter(e=>{if(!alto&&raiz===document.body&&e.closest('.home,.rev,.sheet,.surp,.vc,#l3,.tabs,.wait,.toast'))return false;const r=e.getBoundingClientRect();return r.width>3&&r.height>3&&vis(e)});
 for(const e of todo){const c=getComputedStyle(e);
-  if(!e.matches('.pl,.cmesc')&&/(auto|scroll)/.test(c.overflowY)&&e.scrollHeight>e.clientHeight+3)out.push('desliza '+n(e)+' '+e.scrollHeight+'>'+e.clientHeight);
+  if(!e.matches('.pl,.cmesc,.cmcp')&&/(auto|scroll)/.test(c.overflowY)&&e.scrollHeight>e.clientHeight+3)out.push('desliza '+n(e)+' '+e.scrollHeight+'>'+e.clientHeight);
   if(c.overflowY==='hidden'&&e.closest('.dock,.sh,.rv2')&&!e.closest('svg,.pl,.board,.bar,.pbar')&&e.scrollHeight>e.clientHeight+4&&c.webkitLineClamp==='none'&&!/ellipsis/.test(c.textOverflow))out.push('escondido '+n(e)+' '+e.scrollHeight+'>'+e.clientHeight)}
 // un botón que hay que deslizar para ver ya queda señalado con el «desliza» de su caja: no se repite botón por botón
 const fuera=e=>{let p=e;while((p=p.parentElement)&&raiz.contains(p)){const c=getComputedStyle(p);if(/(auto|scroll)/.test(c.overflowY)&&p.scrollHeight>p.clientHeight+3){const r=e.getBoundingClientRect(),q=p.getBoundingClientRect();if(r.bottom>Math.min(q.bottom,innerHeight)+1||r.top<q.top-1)return true}if(c.position==='fixed')return false}return false};
-const bt=todo.filter(e=>e.matches('button,.btn,input:not([hidden]),select,[role=button]')&&!e.closest('.pl')&&!fuera(e));
+// la franja de niveles de Estudiar corre de lado: lo que queda fuera por un costado no está cortado
+const lado=e=>{const f=e.closest('.cmfr');if(!f)return false;const r=e.getBoundingClientRect(),q=f.getBoundingClientRect();return r.left<q.left-1||r.right>q.right+1};
+const bt=todo.filter(e=>e.matches('button,.btn,input:not([hidden]),select,[role=button]')&&!e.closest('.pl')&&!lado(e)&&!fuera(e));
 for(const e of bt){const r=e.getBoundingClientRect();
   if(r.bottom>H+1||r.right>W+1||r.left<-1||r.top<-1)out.push('cortado '+n(e));
   let p=getComputedStyle(e).position==='fixed'?null:e.parentElement;while(p&&p!==raiz.parentElement){const c=getComputedStyle(p);if(p!==e&&/(hidden|auto|scroll|clip)/.test(c.overflowY)){const q=p.getBoundingClientRect();if(r.bottom>q.bottom+2||r.top<q.top-2){out.push('cortado '+n(e)+' por '+n(p).slice(0,14));break}}if(c.position==='fixed')break;p=p.parentElement}
@@ -236,7 +238,7 @@ async def t_equis(r):
     await r.clic('#home [data-hoy="vid"]'); await r.hasta("#vc.on", 15000); await r.clic("#vcX"); await queda("hoy-video", inicio)
     await r.clic("#hProg"); await r.clic("#prMom"); await r.hasta("#vc.on", 15000); await r.clic("#vcX"); await queda("momentos", "#prSheet.on #prX"); await r.clic("#prX"); await queda("progreso", inicio, ".sheet.on")
     # Estudiar: por donde se bajó se sube, también después de un video
-    await r.entra("bEst"); await r.hasta("#cmSheet .cmesc"); await r.js("()=>document.querySelector('.cmesc [data-es=colle]').click()"); await r.hasta("#cmVerE")
+    await r.entra("bEst"); await r.hasta("#cmSheet .cmesc"); await r.clic('[data-niv="2"]'); await r.js("()=>document.querySelector('.cmesc [data-es=colle]').click()"); await r.hasta("#cmVerE")
     await r.clic("#cmVerE"); await r.hasta("#l3 [data-a=ver]:not([disabled])", 40000); await r.clic("#l3 [data-a=x]"); await queda("videoclase", "#cmSheet.on #cmVerE", "#l3")
     await r.clic("#cmSheet .cmr [data-cm]"); await r.hasta("#cmReto, #cmSheet .cmno"); await r.clic("#cmX"); await queda("practica", "#cmVerE"); await r.clic("#cmX"); await queda("estudio", "#cmSheet .cmesc"); await r.clic("#cmX"); await queda("estudiar", inicio, ".sheet.on")
     await r.entra("bEst"); await r.clic('#cmTab [data-v="dia"]'); await r.clic('[data-dia="ej"]'); await r.hasta("#ejNivel"); await r.clic("#cmX"); await queda("tu-dia", '#cmSheet [data-dia="ej"]')
@@ -402,12 +404,18 @@ async def t_camino(r):
     ya = time.time() * 1000; paso = lambda ok, r, d: {"ok": ok, "r": r, "f": 0 if ok else 2, "due": ya + d * DIA}
     await r.abre({**RAPIDO, "ajedrez-camino": {"p": {"doble-caballo": paso(1, 2, 5), "clavada": paso(1, 1, 3), "descubierto": paso(1, 0, -1), "pasillo": paso(1, 3, 0), "mate-coz": paso(0, 0, 0)}, "e": {"1": {"pz": 1, "g": [1]}}}})
     await r.entra("bEst"); await r.ver("camino", "#cmSheet .cmgo"); 
-    # el camino es un mapa que sí se desliza (excepción de DISENO.md 1.1): se recorre entero, de escaque en escaque, hasta la meta
-    for i, x in enumerate((*(f"[data-cm=examen-{n}]" for n in range(1, 11)), "[data-cm=coronacion]", "[data-es=holandesa]")):
-        await r.js("s=>document.querySelector('.cmesc '+s).scrollIntoView({block:'center'})", x); await r.ver(f"camino-nivel-{i + 1}", "#cmAca")
-    await r.js("()=>{document.querySelector('.cmesc').scrollTop=0}"); await r.ver("camino-meta", "#cmAca"); await r.clic("#cmAca"); await r.ver("camino-vuelve", "#cmSheet .cmgo")
-    fuera = await r.js("()=>{const z=document.querySelector('.cmesc'),y=document.querySelector('.cmq1.yo').getBoundingClientRect(),q=z.getBoundingClientRect(),n=document.querySelectorAll('.cmq1').length;return document.querySelectorAll('.cmfo').length!==18?'faltan jugadores: '+document.querySelectorAll('.cmfo').length:n!==142?'faltan escaques: '+n:y.top<q.top||y.bottom>q.bottom?'no vuelve a donde vas':z.scrollWidth>z.clientWidth+1?'el mapa se sale de lado':''}")
-    if fuera: r.anota("camino-mapa", [fuera])
+    # las lecciones de cada nivel sí se deslizan (excepción de DISENO.md 1.1): se abren los once niveles y se miran el principio y el final
+    baja = "()=>{for(const q of ['.cmesc','.cmcp'])document.querySelector(q).scrollTop=1e6}"
+    for n in range(2, 12):
+        await r.clic(f'[data-niv="{n}"]'); await r.ver(f"camino-nivel-{n}", "#cmAca")
+        if n in (5, 11): await r.js(baja); await r.ver(f"camino-nivel-{n}-final", "#cmAca")
+    await r.clic("#cmAca"); await r.js(baja); await r.ver("camino-panel", "#cmSheet .cmgo"); await r.clic('[data-niv="1"]'); await r.ver("camino-vuelve", ".cml.yo")
+    fuera = await r.js("""async()=>{const D=await __cm.data(),m=[],$=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];if($$('.cmni').length!==11)m.push('faltan niveles');
+      const y=$('.cml.yo').getBoundingClientRect(),z=$('.cmesc').getBoundingClientRect(),q=$('.cmcp').getBoundingClientRect();if(y.top<(q.height?q:z).top||y.bottom>innerHeight)m.push('no se ve la lección en que vas');
+      for(const t of D){$(`[data-niv="${t.n}"]`).click();const hay=$$('.cml').map(e=>e.dataset.es||e.dataset.cm).join(),debe=[...t.E.filter(e=>!e.lab).map(e=>e.id),t.l[t.l.length-1].id,...t.E.filter(e=>e.lab).map(e=>e.id)].join();if(hay!==debe)m.push('nivel '+t.n+': '+hay);
+        const f=$('.cmfr').getBoundingClientRect(),o=$('.cmni.on').getBoundingClientRect();if(o.left<f.left-1||o.right>f.right+1)m.push('nivel '+t.n+' elegido fuera de la vista');const p=$('.cmpan');if(innerWidth>899&&p.scrollHeight>p.clientHeight+1)m.push('panel '+t.n+' no cabe')}
+      $('[data-niv="1"]').click();return m.join(' · ')}""")
+    if fuera: r.anota("camino-niveles", [fuera])
     for v, debe in (("ref", ".cmr [data-cm]"), ("dia", '[data-dia="par"]')): await r.clic(f'#cmTab [data-v="{v}"]'); await r.ver("camino-" + v, "#cmSheet " + debe)
     await r.clic('#cmTab [data-v="cam"]')
     for i, nombre in (("londres", "estudio-en-preparacion"), ("evans", "estudio-laboratorio"), ("colle", "estudio-completo"), ("rey-peon", "estudio-practicas"), ("negras-e4", "estudio-con-video"), ("e-ulvestad", "ficha-caminos"), ("trampas-raras", "ficha-trampas"), ("examen-1", "ficha-examen"), ("clavada", "ficha-repaso")):
