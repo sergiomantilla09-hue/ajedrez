@@ -2,26 +2,26 @@
 # El id no se cambia nunca. Las prácticas son ids de peldanos.txt; si se repite el tipo de reto dentro de un estudio, se juntan en uno solo.
 # Si la clase empieza por «Laboratorio», el escaque va morado, en un desvío, y no frena la subida.
 # escalón | id | título (21 letras como mucho) | clase | el plan que enseña | páginas del libro | prácticas | video y caminos (id en estudios.json, si es otro)
-1 | colle | Sistema Colle | Apertura, blancas | Alfiles en d3 y b2, caballo en e5, f4 y ataque al rey | 132 |  | colle
 1 | pensar | Cómo pensar | Método | Qué amenaza, jaques y capturas, candidatas, última mirada | 86 a 101 | primero-jaques que-amenaza candidatas control anticipar | pensar
 1 | seguras | Piezas seguras | Método | Revisar qué queda suelto y cerrar el mate sin ahogar | 62 y 68 | pieza-suelta ahogado | seguras
+1 | castiga | Castiga errores | Ataque | Dama temprana y clavada prematura |  | trampas-dama trampas-raras | castiga
 1 | alfil-ap | Apertura del Alfil | Apertura, blancas | Ac4, d3, avance f4 y presión sobre f7 |  |  | alfil-ap
+1 | analizar | Analiza tus partidas | Método | Encontrar la jugada donde cambió todo y su causa |  | revisa psico analiza-hondo | analizar
 1 | negras-e4 | Dos Caballos | Apertura, negras contra 1.e4 | Entregar un peón por desarrollo e iniciativa | 130 | dos-caballos trampas-cg5 | ulvestad
 1 | negras-d4 | Defensa Ortodoxa | Apertura, negras contra 1.d4 | Desarrollo sólido, tomar en c4 y romper con c5 | 132 | gd-idea trampas-gd | negras-d4
 1 | convertir | Con pieza de más | Técnica | Cambiar piezas, frenar el contrajuego y coronar | 113 | en-ventaja cambia-ganando contrajuego dos-peones | convertir
 1 | rey-peon | Rey y peón | Final | Rey delante, oposición y peón lejano | 109 a 112 | regla-cuadro oposicion rey-delante peon-torre peon-lejano rey-activo | rey-peon
-1 | analizar | Analiza tus partidas | Método | Encontrar la jugada donde cambió todo y su causa |  | revisa psico analiza-hondo | analizar
-1 | stonewall | Ataque Stonewall | Laboratorio, blancas | Peones en d4 y f4, caballo en e5 y torre a h3 |  |  | stonewall
 2 | italiana | Italiana | Apertura, blancas | c3 y d4, o d3 lenta con caballo a g3 y ataque | 130 | italiana-idea italiana-c3d3 italiana-d5 trampas-italiana d4-ruptura | higado
 2 | contra-caro | Contra la Caro-Kann | Apertura, blancas | Avance e5, espacio, y responder bien a c5 | 131 | caro-kann trampas-caro | contra-caro
 2 | abiertas-n | Contra la Francesa | Apertura, blancas | Avance e5, sostener d4 y atacar al rey | 131 | francesa trampas-francesa | abiertas-n
 2 | contra-londres | Contra el Londres | Apertura, negras contra 1.d4 | c5 y dama a b6 pronto, contra d4 y b2 |  |  | contra-londres
-2 | castiga | Castiga errores | Ataque | Dama temprana y clavada prematura |  | trampas-dama trampas-raras | castiga
+2 | colle | Sistema Colle | Apertura, blancas | Alfiles en d3 y b2, caballo en e5, f4 y ataque al rey | 132 |  | colle
 2 | ataque-enroque | Ataque al enroque | Ataque | Golpe en h7, torre a h3 y columna h | 145 y 179 a 191 | regalo-griego h-abierta g7-ataque blackburne demolicion fianchetto falso-refugio | ataque-enroque
 2 | rey-centro-e | Rey en el centro | Ataque | Abrir la columna e y no dejarlo enrocar | 135 a 144 | rey-centro enroca-ya morphy-opera | rey-centro-e
 2 | columnas | Columnas y torres | Estrategia | Ocupar la abierta, doblar y entrar en séptima | 103 | columna-abierta septima torre-dos | columnas
 2 | reloj | Reloj y momentos | Método | Dónde gastar el tiempo y dónde no |  | cuanto-pienso errores-tiempo critica | reloj
 2 | torres-1 | Finales de torre 1 | Final | Lucena, Philidor y torre activa | 207 a 209 | lucena philidor activa-torre torre-corta | torres-1
+2 | stonewall | Ataque Stonewall | Laboratorio, blancas | Peones en d4 y f4, caballo en e5 y torre a h3 |  |  | stonewall
 2 | evans | Gambito Evans | Laboratorio, blancas | Un peón por tiempos, d4 y ataque a f7 |  | gambito-real | evans
 3 | londres | Sistema Londres | Apertura, blancas | Alfil a f4, caballo a e5 y avance h4 o e4 |  |  | londres
 3 | siciliana | Contra la Siciliana | Apertura, blancas | Centro con c3 y d4, torres en c y d |  | siciliana-abta trampas-sicil | siciliana

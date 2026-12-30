@@ -34,11 +34,12 @@ control | Última mirada | Última mirada de cinco segundos antes de soltar la p
 contrajuego | Sin contrajuego | Con ventaja, elimina su única fuente de actividad. | estrategia
 psico | Tras un error | Respira, reevalúa y juega la posición nueva. | habito
 analiza-hondo | Análisis propio | Escribe tus variantes antes de encender el motor. | habito
+trampas-dama | Dama temprana | Castiga a la dama que sale en la jugada 2 y no le regales la torre con g6. | apertura | trampa
+trampas-raras | Aperturas raras | Castiga el peón que defiende con f6 y no te lances con la dama. | apertura | trampa
 examen-1 | Cuatro golpes | Cuatro posiciones mezcladas sin avisar el tema: reconoce el patrón tú solo. | calculo | mix
 
 == 2 | 1200 a 1300 | Responde y ataca | 35 | 1000
 cuanto-pienso | Usa tu reloj | En cada jugada crítica gasta tiempo; en las obvias, no. | habito |  | 87
-trampas-dama | Dama temprana | Castiga a la dama que sale en la jugada 2 y no le regales la torre con g6. | apertura | trampa
 tres-peones | Calcula tres | Ve tres jugadas tuyas por adelantado: un peón entregado abre paso a otro. | calculo | advancedPawn | 101
 defensor | Sin defensor | Si una pieza evita el mate, elimínala primero. | tactica | capturingDefender | 100
 anastasia | Mate Anastasia | Caballo en e7 y torre en la columna h encierran al rey en la banda. | mate | anastasiaMate | 89
@@ -52,7 +53,6 @@ intermedia | Jaque intermedio | No recaptures en automático: busca antes un jaq
 morphy-opera | Ópera de Morphy | Desarrollar todas las piezas gana más que comer peones. | estrategia |  | 92
 mate-morphy | Mate de Morphy | Torre y alfil contra el rey encerrado detrás de sus peones. | mate | mateIn2 | 91
 septima | Torre en séptima | Una torre en la séptima fila ata al rey y come peones. | tactica | rookEndgame | 100
-trampas-raras | Aperturas raras | Castiga el peón que defiende con f6 y no te lances con la dama. | apertura | trampa
 enroca-ya | Enroca a tiempo | Un rey en el centro con columnas abiertas recibe ataques cada jugada. | estrategia |  | 136
 italiana-c3d3 | Italiana lenta | c3, d3 y maniobra Cbd2-f1-g3 antes de romper con d4. | apertura | ap=Italiana | 130
 activa-torre | Torre activa | En los finales de torre vale más la actividad que un peón. | final | rookEndgame | 208
