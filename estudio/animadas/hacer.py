@@ -16,7 +16,7 @@ GUIA='[extremely fast] [excited] '
 TTS=['gemini-3.8-flash-tts','gemini-3.1-flash-tts-preview','gemini-2.5-flash-preview-tts'];OIDO=['gemini-3.5-flash-lite','gemini-3.6-flash','gemini-3.7-flash','gemini-3-flash-preview']
 def alguno(L,cuerpo):   # cada modelo tiene su cupo diario; se usa el primero que quede
     for m in L:
-        try:return pide(m,cuerpo,4)
+        try:return pide(m,cuerpo(m) if callable(cuerpo) else cuerpo,4)
         except Cupo:print('sin cupo hoy:',m,flush=True)
     raise Cupo('sin cupo hoy en '+', '.join(L))
 def comprueba(G):
@@ -66,17 +66,17 @@ def apertura(G):   # nombre real de la base de datos: la última posición de la
     return o
 def pide(modelo,cuerpo,n=7):
     for i in range(n):
-        try:return json.load(urllib.request.urlopen(urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent',json.dumps(cuerpo).encode(),{'Content-Type':'application/json'}),timeout=110))
+        try:return json.load(urllib.request.urlopen(urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent',json.dumps(cuerpo).encode(),{'Content-Type':'application/json'}),timeout=300))
         except (urllib.error.HTTPError,urllib.error.URLError,TimeoutError) as e:
             err=str(e);c=getattr(e,'code',0)
             if c==429:
                 cu=e.read().decode()
-                if 'per day' in cu:raise Cupo(modelo)
+                if re.search("per.?day",cu,re.I):raise Cupo(modelo)
             if c in(400,401,403,404):raise Mal(f'Gemini {c}: '+e.read().decode()[:200])
             time.sleep(6+5*i)
     raise Mal('Gemini no respondió: '+err)
 def tts(txt,out):
-    d=alguno(TTS,{'contents':[{'parts':[{'text':GUIA+txt}]}],'generationConfig':{'responseModalities':['AUDIO'],'speechConfig':{'voiceConfig':{'prebuiltVoiceConfig':{'voiceName':'Puck'}}}}})
+    d=alguno(TTS,lambda m:{'contents':[{'parts':[{'text':(GUIA.get(m,'') if isinstance(GUIA,dict) else GUIA)+txt}]}],'generationConfig':{'responseModalities':['AUDIO'],'speechConfig':{'voiceConfig':{'prebuiltVoiceConfig':{'voiceName':'Puck'}}}}})
     try:p=d['candidates'][0]['content']['parts'][0]['inlineData']
     except (KeyError,IndexError):raise Mal('voz vacía')
     a=base64.b64decode(p['data'])
@@ -100,6 +100,7 @@ def trozos(f):   # corta la toma en cada silencio
         else:q.append((a,b))
     return x,sr,q
 def oido(x,sr,T):
+    if len(T)>18:k=len(T)//2;return oido(x,sr,T[:k])+oido(x,sr,T[k:])   # con listas largas el oído se come trozos y tira tomas buenas
     y=np.concatenate([np.concatenate([x[int(max(0,a-.05)*sr):int((b+.08)*sr)],np.zeros(int(1.0*sr))]) for a,b in T]);t='/tmp/rev_%d.wav'%os.getpid();sf.write(t,y,sr);subprocess.run(['ffmpeg','-loglevel','error','-y','-i',t,'-b:a','64k',t[:-3]+'mp3'],check=True)
     for _ in range(2):
         d=alguno(OIDO,{'contents':[{'parts':[{'inlineData':{'mimeType':'audio/mp3','data':base64.b64encode(open(t[:-3]+'mp3','rb').read()).decode()}},{'text':f'El audio tiene exactamente {len(T)} trozos de voz en español separados por un segundo de silencio. Transcribe literalmente lo que se oye en cada uno, sin corregir, completar ni unir trozos: la lista debe tener {len(T)} elementos. Habla de ajedrez: las casillas se dicen letra y número (por ejemplo "efe siete").'}]}],'generationConfig':{'responseMimeType':'application/json','responseSchema':{'type':'ARRAY','items':{'type':'STRING'},'minItems':len(T),'maxItems':len(T)}}})
@@ -107,7 +108,7 @@ def oido(x,sr,T):
         if len(o)==len(T):return o
     raise Mal(f'se oyeron {len(o)} trozos de {len(T)}')
 def reparte(x,sr,L):   # cada frase del guion se queda con los trozos cuyo texto se le parece
-    T=x[1];x=x[0];O=[plano(o) for o in oido(x,sr,T)];P=[plano(l) for l in L];n,m=len(P),len(T);C={(0,0):0};B={}
+    T=x[1];x=x[0];O=[plano(o) for o in oido(x,sr,T)];P=[plano(l) for l in L];n,m=len(P),len(T);C={(0,j):2+3*j if j else 0 for j in range(min(6,m-n+1))};B={}   # la voz a veces lee en alto la indicación del comienzo: esos trozos se saltan
     for k in range(1,n+1):
         for j in range(k,m+1):
             for i in range(k-1,j):
@@ -120,6 +121,7 @@ def reparte(x,sr,L):   # cada frase del guion se queda con los trozos cuyo texto
         i,q=B[k,j];seg.append((float(T[i][0]),float(T[j-1][1])))
         if q<.8:mal.append(f'"{L[k-1]}" se oyó "{"".join(O[i:j])}" ({q:.2f})')
         j=i
+    if j:print('se quita del comienzo:',O[:j],flush=True)
     return seg[::-1],mal
 def voz(G,intentos=4):
     L=[habla(E['v'].replace('…','!').replace('!!','!').replace('JAQUE MATE!','¡Jaque mate!')) for E in G['esc']];clave=json.dumps(L,ensure_ascii=False);base=f'{VOCES}/{G["id"]}'
