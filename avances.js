@@ -32,12 +32,14 @@
     o.a = de("a", max); o.r = de("r", max); o.d = de("d", dia(["l", "j", "z"])); for (const k of ["a", "r", "d"]) if (o[k] === undefined) delete o[k]; return o; };
   const repaso = (b, x, y) => { const W = num(x.last) !== num(y.last) ? num(x.last) > num(y.last) ? x : y : num(x.box) !== num(y.box) ? num(x.box) > num(y.box) ? x : y : fijo(b, x, y);
     return { ...W, runs: suma(b && num(b.runs), x.runs, y.runs), ok: suma(b && num(b.ok), x.ok, y.ok), fails: mapa(suma)(b && obj(b.fails), x.fails, y.fails) }; };
+  // el refuerzo: de cada tema vale lo último que se hizo; los puntos van por día y tema, así que el mismo no suma dos veces
+  const refuerzo = (b, x, y) => ({ i: mapa((c, p, q) => num(p.t) !== num(q.t) ? num(p.t) > num(q.t) ? p : q : fijo(c, p, q))(b && obj(b.i), x.i, y.i), h: mapa(max)(b && obj(b.h), x.h, y.h) });
   const caja = (b, x, y) => num(x.due) !== num(y.due) ? num(x.due) > num(y.due) ? x : y : num(x.box) >= num(y.box) ? x : y;
   const racha = (b, x, y) => x.last !== y.last ? (x.last || "") > (y.last || "") ? x : y : num(x.n) >= num(y.n) ? x : y;
   const visto = (b, x, y) => Object.fromEntries(Object.entries(mapa(max)(undefined, x, y)).sort((p, q) => q[1] - p[1] || (p[0] < q[0] ? -1 : 1)).slice(0, 3000));
 
   const K = {
-    "camino": 0, "estudio": mapa(conj), "vc-vistos": mapa(conj), "animadas": mapa(max), "trofeos": mapa(max), "video": mapa(max), "videodia": fijo,
+    "camino": 0, "estudio": mapa(conj), "vc-vistos": mapa(conj), "animadas": mapa(max), "trofeos": mapa(max), "refuerzo": refuerzo, "video": mapa(max), "videodia": fijo,
     "hoy": dia(["rep", "vid", "ej", "gui"]), "racha": racha, "repaso": mapa(repaso), "repertorio": mapa(fijo),
     "err-srs": mapa(caja), "mis-errores": lista(e => e.id, () => 0, 120), "momentos": lista(e => e.k, e => num(e.due), 60, caja),
     "progreso": lista(e => e.id, e => num(e.date), 60, (b, x, y) => num(x.date) >= num(y.date) ? x : y), "recientes": lista(e => e.start + "|" + arr(e.moves).join(" "), e => num(e.when), 8, (b, x, y) => num(x.when) >= num(y.when) ? x : y),

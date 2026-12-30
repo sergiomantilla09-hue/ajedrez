@@ -615,6 +615,35 @@ async def t_trofeos(r):
     # jugado de verdad hasta el final: el otro reto de la lección sube el trofeo de plata a oro
     await r.js("()=>{const c=__cm.f.cmGet();c.p['trampas-dama'].g=[3,3];c.p['trampas-dama'].m=3;__cm.f.cmPut(c);document.querySelector('#cmSheet').classList.remove('on');__cm.reto('trampas-raras')}"); await r.espera(900)
     await r.js("()=>{__cm.pzErr(0);__cm.pzFin()}"); await r.hasta("#trSheet.on .m3", 6000); await r.ver("trofeo-sube-a-oro", "#trSheet.on #trSig"); await r.clic("#trSig"); await r.hasta("#trPon"); await r.clic("#trSheet [data-cab]"); await r.hasta("#home.on [data-go]")
+async def t_refuerzo(r):
+    """Refuerzo con calendario y puntos (DISENO.md 5.4t): un fallo vuelve a 1, 3, 7 y 21 días y sale; da puntos una vez; el domingo hay reto."""
+    ya = time.time() * 1000; pto = lambda n: {f"2020-01-01|{i}": 10 for i in range(n)}
+    await r.abre({**RAPIDO, "ajedrez-trofeos": {}, "ajedrez-refuerzo": {"h": pto(29)}, "ajedrez-camino": {"v": 2, "a": 1, "p": {**{i: {"r": 0, "f": 1, "t": ya - 3 * DIA} for i in ("trampas-raras", "ahogado", "mate-coz", "pasillo", "lucena", "descubierto")}, "clavada": {"ok": 1, "r": 0, "f": 0, "t": ya - 5 * DIA, "due": ya - DIA}}}})
+    igual = lambda n, hay, debe: r.anota("refuerzo-" + n, [] if hay == debe else [f"quedó {hay} y debía ser {debe}"])
+    n = [0]
+    async def lichess(q):
+        n[0] += 1; await q.fulfill(json={"puzzles": [{"game": {"pgn": "e4 e5 Qh5 Nc6 Bc4 Nf6"}, "puzzle": {"id": f"p{n[0]}x{i}", "rating": 1450, "plays": 9, "solution": ["h5f7"], "themes": ["mate"]}} for i in range(12)]})
+    await r.pg.route("**/lichess.org/api/puzzle/**", lichess)
+    await r.entra("bEst"); await r.clic('#cmTab [data-v="ref"]'); await r.ver("refuerzo", "#cmSheet .rfg:not(:disabled)")
+    p = await r.js("()=>{const p=__rf.plan();return[p.V.length,p.L.length,p.sem[p.i0]]}"); igual("cupo", p, [1, 4, 5])
+    pierde = "e=>{__cm.pzErr(e);__cm.pzFin()}"; item = "()=>{const x=__rf.get().i['trampas-raras'];return[x.b,x.due]}"
+    va = "()=>{document.querySelector('#cmSheet').classList.remove('on');__rf.go('trampas-raras')}"
+    await r.js(va); await r.espera(900); await r.ver("refuerzo-jugando", "#pzHint"); await r.clic("#bAtras"); await r.hasta("#cmSheet.on .rfc"); await r.js(va); await r.espera(900)
+    await r.js(pierde, 0); await r.ver("refuerzo-puntos", "#trSheet.on .trpt"); igual("vuelta-1", await r.js(item), [1, await r.js("()=>__rf.dia(3)")])
+    await r.clic("#trSig"); await r.ver("refuerzo-piezas", "#trSheet.on #trPonZ"); await r.clic("#trPonZ"); igual("piezas", await r.js("()=>getComputedStyle(document.documentElement).getPropertyValue('--pb').trim()"), "#6b4527")
+    for e, debe in ((1, [2, 7]), (0, [3, 21]), (2, [0, 1])):
+        await r.js(va); await r.espera(900); await r.js(pierde, e); await r.hasta("#trSheet.on .trpt"); await r.clic("#trX"); igual(f"con-{e}", await r.js(item), [debe[0], await r.js("n=>__rf.dia(n)", debe[1])])
+    igual("sin-inflar", await r.js("()=>__rf.plan().pts"), 10)
+    # la cuarta vuelta lo saca, y no vuelve sin fallos nuevos
+    await r.js("()=>{const s=__rf.get();s.i['trampas-raras'].b=3;localStorage.setItem('ajedrez-refuerzo',JSON.stringify(s))}"); await r.js(va); await r.espera(900); await r.js(pierde, 0); await r.hasta("#trSheet.on .trpt"); await r.clic("#trX")
+    igual("sale", await r.js("()=>[!!__rf.get().i['trampas-raras'].out,__rf.plan().L.some(x=>x.id==='trampas-raras')]"), [True, False])
+    # el reto del domingo: diez ejercicios; se guarda uno por uno
+    await r.js("()=>{Date.prototype.getDay=()=>0;return __rf.abre()}"); await r.ver("refuerzo-domingo", "#cmSheet .rfc"); await r.js("()=>{document.querySelector('#cmSheet').classList.remove('on');__rf.go('dom')}")
+    for i in range(10):
+        await r.hasta("#pzHint", 8000); await r.js(pierde, i % 2)
+        if i < 9: await r.js("()=>document.querySelector('#pzNext').click()"); await r.espera(250)
+    await r.hasta("#trSheet.on .trpt"); igual("domingo-puntos", await r.js("()=>Object.entries(__rf.get().h).filter(([k])=>k.includes('|dom')).reduce((a,[,x])=>a+x,0)"), 75); await r.ver("refuerzo-domingo-fin", "#trSheet.on .trpt"); await r.clic("#trSheet [data-cab]"); await r.hasta("#home.on [data-go]")
+    await r.entra("bEst"); await r.clic('#cmTab [data-v="tro"]'); await r.clic("#trTabs"); await r.clic('#cmPrm [data-v="pie"]'); await r.ver("premios-piezas", '#cmSheet [data-pie="marfil"].on')
 async def t_version_nueva(r):
     await r.abre(); await r.entra("bReset"); await r.pg.route("**/version.txt*", lambda q: q.fulfill(body="9999"))
     await r.js("()=>document.dispatchEvent(new Event('visibilitychange'))"); await r.ver("version-nueva", ".updbar")
