@@ -80,7 +80,7 @@ button:active:not(:disabled){transform:scale(.95)}
 @keyframes up{from{transform:translateY(40px);opacity:.3}}
 .toast{box-shadow:0 12px 30px rgba(0,0,0,.35)}
 .op{transition:transform .12s,box-shadow .2s,background-color .2s}
-@media (hover:hover){.op:hover{box-shadow:inset 0 0 0 1px var(--acc)}.ln button:hover,.nav button:hover{filter:brightness(1.06)}}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -925,7 +925,7 @@ html.t-suave .card,html.t-suave #panel,html.t-suave .planilla,html.t-suave .shee
 html.t-suave .board{border-radius:14px;box-shadow:var(--nu)!important;overflow:hidden}
 html.t-suave .sq.last::after{background:rgba(108,92,231,.22)!important}html.t-suave .sq.sel::after{background:rgba(108,92,231,.3)!important}
 html.t-suave .k,html.t-suave .btn,html.t-suave .btn.k,html.t-suave .ib,html.t-suave .tb,html.t-suave .nav button,html.t-suave .tbc button,html.t-suave .pgr button,html.t-suave .vmtop button,html.t-suave .close,html.t-suave .mb,html.t-suave .pzcfg{
-  background:var(--bg)!important;color:var(--ink)!important;border:0!important;box-shadow:var(--nu-s)!important;text-shadow:none!important;transition:box-shadow .15s,transform .1s}
+  background:var(--bg)!important;color:var(--ink)!important;border:0!important;box-shadow:var(--nu-s)!important;text-shadow:none!important}
 html.t-suave .k .i,html.t-suave .btn .i,html.t-suave .ib .i,html.t-suave .tb .i,html.t-suave .mb .i{color:#6f727e!important}
 html.t-suave .k:active,html.t-suave .btn:active,html.t-suave .ib:active,html.t-suave .tb:active,html.t-suave .mb:active{box-shadow:var(--nu-in)!important;transform:scale(.98)}
 html.t-suave .k.on,html.t-suave .btn.on,html.t-suave .nav button.on,html.t-suave .mb.on{box-shadow:var(--nu-in)!important;color:var(--acc)!important}html.t-suave .k.on .i,html.t-suave .mb.on .i{color:var(--acc)!important}
@@ -1129,6 +1129,22 @@ html.t-suave.t-noche .vcln{color:#b9a4ff}
 .pc.lift{transform:translate(calc(var(--x)*100%),calc(var(--y)*100%)) translateY(-6%) scale(1.12);filter:drop-shadow(0 7px 6px rgba(0,0,0,.35));z-index:6}
 .tg,.tc{animation:fxdot .22s cubic-bezier(.3,1.6,.5,1) both}@keyframes fxdot{from{scale:0}to{scale:1}}
 .fxshatter{position:absolute;width:12.5%;height:12.5%;will-change:transform,opacity}.fxshatter svg{width:100%;height:100%;display:block}
+/* ===== "a punto" al pasar el mouse (DISENO 1.6b): una sola regla para toda la app. El botón toma impulso: crece apenas, se aclara y le sale
+   un resplandor; al pulsarlo se hunde. Sin bordes: no debe parecer elegido. --hv es el color (acento del estilo o de la acción) y --hve cuánto
+   crece. Crece desde el centro y no se corre, para que no tiemble bajo el mouse. En el celular, lo mismo mientras el dedo está encima: se
+   enciende de una, se hunde, y al soltar se apaga despacio (así se alcanza a ver en un toque corto y nunca se queda pegado). ===== */
+:root{--hv:var(--acc2);--hvl:1.07}html.t-suave{--hvl:1.03}html.t-noche{--hvl:1.2}
+button,select,summary,[role=button]{--hve:1.03}
+.k{--hv:var(--k)}.ht{--hv:var(--c)}.logo{--hv:#8fce4a}html.t-suave :is(.k,.ht,.logo){--hv:var(--acc)}
+.ib,.tb,.close,.logo,.vcc,.vcx,.vcpl{--hve:1.07}.op,.gdo,.vcrow,.accs,.updbar,summary{--hve:1.01}
+:is(button,select,summary,[role=button]){transition:filter .35s,scale .18s,transform .1s,box-shadow .15s}
+:is(button,select,summary,[role=button],.cmk):not(:disabled):is(:active,.toc){filter:brightness(calc(var(--hvl) + .05)) drop-shadow(0 0 9px color-mix(in srgb,var(--hv) 85%,transparent));transition:filter 0s,transform .1s}
+@media (hover:hover) and (pointer:fine){
+  :is(button,select,summary,[role=button],.cmk):not(:disabled,:active):hover{filter:brightness(var(--hvl)) drop-shadow(0 3px 8px color-mix(in srgb,var(--hv) 55%,transparent));transition:filter .15s,scale .18s cubic-bezier(.3,1.5,.5,1),transform .1s,box-shadow .15s,opacity .3s}
+  :is(button,select,summary,[role=button]):not(:disabled):hover{scale:var(--hve)}
+  .vcch i[data-ch]:hover{filter:brightness(1.5)}
+}
+@media (prefers-reduced-motion:reduce){:is(button,select,summary,[role=button]):hover{scale:none!important}}
 </style>
 <div class="rev" id="rev"></div>
 <div class="vc" id="vc" aria-modal="true" role="dialog"><div class="vcin">
@@ -4040,6 +4056,11 @@ $("home").onclick=e=>{if(e.target.closest("#hEst")){$("bEstilo").click();return}
 function cabGo(){const H=$("home"),l3=$("l3"),hoja=[...document.querySelectorAll(".sheet.on")];CABV=true;try{hoja.forEach(x=>{const c=x.querySelector(".shh .close");c?c.click():x.classList.remove("on")})}finally{CABV=false}
   if(H.classList.contains("on")){if(l3)LECCION.cerrar();else if(!hoja.length)$("hCont").click();return}
   if(VC.on)vcClose();LECCION.cerrar();$("rev").classList.remove("on");menuT(false);homeOpen()}
+// el botón bajo el dedo se enciende (.toc, DISENO 1.6b) y se apaga al soltar, al deslizar o si el sistema corta el toque; en un toque corto dura lo justo para verse
+document.addEventListener("touchstart",()=>{},{passive:true}); // sin esto el iPhone no hunde los botones al tocarlos
+{let b=null,t=0;const fin=()=>{const x=b;b=null;if(x)setTimeout(()=>{if(x!==b)x.classList.remove("toc")},Math.max(0,130-(performance.now()-t)))};
+document.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;fin();b=e.target.closest&&e.target.closest("button,select,summary,[role=button]");if(b){t=performance.now();b.classList.add("toc")}},true);
+for(const k of["pointerup","pointercancel"])document.addEventListener(k,fin,true)}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cab]");if(!b)return;e.preventDefault();e.stopPropagation();cabGo()},true);
 $("bInicio").onclick=()=>homeOpen();
 $("casClose").onclick=()=>hojaX("casSheet");$("casSheet").onclick=e=>{if(e.target.id==="casSheet")return hojaX("casSheet");const b=e.target.closest("[data-cas]");if(b)startCas(+b.dataset.cas)};
@@ -4158,7 +4179,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="103";
+const APPV="104";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}

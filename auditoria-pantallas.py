@@ -424,6 +424,26 @@ async def t_analisis_guiado(r):
     await r.jugada(await r.js("()=>{const b=[...document.querySelectorAll('#moves button')];return b.length>7?8:b.length}"))
     if await r.hay("#aExp"): await r.clic("#aExp"); await r.ver("explicame-jugada", "#tourBar.on", 20000); await r.clic("#tbClose")
     await r.clic("#aErr"); await r.clic("#aWhy"); await r.ver("ver-por-que", "#whyCap.card", asienta=600)
+async def t_a_punto(r):
+    """Todo botón responde antes de activarse (DISENO.md 1.6b): con el mouse encima en el computador, con el dedo encima en el celular."""
+    LISTOS = """()=>[...document.querySelectorAll('button,select,[role=button]')].flatMap(e=>{const q=e.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2,d=q.width&&!e.disabled&&document.elementFromPoint(x,y);
+if(!d||d.closest('button,select,[role=button]')!==e)return[];const i=(window.__bt=window.__bt||[]).push(e)-1;return[[i,x,y]]})"""
+    MIDE = "i=>{const e=__bt[i],c=getComputedStyle(e);return/brightness/.test(c.filter)?'':'no responde '+(e.id?'#'+e.id:e.className)}"
+    async def todos(nombre):
+        malos = []; L = await r.js(LISTOS)
+        if not L: malos.append("no hay botones que revisar")
+        for i, x, y in L:
+            if r.tam == "pc": await r.pg.mouse.move(x, y)
+            else: await dedo.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
+            await r.espera(30); m = await r.js(MIDE, i)
+            if r.tam != "pc": await dedo.send("Input.dispatchTouchEvent", {"type": "touchCancel", "touchPoints": []})  # sin activar el botón
+            if m: malos.append(m)
+        if r.tam != "pc":
+            await r.espera(200)
+            if await r.js("()=>document.querySelectorAll('.toc').length"): malos.append("un botón se quedó encendido al soltar")
+        r.anota(nombre, sorted(set(malos)))
+    await r.abre(RAPIDO); dedo = await r.ctx.new_cdp_session(r.pg); await todos("a-punto-inicio"); await r.entra("bAna"); await r.ver("a-punto-analizar", "#pgnIn"); await todos("a-punto-analizar")
+    await r.js("()=>{LECCION.abrir('colle')}"); await r.hasta("#l3 [data-a=ver]:not([disabled])", 40000); await todos("a-punto-videoclase")
 async def t_version_nueva(r):
     await r.abre(); await r.entra("bReset"); await r.pg.route("**/version.txt*", lambda q: q.fulfill(body="9999"))
     await r.js("()=>document.dispatchEvent(new Event('visibilitychange'))"); await r.ver("version-nueva", ".updbar")
