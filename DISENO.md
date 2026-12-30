@@ -757,7 +757,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
     pedido de Sergio). El examen no lleva.
   - Se guarda en `p[id].g` (una por ejercicio, 0 a 3), `p[id].pl` (desde cuándo corren los 3 días) y `p[id].m` (4 = platino). Todo pasa por `cmPaso` y `cmPremio`. Se prueba con
     `plan/probar-medallas.py`. No se ablanda sin que él lo pida.
-- **Refuerzo** junta los fallos de retos, repasos, ejercicios por tema y partidas analizadas, cada uno **con su razón**.
+- **Refuerzo** (calendario y puntos en 5.4t) junta los fallos de retos, repasos, ejercicios por tema y partidas analizadas, cada uno **con su razón**.
 - **Aperturas: siempre los dos lados**, castigar el error típico y no caer en la trampa. Si Castígalos ya tiene esa trampa, se enlaza.
 - **La fuente está en `plan/`** y `camino.json` se genera, no se edita: `estudios.txt` (un estudio por línea y sus prácticas), `peldanos.txt` (cada
   práctica o ejercicio), `posiciones.py`, `duelos.py` (finales para jugar), `trampas.py`, `construir.py`. Lo que está en `peldanos.txt` y no
