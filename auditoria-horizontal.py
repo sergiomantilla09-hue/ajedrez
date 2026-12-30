@@ -17,7 +17,7 @@ async def shot(pg,name,tag):
   await pg.screenshot(path=f'{CAP}/{tag}-{name}.png')
 async def main(W,H,tag,deep):
   async with async_playwright() as p:
-    b=await p.chromium.launch(executable_path=os.environ.get('CHROME') or None); c=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=1,color_scheme='dark');await c.add_init_script("localStorage.setItem('ajedrez-videodia',JSON.stringify(new Date().toLocaleDateString('en-CA')))")
+    b=await p.chromium.launch(executable_path=os.environ.get('CHROME') or None); c=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=1,color_scheme='dark');await c.add_init_script("window.__sinTrofeos=1;localStorage.setItem('ajedrez-videodia',JSON.stringify(new Date().toLocaleDateString('en-CA')))")
     pg=await c.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
     await pg.route('**/huggingface.co/**', lambda r: r.abort())
     await pg.goto(f'http://localhost:{PUERTO}/index.html?a=1'); await pg.wait_for_timeout(1500)

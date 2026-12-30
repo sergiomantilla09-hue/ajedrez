@@ -877,6 +877,20 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - Nunca interrumpe un reto, una partida con reloj, un video ni otra ventana. Si hay versión nueva, espera a que se aplique.
 - **Las videoclases se publican al terminarlas y revisarlas** (Sergio: "no esperes que yo te diga que publiques"), una por noche.
 
+### 5.4s Trofeos y premios (30-dic, v116)
+- Pedido de Sergio: terminar una lección "fue como si nada". Quiere un trofeo por lección, ir platinándolo todo y ganarse algo.
+- **Un trofeo por lección** (`trN`, dibujo `trSvg`). Se va llenando con sus ejercicios, sale en **bronce** al tener todas sus prácticas con medalla y vale lo que la
+  más baja: plata, oro (con laurel) y platino (con corona). **No cambia cómo se ganan las medallas** (5.4p) ni las ablanda: se calcula de ellas. Ver la videoclase no lo llena.
+- **Copa del nivel**: todos los trofeos de sus lecciones (sin laboratorio) y el examen aprobado. Vale lo que el trofeo más bajo.
+- **Todo lo ganado se celebra** (`trPinta`): al aprobar un reto, el trofeo que se llena o que sube; en un ejercicio suelto, su medalla; al terminar una videoclase por primera vez,
+  el trofeo que espera. Rayos, confeti y fanfarria solo al ganar; con "reducir movimiento", sin animación. Siempre dice qué falta para el siguiente.
+- Lo ganado y no celebrado sale **al abrir la app**, una sola vez, antes que la videoclase del día (`trEntra`).
+- **Premios que se usan**: nueve tableros de colores (`TRT`), por trofeos, oros, platinos o copas. El primero llega con el primer trofeo. Cambian `--lt` y `--dk`, así que
+  valen en todos los tableros de la app (1.7) y en los tres estilos; la videoclase conserva los suyos. El original siempre se puede volver a poner.
+- **Vitrina**: Estudiar, pestaña Trofeos; una repisa por nivel. El trofeo también sale en la lista de El Ascenso y en la ficha de la lección.
+- `ajedrez-trofeos` guarda lo ya celebrado y se junta entre aparatos (5b.4): **un trofeo nunca se pierde**. El tablero puesto (`ajedrez-tablero`) es gusto de cada aparato.
+- Un premio nuevo es una línea en `TRT`; sus ids no cambian. Lo revisa el tramo `trofeos`; las demás pruebas apagan la ceremonia de la entrada con `window.__sinTrofeos`.
+
 ### 5.5 Jugar con la voz
 - Español de Latinoamérica: "y cuatro" = e4, "be larga", "se" = c, "reina", "se la come",
   "me enroco", "de una", "hágale"…
@@ -1158,6 +1172,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v97): el plan de 11 escalones y el camino dibujado, con 11 mundos, laboratorio y 18 jugadores (5.4p).
 - 29-dic (v96): caricaturas propias de seis grandes jugadores en el camino de Estudiar, en lugar de las fotos (5.4p).
 - 30-dic (v111): la voz ya no se calla en los errores, y el error explica cuál era la buena y por qué (sección 3).
+- 30-dic (v116): trofeo por lección, copa por nivel, ceremonia al ganar, vitrina y tableros de premio (5.4s).
 - 30-dic (v110): en la práctica por caminos, la tarjeta dice "Ejercicio 8 de 17", la raya de ese ejercicio parpadea y al subir medallas el título dice "Oro 1/6" (5.4p). Cada jugada del reto dice qué busca el plan y las otras jugadas buenas ya no cuentan como error (5.4p). Ventana "Videoclase del día" (5.4r). Las piezas "se toman" y reglas nuevas de guion y voz (5.4q).
 - 30-dic (v109): la ficha de cada lección aprovecha el espacio y dice con palabras el estado de cada práctica (5.4p).
 - 30-dic (v107): videoclase "Cómo pensar" (11:26, 10 capítulos, 17 caminos), la primera de El Ascenso, `casillas.py` (5.4q) y la hoja "Lecciones" en páginas cuando no caben todas.

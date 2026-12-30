@@ -8,7 +8,7 @@ def ver(ok,t):
   if not ok:mal.append(t)
 try:
  with sync_playwright() as p:
-  b=p.chromium.launch(executable_path=os.environ.get('CHROME'));g=b.new_context(viewport={'width':W,'height':H},service_workers='block',device_scale_factor=float(os.environ.get('ESCALA','1'))).new_page();g.add_init_script("localStorage.setItem('ajedrez-videodia',JSON.stringify(new Date().toLocaleDateString('en-CA')))");g.on('pageerror',lambda e:'aborted' in str(e) or mal.append('error: '+str(e)))
+  b=p.chromium.launch(executable_path=os.environ.get('CHROME'));g=b.new_context(viewport={'width':W,'height':H},service_workers='block',device_scale_factor=float(os.environ.get('ESCALA','1'))).new_page();g.add_init_script("window.__sinTrofeos=1;localStorage.setItem('ajedrez-videodia',JSON.stringify(new Date().toLocaleDateString('en-CA')))");g.on('pageerror',lambda e:'aborted' in str(e) or mal.append('error: '+str(e)))
   def foto(n):
     x=g.evaluate("(()=>{const z=document.querySelector('#cmSheet.on .cmsh,#cmSheet.on .sh');return z&&z.scrollHeight>z.clientHeight+2?z.scrollHeight-z.clientHeight:0})()")
     if x:mal.append(f'{n}: la hoja desliza {x} px')
@@ -16,7 +16,7 @@ try:
   J=g.evaluate
   g.goto(f'http://localhost:{P}/index.html');g.wait_for_function('window.__cm&&window.__est');J('Promise.all([__cm.data(),__est.data()])');g.click('#home [data-go=bEst]');g.click('#cmX');J('()=>{const h=document.querySelector("#home");h.classList.remove("on");document.body.classList.remove("home")}')
   pon=lambda i,d:J('([i,d])=>{const c=__cm.f.cmGet();c.p[i]=d;__cm.f.cmPut(c)}',[i,d]);lee=lambda i:J('i=>__cm.f.cmGet().p[i]',i);D=86400000;ya=time.time()*1000
-  cierra='document.querySelector("#cmSheet").classList.remove("on")';md=lambda i:J('i=>__cm.md(i)',i)
+  cierra='document.querySelectorAll("#cmSheet,#trSheet").forEach(e=>e.classList.remove("on"))';md=lambda i:J('i=>__cm.md(i)',i)
   # ejercicios: E = errores de cada uno; se cierran con lo mismo que usa la pantalla
   def trampa(i,E,n=''):
     J('i=>{'+cierra+';__cm.reto(i)}',i);g.wait_for_timeout(800)
