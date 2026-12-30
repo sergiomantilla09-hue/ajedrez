@@ -385,6 +385,10 @@ errores, Estudio). Todos usan la misma forma de explicar cada jugada. En las dem
 - Descargas que no se cuelgan: si la red se detiene 25 s se reintenta (hasta 4 veces); solo
   se guarda lo completo. Los motores de la voz (~25 MB) también quedan guardados.
 - Al jugar por voz, la confirmación de jugadas usa la voz natural si ya está descargada.
+- **Los errores se comentan igual que los aciertos** (Sergio, 30-dic: "no me comentó nada"). `anuncia` fabrica y dice el comentario frase por frase; entero, uno
+  largo pasaba el tope de espera y la voz se callaba, y los errores son los más largos. Un comentario nuevo corta al anterior.
+- **Juego guiado y partida comentada**: tras un error se dice cuál era la buena, por qué ("tomaba el peón y atacaba la dama"), qué puede tomar ahora el
+  rival y cómo cambió la posición ("Antes ganabas con claridad; ahora solo estás algo mejor"). Nunca se adelanta la jugada que sigue. `coEra` y `coLinea`.
 - **Al empezar cada ejercicio la voz dice "Juegan blancas" o "Juegan negras"** (y arriba se
   lee igual; nunca "turno de…"). Usa la voz elegida; si la natural aún no está descargada,
   no se dice nada (nunca la robótica sin pedirla). Se calla si el Sonido está apagado o si hay
@@ -1123,6 +1127,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
 - 29-dic (v97): el plan de 11 escalones y el camino dibujado, con 11 mundos, laboratorio y 18 jugadores (5.4p).
 - 29-dic (v96): caricaturas propias de seis grandes jugadores en el camino de Estudiar, en lugar de las fotos (5.4p).
+- 30-dic (v111): la voz ya no se calla en los errores, y el error explica cuál era la buena y por qué (sección 3).
 - 30-dic (v110): en la práctica por caminos, la tarjeta dice "Ejercicio 8 de 17", la raya de ese ejercicio parpadea y al subir medallas el título dice "Oro 1/6" (5.4p). Cada jugada del reto dice qué busca el plan y las otras jugadas buenas ya no cuentan como error (5.4p). Ventana "Videoclase del día" (5.4r). Las piezas "se toman" y reglas nuevas de guion y voz (5.4q).
 - 30-dic (v109): la ficha de cada lección aprovecha el espacio y dice con palabras el estado de cada práctica (5.4p).
 - 30-dic (v107): videoclase "Cómo pensar" (11:26, 10 capítulos, 17 caminos), la primera de El Ascenso, `casillas.py` (5.4q) y la hoja "Lecciones" en páginas cuando no caben todas.
