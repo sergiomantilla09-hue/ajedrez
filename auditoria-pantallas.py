@@ -215,6 +215,35 @@ async def t_caballo(r):
     await r.entra("bReset"); await r.casilla("e2", "e4"); await r.clic("#bSave"); await r.clic("#prSheet [data-cab]"); await r.hasta(inicio)
     await r.clic("#home .hcab"); await r.espera(400)
     if await r.js("()=>document.querySelectorAll('#moves button').length") != 1: r.anota("caballo", ["al regresar se perdió la partida"])
+async def t_equis(r):
+    """La equis deja en el menú anterior: donde se abrió la ventana, un nivel a la vez (DISENO.md 1.12c)."""
+    await r.abre({**avance(), **RAPIDO, "ajedrez-pz-rating": 1200}); inicio = "#home.on .hcab"
+    async def queda(nombre, sel, no=None):
+        """Lo que se ve al cerrar es sel, sin otra ventana encima."""
+        await r.espera(350)
+        try: await r.hasta(sel, 6000)
+        except Falla as e: r.anota("equis-" + nombre, [f"no volvió al menú anterior: {e}"]); raise
+        if no and await r.js("s=>!!document.querySelector(s)", no): r.anota("equis-" + nombre, ["quedó abierto " + no])
+        else: r.anota("equis-" + nombre, [])
+    nada = ".sheet.on,.vc.on,#l3,.home.on,.rev.on"
+    # desde el inicio, cada ventana vuelve al inicio
+    for go, x in (("bOp", "#shClose"), ("cas", "#casClose"), ("bEst", "#cmX"), ("bEx", "#cmX")): await r.entra(go); await r.clic(x); await queda("inicio-" + go, inicio, ".sheet.on")
+    # un video vuelve a la ventana donde se tocó, y esa ventana todavía sabe volver al inicio
+    for go, b, hoja, x in (("cas", "#bCasVid", "#casSheet", "#casClose"), ("cas", "#bCelVid", "#casSheet", "#casClose"), ("bOp", "#bVcR", "#sheet", "#shClose")):
+        await r.entra(go); await r.clic(b); await r.hasta("#vc.on", 15000); await r.clic("#vcX"); await queda("video-" + b[1:], hoja + ".on " + x, "#vc.on"); await r.clic(x); await queda("video-inicio-" + b[1:], inicio)
+    await r.clic('#home [data-hoy="vid"]'); await r.hasta("#vc.on", 15000); await r.clic("#vcX"); await queda("hoy-video", inicio)
+    await r.clic("#hProg"); await r.clic("#prMom"); await r.hasta("#vc.on", 15000); await r.clic("#vcX"); await queda("momentos", "#prSheet.on #prX"); await r.clic("#prX"); await queda("progreso", inicio, ".sheet.on")
+    # Estudiar: por donde se bajó se sube, también después de un video
+    await r.entra("bEst"); await r.hasta("#cmSheet .cmesc"); await r.js("()=>document.querySelector('.cmesc [data-es=colle]').click()"); await r.hasta("#cmVerE")
+    await r.clic("#cmVerE"); await r.hasta("#l3 [data-a=ver]:not([disabled])", 40000); await r.clic("#l3 [data-a=x]"); await queda("videoclase", "#cmSheet.on #cmVerE", "#l3")
+    await r.clic("#cmSheet .cmr [data-cm]"); await r.hasta("#cmReto, #cmSheet .cmno"); await r.clic("#cmX"); await queda("practica", "#cmVerE"); await r.clic("#cmX"); await queda("estudio", "#cmSheet .cmesc"); await r.clic("#cmX"); await queda("estudiar", inicio, ".sheet.on")
+    await r.entra("bEst"); await r.clic('#cmTab [data-v="dia"]'); await r.clic('[data-dia="ej"]'); await r.hasta("#ejNivel"); await r.clic("#cmX"); await queda("tu-dia", '#cmSheet [data-dia="ej"]')
+    # el caballo cierra todo de una vez y no se confunde con la equis
+    await r.clic('[data-dia="ej"]'); await r.hasta("#ejNivel"); await r.clic("#cmSheet [data-cab]"); await queda("caballo", inicio, ".sheet.on")
+    # abierta desde el tablero, vuelve al tablero; un reto en marcha sigue ahí
+    await r.entra("bReset"); await r.ir("bOp"); await r.clic("#shClose"); await queda("tablero", "#rivSeg", nada); await r.ir("bEst"); await r.clic("#cmX"); await queda("tablero-estudiar", "#rivSeg", nada)
+    await r.js("()=>{__cm.reto('lucena')}"); await r.hasta("#cmLec", 15000); await r.espera(600); await r.clic("#cmLec"); await r.hasta("#cmVuelve"); await r.clic("#cmX"); await queda("reto", "#cmRinde", nada)
+    await r.ir("bOp"); await r.clic("#bRec"); await r.clic("#recCancel"); await queda("grabar", "#sheet.on #shClose"); await r.clic("#shClose"); await queda("grabar-tablero", "#rivSeg", nada)
 async def t_guardadas(r):
     await r.abre(); await r.entra("bReset")
     await r.clic("#aSaved"); await r.ver("guardadas-vacio", "#gdSheet .gde"); await r.clic("#gdClose")
@@ -240,6 +269,9 @@ async def t_foto(r):
     if not await r.ver("foto-quien-mueve", ".fotr", 60000): raise Falla("no se leyó la foto de prueba")
     await r.clic('[data-f="w"]'); await r.ver("foto-lista", '[data-f="play"]:not([disabled])'); await r.clic('[data-f="fix"]'); await r.ver("foto-esquinas", "#foBox .foh")
     await r.clic('[data-f="read"]'); await r.hasta(".fotr", 60000); await r.clic('[data-f="w"]')
+    for pasos in (("fix",), ("fix", "new")):
+        for k in pasos: await r.clic(f'#foSheet [data-f="{k}"]'); await r.hasta("#foBox" if k == "fix" else '#foSheet [data-f="gal"]')
+        await r.clic('#foSheet [data-f="x"]'); await r.ver("foto-equis-" + pasos[-1], '#foSheet [data-f="play"]:not([disabled])')
     await r.clic('[data-f="edit"]'); await r.ver("foto-corregir", ".edpal"); await r.clic("#edGo")
     await r.clic('[data-f="w"]'); await r.clic('[data-f="play"]'); await r.ver("foto-jugar", "#foBack")
     await r.clic("#aBoard"); await r.ver("posicion-pensando", "#panel h2, [data-po]", asienta=30); await r.hasta("[data-po]", 90000); await r.ver("posicion", "[data-po]")
@@ -283,15 +315,14 @@ async def t_castigalos(r):
 async def t_video_castigos(r):
     await r.abre(RAPIDO); await r.entra("cas"); await r.clic("#bCasVid"); await r.ver("video-castigos-portada", "#vc.on #vcCard h1", asienta=150)
     await r.clic("#vcNext"); await r.hasta("#vc:not(:has(#vcCard.on))", 9000); await r.ver("video-castigos-jugada", "#vcCap", asienta=600)
-    await r.clic("#vcNext"); await r.ver("video-castigos-lista", "#vcCard .vcrow", 9000); await r.clic("#vcX")
-    await r.ir("bCas")
+    await r.clic("#vcNext"); await r.ver("video-castigos-lista", "#vcCard .vcrow", 9000); await r.clic("#vcX"); await r.hasta("#casSheet.on #bCelVid")
     # la portada pasa rápido: las esperas de la página se detienen en cuanto aparece, desde la propia página, para que un equipo lento alcance a revisarla
     await r.js("()=>{const c=document.querySelector('#vcCard'),h=c.querySelector('h1'),o=new MutationObserver(()=>{const x=c.querySelector('h1');if(!c.classList.contains('on')||!x||x===h)return;o.disconnect();const n=setTimeout(()=>{},0);for(let i=1;i<=n;i++)clearTimeout(i);window.setTimeout=()=>0});o.observe(c,{attributes:true,childList:true})}")
     await r.clic("#bCelVid"); await r.hasta("#vc.on #vcCard.on h1", 15000)
     await r.ver("video-celadas", "#vc.on #vcCard h1", 15000, 150); await r.clic("#vcX")
 async def t_video_apertura(r):
-    await r.abre(RAPIDO); await r.entra("bOp"); await r.clic("#bVcR"); await r.ver("video-portada", "#vc.on #vcCard h1", 15000, 150); await r.clic("#vcX")
-    await r.ir("bOp"); await r.clic('#opG [data-g="e5"]'); await r.clic("#list button.op[data-id]"); await r.clic("#oVid"); await r.hasta("#vcBar [data-ch]", 15000)
+    await r.abre(RAPIDO); await r.entra("bOp"); await r.clic("#bVcR"); await r.ver("video-portada", "#vc.on #vcCard h1", 15000, 150); await r.clic("#vcX"); await r.hasta("#sheet.on #opG")
+    await r.clic('#opG [data-g="e5"]'); await r.clic("#list button.op[data-id]"); await r.clic("#oVid"); await r.hasta("#vcBar [data-ch]", 15000)
     await r.hasta("#vc:not(:has(#vcCard.on))", 30000); await r.ver("video-jugada", "#vcCap", asienta=600)
     await r.clic("#vcPause"); await r.ver("video-probar", "#vcB.try"); await r.clic("#vcPause")
     for _ in range(8):
@@ -312,7 +343,7 @@ async def t_progreso(r):
     await r.clic("#prSheet [data-pg='1']"); await r.clic(".prrep [data-rep]"); await r.ver("progreso-repertorio-2", ".prrep .on .cdot"); await r.clic('#prTab [data-v="res"]')
     await r.clic("#prMom")
     if not await r.ver("progreso-momentos", "#vc.on #vcCap"): await r.clic("#hCont")  # se abrió detrás del inicio: se quita el inicio para poder revisarla
-    await r.ver("video-momentos", "#vc.on #vcCap", 15000); await r.ver("video-ahora-tu", "#vcB.play", 30000); await r.clic("#vcX")
+    await r.ver("video-momentos", "#vc.on #vcCap", 15000); await r.ver("video-ahora-tu", "#vcB.play", 30000); await r.clic("#vcX"); await r.clic("#prSheet #prX")
     for boton, nombre, debe in (("prErr", "progreso-mis-errores", "#pzHint"), ("prRep", "progreso-repasar", ".opb")):
         await r.a_inicio(); await r.clic("#hProg")
         if boton == "prRep": await r.clic('#prTab [data-v="ape"]')
@@ -322,8 +353,8 @@ async def t_hoy(r):
     # las cuatro tarjetas de Hoy llevan a algún lado
     await r.abre({**avance(), **RAPIDO}); await r.clic('#home [data-hoy="rep"]'); await r.ver("hoy-repasar", ".opb")
     for k, debe in (("vid", "#vc.on"), ("ej", "#pzHint"), ("gui", "#guNew")):
-        await r.ir("bInicio"); await r.clic(f'#home [data-hoy="{k}"]'); await r.ver("hoy-" + k, debe, 15000)
-        if k == "vid": await r.clic("#vcX")
+        await r.a_inicio(); await r.clic(f'#home [data-hoy="{k}"]'); await r.ver("hoy-" + k, debe, 15000)
+        if k == "vid": await r.clic("#vcX"); await r.hasta("#home.on .hcab")
 async def t_ejercicios(r):
     await r.abre({"ajedrez-pz-rating": 1200}); await r.entra("bEx"); await r.ver("ejercicios-temas", "#ejNivel"); await r.clic("#ejNivel"); await r.ver("ejercicio", "#pzHint", 15000, 1800)
     await r.clic("#pzLvB"); await r.ver("nivel", "#pzSheet #bkS")
@@ -346,12 +377,12 @@ async def t_camino(r):
     await r.clic('#cmTab [data-v="cam"]')
     for i, nombre in (("londres", "estudio-en-preparacion"), ("evans", "estudio-laboratorio"), ("colle", "estudio-completo"), ("rey-peon", "estudio-practicas"), ("negras-e4", "estudio-con-video"), ("e-ulvestad", "ficha-caminos"), ("trampas-raras", "ficha-trampas"), ("examen-1", "ficha-examen"), ("clavada", "ficha-repaso")):
         await r.js("i=>__cm.open(i)", i); await r.ver(nombre, "#cmVuelve")
-    await r.js("()=>__cm.open('trampas-dama')"); await r.espera(200); await r.clic("#cmX")
+    await r.js("()=>document.querySelector('#cmSheet').classList.remove('on')")
     for i, nombre, debe in (("trampas-dama", "reto-trampa", "#pzHint"), ("lucena", "reto-final", "#cmRinde"), ("italiana-idea", "reto-linea", ".opb"), ("cuanto-pienso", "reto-guiada", "#cmLec"), ("e-ulvestad", "reto-caminos", "#cmLec"), ("e-colle", "reto-caminos-largo", "#cmLec"), ("examen-1", "examen-partida", "#cmRinde"), ("clavada", "reto-sin-internet", "#cmSheet .coach")):
         await r.js("i=>{__cm.reto(i)}", i); await r.ver(nombre, debe, 15000, 2600)
 async def t_estudiar(r):
-    await r.abre({**RAPIDO}); await r.entra("bEst"); await r.clic("#cmX"); await r.js("()=>__est.play('ulvestad')"); await r.espera(600); await r.clic("#esLs"); await r.ver("lecciones", "#esSheet [data-ver]")
-    await r.clic("#esSheet [data-jug]"); await r.ver("leccion-jugar", "#esVer", 15000, 900); await r.clic("#esLs"); await r.clic("#esSheet [data-ver]"); await r.ver("leccion-video", "#vc.on #vcCap", 15000); await r.clic("#vcX")
+    await r.abre({**RAPIDO}); await r.entra("bReset"); await r.js("()=>__est.play('ulvestad')"); await r.espera(600); await r.clic("#esLs"); await r.ver("lecciones", "#esSheet [data-ver]")
+    await r.clic("#esSheet [data-jug]"); await r.ver("leccion-jugar", "#esVer", 15000, 900); await r.clic("#esLs"); await r.clic("#esSheet [data-ver]"); await r.ver("leccion-video", "#vc.on #vcCap", 15000); await r.clic("#vcX"); await r.hasta("#esSheet.on #esX"); await r.clic("#esX")
     # la videoclase de un estudio (5.4q): portada, capítulos y estilos
     await r.js("()=>{LECCION.abrir('colle')}"); await r.ver("estudio-portada", "#l3 [data-a=ver]:not([disabled])", 40000); await r.clic("#l3 [data-a=lista]"); await r.ver("estudio-capitulos", "#l3 .ct-m.on")
     await r.clic("#l3 [data-a=lista]"); await r.clic("#l3 [data-a=estilo]"); await r.ver("estudio-estilos", "#l3 .ct-e.on"); await r.clic('#l3 [data-e="libro"]'); await r.clic("#l3 [data-a=estilo]"); await r.ver("estudio-libro", "#l3 .papel")
@@ -387,8 +418,9 @@ async def t_resumen(r):
     await r.ir("bAna")
     if await r.hay("#anTab"): await r.clic('#anTab [data-v="rec"]')
     await r.ver("analizar-recientes", "#rcList [data-rc]"); await r.clic("#rcList [data-rc]"); await r.ver("reciente-abierta", "#rev.on #rvGuide")
+    await r.clic("#rvX"); await r.ver("reciente-cerrada", "#rcList [data-rc]")
 async def t_analisis_guiado(r):
-    await analizada(r); await r.clic("#rvGuide"); await r.ver("guiado", "#tourBar.on #tbNext", 20000); await r.clic("#tbNext"); await r.ver("guiado-2", "#tourBar.on", asienta=900); await r.clic("#tbClose")
+    await analizada(r); await r.clic("#rvGuide"); await r.ver("guiado", "#tourBar.on #tbNext", 20000); await r.clic("#tbNext"); await r.ver("guiado-2", "#tourBar.on", asienta=900); await r.clic("#tbClose"); await r.hasta("#rev.on #rvX"); await r.clic("#rvGo")
     await r.jugada(await r.js("()=>{const b=[...document.querySelectorAll('#moves button')];return b.length>7?8:b.length}"))
     if await r.hay("#aExp"): await r.clic("#aExp"); await r.ver("explicame-jugada", "#tourBar.on", 20000); await r.clic("#tbClose")
     await r.clic("#aErr"); await r.clic("#aWhy"); await r.ver("ver-por-que", "#whyCap.card", asienta=600)

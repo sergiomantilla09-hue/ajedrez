@@ -29,7 +29,7 @@ async def main(W,H,tag,deep):
     await pg.click('[data-cas="0"]'); await shot(pg,'06-castigalos-practica',tag)
     await pg.evaluate("document.getElementById('bEx').click()"); await pg.wait_for_timeout(700); await shot(pg,'07a-temas',tag); await pg.evaluate("document.getElementById('ejNivel').click()"); await pg.wait_for_timeout(2500); await shot(pg,'07-ejercicios',tag)
     await pg.evaluate("__cm.open()"); await shot(pg,'07b-camino',tag); await pg.evaluate("document.querySelector('#cmTab [data-v=dia]').click()"); await shot(pg,'07c-camino-dia',tag)
-    await pg.evaluate("__cm.open('rey-peon')"); await shot(pg,'07e-estudio',tag); await pg.evaluate("__cm.open('examen-1')"); await shot(pg,'07d-camino-examen',tag); await pg.evaluate("document.getElementById('cmX').click()")
+    await pg.evaluate("__cm.open('rey-peon')"); await shot(pg,'07e-estudio',tag); await pg.evaluate("__cm.open('examen-1')"); await shot(pg,'07d-camino-examen',tag); await pg.evaluate("document.getElementById('cmSheet').classList.remove('on')")
     await pg.evaluate("document.getElementById('bPlan').click()"); await shot(pg,'08-mi-plan-vacio',tag)
     await pg.evaluate("document.getElementById('bAna').click()"); await shot(pg,'09-analizar-entrada',tag)
     if deep:
