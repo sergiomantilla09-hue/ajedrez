@@ -1043,6 +1043,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
 - 29-dic (v97): el plan de 11 escalones y el camino dibujado, con 11 mundos, laboratorio y 18 jugadores (5.4p).
 - 29-dic (v96): caricaturas propias de seis grandes jugadores en el camino de Estudiar, en lugar de las fotos (5.4p).
+- 29-dic (v99): el plan arranca con «Cómo pensar». El escalón 1 no lleva laboratorio y tiene una sola apertura de blancas y dos defensas; el Colle y el Stonewall pasan al 2. Una práctica ya empezada sigue abierta aunque el plan mueva su estudio (5.4p).
 - 29-dic (v98): botón "Saltar variante", "Saltar" en la práctica y botones propios de cada estilo en la videoclase (5.4q).
 - 29-dic (v95): la videoclase pasa a 2D con cuatro estilos para elegir, y la voz ya no se devuelve en el iPhone (5.4q).
 - 29-dic (v94): Estudiar es un mapa de escaques que se desliza y sube hasta 2200, con seis ambientes (5.4p).

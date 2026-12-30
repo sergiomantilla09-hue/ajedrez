@@ -2319,7 +2319,7 @@ const cmAbiertos=(c=cmGet())=>cmEsAb(c).flatMap(e=>e.p.filter(s=>!cmOk(s,c))).co
 function cmEsEst(e,c,A){if(!e.p.length)return"prep";const L=e.p.map(s=>cmEstado(s,c,A));return["vence","falla"].find(x=>L.includes(x))||(L.every(x=>x==="dom")?"dom":cmEsOk(e,c)?"ok":L.includes("abre")?"abre":"cierra")}
 function cmEstado(s,c=cmGet(),A=cmAbiertos(c)){const p=c.p[s.id];
   if(cmFinal(s)){if(c.e[s.t]&&c.e[s.t].ok)return"dom";const d=cmDom(s.t,c);return!d.falta&&d.dom>=d.q&&c.r>=CMD[s.t-1].meta&&cmTramoOk(s.t,c)?"abre":"cierra"}
-  if(p&&p.ok)return p.r<3&&p.due<=Date.now()?"vence":p.r>=2?"dom":"ok";return A.includes(s)?p&&p.f?"falla":"abre":"cierra"}
+  if(p&&p.ok)return p.r<3&&p.due<=Date.now()?"vence":p.r>=2?"dom":"ok";return A.includes(s)||p&&p.v?p&&p.f?"falla":"abre":"cierra"} // lo que ya empezaste sigue abierto aunque el plan lo mueva
 const cmSigue=(c=cmGet())=>{const v=cmVence(c);if(v.length>=CMDEUDA)return v[0];const A=cmAbiertos(c);if(A.length)return A[0];if(v.length)return v[0];
   return CMD.map(t=>t.l[t.l.length-1]).find(s=>!(c.e[s.t]&&c.e[s.t].ok))||CMD.all[CMD.all.length-1]};
 // ---- falencias: retos fallados, repasos vencidos, temas flojos en los ejercicios y errores de las partidas analizadas; cada una con su razón
@@ -4122,7 +4122,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="98";
+const APPV="99";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}
