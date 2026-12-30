@@ -326,6 +326,51 @@ async def t_datos(r):
         ("varias", '1. e4 e5 1-0\n\n[Event "x"]\n\n1. d4 d5 0-1', "e2e4 e7e5"), ("corona", F % "7k/4P3/8/8/8/8/8/K7 w - - 0 1" + "1. e8N", "e7e8n"), ("al-paso", F % "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2" + "1. exd6 e.p.", "e5d6"), ("señas", "1. e4 e5 2. Ng1f3", "e2e4 e7e5 g1f3")):
         igual("pgn-" + nombre, await r.js("p=>{try{return __fin.lee(p).moves.join(' ')}catch(e){return e.message}}", pgn), debe)
     igual("pgn-malo", await r.js("()=>{try{return __fin.lee('1. e4 e5 2. Ke3').moves.join(' ')}catch(e){return e.message}}"), "No entiendo la jugada «Ke3» (jugada 3)")
+async def t_aparatos(r):
+    """Con un código, dos aparatos quedan con el mismo avance y ninguno pisa al otro (DISENO.md 5b.4). La nube es de mentira; con NUBE_PRUEBA=http://localhost:8787 se usa el guardado de verdad."""
+    nube = {}; real = os.environ.get("NUBE_PRUEBA"); corta = [False]
+    async def sirve(q):
+        k = q.request; c = k.headers.get("authorization", ""); v = int(k.headers.get("x-version") or 0); h = {"access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type, x-version", "access-control-allow-methods": "GET, PUT", "access-control-expose-headers": "x-version"}
+        if corta[0]: return await q.abort()
+        if real: return await q.fulfill(response=await q.fetch(url=real + "/avance"))
+        if k.method == "OPTIONS": return await q.fulfill(status=204, headers=h)
+        d = nube.get(c)
+        if k.method == "GET": return await q.fulfill(status=404 if not d else 304 if d[0] == v else 200, headers={**h, **({"x-version": str(d[0])} if d else {})}, body=d[1] if d and d[0] != v else "")
+        if (d[0] if d else 0) != v: return await q.fulfill(status=409, headers=h)
+        nube[c] = (v + 1, k.post_data); await q.fulfill(status=200, headers={**h, "x-version": str(v + 1)})
+    async def pagina(q):
+        with open(os.path.join(AQUI, "index.html"), encoding="utf8") as f: await q.fulfill(content_type="text/html", body=re.sub(r'const NUBE="[^"]*"', 'const NUBE="https://nube.prueba"', f.read(), count=1))
+    async def aparato(x, datos):
+        await x.abre(datos); await x.pg.route("https://nube.prueba/**", sirve); await x.pg.route("**/index.html", pagina); await x.pg.reload(); await x.js(MIRA); await x.hasta("#home.on [data-go]", 15000)
+    lee = "()=>{const d=__nb.lee(),c=d['ajedrez-camino']||{p:{},n:{}};return{g:(c.p['e-colle']||{}).g,p:Object.keys(c.p).sort(),z:((c.n||{})[1]||{}).z||0,m:(d['ajedrez-guardadas']||[]).map(x=>x.id),v:d['ajedrez-animadas']}}"
+    def igual(nombre, hay, debe): r.anota("aparatos-" + nombre, [] if hay == debe else [f"quedó {hay} y debía ser {debe}"])
+    cam = lambda g, otro, z: {"v": 2, "p": {"e-colle": {"r": 0, "f": 0, "t": 1, "g": g}, otro: {"ok": 1, "r": 0, "f": 0, "t": 1, "due": 9e12, "g": [3]}}, "e": {}, "n": {"1": {"z": z}}, "a": 1, "r": 0}
+    G = lambda *i: [{**guardadas()[0], "id": x} for x in i]
+    await aparato(r, {"ajedrez-camino": cam([3, 1], "lucena", 4), "ajedrez-animadas": {"pensar": 2}, "ajedrez-guardadas": G(1)})
+    b = Rec(r.nav, r.puerto, r.tam, r.tema, r.tramo, r.cap)
+    try:
+        await aparato(b, {"ajedrez-camino": cam([1, 2], "philidor", 2), "ajedrez-animadas": {"seguras": 2}, "ajedrez-guardadas": G(2)})
+        await r.clic("#hProg"); await r.ver("aparatos-progreso", "#prApa"); await r.clic("#prApa"); await r.ver("aparatos", "#nbSheet #nbCr"); await r.clic("#nbCr"); await r.hasta("#nbCo"); await r.espera(500); await r.ver("aparatos-codigo", "#nbCo")
+        await r.clic("#nbNo"); await r.ver("aparatos-desconectar", "#prSheet #prSi"); await r.clic("#prNo"); cod = await r.js("()=>document.querySelector('.nbc').textContent")
+        await b.entra("bReset"); await b.ir("bApa"); await b.clic("#nbTe"); await r.espera(200)
+        await b.clic("#nbOk"); igual("codigo-corto", await b.js("()=>document.querySelector('#nbMal').textContent"), "El código tiene 16 letras y números. Aquí hay 0.")
+        await b.pg.fill("#nbCod", "0000-0000-0000-0000"); await b.clic("#nbOk"); await b.espera(500); igual("codigo-ajeno", await b.js("()=>document.querySelector('#nbMal').textContent"), "Ese código no existe. Revísalo en el otro aparato.")
+        r.malas += b.malas; b.malas = []; await b.ver("aparatos-escribir", "#nbOk"); await b.pg.fill("#nbCod", cod.lower()); await b.clic("#nbOk"); await b.hasta("#nbCo", 9000); await b.pg.wait_for_function("()=>__nb.cfg().h"); await r.clic("#nbYa"); await r.espera(700)
+        junto = {"g": [3, 2], "p": ["e-colle", "lucena", "philidor"], "z": 4, "m": [2, 1], "v": {"pensar": 2, "seguras": 2}}
+        igual("el-primero", await r.js(lee), junto); igual("el-segundo", await b.js(lee), junto)
+        # los dos avanzan sin internet; al volver, cuenta lo de ambos y lo borrado se queda borrado
+        corta[0] = True; await r.js("()=>{__cm.f.cmSuma('z');__cm.f.cmSuma('z')}"); await b.js("()=>{__cm.f.cmSuma('z')}"); await b.js("()=>localStorage.setItem('ajedrez-guardadas',JSON.stringify(JSON.parse(localStorage.getItem('ajedrez-guardadas')).slice(0,1)))")
+        igual("sin-internet", await r.js("()=>__nb.sync()"), False); corta[0] = False
+        await asyncio.gather(r.js("()=>__nb.sync()"), b.js("()=>__nb.sync()")); await r.js("()=>__nb.sync()"); await b.js("()=>__nb.sync()")
+        junto.update(z=7, m=[2]); igual("despues-uno", await r.js(lee), junto); igual("despues-otro", await b.js(lee), junto)
+        # se junta solo: avanzar en uno, sin tocar nada, llega al otro
+        await r.js("()=>__cm.f.cmSuma('z')"); await r.espera(5200); await b.js("()=>__nb.sync()"); igual("solo", (await b.js(lee))["z"], 8)
+        await r.clic("#nbX"); await r.hasta("#prSheet.on #prX"); await r.clic("#prX"); await r.hasta("#home.on [data-go]"); await b.clic("#nbX"); await b.hasta("#rivSeg")
+        # una copia en un archivo se junta, no reemplaza
+        copia = json.dumps({"app": "ajedrez-progreso", "fecha": "2026-12-20T10:00:00Z", "nivel": 1200, "datos": {"ajedrez-camino": json.dumps(cam([1, 3], "torre-7", 1))}})
+        await r.clic("#hProg"); await r.clic("#prApa"); await r.pg.set_input_files("#bkF", {"name": "copia.txt", "mimeType": "text/plain", "buffer": copia.encode()}); await r.clic("#prSi"); await r.espera(2500); await r.hasta("#home.on [data-go]", 15000)
+        q = await r.js(lee); igual("copia", [q["g"], q["p"], q["z"]], [[3, 3], ["e-colle", "lucena", "philidor", "torre-7"], 8])
+    finally: r.malas += b.malas; r.errs += b.errs; await b.cierra()
 async def t_flechas(r):
     """Las flechas del teclado recorren las jugadas, y no estorban al escribir ni con una ventana encima."""
     donde = "()=>__fin.S().moves.length"; await r.abre(); await r.entra("bReset"); await r.casilla("e2", "e4", "e7", "e5", "g1", "f3")
@@ -451,9 +496,9 @@ async def t_hoy(r):
         if k == "vid": await r.clic("#vcX"); await r.hasta("#home.on .hcab")
 async def t_ejercicios(r):
     await r.abre({"ajedrez-pz-rating": 1200}); await r.entra("bEx"); await r.ver("ejercicios-temas", "#ejNivel"); await r.clic("#ejNivel"); await r.ver("ejercicio", "#pzHint", 15000, 1800)
-    await r.clic("#pzLvB"); await r.ver("nivel", "#pzSheet #bkS")
+    await r.clic("#pzLvB"); await r.ver("nivel", "#pzSheet #lvAp"); await r.clic("#lvAp"); await r.ver("nivel-aparatos", "#nbSheet #bkS")
     copia = json.dumps({"app": "ajedrez-progreso", "fecha": "2026-12-20T10:00:00Z", "nivel": 1200, "datos": {}})
-    await r.pg.set_input_files("#bkF", {"name": "copia.txt", "mimeType": "text/plain", "buffer": copia.encode()}); await r.ver("nivel-recuperar-copia", "#prSheet #prSi"); await r.clic("#prNo"); await r.clic("#lvX")
+    await r.pg.set_input_files("#bkF", {"name": "copia.txt", "mimeType": "text/plain", "buffer": copia.encode()}); await r.ver("nivel-recuperar-copia", "#prSheet #prSi"); await r.clic("#prNo"); await r.clic("#nbX"); await r.clic("#lvX")
     await r.clic("#pzHint"); await r.ver("ejercicio-pista", "#pzSol", asienta=150); await r.clic("#pzSol"); await r.ver("ejercicio-resuelto", "#pzExp", 40000)
     await r.clic("#pzExp"); await r.ver("ejercicio-explicado", "#tourBar.on", 15000); await r.clic("#tbClose")
 async def t_camino(r):
