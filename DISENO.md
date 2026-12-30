@@ -686,7 +686,13 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   - A Sergio se le dice **nivel**, no "escalón".
 - **Se sabe sin abrirlo si una lección tiene videoclase**: etiqueta azul "Videoclase" (con chulo si ya la viste). La duración va en el botón de la
   ficha. A los videos de Estudiar se les dice **videoclase**, nunca solo "video" o "lección".
-- Pestañas: El Ascenso, Refuerzo y Tu día. La ficha del estudio dice qué recorre, abre su videoclase y lista sus prácticas.
+- Pestañas: El Ascenso, Refuerzo y Tu día.
+- **La ficha de una lección** (`cmFichaE`): a un lado el cuadro, el plan y la videoclase; al otro, las prácticas. **La hoja mide lo que ocupa su contenido: sin
+  espacio vacío** (pedido de Sergio, 30-dic). **Todo dice su estado con palabras** (`cmVa1`, `cmVidE`), nunca solo con un ícono:
+  - **Pendiente** (dorado, borde punteado, "Sin empezar"): no se ha hecho nada. **En curso** (azul): ya hay algo hecho, y dice cuánto falta. **Aprobada** o
+    **Dominada** (verde, con sus medallas y el próximo repaso). **Toca repasar** y **Repetir** (rojo). **Bloqueada** (candado).
+  - La videoclase: Sin ver, Vas en m:ss, Vista o En preparación.
+  - El botón principal dice qué se hará: Empezar, Continuar, Repasar o Repetir. En la lista del nivel, "En curso" solo sale si ya hay algo hecho.
 - **Ejercicios** (`openCam(null,null,"ej")`): 32 temas sueltos con su reto, y "Mezclados, a tu nivel" (`exGo`) para resolver sin tema.
 - **Un estudio = un solo video con todos sus caminos**, con capítulos marcados para volver a ver una parte, y al terminar se juega.
   Orden del video: la foto, las reglas, los caminos, castiga y cuídate, el plan con una partida modelo, el final, tu turno.
@@ -1096,6 +1102,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
 - 29-dic (v97): el plan de 11 escalones y el camino dibujado, con 11 mundos, laboratorio y 18 jugadores (5.4p).
 - 29-dic (v96): caricaturas propias de seis grandes jugadores en el camino de Estudiar, en lugar de las fotos (5.4p).
+- 30-dic (v109): la ficha de cada lección aprovecha el espacio y dice con palabras el estado de cada práctica (5.4p). La v108 es del PR 26.
 - 30-dic (v107): videoclase "Cómo pensar" (11:26, 10 capítulos, 17 caminos), la primera de El Ascenso, `casillas.py` (5.4q) y la hoja "Lecciones" en páginas cuando no caben todas.
 - 30-dic (v106): flecha para volver atrás en todas las pantallas con tablero, y la tarjeta de una línea ya no se queda sobre otra (1.12c).
 - 29-dic (v101): la equis vuelve siempre al menú anterior, un nivel a la vez (1.12c).
