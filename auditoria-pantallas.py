@@ -481,7 +481,7 @@ async def t_video_del_dia(r):
     if await r.js("()=>document.querySelector('#vdSheet').classList.contains('on')"): r.anota("video-del-dia-otra-vez", ["la ventana salió dos veces el mismo día"])
     await r.clic("#hEst"); await r.js("()=>localStorage.setItem('ajedrez-video',JSON.stringify(Object.fromEntries(['pensar','seguras','colle'].map(k=>[k,272]))))"); await r.js(abrir); await r.ver("video-del-dia-suave", "#vdSheet.on #vdNo")
     await r.clic("#vdNo"); await r.hasta("#home.on [data-go]")
-    await r.pg.reload(); await r.js("()=>localStorage.removeItem('ajedrez-videodia')"); await r.hasta("#vdSheet.on #vdX", 9000); await r.clic("#vdX")
+    await r.pg.reload(); await r.js(MIRA); await r.js("()=>localStorage.removeItem('ajedrez-videodia')"); await r.hasta("#vdSheet.on #vdX", 9000); await r.clic("#vdX")
     # todas vistas: ofrece el reto que falta
     await r.js("async()=>{const L=await LECCION.lista();localStorage.setItem('ajedrez-animadas',JSON.stringify(Object.fromEntries(L.map(x=>[x.id,2]))))}"); await r.js(abrir); await r.ver("video-del-dia-vistas", "#vdSheet.on #vdVer")
 

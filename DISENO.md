@@ -715,6 +715,13 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
     entendió que había que sacar 26 de cada una (v105). **"Subir N a oro"** repite solo los de plata y bronce, también sin haber terminado el reto.
   - **En qué ejercicio vas** (REGLA de Sergio, v108, para los retos de todos los niveles, también los que vengan; `cmBarra`): la tarjeta dice "Ejercicio 8 de 17" (antes "Tu turno") y qué medalla tiene; su raya en la barra
     es más alta, con borde, y parpadea. El título lleva otra cuenta, la de la tanda: "Reto 1/17", o "Oro 1/6" si solo repites los que faltan.
+  - **Qué busca el plan, siempre a la vista** (REGLA de Sergio, 30-dic, para los retos de todos los niveles, también los que vengan): en cada jugada tuya,
+    la tarjeta orienta "por dónde van los tiros" sin nombrar la jugada, la casilla ni la pieza que la resuelve ("Su caballo está adelantado. Desarrolla
+    apuntándole."). Es parte del enunciado: no es pista ni baja la medalla. En los caminos sale de `estudio/guias/<id>.txt` y **ninguna lección se
+    publica sin su guía completa** (`guia.py`, que corre dentro de `construir.py`, se detiene si falta una o si regala la jugada). En los ejercicios
+    sueltos sale del tema (`PZ_BUSCA`); las líneas muestran su intención y los finales, si es ganar o salvar tablas. El examen no orienta.
+  - **Una jugada buena no es un error** (REGLA de Sergio, 30-dic: "revísalo junto a Stock"): si Stockfish dice que te quita 5 puntos de 100 o menos de
+    posibilidades de ganar frente a la del plan, se avisa que también es buena, no cuenta como error y se busca la del plan (`tb`, también de `guia.py`).
   - **Platino** (elegido por Sergio, v105: "Oro a tu ritmo y un examen corto"): todos en oro, sin que sean seguidos, y a los 3 días un examen de 8 al
     azar (`CMPL`; todos si hay menos) sin un solo error, en el repaso o por el botón. Si falla, los oros se quedan y lo intenta al día siguiente;
     si ya llevaba limpia la muestra normal del repaso, el repaso queda aprobado.
@@ -1110,7 +1117,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
 - 29-dic (v97): el plan de 11 escalones y el camino dibujado, con 11 mundos, laboratorio y 18 jugadores (5.4p).
 - 29-dic (v96): caricaturas propias de seis grandes jugadores en el camino de Estudiar, en lugar de las fotos (5.4p).
-- 30-dic (v108): en la práctica por caminos, la tarjeta dice "Ejercicio 8 de 17", la raya de ese ejercicio parpadea y al subir medallas el título dice "Oro 1/6" (5.4p). Ventana "Videoclase del día" (5.4r). Las piezas "se toman" y reglas nuevas de guion y voz (5.4q).
+- 30-dic (v108): en la práctica por caminos, la tarjeta dice "Ejercicio 8 de 17", la raya de ese ejercicio parpadea y al subir medallas el título dice "Oro 1/6" (5.4p). Cada jugada del reto dice qué busca el plan y las otras jugadas buenas ya no cuentan como error (5.4p). Ventana "Videoclase del día" (5.4r). Las piezas "se toman" y reglas nuevas de guion y voz (5.4q).
 - 30-dic (v107): videoclase "Cómo pensar" (11:26, 10 capítulos, 17 caminos), la primera de El Ascenso, `casillas.py` (5.4q) y la hoja "Lecciones" en páginas cuando no caben todas.
 - 30-dic (v106): flecha para volver atrás en todas las pantallas con tablero, y la tarjeta de una línea ya no se queda sobre otra (1.12c).
 - 29-dic (v101): la equis vuelve siempre al menú anterior, un nivel a la vez (1.12c).

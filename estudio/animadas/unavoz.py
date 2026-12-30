@@ -5,10 +5,13 @@ _l=torch.load;torch.load=lambda *a,**k:_l(*a,**{**k,'weights_only':False})
 from resemblyzer import VoiceEncoder
 import estudio as e,hacer as H
 G=e.lee(sys.argv[1]);E=VoiceEncoder('cpu',verbose=False);M=[]
-for i in range(1,len(G['caps'])+1):
-    b=f"{H.VOCES}/{G['id']}-{i}";x,sr=sf.read(b+'.wav');x=x if x.ndim==1 else x[:,0];A=[]
-    for a,c in json.load(open(b+'.json'))['seg']:
+Z=0
+for i,C in enumerate(G['caps']):
+    if i%e.POR==0:b=f"{H.VOCES}/{G['id']}-t{i//e.POR+1}";x,sr=sf.read(b+'.wav');x=x if x.ndim==1 else x[:,0];Z=0
+    k=sum(len(S['esc']) for S in C['seg']);A=[]
+    for a,c in json.load(open(b+'.json'))['seg'][Z:Z+k]:
         if c-a>1.6:y=librosa.resample(x[int(a*sr):int(c*sr)].astype('float32'),orig_sr=sr,target_sr=16000);A.append(E.embed_utterance(y/max(.01,abs(y).max())*.7))
+    Z+=k
     v=np.mean(A,0);M.append(v/np.linalg.norm(v))
 M=np.array(M);S=M@M.T;n=len(M);mal=0
 for i in range(n):
