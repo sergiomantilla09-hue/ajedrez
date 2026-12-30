@@ -2,7 +2,7 @@
 # El id no se cambia nunca: con él se guarda el progreso de Sergio. Regla completa: DISENO.md 5.4p
 # id | título (16 letras como mucho) | qué se aprende | tema | práctica (vacío = la del tema) | página del libro | material (de dónde salió, si es nuevo)
 
-== 1 | 1120 a 1200 | Tus primeros planes | 30 | 900
+== 1 | 1120 a 1200 | Tus primeros planes | 30 | 900 | Pensar antes de mover, no dejar piezas sueltas y salir de la apertura con un plan.
 doble-caballo | Doble de caballo | Un caballo que da jaque y ataca otra pieza gana material. | tactica | fork | 97
 clavada | Clava y remata | Una pieza clavada no se mueve: atácala otra vez, mejor con un peón. | tactica | pin | 97
 descubierto | Descubierto | Mueve una pieza con jaque y deja que ataque la que estaba detrás. | tactica | discoveredAttack | 98
@@ -38,7 +38,7 @@ trampas-dama | Dama temprana | Castiga a la dama que sale en la jugada 2 y no le
 trampas-raras | Aperturas raras | Castiga el peón que defiende con f6 y no te lances con la dama. | apertura | trampa
 examen-1 | Cuatro golpes | Cuatro posiciones mezcladas sin avisar el tema: reconoce el patrón tú solo. | calculo | mix
 
-== 2 | 1200 a 1300 | Responde y ataca | 35 | 1000
+== 2 | 1200 a 1300 | Responde y ataca | 35 | 1000 | Responder a las defensas más comunes, atacar el enroque y ganar los finales de torre básicos.
 cuanto-pienso | Usa tu reloj | En cada jugada crítica gasta tiempo; en las obvias, no. | habito |  | 87
 tres-peones | Calcula tres | Ve tres jugadas tuyas por adelantado: un peón entregado abre paso a otro. | calculo | advancedPawn | 101
 defensor | Sin defensor | Si una pieza evita el mate, elimínala primero. | tactica | capturingDefender | 100
@@ -77,7 +77,7 @@ gambito-real | Gambitos serios | Qué compensación basta contra una defensa cor
 critica | Momento crítico | Reconoce la jugada que decide y gasta ahí tu tiempo. | calculo | gui
 examen-2 | Partida modelo 1 | Une apertura, plan y remate en una partida propia comentada. | calculo | mix
 
-== 3 | 1300 a 1400 | Planes propios | 40 | 1200
+== 3 | 1300 a 1400 | Planes propios | 40 | 1200 | Hacer planes propios, armar tu primer repertorio y calcular tres jugadas candidatas.
 damiano | Mate de Damiano | Sacrificar torres en h8 para que la dama llegue con jaque. | mate | mateIn3 | 90
 rayos-x | Rayos X | Una pieza actúa a través de otra: cuenta también lo que está detrás. | tactica | xRayAttack | 98
 boden | Mate de Boden | Dos alfiles cruzados castigan el enroque largo abierto. | mate | bodenMate | 93
@@ -105,7 +105,7 @@ sorpresa | Arma sorpresa | Una segunda apertura para rivales preparados. | apert
 finales-peon-2 | Casillas clave | Casillas conjugadas en finales de peones. | final | pawnEndgame | 205
 examen-3 | Partida modelo 2 | Encuentra el plan en cinco posiciones sin golpe táctico. | estrategia | gui
 
-== 4 | 1400 a 1500 | Lee los peones | 45 | 1400
+== 4 | 1400 a 1500 | Lee los peones | 45 | 1400 | Leer la estructura de peones y sacar de ella el plan, para atacar o para defender.
 molino | El molino | Descubiertos en cadena: torre y alfil barren la séptima fila. | tactica | discoveredAttack | 98
 greco | Mate de Greco | Alfil que corta la salida y dama o torre por la columna h. | mate | mateIn2
 lado-corto | Lado largo | Coloca la torre del lado largo para dar jaques desde lejos. | final | rookEndgame | 209
@@ -136,7 +136,7 @@ cierre | Cierra el centro | Con centro cerrado ataca por el flanco de tu cadena.
 ataque-defensa | Doble función | Una jugada que hace las dos cosas. | defensa
 examen-4 | Partida modelo 3 | Convierte una ventaja pequeña hasta el final. | estrategia
 
-== 5 | 1500 a 1600 | Armas con fondo | 55 | 1600
+== 5 | 1500 a 1600 | Armas con fondo | 55 | 1600 | Aperturas con más fondo, frenar el plan del rival y jugar en dos frentes.
 obstruye | Tapa la salida | Obliga al rival a ocupar la casilla por donde escapaba su rey. | tactica | mateIn2 | 98
 arabian | Mate árabe | Torre y caballo dan mate en el rincón. | mate | arabianMate | 96
 despeje | Despeja la línea | Sacrifica la pieza propia que estorba en la casilla o la línea. | tactica | clearance
@@ -160,7 +160,7 @@ sac-calidad-2 | Da la calidad | Entrega torre por pieza menor sin táctica inmed
 peon-pasado-2 | Pasado central | Apóyalo con piezas y cambia las que bloquean. | estrategia
 examen-5 | Partida modelo 4 | Analiza una partida tuya sin motor y compara después. | calculo | gui
 
-== 6 | 1600 a 1700 | Un solo plan | 60 | 1800
+== 6 | 1600 a 1700 | Un solo plan | 60 | 1800 | Unir apertura, medio juego y final en un solo plan, y elegir tu repertorio.
 pillsbury | Mate Pillsbury | Torre en la columna g y alfil en la gran diagonal. | mate | mateIn2 | 94
 jugada-quieta | Jugada tranquila | A veces gana una jugada sin jaque ni captura. | calculo | quietMove
 peon-colgante | Peones colgantes | Avanza en el momento justo o prepárate para defenderlos. | estrategia
@@ -182,7 +182,7 @@ repertorio-2 | Repertorio hondo | Líneas principales, finales a los que llegan 
 defensa-larga | Aguanta | Defiende una posición mala cuarenta jugadas. | defensa
 examen-6 | Examen 6 | Demuestra que el escalón 6 ya es tuyo. | calculo | mix
 
-== 7 | 1700 a 1800 | Entran los maestros | 70 | 2000
+== 7 | 1700 a 1800 | Entran los maestros | 70 | 2000 | Aprender de los maestros: maniobras largas, ataques de largo plazo y finales exactos.
 damas-final | Final de damas | El peón más avanzado manda; esconde el rey de los jaques. | final | queenEndgame
 red-mate | Red de mate | Quita casillas de huida antes de dar jaque. | mate | exposedKing
 calculo-7 | Siete jugadas | Calcula hasta una posición tranquila y vuelve sin perderte. | calculo
@@ -199,7 +199,7 @@ rey-camina | El rey viaja | Lleva el rey a un lugar seguro antes de abrir la pos
 sac-intuitivo | Sacrificio a ojo | Cuando no se puede calcular todo: cuenta atacantes y defensores. | mate | sacrifice
 examen-7 | Examen 7 | Demuestra que el escalón 7 ya es tuyo. | calculo | mix
 
-== 8 | 1800 a 1900 | Gana sin regalos | 80 | 2200
+== 8 | 1800 a 1900 | Gana sin regalos | 80 | 2200 | Convertir ventajas pequeñas, defender con exactitud y ganar posiciones iguales.
 transformar | Cambia ventaja | Pasa de ataque a final ganado en el momento correcto. | estrategia
 erizo | Posición erizo | Espera sin debilidades y rompe con b5 o d5. | estrategia
 serie | Diez aciertos | Resuelve diez seguidos sin fallar; la constancia vale más que la velocidad. | habito | mix
@@ -215,7 +215,7 @@ finales-comp | Final complejo | Torre y pieza menor con peones: plan antes que c
 cambio-ritmo | Cambia de flanco | Ataca en un lado para ganar en el otro. | estrategia
 examen-8 | Examen 8 | Demuestra que el escalón 8 ya es tuyo. | calculo | mix
 
-== 9 | 1900 a 2000 | Aire de torneo | 90 | 2400
+== 9 | 1900 a 2000 | Aire de torneo | 90 | 2400 | Prepararte como en un torneo: el rival, tus ideas propias y el cálculo sin tablero.
 dama-torre | Dama vs. torre | Domina con jaques y zugzwang. | final | queenRookEndgame | 118
 novedad | Prepara un rival | Estudia sus partidas y elige una línea incómoda para él. | apertura | gui
 visualiza-3 | A ciegas | Juega diez jugadas sin mirar el tablero. | calculo | veryLong
@@ -227,7 +227,7 @@ anti-tablas | Rival cerrado | Crea lucha contra quien solo busca tablas. | estra
 resistencia | Cinco horas | Mantén la concentración hasta la última jugada. | habito
 examen-9 | Examen 9 | Demuestra que el escalón 9 ya es tuyo. | calculo | mix
 
-== 10 | 2000 a 2100 | Noche de campeones | 100 | 2600
+== 10 | 2000 a 2100 | Noche de campeones | 100 | 2600 | Sostener la iniciativa, ganar finales que parecen tablas y decidir bien con poco tiempo.
 torre-alfil | Torre y alfil | Defiéndete en el rincón del color contrario al alfil. | final |  | 118
 catalana | Alfil en g2 | Presión larga sobre la diagonal y el flanco de dama. | apertura | ap=Catalana | 121
 trampas-gd2 | Trampas de dama | Castiga el ataque doble que no vieron y no te aferres al peón de c4. | apertura | trampa
@@ -237,6 +237,6 @@ estudios | Estudios | Resuelve composiciones para entrenar precisión. | calculo
 modelo-propio | Tus partidas | Haz un informe de tus veinte últimas y ataca el fallo más repetido. | habito
 examen-10 | Examen 10 | Demuestra que el escalón 10 ya es tuyo. | calculo | mix
 
-== 11 | 2100 a 2200 | La coronación | 110 | 2800
+== 11 | 2100 a 2200 | La coronación | 110 | 2800 | Cerrar el camino: repertorio completo, cero ventajas perdidas y tu informe final.
 conversion | A rematar | De mejor a ganado en veinte jugadas. | final
 coronacion | La coronación | Una partida larga contra el nivel 2200 de la máquina, sin ayudas. | calculo | gui
