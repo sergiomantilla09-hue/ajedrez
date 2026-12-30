@@ -670,7 +670,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
     rápidas con reloj de menos de 10 minutos no cuentan) y ejercicios resueltos (`n[t].z`). Informan, no bloquean.
   - El peón marca dónde vas; el mapa abre ahí y, al aprobar un estudio, salta al escaque siguiente. Si te alejas, el botón de abajo cambia a
     "Volver a donde voy".
-  - Colores: naranja, donde vas; verde con chulo, aprobado; verde con estrella, dominado; rojo con brillo, toca repasarlo; morado, laboratorio.
+  - Colores: naranja, donde vas; verde con su medalla, aprobado o dominado; rojo con brillo, toca repasarlo; morado, laboratorio.
   - `cmPlano` acomoda todo según el ancho, sin tapar nunca un escaque ni el sendero. El jugador que no cabe baja al mundo anterior. Cada mundo es
     un SVG aparte con `content-visibility`, para que el mapa largo se deslice fluido.
   - **Grandes jugadores: caricaturas propias, no fotos** (pedido de Sergio). 18 por ahora, y quiere más. La cara base está en `grandes/*.svg` y
@@ -694,6 +694,15 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
     escribe él, `r`), 15 de 20 ejercicios mezclados y las partidas de `CMX` a 15+10. Dejar una partida a medias la pierde. Se puede empezar el
     escalón siguiente, pero no el que viene después, sin aprobarlo.
   - Del plan faltan en la app: explicar el plan en 5 posiciones nuevas, el rival que se desvía en 5 aperturas y los finales del examen.
+- **Medallas** (pedido de Sergio: "que platinar sea un reto"): bronce (peón), plata (caballo), oro (dama) y platino (rey). Cada reto da de 0 a 100
+  puntos: 70 por acertar y 30 por soltura; la partida comentada puntúa cada jugada. **Pasarlo ya es bronce**, 70 plata, 85 oro y 95 platino, y con
+  un solo error no hay platino. Los números están en `MDP` y `cmPts`; no se ablandan sin que él lo pida.
+  - La soltura compara el tiempo con lo que pide cada ejercicio (`par`): hasta ahí da todo y al cuádruple, nada. Pensar bien nunca impide la plata.
+  - Durante el reto, la medalla junto al título dice para cuál vas todavía. Al terminar se dice qué costó puntos.
+  - Ya aprobado, "Ir por la plata / el oro / el platino" repite el reto completo. **Intentarlo no quita nada**: la medalla solo sube y el repaso no se
+    mueve. Los caminos se juegan de seguido, una vez cada uno. El repaso no da medalla. Lo aprobado antes de esto vale bronce.
+  - El escaque lleva la medalla **más baja** de sus prácticas, en el círculo de estado: para platinarlo hay que platinarlas todas. El examen no lleva.
+  - Se guarda en `p[id].m` (1 a 4) y `p[id].pt`. Se prueba con `plan/probar-medallas.py`.
 - **Refuerzo** junta los fallos de retos, repasos, ejercicios por tema y partidas analizadas, cada uno **con su razón**.
 - **Aperturas: siempre los dos lados**, castigar el error típico y no caer en la trampa. Si Castígalos ya tiene esa trampa, se enlaza.
 - **La fuente está en `plan/`** y `camino.json` se genera, no se edita: `estudios.txt` (un estudio por línea y sus prácticas), `peldanos.txt` (cada
@@ -712,6 +721,10 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - Se llama **videoclase** (palabra de Sergio) en todos los botones y portadas, para que se sepa dónde hay una clase para aprender.
 - **Un estudio = un solo video** que agota un tema: "si juega esto, respondes esto, y si después esto otro...". Dura lo que pida el tema
   (el Sistema Colle, 12:33). No se hacen lecciones de una sola jugada: un golpe suelto es un ejercicio y va al tablero normal (5.4p).
+- **El Colle es el modelo** (Sergio, 29-dic: "que las videoclases se vean como el Colle... como debe quedar"). Toda videoclase, nueva o vieja, lleva
+  lo mismo: motor 2D de `animadas/motor.js`, los cuatro estilos con sus botones, voz grabada, capítulos, caminos con nombre y práctica en el
+  tablero. **No se publica ninguna con otro formato.** Las tres de antes (Dos Caballos `ulvestad`, `higado` y `stafford`) no le gustaron: se rehacen
+  así, empezando por Dos Caballos, y solo siguen en la app hasta que su reemplazo esté aprobado. Sus ids y su progreso no cambian.
 - **Se hace uno, se muestra y se espera el visto bueno de Sergio** antes de empezar otro. Calidad, no cantidad.
 - **Capítulos y caminos**: un capítulo por tipo de respuesta del rival; dentro, cada camino vuelve a la posición de la que sale y su nombre se
   ve sobre el tablero. Botón de capítulos, barra marcada, "Seguir en m:ss" si se dejó a medias.
@@ -1065,6 +1078,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v101): la equis vuelve siempre al menú anterior, un nivel a la vez (1.12c).
 - 29-dic (v100): El Ascenso, el camino de Estudiar con once mundos a la manera de once artistas (5.4p).
 - 29-dic (v99): el plan arranca con «Cómo pensar». El escalón 1 no lleva laboratorio y tiene una sola apertura de blancas y dos defensas; el Colle y el Stonewall pasan al 2. Una práctica ya empezada sigue abierta aunque el plan mueva su estudio (5.4p).
+- 29-dic (v102): medallas en los retos (5.4p) y el Colle como modelo escrito de toda videoclase (5.4q).
 - 29-dic (v98): botón "Saltar variante", "Saltar" en la práctica y botones propios de cada estilo en la videoclase (5.4q).
 - 29-dic (v95): la videoclase pasa a 2D con cuatro estilos para elegir, y la voz ya no se devuelve en el iPhone (5.4q).
 - 29-dic (v94): Estudiar es un mapa de escaques que se desliza y sube hasta 2200, con seis ambientes (5.4p).
