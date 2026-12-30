@@ -110,6 +110,7 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 | Anterior, siguiente, inicio, final, reiniciar | flechas `‹ ›` | `k-paso` azul |
 | Deshacer | flecha que regresa | `k-deshacer` naranja |
 | Girar el tablero | dos flechas | `k-girar` celeste |
+| Volver atrás (arriba, junto al caballo) | flecha a la izquierda | `mbtn` `#bAtras` (1.12c) |
 | Pista | bombillo | `k-pista` amarillo |
 | Solución | ojo | `k-solucion` violeta |
 | Jugar con la voz | micrófono | `k-mic` rojo |
@@ -160,7 +161,7 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   casillas abajo.
 - La mascota no copia a nadie (ni Duolingo ni otras): es una pieza de caballo con cara.
 
-### 1.6b Botones "a punto" (30-dic, v105)
+### 1.6b Botones "a punto" (30-dic, v107)
 - Pedido de Sergio: al pasar el mouse, los botones se ven **como que están a punto de activarse**; no "marcados" ni elegidos. Por eso **no
   llevan borde**: el botón toma impulso (crece apenas), se aclara y le sale un resplandor. Al pulsarlo se hunde.
 - **En el celular**, lo mismo mientras el dedo está encima: se enciende de una, se hunde y al soltar se apaga despacio. Nunca se queda pegado.
@@ -271,6 +272,13 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 - Un video vuelve a la ventana donde se tocó: Castígalos, Aperturas, Lecciones, la ficha del estudio, Mi progreso u Hoy.
 - El Resumen de una partida vuelve a Analizar, con su lista; el análisis guiado, al Resumen; Esquinas y Otra foto, a
   «¿Quién mueve?»; Cancelar al grabar una línea, a Aperturas; «El reto», abierto en pleno reto, al reto.
+- **En toda pantalla con tablero hay una flecha de volver** (`#bAtras`), arriba, al lado del caballo; nunca se queda uno sin
+  salida (30-dic). Lleva al menú de donde sale lo que se está jugando: el reto, a su ficha; una apertura, a Aperturas; una trampa,
+  a Castígalos; un ejercicio, a Ejercicios; la línea guiada, a su apertura; el editor y el análisis, a la partida tal como
+  estaba; jugar y el juego guiado, al inicio. Después, la equis sigue subiendo hasta el inicio, sin regresar al tablero.
+  Dejar una partida del examen pregunta antes, porque cuenta como perdida. Un modo nuevo se agrega en `atras()`.
+- En el teléfono el turno se abrevia («Blancas») para que quepan la flecha y el título completo.
+- La tarjeta «Qué plantea esta línea» se cierra sola al salir de su línea.
 - **Cómo se hace:** si lo anterior quedó abierto debajo, basta cerrar. Si no, quien abre la ventana guarda en
   `DE[ventana]` cómo volver (o `null` si viene del tablero), y la equis termina en `equis(ventana)` o `hojaX(ventana)`.
   En Estudiar se baja de nivel con `cmBaja(id)`. Una ventana nueva hace lo mismo y se agrega al tramo `equis` de la auditoría.
@@ -711,14 +719,17 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
     final. Cuenta cada jugada equivocada y cada pista (una vez por jugada). Las jugadas que "también son buenas" no cuentan como error.
   - Un ejercicio es: un camino del estudio, un ejercicio del tema, una cara de la trampa, una línea o un final (cada intento perdido es un error).
     La partida comentada es uno solo: cuentan los errores que marca el entrenador.
-  - **El reto se aprueba cuando todos tienen medalla, y vale lo que el más flojo.** Ya aprobado, "Ir por la plata / el oro" repite solo los que no
-    están en oro. Una medalla ganada nunca baja, tampoco al fallar un repaso, y las de antes de la v103 se respetan (`cmG` las traduce).
-  - **Platino**: el reto entero, seguido y sin un error (la racha, `p.pl`), y otra racha igual al menos 3 días después, en el repaso o por el botón.
-    Si la racha se corta en el repaso con la muestra normal ya limpia, el repaso queda aprobado.
+  - **El reto se aprueba cuando todos tienen medalla, y vale lo que el más flojo.** Una medalla ganada nunca baja, tampoco al fallar un repaso, y las
+    de antes de la v103 se respetan (`cmG` las traduce).
+  - **La ficha muestra un solo total** ("7 de 26 hechos", una casilla por ejercicio pintada con su medalla), nunca "x de 26" por cada medalla: Sergio
+    entendió que había que sacar 26 de cada una (v105). **"Subir N a oro"** repite solo los de plata y bronce, también sin haber terminado el reto.
+  - **Platino** (elegido por Sergio, v105: "Oro a tu ritmo y un examen corto"): todos en oro, sin que sean seguidos, y a los 3 días un examen de 8 al
+    azar (`CMPL`; todos si hay menos) sin un solo error, en el repaso o por el botón. Si falla, los oros se quedan y lo intenta al día siguiente;
+    si ya llevaba limpia la muestra normal del repaso, el repaso queda aprobado.
   - El repaso sigue pidiendo cero errores. Durante el reto, la medalla junto al título dice cuál lleva el ejercicio de ahora.
   - La lección lleva la medalla **más baja** de sus prácticas y, debajo, **cuántos ejercicios van en oro, plata y bronce y de cuántos** (`.cmqt`,
     pedido de Sergio). El examen no lleva.
-  - Se guarda en `p[id].g` (una por ejercicio, 0 a 3), `p[id].pl` y `p[id].m` (4 = platino). Todo pasa por `cmPaso` y `cmPremio`. Se prueba con
+  - Se guarda en `p[id].g` (una por ejercicio, 0 a 3), `p[id].pl` (desde cuándo corren los 3 días) y `p[id].m` (4 = platino). Todo pasa por `cmPaso` y `cmPremio`. Se prueba con
     `plan/probar-medallas.py`. No se ablanda sin que él lo pida.
 - **Refuerzo** junta los fallos de retos, repasos, ejercicios por tema y partidas analizadas, cada uno **con su razón**.
 - **Aperturas: siempre los dos lados**, castigar el error típico y no caer en la trampa. Si Castígalos ya tiene esa trampa, se enlaza.
@@ -1008,6 +1019,8 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   tamaño va en px con `--cab`, y la auditoría mira que el dibujo quede adentro.
 - **La equis dejaba en un tablero cualquiera.** El inicio y las ventanas se cerraban antes de abrir la siguiente, y
   nadie recordaba de dónde se venía. Ahora cada apertura lo guarda (1.12c) y la auditoría recorre las vueltas.
+- **Un reto no tenía salida a la vista, y encima quedaba la tarjeta de otra apertura.** La tarjeta salía con un retraso y no
+  miraba si uno ya estaba en otra parte. Ahora comprueba que siga siendo su línea, y la flecha de volver está siempre (1.12c).
 
 ---
 
@@ -1092,12 +1105,14 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
 - 29-dic (v97): el plan de 11 escalones y el camino dibujado, con 11 mundos, laboratorio y 18 jugadores (5.4p).
 - 29-dic (v96): caricaturas propias de seis grandes jugadores en el camino de Estudiar, en lugar de las fotos (5.4p).
+- 30-dic (v106): flecha para volver atrás en todas las pantallas con tablero, y la tarjeta de una línea ya no se queda sobre otra (1.12c).
 - 29-dic (v101): la equis vuelve siempre al menú anterior, un nivel a la vez (1.12c).
 - 29-dic (v100): El Ascenso, el camino de Estudiar con once mundos a la manera de once artistas (5.4p).
 - 29-dic (v99): el plan arranca con «Cómo pensar». El escalón 1 no lleva laboratorio y tiene una sola apertura de blancas y dos defensas; el Colle y el Stonewall pasan al 2. Una práctica ya empezada sigue abierta aunque el plan mueva su estudio (5.4p).
 - 29-dic (v102): medallas en los retos (5.4p) y el Colle como modelo escrito de toda videoclase (5.4q).
 - 30-dic (v104): El Ascenso rediseñado: franja de once niveles, lecciones en lista y panel del nivel, en los dos estilos (5.4p).
 - 30-dic (v103): la medalla se gana ejercicio por ejercicio y El Ascenso cuenta cuántos van en oro, plata y bronce (5.4p).
+- 30-dic (v105): un solo total de medallas en la ficha, "Subir N a oro" y platino con examen corto (5.4p).
 - 29-dic (v98): botón "Saltar variante", "Saltar" en la práctica y botones propios de cada estilo en la videoclase (5.4q).
 - 29-dic (v95): la videoclase pasa a 2D con cuatro estilos para elegir, y la voz ya no se devuelve en el iPhone (5.4q).
 - 29-dic (v94): Estudiar es un mapa de escaques que se desliza y sube hasta 2200, con seis ambientes (5.4p).
@@ -1106,7 +1121,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v90): Estudiar pasa a 35 estudios completos y los 40 temas sueltos van a Ejercicios (5.4p). Reto nuevo: todos los caminos de un estudio.
 - 29-dic (v89): el camino hacia 2200 (5.4p): 212 peldaños con retos, repasos, refuerzo y examen por tramo; 12 lecciones de trampas con las dos caras. Junta v83 a v88.
 - 29-dic (v87): sección "Estudiar" (5.4o): tres lecciones propias con 20 patrones y práctica en la que el rival elige al azar por dónde seguir. El inicio en horizontal y computador pasa a cuatro tarjetas por fila.
-- **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v105).
+- **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v107).
 
 ## 9. Pendientes
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.
