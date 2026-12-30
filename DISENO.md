@@ -1096,7 +1096,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
 - 29-dic (v97): el plan de 11 escalones y el camino dibujado, con 11 mundos, laboratorio y 18 jugadores (5.4p).
 - 29-dic (v96): caricaturas propias de seis grandes jugadores en el camino de Estudiar, en lugar de las fotos (5.4p).
-- 30-dic (v107): videoclase "Cómo pensar" (11:26, 10 capítulos, 17 caminos), la primera de El Ascenso, y `casillas.py` (5.4q).
+- 30-dic (v107): videoclase "Cómo pensar" (11:26, 10 capítulos, 17 caminos), la primera de El Ascenso, `casillas.py` (5.4q) y la hoja "Lecciones" en páginas cuando no caben todas.
 - 30-dic (v106): flecha para volver atrás en todas las pantallas con tablero, y la tarjeta de una línea ya no se queda sobre otra (1.12c).
 - 29-dic (v101): la equis vuelve siempre al menú anterior, un nivel a la vez (1.12c).
 - 29-dic (v100): El Ascenso, el camino de Estudiar con once mundos a la manera de once artistas (5.4p).
