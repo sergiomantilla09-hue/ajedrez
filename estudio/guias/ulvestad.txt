@@ -1,0 +1,66 @@
+e4 > e5 | Ocupa tu parte del centro.
+e4 e5 Nf3 > Nc6 | Defiende tu peón sacando una pieza.
+e4 e5 Nf3 Nc6 Bc4 > Nf6 | Desarrolla y ataca algo suyo.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 > d5 | Dos piezas miran junto a tu rey. Cierra el camino.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 > b5 | Todos toman aquí. Tú busca un golpe de costado.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 dxc6 > bxc4 | Hubo un intercambio de golpes. Cobra lo tuyo.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 dxc6 bxc4 Nc3 > h6 | Ese caballo ya no asusta. Pregúntale a dónde va.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 dxc6 bxc4 Nc3 h6 Nf3 > Bd6 | Saca una pieza que mire hacia su enroque.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 dxc6 bxc4 Nc3 h6 Nf3 Bd6 O-O > e4 | Su caballo cuida al rey. Échalo.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 dxc6 bxc4 Nc3 h6 Nf3 Bd6 O-O e4 Ne1 > Bxh2+ | El guardián se fue. Abre la puerta, aunque cueste.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 dxc6 bxc4 Nc3 h6 Nf3 Bd6 O-O e4 Ne1 Bxh2+ Kxh2 > Ng4+ | Su rey está fuera. Trae otra pieza con jaque.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 dxc6 bxc4 Nc3 h6 Nf3 Bd6 O-O e4 Ne1 Bxh2+ Kxh2 Ng4+ Kg1 > Qh4 | Volvió a casa. Que llegue tu pieza más fuerte.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 dxc6 bxc4 Nc3 h6 Nf3 Bd6 O-O e4 Ne1 Bxh2+ Kxh2 Ng4+ Kg1 Qh4 d4 > Qh2# | Todo apunta al mismo sitio. Remata.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 dxc6 bxc4 Nc3 h6 Nf3 Bd6 O-O e4 Ne1 Bxh2+ Kxh2 Ng4+ Kg3 > Qd6+ | Salió a caminar. Corta su camino con jaque.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 dxc6 bxc4 Nc3 h6 Nf3 Bd6 O-O e4 Ne1 Bxh2+ Kxh2 Ng4+ Kg3 Qd6+ f4 > exf3+ | Tapó con un peón. Hay una captura que solo dura una jugada.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 dxc6 bxc4 Nc3 h6 Nf3 Bd6 O-O e4 Ne1 Bxh2+ Kxh2 Ng4+ Kg3 Qd6+ f4 exf3+ Kxf3 > Nh2+ | Hay un jaque que ataca dos cosas.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 dxc6 bxc4 Nc3 h6 Nf3 Bd6 O-O e4 Ne1 Bxh2+ Kxh2 Ng4+ Kh3 > Nxf2+ | Tu caballo tapa una línea. Destápala haciendo daño.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 dxc6 bxc4 Nc3 h6 Nf3 Bd6 O-O e4 Ne1 Bxh2+ Kxh2 Ng4+ Kh3 Nxf2+ Kh2 > Nxd1 | Cobra la pieza más grande.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bxb5 > Qxd5 | Ahora sí, recupera, y ataca dos cosas a la vez.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bxb5 Qxd5 Bxc6+ > Qxc6 | Retoma manteniendo tu diagonal.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bxb5 Qxd5 Bxc6+ Qxc6 O-O > Bb7 | Haz una batería contra su rey.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bxb5 Qxd5 Bxc6+ Qxc6 O-O Bb7 f3 > h6 | Taparon tu diagonal. Echa a la pieza molesta.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bxb5 Qxd5 Bxc6+ Qxc6 O-O Bb7 f3 h6 Nh3 > g5 | Rompe la tapa con tus peones.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bxb5 Qxd5 Bxc6+ Qxc6 O-O Bb7 f3 h6 Nh3 g5 Nf2 > g4 | Sigue empujando contra la tapa.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bxb5 Qxd5 Bxc6+ Qxc6 O-O Bb7 f3 h6 Nh3 g5 Nf2 g4 fxg4 > Qxg2# | Destapó la diagonal. Remata.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bxb5 Qxd5 Bxc6+ Qxc6 O-O Bb7 f3 h6 Nh3 g5 Nf2 g4 d3 > gxf3 | No quiso tomar. Abre tú.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bxb5 Qxd5 Bxc6+ Qxc6 O-O Bb7 f3 h6 Nh3 g5 Nf2 g4 d3 gxf3 Qxf3 > Qxf3 | Cambiar también sirve: mira las líneas que quedan.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bxb5 Qxd5 Bxc6+ Qxc6 O-O Bb7 f3 h6 Nh3 g5 Nf2 g4 d3 gxf3 Qxf3 Qxf3 gxf3 > Rg8+ | Hay una columna abierta hacia su rey.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bxb5 Qxd5 Bxc6+ Qxc6 O-O Bb7 f3 h6 Nh3 g5 Nf2 g4 d3 gxf3 Qxf3 Qxf3 gxf3 Rg8+ Kh1 > Bxf3# | Su rey está en la esquina. Remata.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bxb5 Qxd5 Bxc6+ Qxc6 O-O Bb7 Nf3 > g5 | Una pieza suya tapa todo. Prepárate para echarla.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bxb5 Qxd5 Bxc6+ Qxc6 O-O Bb7 Nf3 g5 Nxe5 > Qxg2# | La pieza que tapaba se fue. Remata.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bf1 > Nxd5 | El alfil ya no apunta. Ahora sí puedes retomar.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bf1 Nxd5 Nxf7 > Kxf7 | Copió un ataque sin tener todas las piezas. Acepta.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bf1 Nxd5 Nxf7 Kxf7 Qf3+ > Kg8 | Vuelve a casa por el camino seguro.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bf1 Nxd5 Nxf7 Kxf7 Qf3+ Kg8 Bxb5 > Nd4 | Hay un salto que ataca dos cosas.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bf1 Nxd5 Bxb5 > Bb7 | Atacan a tu caballo. Cuídalo desarrollando.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bf1 Nxd5 Bxb5 Bb7 Nf3 > Bd6 | Defiende tu peón del centro con una pieza activa.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bf1 Nxd5 Bxb5 Bb7 Nf3 Bd6 O-O > O-O | Tienes piezas activas. Falta tu rey.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Nxf7 > Kxf7 | Se apuró. Acepta lo que te da.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Nxf7 Kxf7 Bd3 > Qxd5 | Tienes algo pendiente en el centro. Cóbralo.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 dxc6 bxc4 Nc3 h6 Nf3 Bd6 O-O e4 Re1 > O-O | Tu rey está en una columna peligrosa. Sácalo de ahí.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 dxc6 bxc4 Nc3 h6 Nf3 Bd6 O-O e4 Re1 O-O Nxe4 > Nxe4 | Cambia lo que se metió en tu centro.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 dxc6 bxc4 Nc3 h6 Nf3 Bd6 O-O e4 Re1 O-O Nxe4 Nxe4 Rxe4 > Be6 | Suma tu otra pieza larga al juego.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 dxc6 bxc4 Qe2 > Qd5 | Atacan dos cosas. Defiende ambas con una sola pieza.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 dxc6 bxc4 Qe2 Qd5 O-O > Bd6 | Desarrolla mirando a su rey.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 dxc6 bxc4 Qe2 Qd5 O-O Bd6 Nc3 > Qxc6 | Queda un peón suyo suelto. Cóbralo y sal del ataque.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bxb5 Qxd5 Bxc6+ Qxc6 O-O Bb7 Qf3 > e4 | Te propone cambiar damas en la diagonal. Échala con tiempo.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bxb5 Qxd5 Bxc6+ Qxc6 O-O Bb7 Qf3 e4 Qb3 > O-O-O | Pon tu rey a salvo y una torre en juego.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bxb5 Qxd5 Nc3 > Qxg2 | Atacan a tu dama. Aprovecha para entrar en su campo.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bxb5 Qxd5 Nc3 Qxg2 Qf3 > Qxf3 | Acepta el cambio: el final te conviene.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bxb5 Qxd5 Nc3 Qxg2 Qf3 Qxf3 Nxf3 > Bd7 | Sácate la clavada desarrollando.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bf1 > Nd4 | Su alfil se fue lejos. Mira hacia el centro, sin tomar todavía.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bf1 Nd4 c3 > Nxd5 | Te atacan, pero su otra pieza está suelta. Recupera con ataque.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bf1 Nd4 c3 Nxd5 Ne4 > Ne6 | Busca una buena casilla para la pieza atacada.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bf1 Nd4 c3 Nxd5 Ne4 Ne6 Bxb5+ > Bd7 | Jaque. Tapa desarrollando.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bf1 Nd4 c3 Nxd5 Ne4 Ne6 Bxb5+ Bd7 Bxd7+ > Qxd7 | Retoma y conecta tus piezas.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bf1 Nd4 c3 Nxd5 Ne4 Ne6 Bxb5+ Bd7 Bxd7+ Qxd7 O-O > Be7 | Prepara el enroque.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bf1 Nd4 d6 > Qxd6 | Te da un peón. ¿Con qué te conviene tomar?
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bf1 Nd4 d6 Qxd6 Nxf7 > Qc6 | Parece un doble ataque. Tú amenaza algo mayor.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bf1 Nd4 d6 Qxd6 Nxf7 Qc6 Nxh8 > Nxc2+ | Se distrajo en la esquina. Entra con jaque.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bf1 Nd4 d6 Qxd6 Nxf7 Qc6 Nxh8 Nxc2+ Qxc2 > Qxc2 | Cobra la pieza más grande.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bf1 Nd4 Nf3 > Qxd5 | Tu pieza del centro necesita apoyo. Centraliza.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bf1 Nd4 Nf3 Qxd5 Be2 > Bb7 | Arma tu batería en la diagonal.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bb3 > Nd4 | Pregúntale a ese alfil desde el centro.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bb3 Nd4 O-O > Bd6 | Cuida tu peón y desarrolla.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bb3 Nd4 O-O Bd6 d3 > O-O | Tu rey primero: lo demás puede esperar.

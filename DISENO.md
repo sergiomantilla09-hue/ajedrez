@@ -161,7 +161,7 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   casillas abajo.
 - La mascota no copia a nadie (ni Duolingo ni otras): es una pieza de caballo con cara.
 
-### 1.6b Botones "a punto" (30-dic, v110)
+### 1.6b Botones "a punto" (30-dic, v111)
 - Pedido de Sergio: al pasar el mouse, los botones se ven **como que están a punto de activarse**; no "marcados" ni elegidos. Por eso **no
   llevan borde**: el botón toma impulso (crece apenas), se aclara y le sale un resplandor. Al pulsarlo se hunde.
 - **En el celular**, lo mismo mientras el dedo está encima: se enciende, **se hunde** (pedido de Sergio, 30-dic) y al soltar vuelve y se apaga despacio. Nunca se queda pegado.
@@ -729,6 +729,15 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
     de antes de la v103 se respetan (`cmG` las traduce).
   - **La ficha muestra un solo total** ("7 de 26 hechos", una casilla por ejercicio pintada con su medalla), nunca "x de 26" por cada medalla: Sergio
     entendió que había que sacar 26 de cada una (v105). **"Subir N a oro"** repite solo los de plata y bronce, también sin haber terminado el reto.
+  - **En qué ejercicio vas** (REGLA de Sergio, v110, para los retos de todos los niveles, también los que vengan; `cmBarra`): la tarjeta dice "Ejercicio 8 de 17" (antes "Tu turno") y qué medalla tiene; su raya en la barra
+    es más alta, con borde, y parpadea. El título lleva otra cuenta, la de la tanda: "Reto 1/17", o "Oro 1/6" si solo repites los que faltan.
+  - **Qué busca el plan, siempre a la vista** (REGLA de Sergio, 30-dic, para los retos de todos los niveles, también los que vengan): en cada jugada tuya,
+    la tarjeta orienta "por dónde van los tiros" sin nombrar la jugada, la casilla ni la pieza que la resuelve ("Su caballo está adelantado. Desarrolla
+    apuntándole."). Es parte del enunciado: no es pista ni baja la medalla. En los caminos sale de `estudio/guias/<id>.txt` y **ninguna lección se
+    publica sin su guía completa** (`guia.py`, que corre dentro de `construir.py`, se detiene si falta una o si regala la jugada). En los ejercicios
+    sueltos sale del tema (`PZ_BUSCA`); las líneas muestran su intención y los finales, si es ganar o salvar tablas. El examen no orienta.
+  - **Una jugada buena no es un error** (REGLA de Sergio, 30-dic: "revísalo junto a Stock"): si Stockfish dice que te quita 5 puntos de 100 o menos de
+    posibilidades de ganar frente a la del plan, se avisa que también es buena, no cuenta como error y se busca la del plan (`tb`, también de `guia.py`).
   - **Platino** (elegido por Sergio, v105: "Oro a tu ritmo y un examen corto"): todos en oro, sin que sean seguidos, y a los 3 días un examen de 8 al
     azar (`CMPL`; todos si hay menos) sin un solo error, en el repaso o por el botón. Si falla, los oros se quedan y lo intenta al día siguiente;
     si ya llevaba limpia la muestra normal del repaso, el repaso queda aprobado.
@@ -759,7 +768,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   lo mismo: motor 2D de `animadas/motor.js`, los cuatro estilos con sus botones, voz grabada, capítulos, caminos con nombre y práctica en el
   tablero. **No se publica ninguna con otro formato.** Las tres de antes (Dos Caballos `ulvestad`, `higado` y `stafford`) no le gustaron: se rehacen
   así, empezando por Dos Caballos, y solo siguen en la app hasta que su reemplazo esté aprobado. Sus ids y su progreso no cambian.
-- **Se hace uno, se muestra y se espera el visto bueno de Sergio** antes de empezar otro. Calidad, no cantidad.
+- **Una por noche, revisada y publicada sin esperar visto bueno** (Sergio, 30-dic; antes se le mostraba primero). Calidad, no cantidad.
 - **Capítulos y caminos**: un capítulo por tipo de respuesta del rival; dentro, cada camino vuelve a la posición de la que sale y su nombre se
   ve sobre el tablero. Botón de capítulos, barra marcada, "Seguir en m:ss" si se dejó a medias.
 - **"Ver otra vez"** siempre a la vista y con su letrero: repite el camino que se está viendo; si acaba de empezar, el anterior.
@@ -768,6 +777,11 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - **Botones con el material de su estilo** (Sergio: "no simples flechas sin más"): Clásico, relieve verde; Neón, tubo encendido; Madera, listón con
   vetas; Libro, grabado a tinta. Llevan las piezas de la app (`ART`): el peón es una jugada, el caballo salta de variante. El color fuerte es solo para
   pausa, saltar y la acción principal. Todo sale de las variables de `BOTONES` (`animadas/motor.js`): un estilo nuevo trae las suyas.
+- **Guion ameno** (REGLA de Sergio, 30-dic: "punto importante"; divertido, si se puede): imágenes cotidianas, una sonrisa de vez en cuando, frases cortas
+  y preguntas al que mira. Manda la claridad y la exactitud. Guion terminado, `ameno.py <id>` se lo da a Gemini, que sugiere; son comentarios, se elige.
+- **Las piezas se TOMAN, nunca "se comen"** (REGLA de Sergio, 30-dic), en guiones, prácticas y textos de la app.
+- **Una sola voz por videoclase, dos como mucho** (REGLA de Sergio, 30-dic: oía "muchas voces"). Cada toma salía con otra voz: se graba todo con
+  `gemini-3.8-flash-tts`, dos capítulos por toma, y `unavoz.py <id>` mide que todas las tomas suenen a la misma persona.
 - **Tono de clase**: con calma, el porqué de cada jugada, un solo acorde suave de fondo. La jugada cae cuando la voz la nombra.
 - **Honesto**: si la posición queda pareja o una defensa es buena, se dice. Se enseña también el error propio más común.
 - **Tablero plano, en 2D** (Sergio: en 3D las piezas "no se ven muy bien"; la voz y los efectos sí le encantan): las mismas piezas de la app
@@ -844,6 +858,13 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   peligro de mate); y las fases, una sola vez (terminaste la apertura, medio juego, final).
 - Si la jugada es mala, primero lo bueno que tenía ("Desarrollas el alfil, pero…") y luego
   lo que descuidaste. Máximo tres frases.
+
+### 5.4r Videoclase del día (30-dic, v110)
+- Pedido de Sergio: al abrir la app por primera vez cada día sale una ventana, "Videoclase del día", con el botón "Mírala ahora", que lleva a El Ascenso
+  con esa lección a la vista. `vdDia` en `index.html`; el día ya mostrado se guarda en `ajedrez-videodia` al cerrarla o tocar el botón.
+- Elige la más nueva sin terminar de ver. Con todas vistas, la primera cuyo reto falta. Sin nada pendiente, no sale.
+- Nunca interrumpe un reto, una partida con reloj, un video ni otra ventana. Si hay versión nueva, espera a que se aplique.
+- **Las videoclases se publican al terminarlas y revisarlas** (Sergio: "no esperes que yo te diga que publiques"), una por noche.
 
 ### 5.5 Jugar con la voz
 - Español de Latinoamérica: "y cuatro" = e4, "be larga", "se" = c, "reina", "se la come",
@@ -1112,7 +1133,8 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
 - 29-dic (v97): el plan de 11 escalones y el camino dibujado, con 11 mundos, laboratorio y 18 jugadores (5.4p).
 - 29-dic (v96): caricaturas propias de seis grandes jugadores en el camino de Estudiar, en lugar de las fotos (5.4p).
-- 30-dic (v109): la ficha de cada lección aprovecha el espacio y dice con palabras el estado de cada práctica (5.4p). La v108 es del PR 26.
+- 30-dic (v110): en la práctica por caminos, la tarjeta dice "Ejercicio 8 de 17", la raya de ese ejercicio parpadea y al subir medallas el título dice "Oro 1/6" (5.4p). Cada jugada del reto dice qué busca el plan y las otras jugadas buenas ya no cuentan como error (5.4p). Ventana "Videoclase del día" (5.4r). Las piezas "se toman" y reglas nuevas de guion y voz (5.4q).
+- 30-dic (v109): la ficha de cada lección aprovecha el espacio y dice con palabras el estado de cada práctica (5.4p).
 - 30-dic (v107): videoclase "Cómo pensar" (11:26, 10 capítulos, 17 caminos), la primera de El Ascenso, `casillas.py` (5.4q) y la hoja "Lecciones" en páginas cuando no caben todas.
 - 30-dic (v106): flecha para volver atrás en todas las pantallas con tablero, y la tarjeta de una línea ya no se queda sobre otra (1.12c).
 - 29-dic (v101): la equis vuelve siempre al menú anterior, un nivel a la vez (1.12c).
@@ -1130,7 +1152,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v90): Estudiar pasa a 35 estudios completos y los 40 temas sueltos van a Ejercicios (5.4p). Reto nuevo: todos los caminos de un estudio.
 - 29-dic (v89): el camino hacia 2200 (5.4p): 212 peldaños con retos, repasos, refuerzo y examen por tramo; 12 lecciones de trampas con las dos caras. Junta v83 a v88.
 - 29-dic (v87): sección "Estudiar" (5.4o): tres lecciones propias con 20 patrones y práctica en la que el rival elige al azar por dónde seguir. El inicio en horizontal y computador pasa a cuatro tarjetas por fila.
-- **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v110).
+- **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v111).
 
 ## 9. Pendientes
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.

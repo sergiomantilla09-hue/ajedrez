@@ -105,7 +105,7 @@ def oido(x,sr,T):
     for _ in range(2):
         d=alguno(OIDO,{'contents':[{'parts':[{'inlineData':{'mimeType':'audio/mp3','data':base64.b64encode(open(t[:-3]+'mp3','rb').read()).decode()}},{'text':f'El audio tiene exactamente {len(T)} trozos de voz en español separados por un segundo de silencio. Transcribe literalmente lo que se oye en cada uno, sin corregir, completar ni unir trozos: la lista debe tener {len(T)} elementos. Habla de ajedrez: las casillas se dicen letra y número (por ejemplo "efe siete").'}]}],'generationConfig':{'responseMimeType':'application/json','responseSchema':{'type':'ARRAY','items':{'type':'STRING'},'minItems':len(T),'maxItems':len(T)}}})
         o=json.loads(''.join(p.get('text','') for p in d['candidates'][0]['content']['parts']))
-        if len(o)==len(T):return o
+        if len(o)==len(T):return [re.sub(r'^\W*\d+:\d+(?:[:.]\d+)*(?:\s*[-–]\s*\d+:\d+(?:[:.]\d+)*)?\W*','',v) for v in o]   # a veces antepone la hora de cada trozo
     raise Mal(f'se oyeron {len(o)} trozos de {len(T)}')
 def reparte(x,sr,L):   # cada frase del guion se queda con los trozos cuyo texto se le parece
     T=x[1];x=x[0];O=[plano(o) for o in oido(x,sr,T)];P=[plano(l) for l in L];n,m=len(P),len(T);C={(0,j):2+3*j if j else 0 for j in range(min(6,m-n+1))};B={}   # la voz a veces lee en alto la indicación del comienzo: esos trozos se saltan
@@ -131,6 +131,7 @@ def voz(G,intentos=4):
         try:
             if not(i==0 and os.path.exists(base+'.wav') and os.path.exists(base+'.txt') and open(base+'.txt').read()==clave):tts(' '.join(L),base+'.wav');open(base+'.txt','w').write(clave)   # una toma ya grabada no se repite
             x,sr,tr=trozos(base+'.wav');seg,m=reparte((x,tr),sr,L)
+            if m:seg,m=reparte((x,tr),sr,L)   # antes de tirar una toma se oye otra vez: el oído también se equivoca y cada toma gasta cupo
         except Cupo:raise
         except Mal as e:m=[str(e)]
         if not m:json.dump({'clave':clave,'seg':seg},open(base+'.json','w'),ensure_ascii=False);return x,sr,seg

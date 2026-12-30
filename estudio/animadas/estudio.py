@@ -6,9 +6,10 @@ import json,os,re,sys,wave,zlib,subprocess,base64,chess,chess.engine,numpy as np
 from multiprocessing import Pool
 import hacer as H
 from mezcla import SR,res,pon,filt,knock,whoosh,vidrio,campana,boom,saw
-# 3.8 lee en voz alta las indicaciones escritas como frase: solo entiende etiquetas entre corchetes. Cada modelo tiene su cupo de 10 tomas al día.
-GUIA={'gemini-2.5-flash-preview-tts':'Lee en español neutro, con calma y entusiasmo, como un buen profesor de ajedrez que explica en clase: ','gemini-3.8-flash-tts':'[calm] [slow] [warm teacher] '}
-H.TTS=list(GUIA)
+# UNA SOLA VOZ por videoclase (regla de Sergio): todo se graba con 3.8, que mantiene la voz entre tomas; 2.5-flash-preview la cambia. Si se acaba el cupo se espera a mañana, no se mezcla otro modelo.
+# 3.8 lee en voz alta las indicaciones escritas como frase: solo entiende etiquetas entre corchetes. Cupo: 10 tomas al día; con 2 capítulos por toma son 5.
+GUIA={'gemini-3.8-flash-tts':'[calm] [slow] [warm teacher] '}
+H.TTS=list(GUIA);POR=2
 def lee(i):
     G={'caps':[]};B={};C=S=None
     for n,l in enumerate(open(f'{H.AQUI}/guiones/{i}.txt'),1):
@@ -71,7 +72,7 @@ def cuando(E,L):   # la jugada cae cuando la voz la nombra
     v=E['v'].lower();t=list(E['pos'][:len(E['m'])]);pos=t[-1]+1 if t else 0   # con ^ en el guion se fija a mano
     for s in E['m'][len(t):]:
         q='enroc' if s[0]=='O' else re.sub('[+#]','',s)[-2:];i=v.find(q,pos)
-        if i<0 and s[0]!='O':i=v.find('come',pos)
+        if i<0 and s[0]!='O':i=v.find('toma',pos)
         t.append(i if i>=0 else None);pos=i+1 if i>=0 else pos
     n=len(t);o=[]
     for i,x in enumerate(t):
@@ -79,10 +80,11 @@ def cuando(E,L):   # la jugada cae cuando la voz la nombra
             a=next((t[j] for j in range(i-1,-1,-1) if t[j] is not None),0);z=next((t[j] for j in range(i+1,n) if t[j] is not None),len(v)*.9);c=sum(1 for j in range(i,n) if t[j] is None and all(t[k] is None for k in range(i,j+1)));x=a+(z-a)/(c+1);t[i]=x
         o.append(x/max(1,len(v))*L+.15);E.setdefault('px',[]).append(int(x))
     return o
-def voces(G):
-    for i,C in enumerate(G['caps']):
-        T=[E for S in C['seg'] for E in S['esc']];K={'id':f"{G['id']}-{i+1}",'esc':T}
-        C['voz']=H.voz(K);print('voz',i+1,C['n'],round(len(C['voz'][0])/C['voz'][1]),'s',flush=True)
+def voces(G):   # POR capítulos en cada toma
+    for i in range(0,len(G['caps']),POR):
+        CC=G['caps'][i:i+POR];N=[sum(len(S['esc']) for S in C['seg']) for C in CC];x,sr,seg=H.voz({'id':f"{G['id']}-t{i//POR+1}",'esc':[E for C in CC for S in C['seg'] for E in S['esc']]})
+        for C,n in zip(CC,N):C['voz']=(x,sr,seg[:n]);seg=seg[n:]
+        print('toma',i//POR+1,' + '.join(C['n'] for C in CC),round(len(x)/sr),'s',flush=True)
 def arma(G):
     D={k:G[k] for k in('id','titulo','lado','intro','patron','cierre')};D.update(audio=G['id']+'.m4a',caps=[],seg=[],rayos=[],luz=[],voz=[],paradas=[]);cor=[];T=.5;tm=0
     for ci,C in enumerate(G['caps']):

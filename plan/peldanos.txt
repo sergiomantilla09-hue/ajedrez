@@ -19,13 +19,13 @@ en-ventaja | Con pieza de más | Para la amenaza rival antes de buscar el golpe 
 dos-caballos | Cg5 y f7 | Defenderte del ataque a f7 en la Italiana sin perder la torre. | apertura | ap=Dos Caballos | 131
 ensarte | El ensarte | Jaque al rey: cuando se aparta, cae la pieza que tenía detrás. | tactica | skewer
 trampas-cg5 | Trampas con Cg5 | Castiga el sacrificio apresurado en f7 y no recaptures en d5 con el caballo. | apertura | trampa
-trampas-gd | Trampas de 1.d4 | Castiga a quien come en d5 confiado y no dejes tu dama sin casillas. | apertura | trampa
+trampas-gd | Trampas de 1.d4 | Castiga a quien toma en d5 confiado y no dejes tu dama sin casillas. | apertura | trampa
 rey-delante | Rey por delante | En rey y peón contra rey, el rey camina delante del peón. | final | pawnEndgame | 111
 peon-torre | Peón de torre | Con el peón de la columna a o h, el rey en el rincón hace tablas. | final | pawnEndgame | 112
 ahogado | Que no se ahogue | Con ventaja decisiva, deja siempre una jugada al rival. | final |  | 68
 cambia-ganando | Cambia si ganas | Con pieza de más cambia piezas; con menos, cambia peones. | estrategia
 candidatas | Tres candidatas | Escribe tres jugadas posibles antes de calcular la primera. | calculo
-peon-lejano | Peón lejano | Un peón pasado lejos distrae al rey mientras el tuyo come del otro lado. | final | pawnEndgame | 206
+peon-lejano | Peón lejano | Un peón pasado lejos distrae al rey mientras el tuyo toma del otro lado. | final | pawnEndgame | 206
 revisa | Tu derrota | Busca en cada derrota la primera jugada donde cambió la partida. | habito
 rey-activo | Rey al combate | En el final el rey es una pieza de ataque. | final | pawnEndgame | 205
 dos-peones | Dos de más | Técnica: rey activo, torres detrás y sin prisa. | final | rookEndgame
@@ -45,14 +45,14 @@ defensor | Sin defensor | Si una pieza evita el mate, elimínala primero. | tact
 anastasia | Mate Anastasia | Caballo en e7 y torre en la columna h encierran al rey en la banda. | mate | anastasiaMate | 89
 lucena | El puente | Con peón en séptima y tu rey delante, la torre hace un puente y corona. | final | rookEndgame | 207
 italiana-idea | Italiana: idea | Saca caballo y alfil hacia el centro, enroca pronto y prepara d4. | apertura | ap=Italiana | 130
-trampas-italiana | Trampas Italiana | Castiga la clavada prematura con el mate de Légal y no comas en e5 cuando te lo regalan. | apertura | trampa
+trampas-italiana | Trampas Italiana | Castiga la clavada prematura con el mate de Légal y no tomes en e5 cuando te lo regalan. | apertura | trampa
 atraccion | Atrae al rey | Entrega material para llevar al rey a la casilla donde lo atacas doble. | tactica | attraction | 99
 regalo-griego | Regalo griego | Cuándo funciona el sacrificio de alfil en h7: alfil, caballo a g5 y dama a h5. | mate | kingsideAttack | 179
 philidor | Defensa Philidor | Torre en tu tercera fila hasta que avance el peón; después, jaques desde atrás. | final | rookEndgame | 208
 intermedia | Jaque intermedio | No recaptures en automático: busca antes un jaque o una amenaza mayor. | calculo | intermezzo | 99
-morphy-opera | Ópera de Morphy | Desarrollar todas las piezas gana más que comer peones. | estrategia |  | 92
+morphy-opera | Ópera de Morphy | Desarrollar todas las piezas gana más que tomar peones. | estrategia |  | 92
 mate-morphy | Mate de Morphy | Torre y alfil contra el rey encerrado detrás de sus peones. | mate | mateIn2 | 91
-septima | Torre en séptima | Una torre en la séptima fila ata al rey y come peones. | tactica | rookEndgame | 100
+septima | Torre en séptima | Una torre en la séptima fila ata al rey y toma peones. | tactica | rookEndgame | 100
 enroca-ya | Enroca a tiempo | Un rey en el centro con columnas abiertas recibe ataques cada jugada. | estrategia |  | 136
 italiana-c3d3 | Italiana lenta | c3, d3 y maniobra Cbd2-f1-g3 antes de romper con d4. | apertura | ap=Italiana | 130
 activa-torre | Torre activa | En los finales de torre vale más la actividad que un peón. | final | rookEndgame | 208
@@ -60,7 +60,7 @@ columna-abierta | Columna abierta | Ocupa la columna abierta, dobla torres y ent
 d4-ruptura | La ruptura d4 | Abrir el centro cuando tu rey ya está seguro y el del rival no. | estrategia |  | 123
 blackburne | Alfiles y h7 | Dos alfiles y caballo contra el enroque sin defensores. | mate
 francesa | Contra Francesa | Variante del avance: cuida d4 y juega en el flanco de rey. | apertura | ap=Francesa | 131
-trampas-francesa | Trampas Francesa | Castiga al que come en d4 sin mirar el jaque y no olvides tu peón de b2. | apertura | trampa
+trampas-francesa | Trampas Francesa | Castiga al que toma en d4 sin mirar el jaque y no olvides tu peón de b2. | apertura | trampa
 h-abierta | Ataque por la h | Enroques opuestos: lanza el peón h y abre la columna. | mate |  | 163
 caro-kann | Contra Caro-Kann | Avance o cambio: desarrollo sencillo y plan claro. | apertura | ap=Caro-Kann | 131
 trampas-caro | Trampas Caro | Castiga el desarrollo automático con mate en d6 y cuida tu caballo de g3. | apertura | trampa
@@ -90,9 +90,9 @@ trampas-sicil | Trampas Sicil. | Castiga el salto a g4 y mira qué ataca el riva
 triangula | Triangular | El rey pierde un tiempo a propósito para pasarle el turno al rival. | final | pawnEndgame
 casilla-fuerte | Casilla fuerte | Un caballo que ningún peón puede echar vale casi una torre. | estrategia
 alfil-malo | Alfil malo | No pongas tus peones en el color de tu alfil. | estrategia
-petrov | Contra Petrov | Comer bien en e5 y no caer en trucos por la columna e. | apertura | ap=Petrov | 130
+petrov | Contra Petrov | Tomar bien en e5 y no caer en trucos por la columna e. | apertura | ap=Petrov | 130
 trampas-petrov | Trampas Petrov | Castiga a quien copia tus jugadas y no quieras ganar una pieza en el Stafford. | apertura | trampa
-contra-gambito | Come y devuelve | Toma el peón del gambito y devuélvelo para terminar el desarrollo. | apertura | ap=Gambito de Rey
+contra-gambito | Toma y devuelve | Toma el peón del gambito y devuélvelo para terminar el desarrollo. | apertura | ap=Gambito de Rey
 trampas-rey | Trampas de f4 | Castiga con jaque en h4 y no defiendas tu peón con f6. | apertura | trampa
 plan-3 | Tres preguntas | Qué amenaza el rival, cuál es mi peor pieza y qué ruptura tengo. | estrategia
 arbol | Ramas, no saltos | Calcula cada candidata una vez hasta el final y compara. | calculo
@@ -126,7 +126,7 @@ opuesto | Color opuesto | Alfiles de distinto color: tablas en el final, ataque 
 gd-carlsbad | Plan Carlsbad | La estructura del cambio en d5 y el plan de cada bando. | apertura | ap=Gambito de Dama
 sac-e6 | Golpe en e6 | Contra el rey en el centro, una pieza por peones y columna abierta. | mate | sacrifice | 136
 espacio | Más espacio | Con espacio evita cambios; sin él, cámbialos. | estrategia |  | 123
-defensa-fria | Defensa fría | Come el sacrificio solo si ves la salida; si no, devuélvelo. | defensa
+defensa-fria | Defensa fría | Toma el sacrificio solo si ves la salida; si no, devuélvelo. | defensa
 bloqueo | El bloqueo | Frena el peón pasado con caballo y quita vida a las demás piezas. | estrategia
 caballos-final | Solo caballos | Se juegan casi como los de peones: el pasado lejano decide. | final | knightEndgame
 cadena | Cadena de peones | Ataca la base y elige el flanco hacia donde apunta. | estrategia |  | 126
