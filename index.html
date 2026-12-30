@@ -4182,6 +4182,11 @@ function escGo(){const de=q=>{const e=document.querySelector(q);return e&&e.getC
   if(x("#lpw.on #lpClose")||x("#vmCard.on #vmOff"))return;
   return atras()}
 addEventListener("keydown",e=>{if(e.key!=="Escape"||e.defaultPrevented||e.repeat||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();escGo()});
+// las flechas ← y → (DISENO 1.12) hacen lo mismo que los botones ‹ › de lo que se está viendo: partida, análisis, línea guiada, explicación o videoclase.
+// No hacen nada con una ventana encima, coronando ni mientras se escribe
+addEventListener("keydown",e=>{const d={ArrowLeft:"Prev",ArrowRight:"Next"}[e.key];if(!d||e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.target.closest&&e.target.closest("input,textarea,select,[contenteditable]")||$("l3")||document.querySelector(".sheet.on,.surp.on,.promo.on,.rev.on"))return;
+  const vc=$("vc").classList.contains("on");if(!vc&&($("home").classList.contains("on")||document.body.classList.contains("menu"))||drag)return;if(e.repeat&&vc)return;
+  const b=(vc?["vc"]:T.on?["tb"]:["a","s","n"]).map(x=>$(x+d)).find(x=>x);if(!b)return;e.preventDefault();if(!b.disabled)b.click()});
 $("casClose").onclick=()=>hojaX("casSheet");$("casSheet").onclick=e=>{if(e.target.id==="casSheet")return hojaX("casSheet");const b=e.target.closest("[data-cas]");if(b)startCas(+b.dataset.cas)};
 $("bCas").onclick=()=>{DE.casSheet=null;openCas()};
 
@@ -4315,7 +4320,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="112";
+const APPV="113";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}

@@ -326,6 +326,18 @@ async def t_datos(r):
         ("varias", '1. e4 e5 1-0\n\n[Event "x"]\n\n1. d4 d5 0-1', "e2e4 e7e5"), ("corona", F % "7k/4P3/8/8/8/8/8/K7 w - - 0 1" + "1. e8N", "e7e8n"), ("al-paso", F % "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2" + "1. exd6 e.p.", "e5d6"), ("señas", "1. e4 e5 2. Ng1f3", "e2e4 e7e5 g1f3")):
         igual("pgn-" + nombre, await r.js("p=>{try{return __fin.lee(p).moves.join(' ')}catch(e){return e.message}}", pgn), debe)
     igual("pgn-malo", await r.js("()=>{try{return __fin.lee('1. e4 e5 2. Ke3').moves.join(' ')}catch(e){return e.message}}"), "No entiendo la jugada «Ke3» (jugada 3)")
+async def t_flechas(r):
+    """Las flechas del teclado recorren las jugadas, y no estorban al escribir ni con una ventana encima."""
+    donde = "()=>__fin.S().moves.length"; await r.abre(); await r.entra("bReset"); await r.casilla("e2", "e4", "e7", "e5", "g1", "f3")
+    async def va(nombre, teclas, debe):
+        for t in teclas: await r.pg.keyboard.press("Arrow" + {"i": "Left", "d": "Right"}[t]); await r.espera(450)
+        n = await r.js(donde); r.anota("flechas-" + nombre, [] if n == debe else [f"quedó en la jugada {n} y debía ser {debe}"])
+    await va("atras", "ii", 1); await va("adelante", "d", 2); await va("tope", "ddd", 3); await va("principio", "iiiii", 0)
+    await va("vuelve", "ddd", 3); await r.clic("#aSaved"); await va("ventana", "i", 3); await r.clic("#gdClose")
+    await r.ir("bInicio"); await va("inicio", "i", 3); await r.clic("#hCont"); await r.espera(500); await va("regresa", "i", 2)
+    # la línea guiada, y el buscador que se queda con sus flechas
+    await r.ir("bOp"); await r.pg.fill("#opQ", "sic"); await r.pg.focus("#opQ"); await va("escribiendo", "i", 2); await r.pg.fill("#opQ", ""); await r.clic('#opG [data-g="e5"]'); await r.clic("#list button.op[data-id]")
+    await r.clic("#oStudy"); await r.hasta("#stTabs", 15000); n = await r.js(donde); await va("linea-guiada", "dd", n + 2); await va("linea-guiada-atras", "i", n + 1)
 async def t_guardadas(r):
     await r.abre(); await r.entra("bReset")
     await r.clic("#aSaved"); await r.ver("guardadas-vacio", "#gdSheet .gde"); await r.clic("#gdClose")
@@ -506,6 +518,8 @@ async def t_resumen(r):
     if not await r.hay(".anab.conramas"): await r.clic("#aRamas")  # en el computador ya están a la vista
     await r.ver("analisis-ramas", ".anab.conramas [data-br]"); await r.clic("[data-br]"); await r.ver("analisis-rama", "#brX"); await r.clic("#brX")
     await r.clic("#aFirst"); await r.ver("analisis-inicio", ".anab .ah")
+    await r.pg.keyboard.press("ArrowRight"); await r.espera(500); await r.pg.keyboard.press("ArrowRight"); await r.espera(500); await r.pg.keyboard.press("ArrowLeft"); await r.espera(400)
+    n = await r.js("()=>__fin.S().moves.length"); r.anota("analisis-flechas", [] if n == 1 else [f"quedó en la jugada {n} y debía ser 1"])
     await r.clic("#aSave"); await r.ver("analisis-guardar", "#prSheet #prV"); await r.clic("#prNo")
     await r.ir("bAna")
     if await r.hay("#anTab"): await r.clic('#anTab [data-v="rec"]')
