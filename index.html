@@ -1315,7 +1315,7 @@ const san=(P,m,L=legal(P))=>{const p=P.b[m.f].toUpperCase(),cap=P.b[m.t]!=="."||
   else{const o=L.filter(x=>x.t===m.t&&x.f!==m.f&&P.b[x.f]===P.b[m.f]),n=sqName(m.f);
     s=ES[p]+(!o.length?"":!o.some(x=>(x.f&7)===(m.f&7))?n[0]:!o.some(x=>x.f>>3===m.f>>3)?n[1]:n)+(cap?"x":"")+sqName(m.t)}
   const nx=play(P,m);return s+(inCheck(nx)?(legal(nx).length?"+":"#"):"")};
-const fromFen=f=>{const[rows,side,cas]=f.split(" ");return{b:rows.replace(/\d/g,d=>".".repeat(+d)).replace(/\//g,""),w:side==="w",c:!cas||cas==="-"?"":cas,ep:-1}};
+const fromFen=f=>{const[rows,side,cas,ep]=f.split(" ");return{b:rows.replace(/\d/g,d=>".".repeat(+d)).replace(/\//g,""),w:side==="w",c:!cas||cas==="-"?"":cas,ep:/^[a-h][36]$/.test(ep||"")?FILES.indexOf(ep[0])+(8-+ep[1])*8:-1}};
 const uci=m=>sqName(m.f)+sqName(m.t);
 const keyOf=P=>P.b+(P.w?"w":"b")+P.c+P.ep;
 // ---------- final de partida: reglas puras, sin pantalla (DISENO.md 5.6) ----------
@@ -1480,7 +1480,7 @@ const opNow=()=>allOps().find(o=>o.id===S.op)||(S.dbOp&&S.dbOp.id===S.op?S.dbOp:
 const line=()=>S.mode==="open"&&opNow()?opNow().m.slice(0,lineCut()):[];
 const save=()=>{store.set("ajedrez-v1",S)};
 window.claude?.hot?.snapshot?.(()=>({S}));
-const rebuild=()=>{try{fxReset(pcs)}catch(e){}pos=fromFen(S.start);hist=[];last=null;
+const rebuild=()=>{$("promo").classList.remove("on");try{fxReset(pcs)}catch(e){}pos=fromFen(S.start);hist=[];last=null;
   for(const u of S.moves){const L=legal(pos),m=L.find(x=>uci(x)===u.slice(0,4));if(!m)break;if(u[4])m.p=u[4];hist.push({pos,san:san(pos,m,L),m});pos=play(pos,m);last=m}
   S.moves=hist.map(h=>uci(h.m)+(h.m.p||""));};
 // ---------- sonido ----------
@@ -1768,7 +1768,9 @@ const tryUser=m=>{if(CM.run&&CM.run.k!=="pz"&&browsing()){toast("En el reto se j
   if(S.mode==="guia"&&S.rival!==(pos.w?"w":"b")){const P0=pos;doMove(m);coachMove(P0,m);S.guiN=(S.guiN||0)+1;if(S.guiN===10)try{hoyMark("gui")}catch(e){}return}
   doMove(m)};
 const promoAsk=(m)=>{const pr=$("promo"),w=pos.w;pr.innerHTML=["Q","R","B","N"].map(x=>`<button data-x="${x}">${svgOf(w?x:x.toLowerCase())}</button>`).join("");pr.classList.add("on");
-  pr.onclick=e=>{const b=e.target.closest("button");if(!b)return;pr.classList.remove("on");m.p=b.dataset.x;tryUser(m)}};
+  pr.onclick=e=>{const b=e.target.closest("button");if(!b)return promoNo();pr.classList.remove("on");m.p=b.dataset.x;tryUser(m)}};
+// arrepentirse de coronar: tocar fuera de las cuatro piezas, o Esc, deja el peón donde estaba
+const promoNo=()=>{$("promo").classList.remove("on");sel=-1;fullDraw();drawAll()},finDrag=()=>{if(!drag)return;drag.el.classList.remove("drag");drag.el.style.transform="";drag=null;sel=-1;marks()};
 const attempt=(f,t)=>{const m=legal(pos).find(x=>x.f===f&&x.t===t);if(!m)return false;
   if(pos.b[f].toUpperCase()==="P"&&(t<8||t>55)){fullDraw();promoAsk({f,t});return true}tryUser({f,t});return true};
 // ---------- toques y arrastre ----------
@@ -2773,9 +2775,9 @@ async function gdSave(isPos){const ahora=new Date(),f=ahora.toLocaleDateString("
 function gdOpen(g){$("gdSheet").classList.remove("on");stopDemo();if(T.on)tourStop();br=null;const h=g.how||{};S.mode=h.mode==="guia"?"guia":"free";S.rec=false;S.rival="none";S.flip=!!g.flip;
   if(S.mode==="guia"){S.color=h.color||"w";S.level=nivOf(h.level).e;CO.tok++;CO.last={cls:"ok",lab:"Partida retomada",san:"",t:"Sigue desde aquí: comento cada jugada tuya."};CO.list=[];CO.flags={}}
   newGame(g.start);S.rj=null;
-  if(g.moves&&g.moves.length){const at=g.at==null?g.moves.length:Math.min(g.at,g.moves.length);S.all=g.moves.slice();S.moves=g.moves.slice(0,at);rebuild();if(at<S.all.length)S.all=S.moves.slice();else S.fin=g.fin||null;if(g.rj){S.rj={...g.rj,t:at<g.moves.length?0:g.rj.t};S.cad=g.cad}fullDraw();drawAll()}
+  if(g.moves&&g.moves.length){const at=g.at==null?g.moves.length:Math.min(g.at,g.moves.length);S.all=g.moves.slice();S.moves=g.moves.slice(0,at);rebuild();S.fin=g.fin||null;if(g.rj){S.rj={...g.rj,t:at<g.moves.length?0:g.rj.t};S.cad=g.cad}fullDraw();drawAll()}
   if(h.rival&&h.rival!=="none"){S.rival=h.rival;S.level=nivOf(h.level||S.level).e;S.flip=h.rival==="w";fullDraw();drawAll();setTimeout(auto,500)}
-  toast("Abierta: "+g.n+". Sigue desde donde la dejaste",1800)}
+  toast(browsing()?`Abierta en la jugada ${S.moves.length} de ${S.all.length}, donde la dejaste`:"Abierta: "+g.n+". Sigue desde donde la dejaste",2200)}
 function gdHtml(){const L=gdAll(),per=innerHeight<720?5:7,pages=Math.max(1,Math.ceil(L.length/per));gdPage=Math.min(gdPage,pages-1);
   const it=L.slice(gdPage*per,gdPage*per+per).map(g=>{const d=new Date(g.d),n=g.moves.length,j=Math.ceil(n/2);
     return`<div class="gdr"><button class="gdo" data-o="${g.id}"><span class="gdi ${g.k==="pos"?"k-jugar":"k-estudio"}">${g.k==="pos"?IC.peon:IC.plan}</span><span class="gdn"><b>${esc(g.n)}</b><small>${g.k==="pos"?"Posición":n?`Partida · ${j} jugada${j===1?"":"s"}`:"Partida sin jugadas"} · ${d.toLocaleDateString("es-CO",{day:"numeric",month:"short"})}</small></span></button><button class="gdx k k-borrar" data-x="${g.id}" aria-label="Borrar">${IC.borrar}</button></div>`}).join("");
@@ -3497,7 +3499,7 @@ const studyBind=()=>{const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};on("stAna
   const vg=$("vGrid");if(vg){vg.onclick=e=>{const b=e.target.closest("[data-sv]");if(!b)return;stop();const r=ODB[+b.dataset.sv],st=S.study;S.stTab="j";startStudy({n:st.n,v:r[1].includes(":")?r[1].split(":").slice(1).join(":").trim():"Línea principal",m:r[2].split(" "),eco:r[0],off:r[1],idea:st.idea,id:"db"+b.dataset.sv})};
     requestAnimationFrame(()=>pgGrid(vg,famVariants(S.study.fam,S.study.m).map(i=>{const r=ODB[i];return`<button class="op" data-sv="${i}"><div><b>${esc(r[1].includes(":")?r[1].split(":").slice(1).join(":").trim():"Línea principal")}</b><small>${esc(r[0])} · ${r[2].split(" ").length} jugadas</small></div></button>`}),"var"+S.study.fam,2))}};
 const startDb=i=>{const r=ODB[i],u=r[2].split(" "),k=r[1].indexOf(":");S.dbOp={id:"db"+i,g:"db",n:famEs(r[1]).split(":")[0],v:k<0?"Línea principal":r[1].slice(k+1).trim(),lv:u.length<=8?1:u.length<=14?2:3,idea:"Línea oficial de la base de datos de Lichess. Al terminarla sigues contra Stockfish.",m:u,eco:r[0],off:r[1]};startOpening(S.dbOp.id)};
-$("list").onclick=e=>{const d=e.target.closest("[data-del]");if(d){e.stopPropagation();mine=mine.filter(o=>o.id!==d.dataset.del);store.set("ajedrez-lineas",mine);if(S.op===d.dataset.del)S.op=null;openSheet();return}
+$("list").onclick=e=>{const d=e.target.closest("[data-del]");if(d){e.stopPropagation();const id=d.dataset.del,o=mine.find(x=>x.id===id);if(o)preguntar({t:"¿Borrar esta línea?",txt:o.n,ok:"Borrar",ic:"borrar",k:"borrar"}).then(si=>{if(!si)return;mine=mine.filter(x=>x.id!==id);store.set("ajedrez-lineas",mine);if(S.op===id)S.op=null;openSheet()});return}
   const db=e.target.closest("[data-db]");if(db){startDb(+db.dataset.db);return}
   const b=e.target.closest(".op");if(b)startOpening(b.dataset.id)};
 $("opQ").oninput=()=>openSheet();$("opG").onclick=e=>{const b=e.target.closest("[data-g]");if(b){S.opG=b.dataset.g;openSheet()}};
@@ -3611,11 +3613,17 @@ const fmtEval=e=>e.mate!=null?(e.mate>0?"+M":"-M")+Math.abs(e.mate):(e.cp>0?"+":
 const enSan=s=>s.replace(/^[CATDR]/,x=>({C:"N",A:"B",T:"R",D:"Q",R:"K"}[x])).replace(/=([CATD])/,(a,x)=>"="+{C:"N",A:"B",T:"R",D:"Q"}[x]).replace(/[+#]/g,"");
 const parsePgn=txt=>{const H={};txt.replace(/\[(\w+)\s+"([^"]*)"\]/g,(a,k,v)=>{H[k]=v});
   let body=txt.replace(/\[[^\]]*\]/g," ").replace(/\{[^}]*\}/g," ").replace(/;[^\n]*/g," ");let prev;do{prev=body;body=body.replace(/\([^()]*\)/g," ")}while(body!==prev);
-  body=body.replace(/\$\d+/g," ").replace(/\d+\.(\.\.)?/g," ").replace(/(1-0|0-1|1\/2-1\/2|\*)\s*$/," ");
-  const start=H.FEN?H.FEN.split(" ").slice(0,3).join(" "):START;let P=fromFen(start);const moves=[];
-  for(let tok of body.split(/\s+/).filter(Boolean)){tok=tok.replace(/[!?]+/g,"").replace(/0-0-0/g,"O-O-O").replace(/0-0/g,"O-O").replace(/[+#]/g,"");if(!tok||/^(1-0|0-1|1\/2-1\/2|\*)$/.test(tok))continue;
-    const L=legal(P),m=L.find(x=>{if(P.b[x.f].toUpperCase()==="P"&&(x.t<8||x.t>55)){for(const q of"QRBN"){if(enSan(san(P,{...x,p:q},L))===tok){x.p=q;return true}}return false}return enSan(san(P,x,L))===tok});
-    if(!m)throw new Error("No entiendo la jugada «"+tok+"» (jugada "+(moves.length+1)+")");moves.push(uci(m)+(m.p?m.p.toLowerCase():""));P=play(P,m)}
+  body=body.replace(/\$\d+/g," ").replace(/\be\.?\s?p\./g," ").replace(/\d+\.(\.\.)?/g," ");
+  const start=H.FEN?H.FEN.split(" ").slice(0,/^[a-h][36]$/.test(H.FEN.split(" ")[3]||"")?4:3).join(" "):START,toks=body.split(/\s+/).filter(Boolean),FIN=/^(1-0|0-1|1\/2-1\/2|½-½|\*)$/;
+  // si vienen varias partidas pegadas, se lee la primera. En inglés; si no se entiende, en español (C A T D R)
+  const lee=es=>{let P=fromFen(start);const moves=[],nom=(m,L)=>{const x=san(P,m,L);return es?x.replace(/[+#]/g,""):enSan(x)};
+    for(let tok of toks){if(FIN.test(tok)){if(moves.length)break;continue}const tok0=tok;tok=tok.replace(/[!?+#]+/g,"").replace(/0-0-0/g,"O-O-O").replace(/0-0/g,"O-O").replace(/([a-h][18])([QRBNCATD])$/,"$1=$2");if(!tok)continue;
+      const L=legal(P);let m=L.find(x=>{if(P.b[x.f].toUpperCase()==="P"&&(x.t<8||x.t>55)){for(const q of"QRBN"){if(nom({...x,p:q},L)===tok){x.p=q;return true}}return false}return nom(x,L)===tok});
+      // algunos programas dan más señas de las necesarias (Ng1f3)
+      if(!m){const g=/^([A-Z])([a-h]?)([1-8]?)x?([a-h][1-8])$/.exec(tok),c=g?L.filter(x=>sqName(x.t)===g[4]&&(es?ES[P.b[x.f].toUpperCase()]:P.b[x.f].toUpperCase())===g[1]&&(!g[2]||sqName(x.f)[0]===g[2])&&(!g[3]||sqName(x.f)[1]===g[3])):[];if(c.length===1)m=c[0]}
+      if(!m)throw new Error("No entiendo la jugada «"+tok0+"» (jugada "+(moves.length+1)+")");moves.push(uci(m)+(m.p?m.p.toLowerCase():""));P=play(P,m)}
+    return moves};
+  let moves;try{moves=lee(false)}catch(e){try{moves=lee(true)}catch(x){throw e}}
   if(!moves.length)throw new Error("No encontré jugadas en ese texto");return{H,start,moves}};
 // ---------- base de aperturas de Lichess (3.865 líneas con nombre oficial y código ECO) ----------
 const FAMES={"Sicilian Defense":"Defensa Siciliana","Ruy Lopez":"Apertura Española (Ruy López)","French Defense":"Defensa Francesa","Queen's Gambit Declined":"Gambito de Dama Declinado","Italian Game":"Apertura Italiana","English Opening":"Apertura Inglesa","King's Gambit Accepted":"Gambito de Rey Aceptado","King's Gambit Declined":"Gambito de Rey Declinado","King's Gambit":"Gambito de Rey","King's Indian Defense":"Defensa India de Rey","Caro-Kann Defense":"Defensa Caro-Kann","Nimzo-Indian Defense":"Defensa Nimzo-India","Queen's Pawn Game":"Juego de Peón de Dama","Semi-Slav Defense":"Defensa Semieslava","Dutch Defense":"Defensa Holandesa","Benoni Defense":"Defensa Benoni","Queen's Gambit Accepted":"Gambito de Dama Aceptado","Queen's Gambit":"Gambito de Dama","Grünfeld Defense":"Defensa Grünfeld","Queen's Indian Defense":"Defensa India de Dama","Alekhine Defense":"Defensa Alekhine","Indian Defense":"Defensa India","Scotch Game":"Apertura Escocesa","Slav Defense":"Defensa Eslava","Petrov's Defense":"Defensa Petrov","Four Knights Game":"Cuatro Caballos","Zukertort Opening":"Apertura Zukertort","Scandinavian Defense":"Defensa Escandinava","Philidor Defense":"Defensa Philidor","Réti Opening":"Apertura Réti","Nimzowitsch Defense":"Defensa Nimzowitsch","Bishop's Opening":"Apertura de Alfil","Vienna Game":"Apertura Vienesa","Modern Defense":"Defensa Moderna","King's Pawn Game":"Juego de Peón de Rey","Catalan Opening":"Apertura Catalana","Bird Opening":"Apertura Bird","Pirc Defense":"Defensa Pirc","Tarrasch Defense":"Defensa Tarrasch","Polish Opening":"Apertura Polaca","Neo-Grünfeld Defense":"Defensa Neo-Grünfeld","Bogo-Indian Defense":"Defensa Bogo-India","King's Indian Attack":"Ataque Indio de Rey","Center Game":"Apertura del Centro","Old Indian Defense":"Defensa India Antigua","Danish Gambit":"Gambito Danés","Danish Gambit Accepted":"Gambito Danés Aceptado","Three Knights Opening":"Tres Caballos","Latvian Gambit":"Gambito Letón","Latvian Gambit Accepted":"Gambito Letón Aceptado","Ponziani Opening":"Apertura Ponziani","Trompowsky Attack":"Ataque Trompowsky","Benko Gambit":"Gambito Benko","Benko Gambit Accepted":"Gambito Benko Aceptado","Benko Gambit Declined":"Gambito Benko Declinado","Englund Gambit":"Gambito Englund","Torre Attack":"Ataque Torre","English Defense":"Defensa Inglesa","Owen Defense":"Defensa Owen","Blackmar-Diemer Gambit":"Gambito Blackmar-Diemer","Blackmar-Diemer Gambit Accepted":"Gambito Blackmar-Diemer Aceptado","Hungarian Opening":"Apertura Húngara","Grob Opening":"Apertura Grob","Van Geet Opening":"Apertura Van Geet","Elephant Gambit":"Gambito Elefante","Rat Defense":"Defensa Rata","Pterodactyl Defense":"Defensa Pterodáctilo","Nimzo-Larsen Attack":"Ataque Nimzo-Larsen","Richter-Veresov Attack":"Ataque Richter-Veresov","London System":"Sistema Londres"};
@@ -4156,6 +4164,24 @@ async function atras(){snd("tap");
   if(m==="ana"){if(br&&$("brX"))return $("brX").click();if(DE.ana)return equis("ana");if(pendingG){pendingG=null;return panel()}if(S.ana&&!["input","run"].includes(S.ana.state))return $("bAna").click()}
   homeOpen()}
 $("bAtras").onclick=atras;
+// la tecla Esc (DISENO 1.12c): en el computador hace lo mismo que la equis de lo que esté encima, o que la flecha de volver si no hay
+// nada encima. Siempre un paso; repetida, llega al inicio. Los videos de Estudiar la atienden ellos mismos (animadas/motor.js)
+function escGo(){const de=q=>{const e=document.querySelector(q);return e&&e.getClientRects().length?e:null},x=q=>{const b=de(q);if(b)b.click();return!!b},a=document.activeElement;
+  if(drag)return finDrag();
+  // con texto a medio escribir, el primer Esc solo suelta el cuadro (el buscador, además, se limpia)
+  if(a&&a.value&&a.matches("textarea,input:not([type=file])")&&!a.closest("#prSheet")){if(a.id==="opQ"){a.value="";a.dispatchEvent(new Event("input",{bubbles:true}))}return a.blur()}
+  if(de(".surp.on")||de(".home.out"))return;
+  if(x("#l3 #l3X"))return;
+  const h=[...document.querySelectorAll(".sheet.on")].sort((p,q)=>(+getComputedStyle(p).zIndex||0)-(+getComputedStyle(q).zIndex||0)).pop();
+  if(h){const c=h.querySelector(".shh .close");return c?c.click():h.classList.remove("on")}
+  if(x("#vc.on #vcX"))return;
+  if($("home").classList.contains("on"))return;
+  if(x("#rev.on #rvX"))return;
+  if(document.body.classList.contains("menu"))return menuT(false);
+  if($("promo").classList.contains("on"))return promoNo();
+  if(x("#lpw.on #lpClose")||x("#vmCard.on #vmOff"))return;
+  return atras()}
+addEventListener("keydown",e=>{if(e.key!=="Escape"||e.defaultPrevented||e.repeat||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();escGo()});
 $("casClose").onclick=()=>hojaX("casSheet");$("casSheet").onclick=e=>{if(e.target.id==="casSheet")return hojaX("casSheet");const b=e.target.closest("[data-cas]");if(b)startCas(+b.dataset.cas)};
 $("bCas").onclick=()=>{DE.casSheet=null;openCas()};
 
@@ -4289,7 +4315,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="111";
+const APPV="112";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}

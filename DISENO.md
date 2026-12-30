@@ -267,6 +267,10 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   a Castígalos; un ejercicio, a Ejercicios; la línea guiada, a su apertura; el editor y el análisis, a la partida tal como
   estaba; jugar y el juego guiado, al inicio. Después, la equis sigue subiendo hasta el inicio, sin regresar al tablero.
   Dejar una partida del examen pregunta antes, porque cuenta como perdida. Un modo nuevo se agrega en `atras()`.
+- **La tecla Esc** (computador, 30-dic) sube un solo paso: hace lo mismo que la equis de lo que esté encima y, si no hay nada
+  encima, que la flecha de volver. Repetida, siempre llega al inicio; en el inicio no hace nada. Con texto a medio escribir,
+  el primer Esc suelta el cuadro (el buscador se limpia); coronando, cancela la coronación; con una pieza en la mano, la devuelve.
+  Está en `escGo()`; la videoclase la atiende en `animadas/motor.js`. Una capa nueva sin `.shh .close` se agrega ahí y al tramo `esc`.
 - En el teléfono el turno se abrevia («Blancas») para que quepan la flecha y el título completo.
 - La tarjeta «Qué plantea esta línea» se cierra sola al salir de su línea.
 - **Cómo se hace:** si lo anterior quedó abierto debajo, basta cerrar. Si no, quien abre la ventana guarda en
@@ -442,7 +446,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   💾 pequeño en Análisis y en Estudio. Guarda la posición de inicio, las jugadas y **en qué
   jugada estabas**; pide un nombre. En el editor, Guardar guarda la posición.
 - Al abrirla se sigue **justo desde donde quedó**: si era contra la máquina, la máquina sigue
-  con el mismo nivel; si era Juego guiado, se retoma guiado con el mismo color y nivel.
+  con el mismo nivel; si era Juego guiado, se retoma guiado con el mismo color y nivel. Si se guardó mirando una jugada de
+  atrás, se abre en ella **con todas las jugadas siguientes** a la mano (antes se perdían).
 - **Guardadas** muestra la lista (nombre, tipo, número de jugadas y fecha), paginada si
   son muchas; tocar una la abre en Jugar para seguirla o analizarla; la caneca la borra (pide
   confirmar).
