@@ -39,7 +39,7 @@ body.plan .app{grid-template-rows:auto minmax(0,1fr) auto}
 /* pulido visual y transiciones */
 body{background:radial-gradient(120% 60% at 50% -10%,light-dark(#ffffff,#1d2620) 0%,transparent 60%),var(--bg)}
 button{transition:transform .12s ease,background-color .2s,color .2s,box-shadow .2s,opacity .2s}
-button:active:not(:disabled){transform:scale(.95)}
+
 .board{outline:1px solid rgba(0,0,0,.1);outline-offset:-1px}
 .pc{transition:transform .19s cubic-bezier(.2,.85,.25,1),scale .15s ease,opacity .15s}
 .pc svg{filter:drop-shadow(0 1.5px 1.2px rgba(0,0,0,.28))}
@@ -80,7 +80,7 @@ button:active:not(:disabled){transform:scale(.95)}
 @keyframes up{from{transform:translateY(40px);opacity:.3}}
 .toast{box-shadow:0 12px 30px rgba(0,0,0,.35)}
 .op{transition:transform .12s,box-shadow .2s,background-color .2s}
-@media (hover:hover){.op:hover{box-shadow:inset 0 0 0 1px var(--acc)}.ln button:hover,.nav button:hover{filter:brightness(1.06)}}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -496,7 +496,7 @@ body.tour .pc{transition:transform .55s cubic-bezier(.45,.05,.25,1),opacity .3s 
 .hg{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ht{position:relative;display:grid;justify-items:start;gap:3px;text-align:left;padding:14px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);color:#fff;min-height:108px;overflow:hidden;animation:rise .4s cubic-bezier(.2,.8,.2,1) both;transition:transform .12s}
 .ht:nth-child(2){animation-delay:.05s}.ht:nth-child(3){animation-delay:.1s}.ht:nth-child(4){animation-delay:.15s}.ht:nth-child(5){animation-delay:.2s}.ht:nth-child(6){animation-delay:.25s}.hi{font-size:24px;line-height:28px}
-.ht:active{transform:scale(.96)}.ht::after{content:"";position:absolute;right:-30px;bottom:-30px;width:90px;height:90px;border-radius:50%;background:var(--c);opacity:.25}
+.ht::after{content:"";position:absolute;right:-30px;bottom:-30px;width:90px;height:90px;border-radius:50%;background:var(--c);opacity:.25}
 .ht.big{grid-column:1/-1;min-height:96px;background:linear-gradient(135deg,var(--c),#5f9a35);border:0}.ht.big::after{opacity:.2;background:#fff}
 .hi{width:28px;height:28px;display:block}.hi svg{width:100%;height:100%}.ht b{font-size:16px}.ht small{font-size:12.5px;opacity:.75}
 .hcont{color:#cfe3bd;font-weight:700;font-size:14px;padding:10px 16px;border-radius:99px;background:rgba(255,255,255,.06);animation:fadeup .35s .25s both}
@@ -925,9 +925,9 @@ html.t-suave .card,html.t-suave #panel,html.t-suave .planilla,html.t-suave .shee
 html.t-suave .board{border-radius:14px;box-shadow:var(--nu)!important;overflow:hidden}
 html.t-suave .sq.last::after{background:rgba(108,92,231,.22)!important}html.t-suave .sq.sel::after{background:rgba(108,92,231,.3)!important}
 html.t-suave .k,html.t-suave .btn,html.t-suave .btn.k,html.t-suave .ib,html.t-suave .tb,html.t-suave .nav button,html.t-suave .tbc button,html.t-suave .pgr button,html.t-suave .vmtop button,html.t-suave .close,html.t-suave .mb,html.t-suave .pzcfg{
-  background:var(--bg)!important;color:var(--ink)!important;border:0!important;box-shadow:var(--nu-s)!important;text-shadow:none!important;transition:box-shadow .15s,transform .1s}
+  background:var(--bg)!important;color:var(--ink)!important;border:0!important;box-shadow:var(--nu-s)!important;text-shadow:none!important}
 html.t-suave .k .i,html.t-suave .btn .i,html.t-suave .ib .i,html.t-suave .tb .i,html.t-suave .mb .i{color:#6f727e!important}
-html.t-suave .k:active,html.t-suave .btn:active,html.t-suave .ib:active,html.t-suave .tb:active,html.t-suave .mb:active{box-shadow:var(--nu-in)!important;transform:scale(.98)}
+html.t-suave :is(.k,.btn,.ib,.tb,.mb):is(:active,.toc){box-shadow:var(--nu-in)!important}
 html.t-suave .k.on,html.t-suave .btn.on,html.t-suave .nav button.on,html.t-suave .mb.on{box-shadow:var(--nu-in)!important;color:var(--acc)!important}html.t-suave .k.on .i,html.t-suave .mb.on .i{color:var(--acc)!important}
 html.t-suave .btn:not(.k):not(.q){color:var(--acc)!important}
 html.t-suave .seg{background:var(--bg)!important;box-shadow:var(--nu-in)!important;border:0!important}
@@ -943,7 +943,7 @@ html.t-suave .hm h2{background:linear-gradient(100deg,#33353d 40%,#8c7cf0 48%,#3
 html.t-suave .ht{background:var(--panel)!important;border:0!important;color:var(--ink)!important;box-shadow:var(--nu)!important}
 html.t-suave .ht small{color:var(--soft)!important}html.t-suave .ht::after{opacity:0!important}html.t-suave .ht::before{opacity:.5}
 html.t-suave .ht .hi{background:var(--bg)!important;box-shadow:var(--nu-s)!important;color:var(--acc)!important}
-html.t-suave .ht:active{box-shadow:var(--nu-in)!important}
+html.t-suave .ht:is(:active,.toc){box-shadow:var(--nu-in)!important}
 html.t-suave .hcont{background:var(--bg)!important;color:var(--acc)!important;box-shadow:var(--nu-s)!important}
 html.t-suave .knf svg,html.t-suave .hv svg{filter:drop-shadow(2px 3px 3px rgba(90,86,80,.35))}
 html.t-suave .hsq{box-shadow:var(--nu)}
@@ -1063,7 +1063,7 @@ html.t-suave .sheet .noche{--oro:#946309;--hoyo:#c9c6c2;--tin:#fff;--gris:#55534
 .cmni.n-act{color:var(--ink)}.cmni.n-act i{box-shadow:inset 0 0 0 2px var(--r),0 0 0 2px var(--panel),0 0 0 5px var(--acc),0 0 26px 6px color-mix(in srgb,var(--acc) 55%,transparent)}.cmni.n-act b{color:var(--tin);background:var(--acc);padding:0 8px;border-radius:99px}
 .cmni.meta b{color:var(--oro)}.cmni.meta.n-act b{color:var(--tin)}.cmni.on{background:color-mix(in srgb,var(--ink) 8%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--oro) 65%,transparent);color:var(--ink)}
 .cmni:focus-visible,.cml:focus-visible .cmtj{outline:2px solid var(--acc2);outline-offset:-2px}.cml:focus-visible{outline:none}
-.cmcp{position:relative;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;outline:none;padding:0 1px}.cmesc{outline:none}
+.cmcp{position:relative;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;outline:none;margin:0 -12px;padding:0 13px}.cmesc{outline:none}
 .cmti{display:flex;align-items:center;gap:9px;margin:2px 2px 9px;font-size:16.5px;line-height:1.25}.cmti::before{content:"";flex:none;width:9px;height:9px;transform:rotate(45deg);background:var(--oro)}.cmti::after{content:"";order:1;flex:1;height:1px;background:linear-gradient(90deg,var(--oro),transparent)}.cmti small{order:2;flex:none;font-size:12.5px;font-weight:600;color:var(--soft)}.cmti.lab{margin-top:16px}
 .cml{position:relative;width:100%;display:flex;align-items:center;gap:11px;padding:0 0 8px 1px;color:var(--ink);text-align:left;-webkit-tap-highlight-color:transparent}
 .cml::before{content:"";position:absolute;left:16px;top:50%;height:100%;width:3px;background:var(--line)}.cml.e-ok::before,.cml.e-dom::before{background:var(--acc)}.cml.ult::before{display:none}
@@ -1088,7 +1088,7 @@ html.t-suave .sheet .noche{--oro:#946309;--hoyo:#c9c6c2;--tin:#fff;--gris:#55534
 .cmir{flex:none}.cmir .cmgo{min-height:50px}#cmSheet .cmir .cmgo:not(.k){background:var(--acc)!important;color:var(--tin)!important}#cmSheet .cmir .cmgo:not(.k) .i{color:inherit!important}
 .cmni{--hv:var(--oro)}.cml{--hv:var(--acc2);--hve:1.01;border-radius:15px}.cml.ex{--hv:var(--oro)}
 @media (max-height:700px) and (orientation:portrait){.cmrt{--k:1.6px}.cmni{padding-top:6px}.cmli{top:32px}}
-@media (min-width:900px),(orientation:landscape) and (max-height:560px){.cmv.v-cam:has(.cmcp){display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) minmax(280px,356px);gap:12px 18px}.cmfr{grid-column:1/-1}.cmcp{display:contents;overflow:visible}.cmesc{position:relative;grid-area:2/1/4/2;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-right:2px}.cmpan{margin:0;grid-area:2/2;min-height:0;overflow-y:auto}.cmir{grid-area:3/2}}
+@media (min-width:900px),(orientation:landscape) and (max-height:560px){.cmv.v-cam:has(.cmcp){display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) minmax(280px,356px);gap:12px 18px}.cmfr{grid-column:1/-1}.cmcp{display:contents;overflow:visible}.cmesc{position:relative;grid-area:2/1/4/2;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;margin:0 -9px 0 -12px;padding:0 11px 0 12px}.cmpan{margin:0;grid-area:2/2;min-height:0;overflow-y:auto}.cmir{grid-area:3/2}}
 @media (min-width:900px){#cmSheet .cmsh.mapa{max-width:min(1180px,100vw - 40px)!important;height:min(94dvh,880px)!important;max-height:none;padding:14px 20px 18px}.cmrt{min-width:0}.cmfr{margin:0 -20px}.cmcu{height:96px;margin:6px}.cmcu button,.cmcu img{width:82px;height:90px}.cmpan{gap:8px;padding:10px 12px}.cmhb{gap:5px}.cmhb span{padding:3px 8px;font-size:12px}}
 /* la ficha de una lección: la hoja mide lo que ocupa su contenido, sin espacio vacío */
 #cmSheet .cmsh.lecc{height:auto!important;max-height:calc(100dvh - 12px)!important}.cmfe{min-height:0;display:flex;flex-direction:column;gap:12px}.cmvi,.cmps{min-width:0;display:flex;flex-direction:column;gap:8px}.cmps .cmti{margin:2px 2px 0}.cmpg{display:grid;gap:8px}
@@ -1182,6 +1182,23 @@ html.t-suave.t-noche .vcln{color:#b9a4ff}
 .pc.lift{transform:translate(calc(var(--x)*100%),calc(var(--y)*100%)) translateY(-6%) scale(1.12);filter:drop-shadow(0 7px 6px rgba(0,0,0,.35));z-index:6}
 .tg,.tc{animation:fxdot .22s cubic-bezier(.3,1.6,.5,1) both}@keyframes fxdot{from{scale:0}to{scale:1}}
 .fxshatter{position:absolute;width:12.5%;height:12.5%;will-change:transform,opacity}.fxshatter svg{width:100%;height:100%;display:block}
+/* ===== "a punto" al pasar el mouse (DISENO 1.6b): una sola regla para toda la app. El botón toma impulso: crece apenas, se aclara y le sale
+   un resplandor; al pulsarlo se hunde. Sin bordes: no debe parecer elegido. --hv es el color (acento del estilo o de la acción) y --hve cuánto
+   crece. Crece desde el centro y no se corre, para que no tiemble bajo el mouse. En el celular, lo mismo mientras el dedo está encima: se
+   enciende de una, se hunde, y al soltar se apaga despacio (así se alcanza a ver en un toque corto y nunca se queda pegado). ===== */
+:root{--hv:var(--acc2);--hvl:1.07}html.t-suave{--hvl:1.03}html.t-noche{--hvl:1.2}
+button,select,summary,[role=button]{--hve:1.03;--hun:.94}
+.k{--hv:var(--k)}.ht{--hv:var(--c)}.logo{--hv:#8fce4a}html.t-suave :is(.k,.ht,.logo){--hv:var(--acc)}
+.ib,.tb,.mbtn,.close,.logo,.vcc,.vcx,.vcpl{--hve:1.07}.op,.gdo,.vcrow,.accs,.updbar,summary,.ht,.cml{--hun:.97}.op,.gdo,.vcrow,.accs,.updbar,summary{--hve:1.01}
+:is(button,select,summary,[role=button]){transition:filter .35s,scale .18s,transform .1s,box-shadow .15s}
+:is(button,select,summary,[role=button],.cmk):not(:disabled):is(:active,.toc){filter:brightness(calc(var(--hvl) + .05)) drop-shadow(0 0 9px color-mix(in srgb,var(--hv) 85%,transparent));transition:filter 0s,scale .08s,transform .08s}
+:is(button,select,summary,[role=button]):not(:disabled):is(:active,.toc){scale:var(--hun)}
+@media (hover:hover) and (pointer:fine){
+  :is(button,select,summary,[role=button],.cmk):not(:disabled,:active):hover{filter:brightness(var(--hvl)) drop-shadow(0 3px 8px color-mix(in srgb,var(--hv) 55%,transparent));transition:filter .15s,scale .18s cubic-bezier(.3,1.5,.5,1),transform .1s,box-shadow .15s,opacity .3s}
+  :is(button,select,summary,[role=button]):not(:disabled,:active):hover{scale:var(--hve)}
+  .vcch i[data-ch]:hover{filter:brightness(1.5)}
+}
+@media (prefers-reduced-motion:reduce){:is(button,select,summary,[role=button]):not(:active,.toc):hover{scale:none!important}}
 </style>
 <div class="rev" id="rev"></div>
 <div class="vc" id="vc" aria-modal="true" role="dialog"><div class="vcin">
@@ -4145,6 +4162,11 @@ $("home").onclick=e=>{if(e.target.closest("#hEst")){$("bEstilo").click();return}
 function cabGo(){const H=$("home"),l3=$("l3"),hoja=[...document.querySelectorAll(".sheet.on")];CABV=true;try{hoja.forEach(x=>{const c=x.querySelector(".shh .close");c?c.click():x.classList.remove("on")})}finally{CABV=false}
   if(H.classList.contains("on")){if(l3)LECCION.cerrar();else if(!hoja.length)$("hCont").click();return}
   if(VC.on)vcClose();LECCION.cerrar();$("rev").classList.remove("on");menuT(false);homeOpen()}
+// el botón bajo el dedo se enciende (.toc, DISENO 1.6b) y se apaga al soltar, al deslizar o si el sistema corta el toque; en un toque corto dura lo justo para verse
+document.addEventListener("touchstart",()=>{},{passive:true}); // sin esto el iPhone no hunde los botones al tocarlos
+{let b=null,t=0;const fin=()=>{const x=b;b=null;if(x)setTimeout(()=>{if(x!==b)x.classList.remove("toc")},Math.max(0,130-(performance.now()-t)))};
+document.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;fin();b=e.target.closest&&e.target.closest("button,select,summary,[role=button]");if(b){t=performance.now();b.classList.add("toc")}},true);
+for(const k of["pointerup","pointercancel"])document.addEventListener(k,fin,true)}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cab]");if(!b)return;e.preventDefault();e.stopPropagation();cabGo()},true);
 $("bInicio").onclick=()=>homeOpen();
 // volver atrás desde el tablero (DISENO 1.12c): a la pantalla de donde sale lo que se está jugando. De ahí en adelante, la equis sigue subiendo hasta el inicio
@@ -4320,7 +4342,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="113";
+const APPV="114";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}

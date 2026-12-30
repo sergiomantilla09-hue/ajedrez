@@ -163,6 +163,16 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   casillas abajo.
 - La mascota no copia a nadie (ni Duolingo ni otras): es una pieza de caballo con cara.
 
+### 1.6b Botones "a punto" (30-dic, v114)
+- Pedido de Sergio: al pasar el mouse, los botones se ven **como que están a punto de activarse**; no "marcados" ni elegidos. Por eso **no
+  llevan borde**: el botón toma impulso (crece apenas), se aclara y le sale un resplandor. Al pulsarlo se hunde.
+- **En el celular**, lo mismo mientras el dedo está encima: se enciende, **se hunde** (pedido de Sergio, 30-dic) y al soltar vuelve y se apaga despacio. Nunca se queda pegado.
+- El color es el de cada estilo: en Clásico, el de la acción; en Suave y Noche, el morado; en la videoclase, el de Clásico, Neón, Madera o Libro.
+- Es **una sola regla** al final de los estilos de index.html y ya cubre todo `button`, `select`, `summary` y `[role=button]`. Un botón nuevo no
+  escribe su propio `:hover`: si necesita otro color define `--hv`, y si es muy ancho, `--hve:1.01`. Algo que se toca y no es `button` lleva
+  `role="button"`.
+- Los apagados no responden. Con "reducir movimiento" solo cambia la luz. Lo revisa el tramo `a-punto` de la auditoría.
+
 ### 1.7 Tableros: el mismo verde en todas partes
 - **Todos los tableros usan los mismos colores**: los de las variables `--lt` (claro) y `--dk`
   (oscuro). Jugar, Aperturas, Castígalos, Ejercicios, Análisis, las videoclases, las
@@ -1154,6 +1164,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v90): Estudiar pasa a 35 estudios completos y los 40 temas sueltos van a Ejercicios (5.4p). Reto nuevo: todos los caminos de un estudio.
 - 29-dic (v89): el camino hacia 2200 (5.4p): 212 peldaños con retos, repasos, refuerzo y examen por tramo; 12 lecciones de trampas con las dos caras. Junta v83 a v88.
 - 29-dic (v87): sección "Estudiar" (5.4o): tres lecciones propias con 20 patrones y práctica en la que el rival elige al azar por dónde seguir. El inicio en horizontal y computador pasa a cuatro tarjetas por fila.
+- **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v114).
 
 ## 9. Pendientes
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.
