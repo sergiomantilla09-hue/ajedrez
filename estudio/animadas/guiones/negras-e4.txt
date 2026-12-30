@@ -80,14 +80,14 @@ El rey toma en f3, y caballo h2: jaque, y también atacas la torre. | Kxf3 Nh2+!
 ¿Y si el rey sale a h3? Queda en la misma línea que tu alfil de c8. | Kh3? | r:c8 h3 oro
 Entonces quita el caballo de en medio: caballo por f2, ¡jaque! | Nxf2+!!
 El jaque lo da el alfil, y el caballo ataca la dama. El rey se va a h2, | Kh2 | r:f2 d1 oro
-y te comes la dama en d1. | Nxd1
+y tomas la dama en d1. | Nxd1
 = La respuesta buena | C
 Un buen rival no retrocede. Clava tu peón con torre e1. | Re1!
 Te enrocas, para que el rey salga de la columna. | O-O!
 Caballo por e4, caballo por e4, y torre por e4. | Nxe4 Nxe4 Rxe4
 Alfil e6. Tienes la pareja de alfiles, y ellos dos peones de más. Hay que jugar bien, no hay mate rápido. | Be6
 
-# Si se comen el peón
+# Si toman el peón
 = Dama al centro | U
 Segundo camino: el alfil toma en b5. | Bxb5
 Ahora sí, tu dama toma en d5. | Qxd5!

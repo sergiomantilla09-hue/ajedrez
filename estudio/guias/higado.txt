@@ -1,0 +1,27 @@
+> e4 | Ocupa el centro y abre camino a tus piezas.
+e4 e5 > Nf3 | Desarrolla atacando algo.
+e4 e5 Nf3 Nc6 > Bc4 | Desarrolla mirando el punto débil junto a su rey.
+e4 e5 Nf3 Nc6 Bc4 Nf6 > Ng5 | Súmale otro atacante a ese punto débil.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 > exd5 | Te cerró el camino. Mira las capturas.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 > Nxf7 | Retomó con lo que no debía. Entrega algo para sacar a su rey.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 > Qf3+ | Su rey está fuera. Un jaque que ataque algo más.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Kg8 > Bxd5+ | Dejó una pieza sin defensa. Cóbrala con jaque.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Kg8 Bxd5+ Qxd5 > Qxd5+ | Sigue el jaque, y te llevas la más grande.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Kg8 Bxd5+ Qxd5 Qxd5+ Be6 > Qxe6# | Está encerrado. Remata.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke8 > Bxd5 | Recupera la pieza y sigue mirando al mismo punto.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke8 Bxd5 Nd4 > Qf7# | Atacó tu dama y olvidó a su rey.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke8 Bxd5 Qe7 > Bxc6+ | Tapó un lado y descuidó otro. Cambia con jaque.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke8 Bxd5 Qe7 Bxc6+ bxc6 > Qxc6+ | Hay un jaque que también mira a la esquina.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke8 Bxd5 Qe7 Bxc6+ bxc6 Qxc6+ Qd7 > Qxa8 | Cobra lo que quedó en la esquina.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 > Nc3 | Su rey sostiene una pieza clavada. Súmale presión.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Nd4 > Bxd5+ | Te atacan la dama. Contesta con jaque.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Nd4 Bxd5+ Ke7 > Qf7+ | Empújalo hacia el centro.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Nd4 Bxd5+ Ke7 Qf7+ Kd6 > Ne4# | Su rey está en medio de todos. Remata.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Ne7 > d4 | Con su rey en el centro, abre líneas.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Ne7 d4 exd4 > Nxd5 | Cambia a uno de los defensores.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Ne7 d4 exd4 Nxd5 Nxd5 > Qe4+ | La pieza sigue clavada. Aprovéchalo con jaque.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Ne7 d4 exd4 Nxd5 Nxd5 Qe4+ Kd6 > Qxd5+ | Se quitó de la línea y soltó algo.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Ne7 d4 exd4 Nxd5 Nxd5 Qe4+ Kd6 Qxd5+ Ke7 > Bg5+ | Trae la pieza que falta, con jaque.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Ne7 d4 exd4 Nxd5 Nxd5 Qe4+ Kd6 Qxd5+ Ke7 Bg5+ Ke8 > Qxd8# | Remata: su rey volvió al rincón.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Nb4 > O-O | Todavía no hay golpe. Pon a salvo a tu rey.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Nb4 O-O c6 > d4 | Su rey está en medio. Abre líneas.

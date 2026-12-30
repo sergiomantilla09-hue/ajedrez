@@ -9,7 +9,7 @@ try:
  with sync_playwright() as p:
   b=p.chromium.launch(executable_path=os.environ.get('CHROME'),args=['--autoplay-policy=no-user-gesture-required'])
   for pega in (0,1):
-   g=b.new_context(viewport={'width':390,'height':844},service_workers='block').new_page();g.on('pageerror',lambda e:print('ERR',e));g.add_init_script(I+f'window.PEGA={pega}')
+   g=b.new_context(viewport={'width':390,'height':844},service_workers='block').new_page();g.on('pageerror',lambda e:print('ERR',e));g.add_init_script(I+f'window.PEGA={pega}');g.add_init_script("localStorage.setItem('ajedrez-videodia',JSON.stringify(new Date().toLocaleDateString('en-CA')))")
    g.goto('http://localhost:9784/index.html');g.wait_for_function('window.LECCION&&LECCION.tiene("colle")',timeout=40000);g.evaluate("LECCION.abrir('colle')");g.click('#l3 [data-a=ver]:not([disabled])');g.wait_for_function('LECCION.motor()');M=[]
    def mide(n):
     for _ in range(n):g.wait_for_timeout(500);M.append(g.evaluate('LECCION.motor().estado().t-real()'))

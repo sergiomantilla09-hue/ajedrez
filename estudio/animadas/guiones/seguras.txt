@@ -15,9 +15,9 @@ cierre: Juégalo en tu tablero. Antes de soltar cada pieza, cuenta.
 
 # ¿Quién la defiende?
 = Sueltas desde el principio |
-Casi todas las partidas entre aficionados se deciden igual: alguien deja una pieza sin defensa, y el otro la ve.
+Casi todas las partidas entre aficionados terminan igual: alguien deja una pieza sola en la calle, y el otro pasa por ahí.
 Una pieza está suelta cuando nadie de su equipo la cuida. Mira la posición inicial y busca las tuyas.
-El rey cuida a la dama, la dama al alfil, la torre al caballo. ¿Y quién cuida a las torres? Nadie. | | l:a1 oro, l:h1 oro
+El rey cuida a la dama, la dama al alfil, la torre al caballo. ¿Y a las torres? Nadie. Grandes, fuertes, y completamente solas. | | l:a1 oro, l:h1 oro
 Las del rival tampoco tienen defensa. Guárdate ese dato, porque en un minuto vale una torre. | | l:a8 oro, l:h8 oro
 Vamos a usar siempre el mismo comienzo. Peón d4, peón d5, y peón c4: el Gambito de Dama. | d4 d5 c4
 Las negras tienen muchas respuestas. En cada una harás lo mismo: buscar qué quedó suelto.
@@ -25,12 +25,12 @@ Primero en el lado del rival, para ganarlo. Y después en el tuyo, para no regal
 
 # La torre de la esquina
 = Quiere quedarse con el peón | Q
-La respuesta más directa es comer: peón por c4. Tú abres a tu alfil con peón e3. | dxc4 e3
+La respuesta más directa es tomar: peón por c4. Tú abres a tu alfil con peón e3. | dxc4 e3
 Ahora el rival quiere guardar el peón, y lo defiende con peón b5. | b5?
 Golpea la cadena: peón a4. Él la sostiene con peón c6. Peón por b5, y peón por b5. | a4 c6 axb5 cxb5??
 Mira la diagonal. Ya no queda ningún peón en el camino, y al fondo está la torre sin defensa. | | l:a8 oro
-Dama f3. | Qf3!
-La torre no tiene a dónde ir. Veamos las tres formas de salvarse, y por qué ninguna alcanza.
+Dama f3. Y allá, en la esquina, la torre empieza a sudar. | Qf3!
+No tiene a dónde ir. Hay tres maneras de intentar salvarla, y te adelanto el final: ninguna alcanza.
 = Tapa con el caballo | F
 Tapa con el caballo en c6. Pero ese caballo tampoco tiene defensa: dama por c6, jaque. | Nc6 Qxc6+
 Alfil d7, contra tu dama. Te retiras a a6 y cuentas: tienes una pieza de más por un peón. | Bd7 Qa6
@@ -39,16 +39,16 @@ Si juega cualquier otra cosa, como peón a6, te llevas la torre en a8. | a6 Qxa8
 = Te prepara una trampa | F
 La tercera es la más astuta. Dama c7: deja la torre para encerrar a tu dama. Dama por a8, alfil b7. | Qc7 Qxa8 Bb7?
 Ahora la que está en peligro es la tuya. Pero busca lo que quedó suelto en su lado: la dama de c7. | | l:c7 oro
-Torre por a7. Si el alfil come tu dama, tu torre come la suya. | Rxa7! Bxa8 Rxc7
-Quedaste con torre de más. La cuenta también sirve cuando te atacan.
+Torre por a7. Si el alfil toma tu dama, tu torre toma la suya. | Rxa7! Bxa8 Rxc7
+Quiso encerrarte y se quedó sin torre. La cuenta también sirve cuando te atacan.
 
 # Las otras defensas
-= El peón que no puede comer | T
+= El peón que no puede tomar | T
 Volvamos a peón a4. ¿Y si defiende con peón a6? Peón por b5. | a6 axb5
-Si come con peón por b5, abre la columna, y al final de la columna está la misma torre suelta. | axb5?? | r:a1 a8 oro
-Torre por a8. Un peón que parece defender no defiende si detrás hay una pieza sola. | Rxa8
+Si toma con peón por b5, abre la columna, y al final de la columna está la misma torre suelta. | axb5?? | r:a1 a8 oro
+Torre por a8. Ese peón era un guardia de cartón: en cuanto toma, la torre queda al aire. | Rxa8
 = Devuelve el peón | T
-Si come en a4, tu dama come con jaque y el peón de c4 queda para después. | bxa4 Qxa4+
+Si toma en a4, tu dama toma con jaque y el peón de c4 queda para después. | bxa4 Qxa4+
 Tapa con el caballo en d7. Caballo f3, caballo f6, y ahora sí: alfil por c4. | Nd7 Nf3 Nf6 Bxc4
 Recuperaste el peón y tienes mejor centro.
 = Sigue de largo | T
@@ -56,60 +56,60 @@ Y si avanza a b4, ya no hay cadena. Alfil por c4, y sales con ventaja. | b4 Bxc4
 = La respuesta buena | Q
 Un buen rival no se aferra al peón. Peón por c4, y cuando juegas peón e3, saca el caballo a f6. | dxc4 e3 Nf6
 Alfil por c4, peón e6, caballo f3, peón c5, y te enrocas. | Bxc4 e6 Nf3 c5 O-O
-Nada quedó suelto en ningún lado, y la partida está pareja. Así se ve una buena defensa.
+Nada quedó suelto en ningún lado, y la partida está pareja. Así se ve una buena defensa: aburrida, y perfecta.
 
 # Un jaque y una pieza suelta
 = El alfil adelantado | Q
 Segunda respuesta: peón e6. Caballo c3, y el rival saca el alfil a b4. | e6 Nc3 Bb4
-Clava a tu caballo, pero pregunta: ¿quién cuida a ese alfil? Nadie. | | l:b4 oro
-Pieza suelta más jaque es la mejor noticia que hay. Dama a4, jaque. | Qa4+! | r:a4 e8 oro, r:a4 b4 oro
+Clava a tu caballo, muy valiente. Pero ¿quién cuida a ese alfil? Nadie. | | l:b4 oro
+Pieza suelta más jaque: es como encontrar un billete en el bolsillo. Dama a4, jaque. | Qa4+! | r:a4 e8 oro, r:a4 b4 oro
 Si tapa con el alfil en d7, o con el peón en c6, te da lo mismo. Dama por b4. | Bd7?? Qxb4
 Ganaste una pieza completa con una sola jugada.
 = La única que salva | d4 d5 c4 e6 Nc3 Bb4 Qa4+
 ¿Y si tapa con el caballo en c6? Entonces hace dos cosas: para el jaque y cuida al alfil. | Nc6 | r:c6 b4 cian
-No insistas. Peón e3, caballo f6, caballo f3, se enroca, y alfil d2. | e3 Nf6 Nf3 O-O Bd2
+No insistas, que no pasa nada. Peón e3, caballo f6, caballo f3, se enroca, y alfil d2. | e3 Nf6 Nf3 O-O Bd2
 Contra la buena defensa no ganas material. Sigues sacando piezas y esperas la próxima.
-= Come antes de tiempo | Q
-Tercera respuesta: alfil f5. Peón por d5, y él come tu caballo en b1. | Bf5 cxd5 Bxb1
-¿Comes enseguida? Puedes. Pero primero mira si hay un jaque: dama a4. | Qa4+!
+= Toma antes de tiempo | Q
+Tercera respuesta: alfil f5. Peón por d5, y él toma tu caballo en b1. | Bf5 cxd5 Bxb1
+¿Tomas enseguida? Puedes. Pero primero mira si hay un jaque: dama a4. | Qa4+!
 Si tapa con peón c6, ahora sí, torre por b1. | c6 Rxb1
 Dama por d5, caballo f3, y conservas tus dos alfiles, mientras él tiene uno solo. | Qxd5 Nf3
 
 # Lo que dejas atrás
 = El alfil que se fue | d4 d5 c4 c6 Nf3 Nf6 Nc3
-Cada vez que una pieza sale, deja de cuidar algo. Esta es la pregunta que casi nadie se hace.
+Cada pieza que sale de casa deja una puerta abierta. Y casi nadie se devuelve a mirar cuál.
 Cuarta respuesta: peón c6, y las piezas salen con calma. El alfil va a f5. | Bf5
 ¿Qué cuidaba ese alfil en su casa? El peón de b7. | | r:f5 c8 rojo, l:b7 oro
 Peón por d5, peón por d5, y dama b3. Atacas b7 y también d5. | cxd5 cxd5 Qb3! | r:b3 b7 oro, r:b3 d5 oro
 Veamos cómo se defiende.
 = Ofrece el peón | S
 Si juega caballo c6, el peón de b7 está libre. Dama por b7. | Nc6 Qxb7
-Antes de comer miraste que tu dama pudiera salir. Alfil d7, y alfil f4. Un peón de más. | Bd7 Bf4
+Antes de tomar miraste que tu dama pudiera salir. Alfil d7, y alfil f4. Un peón de más. | Bd7 Bf4
 = Lo defiende con el peón | S
 Si juega peón b6, salva uno y debilita todo lo demás. Peón e4. | b6? e4!
 Atacas su alfil y abres el centro. Peón por e4, y caballo e5, que mira a f7. | dxe4 Ne5! | r:e5 f7 oro, b3 f7 oro
-Alfil e6, tapando. Y alfil b5, jaque. Su rey no va a tener descanso. | Be6 Bb5+
+Alfil e6, tapando. Y alfil b5, jaque. Su rey no va a dormir tranquilo. | Be6 Bb5+
 = Cambia las damas | S
 Dama b6 defiende b7. Pero ¿quién cuida ahora d5? Solo el caballo. | Qb6 | l:d5 oro
 Caballo por d5, caballo por d5, y dama por d5. Un peón limpio. | Nxd5 Nxd5 Qxd5
 Peón e6, tu dama vuelve a b3, y sigues con uno de más. | e6 Qb3
 = Cambia las damas primero | S
-Otra vez dama b6, y caballo por d5. ¿Y si ahora él come tu dama en b3? No la recuperes todavía. | Qb6 Nxd5 Qxb3
-Primero el jaque: caballo por f6. Él come con el peón, y ahora sí, peón por b3. | Nxf6+! gxf6 axb3
+Otra vez dama b6, y caballo por d5. ¿Y si ahora él toma tu dama en b3? No la recuperes todavía. | Qb6 Nxd5 Qxb3
+Primero el jaque: caballo por f6. Él toma con el peón, y ahora sí, peón por b3. | Nxf6+! gxf6 axb3
 Otra vez un peón de más, y sus peones quedaron rotos.
 = Lo reconoce | S
-Y si el alfil vuelve a c8, lo defendió todo, pero perdió dos jugadas. | Bc8
+Y si el alfil vuelve a c8, lo defiende todo, pero salió de paseo y volvió: dos jugadas perdidas. | Bc8
 Alfil f4, caballo c6, peón e3. Tú tienes más piezas fuera que él. | Bf4 Nc6 e3
 
 # La cuenta
 = Atacantes y defensores | Q
-Cuando varias piezas miran la misma casilla, ya no basta con saber si está defendida. Hay que contar.
+Cuando varias piezas miran la misma casilla, ya no basta con saber si está defendida. Toca contar, como en el mercado.
 Quinta respuesta: caballo f6. En d5, tú atacas una vez y él defiende dos: el caballo y la dama. | Nf6 | r:c4 d5 oro, f6 d5 rojo, d8 d5 rojo
 Entonces, ¿ganas el peón? No. Pero sí puedes cambiar y ganar tiempo. Peón por d5. | cxd5
 Si caballo por d5, lo echas con peón e4. Caballo f6, y sacas el alfil a d3. | Nxd5 e4 Nf6 Bd3
-Contar piezas no basta. Mira también cuánto valen: si el que defiende es la dama, puedes perseguirla.
-= Come con la dama | d4 d5 c4 Nf6 cxd5
-Si come la dama en d5, caballo c3: tu caballo sale atacando. | Qxd5 Nc3!
+Y mira cuánto vale cada defensor. Si el que cuida es la dama, la puedes perseguir por todo el tablero.
+= Toma con la dama | d4 d5 c4 Nf6 cxd5
+Si toma la dama en d5, caballo c3: tu caballo sale atacando. | Qxd5 Nc3!
 La dama se va a a5. Alfil d2, y cuando tu caballo salte, el alfil atacará a su dama. | Qa5 Bd2 | r:d2 a5 oro
 = La cuenta que engaña | d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7
 Ahora cuidado, que en esta trampa cae medio mundo. Tu alfil clava al caballo de f6 contra la dama. | | r:g5 d8 oro
@@ -127,46 +127,46 @@ Mantienes la clavada, tu rey está listo para enrocar, y nada tuyo quedó suelto
 = El alfil en g5 | G
 Cambiemos de lado. A peón d4 responden caballo f6, y tú sacas el alfil a g5.
 Es una buena jugada. Pero hazte la pregunta: ¿quién cuida a ese alfil? Nadie. | | l:g5 rojo
-El rival juega peón c6. Parece tímido, y abre el camino de la dama hacia a5. | c6 | r:d8 a5 rojo
-Si juegas sin mirar, peón e3... | e3??
+El rival juega peón c6. Parece tímido, pero le abre la puerta a la dama hacia a5. | c6 | r:d8 a5 rojo
+Si juegas en piloto automático, peón e3... | e3??
 Dama a5, jaque. Y con el mismo golpe ataca tu alfil. | Qa5+! | r:a5 e1 rojo, a5 g5 rojo
 Tapas con el caballo en d2, y pierdes la pieza: dama por g5. | Nd2 Qxg5
 Es el mismo golpe que tú diste en a4. Funciona para los dos.
 = Un segundo antes | G
 Volvamos a peón c6. Buscas la pieza suelta, y la defiendes: caballo f3. | c6 Nf3! | r:f3 g5 oro
 Si ahora viene dama a5, jaque, tapas con el caballo en d2, y no pasa nada. | Qa5+ Nbd2
-Una jugada natural, que además cuida. Esas son las que buscamos.
+Una jugada natural, que además cuida. Dos por el precio de una.
 = Lo ataca de una vez | G
 Y si ataca con caballo e4, mueves el alfil a f4. | Ne4 Bf4
 Peón d5, y con caballo d2 le preguntas al suyo. Todo queda seguro. | d5 Nd2
 
 # Dos sueltas a la vez
 = La trampa del Gambito Englund | N
-Este golpe lo vas a ver muchas veces en partidas rápidas. Peón e5, tú comes, y la dama sale a b4 con jaque.
-Cuenta lo que ataca: tu rey, tu alfil de f4 y tu peón de b2. Tres cosas con una dama. | | r:b4 e1 rojo, b4 f4 rojo, b4 b2 rojo
-Una sola jugada tapa el jaque y salva al alfil: alfil d2. Él come en b2. | Bd2! Qxb2
-Aquí está el veneno. Quieres atacar a la dama con alfil c3. | Bc3??
+Este golpe lo vas a ver muchas veces en partidas rápidas. Peón e5, tú tomas, y la dama sale a b4 con jaque.
+Cuenta lo que ataca: tu rey, tu alfil de f4 y tu peón de b2. Tres cosas a la vez. Esa dama trabaja horas extra. | | r:b4 e1 rojo, b4 f4 rojo, b4 b2 rojo
+Una sola jugada tapa el jaque y salva al alfil: alfil d2. Él toma en b2. | Bd2! Qxb2
+Aquí está el veneno, y huele muy bien: atacar a la dama con alfil c3. | Bc3??
 Alfil b4. Tu alfil queda clavado contra tu rey, y tu torre de a1 está suelta. | Bb4! | r:b4 e1 rojo, b2 a1 rojo
 Ya no puedes salvarlo todo. Dama d2, alfil por c3, dama por c3, y dama c1, jaque mate. | Qd2 Bxc3 Qxc3 Qc1#
 = La jugada tranquila | d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2
-Vuelve atrás. Dama en b2. En lugar de atacar deprisa, saca el caballo a c3. | Nc3!
+Vuelve atrás. Dama en b2. Respira, y en lugar de correr, saca el caballo a c3. | Nc3!
 Ahora tu dama cuida la torre de a1, y amenazas encerrar a la suya. | | r:d1 a1 oro
 Si juega alfil b4, torre b1: la dama tiene que irse a a3. | Bb4 Rb1! Qa3
 Y caballo d5. Atacas al alfil y al peón de c7, donde darías jaque. | Nd5! | r:d5 b4 oro, d5 c7 oro
 Alfil por d2, jaque, dama por d2. Estás ganando, y todo empezó por cuidar primero. | Bxd2+ Qxd2
 = Si salta el caballo | d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Nc3
-Si en vez del alfil salta el caballo a b4, quiere comer en c2. Lo cuidas con caballo d4. | Nb4 Nd4! | r:d4 c2 oro
+Si en vez del alfil salta el caballo a b4, quiere tomar en c2. Lo cuidas con caballo d4. | Nb4 Nd4! | r:d4 c2 oro
 Peón c6, peón e4, y su dama sigue lejos de casa. | c6 e4
 = Las cuatro curas | N
-Cuando te atacan algo, hay cuatro curas. Míralas en este orden: comer al que ataca, tapar el camino, defender, y al final mover.
-Aquí no puedes comer esa dama. ¿Tapar? Con el caballo en c3 paras el jaque, pero el alfil de f4 sigue suelto. | | r:b4 f4 rojo
+Cuando te atacan algo, hay cuatro curas. Míralas en este orden: tomar al que ataca, tapar el camino, defender, y al final mover.
+Aquí no puedes tomar esa dama. ¿Tapar? Con el caballo en c3 paras el jaque, pero el alfil de f4 sigue suelto. | | r:b4 f4 rojo
 Por eso alfil d2: con una jugada tapas el jaque y mueves el alfil. Busca la cura que resuelve dos problemas. | Bd2!
 
 # El mate con la dama, sin ahogar
 = Sigue al rey | D
 Cuidaste tus piezas, ganaste material, y llegaste a esto: rey y dama contra rey. Falta cerrar.
 El método es sencillo. Pon la dama a un salto de caballo de su rey, sin dar jaque. Dama d3. | Qd3! | r:e5 d3 cian
-Y cada vez que él camine, copia su paso. Rey e6, dama d4. | Ke6 Qd4
+Y cada vez que él camine, copia su paso, como una sombra. Rey e6, dama d4. | Ke6 Qd4
 Rey f7, dama e5. La jaula se hace más pequeña, vaya hacia donde vaya. | Kf7 Qe5
 Rey g8, dama f6. Rey h7, dama g5. | Kg8 Qf6 Kh7 Qg5
 Rey h8. Y aquí tienes que parar. | Kh8
@@ -190,7 +190,7 @@ JAQUE MATE! | | gol
 = Si se escapa | R
 Si huye, lo persigues siempre un paso atrás. Rey d6, rey f8, rey e6. | Kd6 Kf8 Ke6
 Rey g8, rey f6. Rey h8, rey g6. | Kg8 Kf6 Kh8 Kg6
-Se acabó el tablero. Tiene que volver a g8 y ponerse enfrente. Torre a8. | Kg8 Ra8#
+Se acabó el pasillo. Tiene que volver a g8 y ponerse enfrente. Torre a8. | Kg8 Ra8#
 JAQUE MATE! | | gol
 = El ahogado con torre | fen:7k/8/7K/8/8/8/8/4R3 w - - 0 1
 También aquí hay una trampa. Su rey en la esquina, el tuyo en h6. Si juegas torre g1... | Rg1??
@@ -204,4 +204,4 @@ Repasemos. Antes de soltar una pieza, haz cuatro cuentas.
 ¿Qué dejo de cuidar al irme?
 ¿Tiene el rival un jaque que además ataque algo suelto?
 Y si ya vas ganando: ¿le queda alguna jugada a su rey?
-Son segundos. Hazlos en cada jugada y vas a dejar de regalar partidas.
+Son segundos. Hazlas en cada jugada, y deja los regalos para los cumpleaños.

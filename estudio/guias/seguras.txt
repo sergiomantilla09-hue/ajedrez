@@ -1,0 +1,61 @@
+> d4 | Ocupa el centro con un peón que ya nazca defendido.
+d4 d5 > c4 | Presiona su centro desde un costado.
+d4 d5 c4 dxc4 > e3 | Se llevó un peón. Abre la línea para recuperarlo.
+d4 d5 c4 dxc4 e3 b5 > a4 | Quiere quedarse el peón. Golpea lo que lo sostiene.
+d4 d5 c4 dxc4 e3 b5 a4 c6 > axb5 | Sostuvo la cadena con otro peón. Rompe un eslabón.
+d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 > Qf3 | Se abrió una línea larga. ¿Quién vive solo al fondo?
+d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3 Nc6 > Qxc6+ | Tapó con una pieza. ¿Alguien la cuida?
+d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3 Nc6 Qxc6+ Bd7 > Qa6 | Defendió ganando un tiempo. Lleva tu dama a lugar seguro.
+d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3 a6 > Qxa8 | No hizo nada por la pieza que atacabas.
+d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3 Qc7 > Qxa8 | Te deja algo grande. Tómalo, pero mira cómo salir.
+d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3 Qc7 Qxa8 Bb7 > Rxa7 | Quiere encerrarte. Busca qué tiene él sin defensa.
+d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3 Qc7 Qxa8 Bb7 Rxa7 Bxa8 > Rxc7 | Se llevó tu dama. Haz tú lo mismo.
+d4 d5 c4 dxc4 e3 b5 a4 a6 > axb5 | Ese defensor es de mentira. Compruébalo.
+d4 d5 c4 dxc4 e3 b5 a4 a6 axb5 axb5 > Rxa8 | Mira la columna que se acaba de abrir.
+d4 d5 c4 dxc4 e3 b5 a4 bxa4 > Qxa4+ | Recupera el material y, si se puede, con jaque.
+d4 d5 c4 dxc4 e3 b5 a4 bxa4 Qxa4+ Nd7 > Nf3 | Sin apuro: el peón no se escapa. Desarrolla.
+d4 d5 c4 dxc4 e3 b5 a4 bxa4 Qxa4+ Nd7 Nf3 Ngf6 > Bxc4 | Ahora sí, cobra el peón pendiente.
+d4 d5 c4 dxc4 e3 Nf6 > Bxc4 | No defendió su peón de más. Recupéralo.
+d4 d5 c4 dxc4 e3 Nf6 Bxc4 e6 > Nf3 | Sigue sacando piezas, primero las de tu rey.
+d4 d5 c4 dxc4 e3 Nf6 Bxc4 e6 Nf3 c5 > O-O | Todo está cuidado. Falta tu rey.
+d4 d5 c4 e6 > Nc3 | Súmale presión a su centro sacando una pieza.
+d4 d5 c4 e6 Nc3 Bb4 > Qa4+ | Hay una pieza suya sin defensa. ¿Y si además hay jaque?
+d4 d5 c4 e6 Nc3 Bb4 Qa4+ Bd7 > Qxb4 | Tapó el jaque, pero se olvidó de alguien.
+d4 d5 c4 e6 Nc3 Bb4 Qa4+ Nc6 > e3 | Lo defendió bien. No insistas: libera otra pieza.
+d4 d5 c4 e6 Nc3 Bb4 Qa4+ Nc6 e3 Nf6 > Nf3 | Continúa tu desarrollo con naturalidad.
+d4 d5 c4 e6 Nc3 Bb4 Qa4+ Nc6 e3 Nf6 Nf3 O-O > Bd2 | Uno de tus caballos está atado. Libéralo.
+d4 d5 c4 Bf5 > cxd5 | Mira qué cambio te ofrece el centro.
+d4 d5 c4 Bf5 cxd5 Bxb1 > Qa4+ | Antes de recuperar, pregunta si hay un jaque.
+d4 d5 c4 Bf5 cxd5 Bxb1 Qa4+ c6 > Rxb1 | Ya diste el jaque. Ahora cobra.
+d4 d5 c4 Bf5 cxd5 Bxb1 Qa4+ c6 Rxb1 Qxd5 > Nf3 | Tienes un peón atacado. Defiéndelo desarrollando.
+d4 d5 c4 c6 > Nf3 | Cuida tu centro sacando una pieza.
+d4 d5 c4 c6 Nf3 Nf6 > Nc3 | Suma otra pieza a la pelea del centro.
+d4 d5 c4 c6 Nf3 Nf6 Nc3 Bf5 > cxd5 | Su alfil se fue de casa. Abre el juego para aprovecharlo.
+d4 d5 c4 c6 Nf3 Nf6 Nc3 Bf5 cxd5 cxd5 > Qb3 | ¿Qué dejó de cuidar ese alfil? Atácalo, y si son dos cosas, mejor.
+d4 d5 c4 c6 Nf3 Nf6 Nc3 Bf5 cxd5 cxd5 Qb3 Nc6 > Qxb7 | Dejó un peón libre. Mira que puedas volver y sírvete.
+d4 d5 c4 c6 Nf3 Nf6 Nc3 Bf5 cxd5 cxd5 Qb3 Nc6 Qxb7 Bd7 > Bf4 | Tienes un peón de más. Desarrolla con calma.
+d4 d5 c4 c6 Nf3 Nf6 Nc3 Bf5 cxd5 cxd5 Qb3 b6 > e4 | Tapó un hueco y abrió otros. Golpea en el centro.
+d4 d5 c4 c6 Nf3 Nf6 Nc3 Bf5 cxd5 cxd5 Qb3 b6 e4 dxe4 > Ne5 | Lleva una pieza al centro, mirando hacia su rey.
+d4 d5 c4 c6 Nf3 Nf6 Nc3 Bf5 cxd5 cxd5 Qb3 b6 e4 dxe4 Ne5 Be6 > Bb5+ | Su rey sigue en medio. No lo dejes descansar.
+d4 d5 c4 c6 Nf3 Nf6 Nc3 Bf5 cxd5 cxd5 Qb3 Qb6 > Nxd5 | Cuidó una cosa y descuidó otra. Cuenta defensores.
+d4 d5 c4 c6 Nf3 Nf6 Nc3 Bf5 cxd5 cxd5 Qb3 Qb6 Nxd5 Qxb3 > Nxf6+ | Se llevó tu dama. No corras: hay algo antes.
+d4 d5 c4 c6 Nf3 Nf6 Nc3 Bf5 cxd5 cxd5 Qb3 Qb6 Nxd5 Qxb3 Nxf6+ gxf6 > axb3 | Ahora sí, recupera lo tuyo.
+d4 d5 c4 Nf6 > cxd5 | Mira qué puedes cambiar en el centro.
+d4 d5 c4 Nf6 cxd5 Qxd5 > Nc3 | Su dama quedó en el centro. Desarrolla molestándola.
+d4 d5 c4 Nf6 cxd5 Qxd5 Nc3 Qa5 > Bd2 | Tienes una pieza atada a tu rey. Desátala desarrollando.
+d4 d5 c4 e6 Nc3 Nf6 > Bg5 | Pon incómodo a su caballo, el que cuida el centro.
+d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 > cxd5 | Suelta la tensión del centro con un cambio.
+d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 > e3 | Parece que hay un peón gratis, y es una trampa. Sigue con calma.
+d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 e3 Be7 > Bd3 | Prepara el enroque con una pieza activa.
+d4 Nf6 > Bg5 | Molesta a su caballo con una pieza activa.
+d4 Nf6 Bg5 c6 > Nf3 | Tienes una pieza sin defensa y él ya la mira. Cuídala.
+d4 Nf6 Bg5 c6 Nf3 Qa5+ > Nbd2 | Jaque. Tapa con algo que no deje nada suelto.
+d4 Nf6 Bg5 Ne4 > Bf4 | Atacan tu pieza suelta. Ponla a salvo.
+d4 Nf6 Bg5 Ne4 Bf4 d5 > Nd2 | Su caballo se plantó en tu campo. Pregúntale qué hace ahí.
+d4 e5 > dxe5 | Te ofrece un peón. Acéptalo sin miedo.
+d4 e5 dxe5 Nc6 > Nf3 | Cuida lo que ganaste sacando una pieza.
+d4 e5 dxe5 Nc6 Nf3 Qe7 > Bf4 | Vuelven a atacar tu peón. Defiéndelo desarrollando.
+d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ > Bd2 | Jaque, y además atacan otra cosa. Una jugada lo cura todo.
+d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 > Nc3 | Cuidado: atacar a la dama de frente es una trampa. Protege tu esquina.
+d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Nc3 Bb4 > Rb1 | Su dama está muy lejos de casa. Atácala.
+d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Nc3 Bb4 Rb1 Qa3 > Nd5 | Hay una casilla central que ataca dos cosas.

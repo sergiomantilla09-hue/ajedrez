@@ -6,7 +6,7 @@ from playwright.async_api import async_playwright
 W,H=int(sys.argv[1]),int(sys.argv[2]);Q=sys.argv[3] if len(sys.argv)>3 else 'caro'
 async def main():
   async with async_playwright() as p:
-    b=await p.chromium.launch(executable_path=os.environ.get('CHROME') or None);c=await b.new_context(viewport={'width':W,'height':H});pg=await c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+    b=await p.chromium.launch(executable_path=os.environ.get('CHROME') or None);c=await b.new_context(viewport={'width':W,'height':H});await c.add_init_script("localStorage.setItem('ajedrez-videodia',JSON.stringify(new Date().toLocaleDateString('en-CA')))");pg=await c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     await pg.goto(f'http://localhost:{PUERTO}/index.html');await pg.wait_for_timeout(800)
     await pg.evaluate("localStorage.setItem('ajedrez-voz',JSON.stringify('none'))");await pg.reload();await pg.wait_for_timeout(800)
     await pg.evaluate("document.getElementById('home').classList.remove('on');document.getElementById('bOp').click()");await pg.wait_for_timeout(500)

@@ -8,7 +8,7 @@ def ver(ok,t):
   if not ok:mal.append(t)
 try:
  with sync_playwright() as p:
-  b=p.chromium.launch(executable_path=os.environ.get('CHROME'),args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']);g=b.new_context(viewport={'width':W,'height':H},service_workers='block').new_page();g.on('pageerror',lambda e:'aborted' in str(e) or mal.append('error '+str(e)[:200]))
+  b=p.chromium.launch(executable_path=os.environ.get('CHROME'),args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']);g=b.new_context(viewport={'width':W,'height':H},service_workers='block').new_page();g.add_init_script("localStorage.setItem('ajedrez-videodia',JSON.stringify(new Date().toLocaleDateString('en-CA')))");g.on('pageerror',lambda e:'aborted' in str(e) or mal.append('error '+str(e)[:200]))
   foto=lambda n:F and g.screenshot(path=f'{F}/{W}_{n}.png');st=lambda:g.evaluate('LECCION.motor().estado()');q=lambda s:g.click('#l3 '+s)
   g.goto(f'http://localhost:{P}/index.html');g.wait_for_function(f'window.LECCION&&LECCION.tiene("{ID}")',timeout=40000);g.wait_for_timeout(600)
   g.click('#home [data-go=bEst]');g.click(f'#cmSheet [data-es="{ID}"]');g.wait_for_selector('#cmVerE:not([disabled])',timeout=15000);g.wait_for_timeout(500);foto('ficha');g.click('#cmVerE');g.wait_for_selector('#l3 [data-a=ver]:not([disabled])',timeout=60000);g.wait_for_timeout(300);foto('0')
