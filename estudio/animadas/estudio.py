@@ -6,8 +6,9 @@ import json,os,re,sys,wave,zlib,subprocess,base64,chess,chess.engine,numpy as np
 from multiprocessing import Pool
 import hacer as H
 from mezcla import SR,res,pon,filt,knock,whoosh,vidrio,campana,boom,saw
-GUIA='Lee en español neutro, con calma y entusiasmo, como un buen profesor de ajedrez que explica en clase: '
-H.TTS=['gemini-2.5-flash-preview-tts']
+# 3.8 lee en voz alta las indicaciones escritas como frase: solo entiende etiquetas entre corchetes. Cada modelo tiene su cupo de 10 tomas al día.
+GUIA={'gemini-2.5-flash-preview-tts':'Lee en español neutro, con calma y entusiasmo, como un buen profesor de ajedrez que explica en clase: ','gemini-3.8-flash-tts':'[calm] [slow] [warm teacher] '}
+H.TTS=list(GUIA)
 def lee(i):
     G={'caps':[]};B={};C=S=None
     for n,l in enumerate(open(f'{H.AQUI}/guiones/{i}.txt'),1):
