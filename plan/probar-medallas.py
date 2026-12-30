@@ -14,35 +14,51 @@ try:
     if x:mal.append(f'{n}: la hoja desliza {x} px')
     if F:g.screenshot(path=f'{F}/{W}_{n}.png')
   J=g.evaluate
-  g.goto(f'http://localhost:{P}/index.html');g.wait_for_function('window.__cm&&window.__est');J('Promise.all([__cm.data(),__est.data()])');g.click('#home [data-go=bEst]');g.click('#cmX')
+  g.goto(f'http://localhost:{P}/index.html');g.wait_for_function('window.__cm&&window.__est');J('Promise.all([__cm.data(),__est.data()])');g.click('#home [data-go=bEst]');g.click('#cmX');J('()=>{const h=document.querySelector("#home");h.classList.remove("on");document.body.classList.remove("home")}')
   pon=lambda i,d:J('([i,d])=>{const c=__cm.f.cmGet();c.p[i]=d;__cm.f.cmPut(c)}',[i,d]);lee=lambda i:J('i=>__cm.f.cmGet().p[i]',i);D=86400000;ya=time.time()*1000
-  # ejercicios: se simulan resueltos llamando al mismo cierre que usa la pantalla
-  def trampa(i,seg,falla=0):
-    J('i=>{document.querySelector("#cmSheet").classList.remove("on");__cm.reto(i)}',i);g.wait_for_timeout(900);foto('titulo')
-    for k in range(2):
+  cierra='document.querySelector("#cmSheet").classList.remove("on")';md=lambda i:J('i=>__cm.md(i)',i)
+  # ejercicios: E = errores de cada uno; se cierran con lo mismo que usa la pantalla
+  def trampa(i,E,n=''):
+    J('i=>{'+cierra+';__cm.reto(i)}',i);g.wait_for_timeout(800)
+    for k,e in enumerate(E):
       if not J('!!__cm.run()'):break
-      J('([s,f])=>{__cm.t0(s*1000);if(f)__cm.pzFalla();__cm.pzFin()}',[seg,falla])
-      if k==0 and not falla:g.wait_for_timeout(1500);foto('parte');J("()=>document.querySelector('#pzNext').click()");g.wait_for_timeout(700)
-    g.wait_for_timeout(2300)
-  T='trampas-raras';pon(T,None);trampa(T,0);d=lee(T);ver(d['m']==4 and d['ok']==1 and d['pt']>=95,f'rápido y sin errores: platino {d}');foto('platino')
-  pon(T,None);trampa(T,70);d=lee(T);ver(d['m'] in(2,3),f'lento y sin errores: plata u oro {d}');foto('plata')
-  pon(T,None);trampa(T,400);d=lee(T);ver(d['m']==2 and d['pt']==70,f'muy lento: 70 puntos y plata {d}')
-  pon(T,{'r':1,'f':0,'ok':1,'due':ya+5*D,'m':3,'pt':88});trampa(T,400);d=lee(T);ver(d['m']==3 and d['pt']==88 and d['r']==1 and abs(d['due']-ya-5*D)<9,f'un intento peor no baja la medalla ni mueve el repaso {d}');foto('sin-mejora')
-  pon(T,{'r':1,'f':0,'ok':1,'due':ya-D,'m':3,'pt':88});trampa(T,0);d=lee(T);ver(d['m']==3 and d['r']==2,f'el repaso no da medalla {d}')
-  pon(T,{'r':1,'f':0,'ok':1,'due':ya+5*D});J('i=>__cm.open(i)',T);g.wait_for_timeout(300);ver(g.locator('.cmmd .ya').count()==1 and 'plata' in g.inner_text('#cmReto'),'lo aprobado antes vale bronce y ofrece la plata');foto('bronce')
-  # caminos: circuito por la medalla, con un error en uno
-  E='e-ulvestad';n=J("__est.data().then(d=>d.find(x=>x.id==='ulvestad').l.length)");pon(E,{'r':0,'f':0,'ok':1,'due':ya+2*D,'v':{str(i):2 for i in range(n)}});J('i=>{document.querySelector("#cmSheet").classList.remove("on");__cm.reto(i)}',E);hechos=0;z=time.time();sucio=0
+      if k:J("()=>document.querySelector('#pzNext').click()");g.wait_for_timeout(700)
+      J('e=>{e<0?__cm.vio():__cm.pzErr(e);__cm.pzFin()}',e)
+      if k==0 and n:g.wait_for_timeout(1500);foto(n)
+    g.wait_for_timeout(1700)
+  T='trampas-raras';pon(T,None);trampa(T,[1,2],'parte');d=lee(T);ver(d['g']==[2,1] and d['m']==1 and d['ok']==1 and not d.get('pl'),f'un error es plata, dos bronce, y vale el más flojo {d}');foto('bronce')
+  trampa(T,[0]);d=lee(T);ver(d['g']==[3,1] or d['g']==[2,3],f'una parte del intento guarda su oro {d}');J(cierra+';__cm.suelta()')
+  trampa(T,[0,0]);d=lee(T);ver(d['g']==[3,3] and d['m']==3 and not d.get('pl'),f'repite solo los que faltan y llega a oro, sin contar como racha {d}');foto('oro')
+  trampa(T,[0,1]);d=lee(T);ver(d['g']==[3,3] and md(T)==3 and not d.get('pl') and d['ok']==1,f'la racha se corta y los oros se quedan {d}');foto('racha-cortada')
+  trampa(T,[0,0]);d=lee(T);ver(d.get('pl') and d['m']==3,f'la primera racha queda anotada {d}');foto('primera-racha')
+  d['pl']=ya-4*D;d['due']=ya-D;pon(T,d);trampa(T,[0,0]);d=lee(T);ver(d['m']==4 and d['r']==1,f'otra racha en el repaso: platino y repaso aprobado {d}');foto('platino')
+  trampa(T,[0,3]);ver(md(T)==4,'el platino no se pierde')
+  pon(T,None);trampa(T,[3,0]);d=lee(T);ver(J('!!__cm.run()') and d['g']==[0,3] and not d.get('ok'),f'con tres errores no hay medalla y vuelve a salir {d}')
+  J("()=>document.querySelector('#pzNext').click()");g.wait_for_timeout(700);J('()=>{__cm.vio();__cm.pzFin()}');ver(lee(T)['g']==[0,3],'ver la respuesta no da medalla');J("()=>document.querySelector('#pzNext').click()");g.wait_for_timeout(700);J('()=>{__cm.pzErr(0);__cm.pzFin()}');g.wait_for_timeout(1700);d=lee(T);ver(d['ok']==1 and d['m']==3 and not d.get('pl'),f'al repetirlo bien se aprueba, sin racha {d}')
+  d['due']=ya-D;pon(T,d);trampa(T,[1]);d=lee(T);ver(d['ok']==0 and d['g']==[3,3] and md(T)==3,f'fallar el repaso no quita medallas {d}')
+  pon(T,{'r':1,'f':0,'ok':1,'due':ya+5*D,'m':2,'pt':80});ver(md(T)==2,'la medalla de antes se respeta');pon(T,{'r':1,'f':0,'ok':1,'due':ya+5*D,'m':4});ver(md(T)==4,'el platino de antes también')
+  # una trampa jugada de verdad: un error y una pista
+  pon(T,None);J('i=>{'+cierra+';__cm.reto(i)}',T);g.wait_for_timeout(1900);J("()=>document.querySelector('#pzHint').click()");g.wait_for_timeout(200);J("()=>document.querySelector('#pzHint').click()");ver(J('__cm.run().e')==1,'la pista cuenta una vez por jugada');foto('titulo');J("()=>document.querySelector('#pzSol').click()");g.wait_for_timeout(5000);ver(lee(T)['g'][0]==0,'Solución deja sin medalla');J('__cm.suelta()')
+  # finales: cada intento perdido es un error
+  F0='ahogado';pon(F0,None);J('i=>{'+cierra+';__cm.reto(i)}',F0);g.wait_for_timeout(900);J("()=>document.querySelector('#cmRinde').click()");g.wait_for_timeout(2200);ver(J('__cm.run()&&__cm.run().e')==1 and J('__cm.run().todo.length')==2,'final perdido: otro intento, por plata');foto('final')
+  for k in range(2):J("()=>document.querySelector('#cmRinde').click()");g.wait_for_timeout(2200)
+  d=lee(F0);ver(not J('!!__cm.run()') and d['f']==1 and not d.get('ok'),f'tres intentos perdidos cierran el reto {d}')
+  # caminos: todos, con un error en uno
+  E='e-ulvestad';n=J("__est.data().then(d=>d.find(x=>x.id==='ulvestad').l.length)");pon(E,{'r':0,'f':0,'v':{'0':2,'1':1}});ver(J('i=>{const c=__cm.f.cmGet();return c.p[i].v[0]}',E)==2,'avance de antes');J('i=>{'+cierra+';__cm.reto(i)}',E);ver(J('__cm.run().todo.length')==n-2,'el avance de antes cuenta como oro');hechos=0;z=time.time();sucio=0
   while J('!!__cm.run()') and time.time()-z<75:
-    s=J('__est.st()');k=J('(__cm.run()||{pp:[]}).pp||[]')
+    s=J('__est.st()');k=n-2-J('__cm.run()?__cm.run().todo.length:0')
     if s['mode']=='est' and not s['done']:
-      if len(k)==1 and not sucio:
-        sucio=J("()=>{const s=__est.st();if((s.w?'w':'b')===s.rival||!__est.next())return 0;__est.juega();return __cm.run().sucia?1:0}")
+      if k==1 and not sucio:
+        sucio=J("()=>{const s=__est.st();if((s.w?'w':'b')===s.rival||!__est.next())return 0;__est.juega();return __cm.run().e}")
         if sucio:foto('camino-error')
       J("()=>{const s=__est.st(),u=__est.next();if(u&&(s.w?'w':'b')!==s.rival){const b=document.querySelector('#esSa');b?b.click():__est.juega(u)}}")
-    if len(k)==3 and not hechos:hechos=1;foto('caminos')
+    if k==3 and not hechos:hechos=1;foto('caminos')
     g.wait_for_timeout(100)
-  d=lee(E);x=round(70*(n-1)/n+30*(n-1)/n);ver(sucio and d['m']==(3 if x>=85 else 2) and abs(d['pt']-x)<=3 and all(v==2 for v in d['v'].values()),f'circuito de {n} caminos con un error, tope {x}: {d}');g.wait_for_timeout(2800);foto('circuito')
-  pon('doble-caballo',{'r':2,'f':0,'ok':1,'due':ya+9*D,'m':4,'pt':97});pon('clavada',{'r':1,'f':0,'ok':1,'due':ya+D,'m':3});J("__cm.open(null,null,'ej')");g.wait_for_timeout(500);foto('ejercicios')
-  J("async()=>{const A=(await __cm.data(),await (await fetch('camino.json')).json()),c=__cm.f.cmGet(),m={pensar:4,seguras:3,castiga:2,'alfil-ap':1};A[0].e.forEach(e=>{if(m[e.id])e.p.forEach(x=>c.p[x[0]]={r:1,f:0,ok:1,due:Date.now()+9e8,m:m[e.id]})});__cm.f.cmPut(c);await __cm.open(null,null,'est')}");g.wait_for_timeout(2300);foto('mapa');J("()=>__cm.open('pensar')");g.wait_for_timeout(400);foto('estudio')
+  d=lee(E);ver(sucio==1 and sorted(d['g'])==[2]+[3]*(n-1) and d['m']==2 and d['ok']==1,f'{n} caminos con un error: plata {d}');g.wait_for_timeout(2800);foto('circuito')
+  pon('doble-caballo',{'r':2,'f':0,'ok':1,'due':ya+9*D,'m':4});pon('clavada',{'r':1,'f':0,'ok':1,'due':ya+D,'g':[3,3,2,3,1,3],'m':1});J("__cm.open(null,null,'ej')");g.wait_for_timeout(500);foto('ejercicios')
+  J("""async()=>{const A=await __cm.data(),c=__cm.f.cmGet(),m={pensar:[3,3,3,3,3,3],seguras:[3,3,2,3,1,3],castiga:[2,1]};A[0].E.forEach((e,i)=>{if(m[e.id])e.p.forEach(x=>c.p[x.id]={r:1,f:0,ok:1,due:Date.now()+9e8,g:m[e.id].slice(0,e.id==='pensar'?6:x.id==='ahogado'?2:6)})});const u=A[0].E.find(e=>e.id==='alfil-ap');c.p['e-ulvestad']={r:0,f:0,g:[3,3,3,2,2,1,0,0,0]};__cm.f.cmPut(c);await __cm.open(null,null,'est')}""");g.wait_for_timeout(2300);foto('mapa')
+  t=J("()=>[...document.querySelectorAll('.cmqt')].map(q=>{const a=q.getBoundingClientRect(),z=document.querySelector('.cmmap').getBoundingClientRect();return[q.innerText.replace(/\\s+/g,' '),a.left>=z.left&&a.right<=z.right,[...document.querySelectorAll('.cmq1 b,.cmq1 u,.cmq1 em,.cmle')].filter(x=>!q.parentNode.contains(x)).some(x=>{const b=x.getBoundingClientRect();return b.left<a.right-1&&b.right>a.left+1&&b.top<a.bottom-1&&b.bottom>a.top+1})]})")
+  ver(len(t)>=3 and all(x[1] and not x[2] for x in t),f'el conteo de cada escaque cabe y no tapa nada: {t}')
+  J("()=>__cm.open('seguras')");g.wait_for_timeout(400);foto('estudio');J("()=>__cm.open('pieza-suelta')");g.wait_for_timeout(400);foto('ficha')
 finally:srv.kill()
 print('fallos:',mal or 'ninguno');sys.exit(bool(mal))

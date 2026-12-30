@@ -685,24 +685,30 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   enciende "Ver la videoclase" y aparece la práctica de los caminos. Mientras no tenga video ni prácticas sale "En preparación" y no frena el escalón.
 - **Subir es difícil a propósito** (pedido de Sergio: "que no sea por darme gusto"). No se ablanda sin que él lo pida:
   - Ver **no aprueba**. El estudio se puede ver siempre y repetir todas las veces.
-  - El reto depende de la práctica (`cmTipo`): `es` todos los caminos, cada uno dos veces seguidas sin error ni pista, con el rival al azar
-    (un error devuelve ese camino a cero; el avance se guarda); `du` finales contra Stockfish a toda fuerza; `li` dos líneas seguidas de
-    memoria; `gu` partida comentada de 20 jugadas con límite de errores; `tr` las dos caras de una trampa; `pz` 5 de 6 ejercicios al primer intento.
+  - El reto depende de la práctica (`cmTipo`): `es` todos los caminos, cada uno con su medalla, con el rival al azar
+    (el avance se guarda); `du` finales contra Stockfish a toda fuerza; `li` dos líneas de
+    memoria; `gu` partida comentada de 20 jugadas con límite de errores; `tr` las dos caras de una trampa; `pz` 6 ejercicios, cada uno con su medalla.
   - Repasos a los 3, 10 y 30 días. Fallar uno reabre esa práctica. **Dominado** = pasó los dos primeros. Con 3 vencidos no hay retos nuevos.
   - Hay 2 estudios y 5 ejercicios abiertos a la vez; al aprobar uno se abre otro.
   - Examen por escalón: todos los estudios de base aprobados, 80 % de los ejercicios dominados, **la Rápida real de Chess.com en la meta** (la
     escribe él, `r`), 15 de 20 ejercicios mezclados y las partidas de `CMX` a 15+10. Dejar una partida a medias la pierde. Se puede empezar el
     escalón siguiente, pero no el que viene después, sin aprobarlo.
   - Del plan faltan en la app: explicar el plan en 5 posiciones nuevas, el rival que se desvía en 5 aperturas y los finales del examen.
-- **Medallas** (pedido de Sergio: "que platinar sea un reto"): bronce (peón), plata (caballo), oro (dama) y platino (rey). Cada reto da de 0 a 100
-  puntos: 70 por acertar y 30 por soltura; la partida comentada puntúa cada jugada. **Pasarlo ya es bronce**, 70 plata, 85 oro y 95 platino, y con
-  un solo error no hay platino. Los números están en `MDP` y `cmPts`; no se ablandan sin que él lo pida.
-  - La soltura compara el tiempo con lo que pide cada ejercicio (`par`): hasta ahí da todo y al cuádruple, nada. Pensar bien nunca impide la plata.
-  - Durante el reto, la medalla junto al título dice para cuál vas todavía. Al terminar se dice qué costó puntos.
-  - Ya aprobado, "Ir por la plata / el oro / el platino" repite el reto completo. **Intentarlo no quita nada**: la medalla solo sube y el repaso no se
-    mueve. Los caminos se juegan de seguido, una vez cada uno. El repaso no da medalla. Lo aprobado antes de esto vale bronce.
-  - El escaque lleva la medalla **más baja** de sus prácticas, en el círculo de estado: para platinarlo hay que platinarlas todas. El examen no lleva.
-  - Se guarda en `p[id].m` (1 a 4) y `p[id].pt`. Se prueba con `plan/probar-medallas.py`.
+- **Medallas, ejercicio por ejercicio** (lógica aprobada por Sergio, v103; reemplaza los puntos de la v102): bronce (peón), plata (caballo), oro
+  (dama) y platino (rey). La rapidez no cuenta.
+  - **Oro**: sin un error. **Plata**: un error. **Bronce**: dos. **Sin medalla**: tres o más, o si vio la respuesta; ese ejercicio vuelve a salir al
+    final. Cuenta cada jugada equivocada y cada pista (una vez por jugada). Las jugadas que "también son buenas" no cuentan como error.
+  - Un ejercicio es: un camino del estudio, un ejercicio del tema, una cara de la trampa, una línea o un final (cada intento perdido es un error).
+    La partida comentada es uno solo: cuentan los errores que marca el entrenador.
+  - **El reto se aprueba cuando todos tienen medalla, y vale lo que el más flojo.** Ya aprobado, "Ir por la plata / el oro" repite solo los que no
+    están en oro. Una medalla ganada nunca baja, tampoco al fallar un repaso, y las de antes de la v103 se respetan (`cmG` las traduce).
+  - **Platino**: el reto entero, seguido y sin un error (la racha, `p.pl`), y otra racha igual al menos 3 días después, en el repaso o por el botón.
+    Si la racha se corta en el repaso con la muestra normal ya limpia, el repaso queda aprobado.
+  - El repaso sigue pidiendo cero errores. Durante el reto, la medalla junto al título dice cuál lleva el ejercicio de ahora.
+  - El escaque lleva la medalla **más baja** de sus prácticas y, debajo, **cuántos ejercicios van en oro, plata y bronce y de cuántos** (`.cmqt`,
+    pedido de Sergio). El examen no lleva.
+  - Se guarda en `p[id].g` (una por ejercicio, 0 a 3), `p[id].pl` y `p[id].m` (4 = platino). Todo pasa por `cmPaso` y `cmPremio`. Se prueba con
+    `plan/probar-medallas.py`. No se ablanda sin que él lo pida.
 - **Refuerzo** junta los fallos de retos, repasos, ejercicios por tema y partidas analizadas, cada uno **con su razón**.
 - **Aperturas: siempre los dos lados**, castigar el error típico y no caer en la trampa. Si Castígalos ya tiene esa trampa, se enlaza.
 - **La fuente está en `plan/`** y `camino.json` se genera, no se edita: `estudios.txt` (un estudio por línea y sus prácticas), `peldanos.txt` (cada
@@ -1079,6 +1085,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v100): El Ascenso, el camino de Estudiar con once mundos a la manera de once artistas (5.4p).
 - 29-dic (v99): el plan arranca con «Cómo pensar». El escalón 1 no lleva laboratorio y tiene una sola apertura de blancas y dos defensas; el Colle y el Stonewall pasan al 2. Una práctica ya empezada sigue abierta aunque el plan mueva su estudio (5.4p).
 - 29-dic (v102): medallas en los retos (5.4p) y el Colle como modelo escrito de toda videoclase (5.4q).
+- 30-dic (v103): la medalla se gana ejercicio por ejercicio y El Ascenso cuenta cuántos van en oro, plata y bronce (5.4p).
 - 29-dic (v98): botón "Saltar variante", "Saltar" en la práctica y botones propios de cada estilo en la videoclase (5.4q).
 - 29-dic (v95): la videoclase pasa a 2D con cuatro estilos para elegir, y la voz ya no se devuelve en el iPhone (5.4q).
 - 29-dic (v94): Estudiar es un mapa de escaques que se desliza y sube hasta 2200, con seis ambientes (5.4p).
