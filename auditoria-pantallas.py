@@ -282,6 +282,62 @@ async def t_atras(r):
     await r.js("()=>{__cm.suelta();document.querySelector('#bCas').click()}"); await r.clic('[data-cas="0"]'); await r.clic("#oDemo"); await r.hasta("#lpw.on", 90000)
     await r.js("()=>{__cm.reto('e-colle')}"); await r.hasta("#cmLec", 15000); await r.espera(1800)
     r.anota("tarjeta-en-reto", ["quedó abierta la tarjeta de otra línea"] if await r.js("()=>document.querySelector('#lpw').classList.contains('on')") else [])
+async def t_esc(r):
+    """La tecla Esc sube un paso, como la equis o la flecha, y repetida siempre llega al inicio (DISENO.md 1.12c)."""
+    await r.abre({**avance(), **RAPIDO, "ajedrez-pz-rating": 1200}); inicio = "#home.on:not(.out) .hcab"
+    async def va(nombre, *pasos):
+        """Cada paso: lo que se ve después de un Esc y, si hace falta, lo que ya no puede estar."""
+        for i, q in enumerate(pasos):
+            sel, no = q if isinstance(q, tuple) else (q, ".sheet.on,.vc.on,#l3,.rev.on,body.menu" if q == inicio else None)
+            await r.espera(300); await r.pg.keyboard.press("Escape"); await r.espera(400)
+            try: await r.hasta(sel, 8000)
+            except Falla as e: r.anota(f"esc-{nombre}-{i + 1}", [f"Esc no volvió un paso: {e}"]); raise
+            if no and await r.js("s=>!!document.querySelector(s)", no): r.anota(f"esc-{nombre}-{i + 1}", ["Esc dejó abierto " + no])
+        r.anota("esc-" + nombre, [])
+    for go in ("bOp", "cas", "bEst", "bEx", "bReset", "bPlan", "bAna"): await r.entra(go); await va("inicio-" + go, inicio)
+    await va("en-el-inicio", inicio)
+    await r.clic("#hProg"); await r.clic("#prMom"); await r.hasta("#vc.on", 15000); await va("video", ("#prSheet.on #prX", "#vc.on"), inicio)
+    await r.entra("bEst"); await r.hasta("#cmSheet .cmesc"); await r.clic('[data-niv="2"]'); await r.js("()=>document.querySelector('.cmesc [data-es=colle]').click()"); await r.clic("#cmVerE")
+    await r.hasta("#l3 [data-a=ver]:not([disabled])", 40000); await r.clic("#l3 [data-a=lista]"); await va("videoclase", ("#l3 [data-a=ver]", "#l3 .ct-m.on"), ("#cmVerE", "#l3"), "#cmSheet .cmesc", inicio)
+    await r.entra("bOp"); await r.clic('#opG [data-g="e5"]'); await r.clic("#list button.op[data-id]"); await r.clic("#oStudy"); await r.hasta("#stTabs", 15000); await va("linea-guiada", "#oStudy", "#sheet.on #opG", inicio)
+    # lo escrito no se pierde con el primer Esc, y una pregunta se cancela sin salir de la pantalla
+    await r.entra("bOp"); await r.pg.fill("#opQ", "sic"); await r.pg.focus("#opQ"); await va("buscador", "#sheet.on #opG button", inicio)
+    await r.entra("bReset"); await r.clic("#aEdit"); await r.clic("#edFen"); await va("pregunta", (".edpal", ".sheet.on"), "#rivSeg", inicio)
+    await r.entra("bReset"); await r.clic("#bMic"); await va("microfono", ("#rivSeg", "#vmCard.on"), inicio)
+    if await r.js("()=>innerWidth<900"): await r.entra("bReset"); await r.clic("#bMenu"); await va("menu", ("#rivSeg", "body.menu"), inicio)
+async def t_datos(r):
+    """Lo que se guarda no se pierde y lo que se pega se entiende."""
+    jug = "()=>{const s=__fin.S();return[s.moves.length,s.all.length]}"
+    def igual(nombre, hay, debe): r.anota(nombre, [] if hay == debe else [f"quedó {hay} y debía ser {debe}"])
+    await r.abre(); await r.entra("bReset"); await r.casilla("e2", "e4", "e7", "e5", "g1", "f3"); await r.jugada(1)
+    await r.clic("#bSave"); await r.clic("#prSi"); await r.espera(300); await r.ir("bReset"); await r.clic("#aSaved"); await r.clic(".gdo"); await r.espera(500); igual("guardada-completa", await r.js(jug), [1, 3])
+    # coronar: Esc o tocar fuera lo cancela, y cambiar de partida cierra la pregunta
+    await r.js("""()=>localStorage.setItem('ajedrez-guardadas',JSON.stringify([{id:1,n:'Corona',start:'7k/4P3/8/8/8/8/8/K7 w -',moves:[],flip:false,d:'2026-12-20T10:00:00Z',k:'pos'}]))""")
+    await r.clic("#aSaved"); await r.clic(".gdo"); await r.espera(400); abierta = "()=>document.querySelector('#promo').classList.contains('on')"
+    for nombre, sale in (("esc", lambda: r.pg.keyboard.press("Escape")), ("fuera", lambda: r.casilla("a8")), ("jugar", lambda: r.js("()=>document.querySelector('#bReset').click()"))):
+        await r.casilla("e7", "e8"); antes = await r.js(abierta); await sale(); await r.espera(300); igual("coronar-" + nombre, [antes, await r.js(abierta), *await r.js(jug)], [True, False, 0, 0])
+    # una línea propia no se borra sin preguntar
+    await r.ir("bOp"); await r.clic("#bRec"); await r.casilla("e2", "e4"); await r.clic("#recSave"); await r.espera(700); await r.ir("bOp"); await r.clic('#opG [data-g="Mis líneas"]')
+    await r.clic("#list [data-del]"); await r.ver("linea-borrar", "#prSheet #prSi"); await r.clic("#prNo"); await r.hasta("#list [data-del]"); await r.clic("#list [data-del]"); await r.clic("#prSi"); await r.espera(400)
+    igual("linea-borrada", await r.js("()=>JSON.parse(localStorage.getItem('ajedrez-lineas')).length"), 0)
+    # PGN de otros programas
+    F = '[FEN "%s"]\n\n'
+    for nombre, pgn, debe in (("normal", "1. e4 {[%clk 0:09:59]} e5 2. Nf3 $1 (2. f4 exf4) 2... Nc6 *", "e2e4 e7e5 g1f3 b8c6"), ("español", "1. e4 e5 2. Cf3 Cc6 3. Ab5", "e2e4 e7e5 g1f3 b8c6 f1b5"), ("tablas", "1. e4 e5 ½-½", "e2e4 e7e5"),
+        ("varias", '1. e4 e5 1-0\n\n[Event "x"]\n\n1. d4 d5 0-1', "e2e4 e7e5"), ("corona", F % "7k/4P3/8/8/8/8/8/K7 w - - 0 1" + "1. e8N", "e7e8n"), ("al-paso", F % "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2" + "1. exd6 e.p.", "e5d6"), ("señas", "1. e4 e5 2. Ng1f3", "e2e4 e7e5 g1f3")):
+        igual("pgn-" + nombre, await r.js("p=>{try{return __fin.lee(p).moves.join(' ')}catch(e){return e.message}}", pgn), debe)
+    igual("pgn-malo", await r.js("()=>{try{return __fin.lee('1. e4 e5 2. Ke3').moves.join(' ')}catch(e){return e.message}}"), "No entiendo la jugada «Ke3» (jugada 3)")
+async def t_flechas(r):
+    """Las flechas del teclado recorren las jugadas, y no estorban al escribir ni con una ventana encima."""
+    donde = "()=>__fin.S().moves.length"; await r.abre(); await r.entra("bReset"); await r.casilla("e2", "e4", "e7", "e5", "g1", "f3")
+    async def va(nombre, teclas, debe):
+        for t in teclas: await r.pg.keyboard.press("Arrow" + {"i": "Left", "d": "Right"}[t]); await r.espera(450)
+        n = await r.js(donde); r.anota("flechas-" + nombre, [] if n == debe else [f"quedó en la jugada {n} y debía ser {debe}"])
+    await va("atras", "ii", 1); await va("adelante", "d", 2); await va("tope", "ddd", 3); await va("principio", "iiiii", 0)
+    await va("vuelve", "ddd", 3); await r.clic("#aSaved"); await va("ventana", "i", 3); await r.clic("#gdClose")
+    await r.ir("bInicio"); await va("inicio", "i", 3); await r.clic("#hCont"); await r.espera(500); await va("regresa", "i", 2)
+    # la línea guiada, y el buscador que se queda con sus flechas
+    await r.ir("bOp"); await r.pg.fill("#opQ", "sic"); await r.pg.focus("#opQ"); await va("escribiendo", "i", 2); await r.pg.fill("#opQ", ""); await r.clic('#opG [data-g="e5"]'); await r.clic("#list button.op[data-id]")
+    await r.clic("#oStudy"); await r.hasta("#stTabs", 15000); n = await r.js(donde); await va("linea-guiada", "dd", n + 2); await va("linea-guiada-atras", "i", n + 1)
 async def t_guardadas(r):
     await r.abre(); await r.entra("bReset")
     await r.clic("#aSaved"); await r.ver("guardadas-vacio", "#gdSheet .gde"); await r.clic("#gdClose")
@@ -462,6 +518,8 @@ async def t_resumen(r):
     if not await r.hay(".anab.conramas"): await r.clic("#aRamas")  # en el computador ya están a la vista
     await r.ver("analisis-ramas", ".anab.conramas [data-br]"); await r.clic("[data-br]"); await r.ver("analisis-rama", "#brX"); await r.clic("#brX")
     await r.clic("#aFirst"); await r.ver("analisis-inicio", ".anab .ah")
+    await r.pg.keyboard.press("ArrowRight"); await r.espera(500); await r.pg.keyboard.press("ArrowRight"); await r.espera(500); await r.pg.keyboard.press("ArrowLeft"); await r.espera(400)
+    n = await r.js("()=>__fin.S().moves.length"); r.anota("analisis-flechas", [] if n == 1 else [f"quedó en la jugada {n} y debía ser 1"])
     await r.clic("#aSave"); await r.ver("analisis-guardar", "#prSheet #prV"); await r.clic("#prNo")
     await r.ir("bAna")
     if await r.hay("#anTab"): await r.clic('#anTab [data-v="rec"]')

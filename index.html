@@ -1332,7 +1332,7 @@ const san=(P,m,L=legal(P))=>{const p=P.b[m.f].toUpperCase(),cap=P.b[m.t]!=="."||
   else{const o=L.filter(x=>x.t===m.t&&x.f!==m.f&&P.b[x.f]===P.b[m.f]),n=sqName(m.f);
     s=ES[p]+(!o.length?"":!o.some(x=>(x.f&7)===(m.f&7))?n[0]:!o.some(x=>x.f>>3===m.f>>3)?n[1]:n)+(cap?"x":"")+sqName(m.t)}
   const nx=play(P,m);return s+(inCheck(nx)?(legal(nx).length?"+":"#"):"")};
-const fromFen=f=>{const[rows,side,cas]=f.split(" ");return{b:rows.replace(/\d/g,d=>".".repeat(+d)).replace(/\//g,""),w:side==="w",c:!cas||cas==="-"?"":cas,ep:-1}};
+const fromFen=f=>{const[rows,side,cas,ep]=f.split(" ");return{b:rows.replace(/\d/g,d=>".".repeat(+d)).replace(/\//g,""),w:side==="w",c:!cas||cas==="-"?"":cas,ep:/^[a-h][36]$/.test(ep||"")?FILES.indexOf(ep[0])+(8-+ep[1])*8:-1}};
 const uci=m=>sqName(m.f)+sqName(m.t);
 const keyOf=P=>P.b+(P.w?"w":"b")+P.c+P.ep;
 // ---------- final de partida: reglas puras, sin pantalla (DISENO.md 5.6) ----------
@@ -1497,7 +1497,7 @@ const opNow=()=>allOps().find(o=>o.id===S.op)||(S.dbOp&&S.dbOp.id===S.op?S.dbOp:
 const line=()=>S.mode==="open"&&opNow()?opNow().m.slice(0,lineCut()):[];
 const save=()=>{store.set("ajedrez-v1",S)};
 window.claude?.hot?.snapshot?.(()=>({S}));
-const rebuild=()=>{try{fxReset(pcs)}catch(e){}pos=fromFen(S.start);hist=[];last=null;
+const rebuild=()=>{$("promo").classList.remove("on");try{fxReset(pcs)}catch(e){}pos=fromFen(S.start);hist=[];last=null;
   for(const u of S.moves){const L=legal(pos),m=L.find(x=>uci(x)===u.slice(0,4));if(!m)break;if(u[4])m.p=u[4];hist.push({pos,san:san(pos,m,L),m});pos=play(pos,m);last=m}
   S.moves=hist.map(h=>uci(h.m)+(h.m.p||""));};
 // ---------- sonido ----------
@@ -1785,7 +1785,9 @@ const tryUser=m=>{if(CM.run&&CM.run.k!=="pz"&&browsing()){toast("En el reto se j
   if(S.mode==="guia"&&S.rival!==(pos.w?"w":"b")){const P0=pos;doMove(m);coachMove(P0,m);S.guiN=(S.guiN||0)+1;if(S.guiN===10)try{hoyMark("gui")}catch(e){}return}
   doMove(m)};
 const promoAsk=(m)=>{const pr=$("promo"),w=pos.w;pr.innerHTML=["Q","R","B","N"].map(x=>`<button data-x="${x}">${svgOf(w?x:x.toLowerCase())}</button>`).join("");pr.classList.add("on");
-  pr.onclick=e=>{const b=e.target.closest("button");if(!b)return;pr.classList.remove("on");m.p=b.dataset.x;tryUser(m)}};
+  pr.onclick=e=>{const b=e.target.closest("button");if(!b)return promoNo();pr.classList.remove("on");m.p=b.dataset.x;tryUser(m)}};
+// arrepentirse de coronar: tocar fuera de las cuatro piezas, o Esc, deja el peón donde estaba
+const promoNo=()=>{$("promo").classList.remove("on");sel=-1;fullDraw();drawAll()},finDrag=()=>{if(!drag)return;drag.el.classList.remove("drag");drag.el.style.transform="";drag=null;sel=-1;marks()};
 const attempt=(f,t)=>{const m=legal(pos).find(x=>x.f===f&&x.t===t);if(!m)return false;
   if(pos.b[f].toUpperCase()==="P"&&(t<8||t>55)){fullDraw();promoAsk({f,t});return true}tryUser({f,t});return true};
 // ---------- toques y arrastre ----------
@@ -2695,9 +2697,9 @@ function cmCoach(F){const r=CM.run;if(!r||r.k!=="gu")return;const X=CMX[r.s.t-1]
   if(n>=20||F&&n>=10)cmPaso()}
 function cmPanel(){const r=CM.run,du=r.k==="du",g=du&&r.l[r.todo[0]]&&r.l[r.todo[0]][1];return`<div class="coach c-ok"><b>${du?g?"Gana este final":"Salva las tablas":"Examen del nivel "+r.s.t}</b> ${du?"Juega Stockfish a toda fuerza.":"Sin pistas. Dejarla es perderla."}</div>${rjOn()?rjHtml():""}<div class="fila">${bt("cmRinde","bandera",du?"Dejarlo":"Rendirse","borrar")}${bt("cmLec","plan","El reto","plan")}</div>`}
 const cmBind=()=>{const e=$("cmRinde"),l=$("cmLec");if(e)e.onclick=()=>{if(CM.run)CM.run.k==="du"?cmDueloFin(false):rendirse()};if(l)l.onclick=()=>{const r=CM.run;CM.tope=r&&r.k!=="es"?r.s.id:null;openCam(r&&r.s.id)}};
-$("bEst").onclick=()=>{DE.cmSheet=null;openCam(null,null,"est")};window.__cm={f:{cmGet,cmPut,cmAbiertos,cmEstado,cmTramoOk,cmDom,cmSuma},data:cmData,open:openCam,camino:cmCaminoFin,reto:cmReto,run:()=>CM.run,es:(id,j)=>{CM.run.todo=[j].concat(CM.run.todo.filter(x=>x!==j));CM.run.j=j;CM.run.e=0;CM.run.pasa=0;CM.run.arma=true;return estPlay(id,j)},suelta:()=>{CM.run=null},md:id=>cmMd(cmDe(id)),pzErr:n=>{S.pz.failed=n>0;CM.run.e=n},vio:cmVio,flojo:cmFlojo,lineas:id=>cmLineas(cmDe(id)).map(o=>o.n+" / "+o.v+" / "+o.m.length),tipo:id=>cmTipo(cmDe(id)),fin:cmFin,pzFin:cmPzFin,cierra:cmCierra,sig:()=>uci(bookMove()||{f:0,t:0}),coach:()=>CO};
+$("bEst").onclick=()=>{DE.cmSheet=null;openCam(null,null,"est")};window.__cm={f:{cmGet,cmPut,cmAbiertos,cmEstado,cmTramoOk,cmDom,cmSuma},data:cmData,open:openCam,camino:cmCaminoFin,reto:cmReto,run:()=>CM.run,es:(id,j)=>{CM.run.todo=[j].concat(CM.run.todo.filter(x=>x!==j));CM.run.j=j;CM.run.e=0;CM.run.pasa=0;CM.run.arma=true;return estPlay(id,j)},suelta:()=>{CM.run=null},md:id=>cmMd(cmDe(id)),pzErr:n=>{S.pz.failed=n>0;CM.run.e=n},vio:cmVio,flojo:cmFlojo,lineas:id=>cmLineas(cmDe(id)).map(o=>o.n+" / "+o.v+" / "+o.m.length),tipo:id=>cmTipo(cmDe(id)),fin:cmFin,pzFin:cmPzFin,cierra:cmCierra,sig:()=>uci(bookMove()||{f:0,t:0}),coach:()=>CO,dice:async(f,u)=>{const P=fromFen(f),m=legal(P).find(x=>uci(x)===u);S.mode="guia";S.rival="none";await coachMove(P,m);return CO.last}};
 // ---------- Juego guiado: juegas contra la máquina y, tras cada jugada tuya, el entrenador dice por qué fue buena o mala ----------
-// Nunca adelanta jugadas: habla de la jugada que hiciste y de lo que dejó (qué ganaste, qué descuidaste), sin decir qué mover.
+// Nunca adelanta la jugada que sigue: habla de la que hiciste. Si fue un error, dice cuál era la buena y por qué (esa ya pasó).
 const CO={tok:0,last:null,list:[],flags:{}};
 const coSq=i=>"abcdefgh"[i&7]+(8-(i>>3));
 const coScore=l=>!l?null:l.mate!=null?(l.mate>0?1:-1)*(10000-Math.abs(l.mate)*10):l.cp;
@@ -2706,11 +2708,23 @@ const coMat=(P,w)=>{let t=0;for(const c of P.b)if(c!=="."&&isW(c)===w&&c.toUpper
 const coQueens=P=>[...P.b].filter(c=>c==="Q"||c==="q").length;
 function guiaStart(){stopDemo();if(T.on)tourStop();br=null;S.mode="guia";S.rec=false;S.color=S.guiaColor||"w";S.rival=S.color==="w"?"b":"w";S.level=nivOf(S.guiaLevel).e;S.flip=S.color==="b";
   CO.tok++;CO.last=null;CO.list=[];CO.flags={};newGame()}
+// lo que se decide al seguir una línea del motor: material que cambia hasta que se calman las capturas (a favor de w)
+function coLinea(P,pv,w){const d=X=>coMat(X,w)-coMat(X,!w),d0=d(P);let X=P,v=d0,q=0;for(const u of(pv||[]).slice(0,9)){const m=legal(X).find(x=>uci(x)===u.slice(0,4));if(!m)break;if(u[4])m.p=u[4].toUpperCase();const cap=X.b[m.t]!=="."||inCheck(X);X=play(X,m);if(X.w===w&&!inCheck(X)){v=d(X);if(!cap&&++q>1)break}}return v-d0}
+const coBotin=g=>g>=800?"la dama":g>=450?"una torre":g>=270?"una pieza":g>=150?"ventaja de material":g>=80?"un peón":"";
+// por qué era buena la jugada que se dejó pasar (ya se jugó otra: explicarla no regala nada)
+function coEra(P0,bm,l,me){const pc=P0.b[bm.f].toUpperCase(),X=play(P0,bm),cap=P0.b[bm.t]!=="."?P0.b[bm.t].toUpperCase():pc==="P"&&bm.t===P0.ep?"P":"",g0=coLinea(P0,l.pv,me),g=coScore(l)-(coMat(P0,me)-coMat(P0,!me))>=Math.min(g0*.6,250)?coBotin(g0):"",ck=inCheck(X),Q={...X,w:me,ep:-1},a=ck?[]:legal(Q).filter(x=>x.f===bm.t&&Q.b[x.t]!=="."&&isW(Q.b[x.t])!==me).map(x=>Q.b[x.t].toUpperCase()).filter(t=>t!=="K"&&VAL[t]>VAL[pc]);
+  const h=[];if(l.mate>0)return l.mate===1?"era mate":`llevaba a mate en ${l.mate}`;
+  if(cap)h.push("tomaba "+PNA[cap]);if(ck)h.push("daba jaque");else if(a.length)h.push("atacaba "+[...new Set(a)].map(t=>PNA[t]).join(" y "));
+  if(Math.abs(bm.t-bm.f)===2&&pc==="K")h.push("ponía a salvo tu rey");
+  if(g&&!(cap&&g==="un peón"&&cap==="P"))h.push("ganaba "+g);
+  if(!h.length)h.push((pc==="N"||pc==="B")&&coMinorsHome(P0,me)>coMinorsHome(X,me)?"sacaba otra pieza":"mantenía mejor tu posición");
+  return h.length>1?h.slice(0,-1).join(", ")+" y "+h[h.length-1]:h[0]}
+const coVa=v=>v>=300?"ganabas con claridad":v>=100?"estabas mejor":v>-100?"la posición estaba pareja":v>-300?"estabas algo peor":"ya estabas perdiendo",coQueda=v=>v>=300?"sigues ganando, con menos ventaja":v>=100?"solo estás algo mejor":v>-100?"está pareja":v>-300?"el rival está algo mejor":"el rival está claramente mejor";
 async function coachMove(P0,m){const tok=++CO.tok,F0=finGame(),me=P0.w,P1=play(P0,m),pc=P0.b[m.f].toUpperCase(),capC=P0.b[m.t]!=="."?P0.b[m.t].toUpperCase():(pc==="P"&&m.t===P0.ep?"P":null);
   CO.last={cls:"wait",t:"Mirando tu jugada…"};drawAll();
   let r0=null,r1=null;try{r0=await sfRun(toFen(P0),"go depth 12",2,7000,20);r1=await sfRun(toFen(P1),"go depth 12",1,7000,20)}catch(e){}
   if(tok!==CO.tok||S.mode!=="guia")return;
-  const good=[],bad=[];let cls="ok",lab="Buena jugada";
+  const good=[],bad=[];let cls="ok",lab="Buena jugada",cambio="";
   const fm=hist.length,opening=fm<=24,ply=hist.length;
   // lo que hace la jugada
   if(pc==="K"&&Math.abs(m.t-m.f)===2)good.push("Enrocas: tu rey queda protegido y la torre entra en juego.");
@@ -2740,18 +2754,19 @@ async function coachMove(P0,m){const tok=++CO.tok,F0=finGame(),me=P0.w,P1=play(P
     if(loss<=15&&sac&&after>-50){cls="bri";lab="¡Brillante!";good.unshift("Entregas material y aun así es lo mejor: buena visión.")}
     else if(loss<=15){cls="best";lab=isBest?"¡La mejor jugada!":"Excelente"}
     else if(loss<=50){cls="ok";lab="Buena jugada"}
-    else if(loss<=120){cls="imp";lab="Imprecisa";bad.push("Había algo más preciso.")}
+    else if(loss<=120){cls="imp";lab="Imprecisa"}
     else if(loss<=280){cls="err";lab="Error"}else{cls="grave";lab="Error grave"}
-    if(loss>120){const r1m=r1.lines[0].mate;
+    // error: qué se perdió, qué puede hacer ahora el rival y cómo cambió la posición. Se dice todo, igual que un acierto
+    if(loss>50){const l0=r0.lines[0],bm=(r0.best||"")&&legal(P0).find(x=>uci(x)===r0.best.slice(0,4)),r1m=r1.lines[0].mate,pierde=-coLinea(P1,r1.lines[0].pv,me);
+      if(bm)bad.push(`${loss>120?"Lo mejor era":"Más preciso era"} ${san(P0,bm)}: ${coEra(P0,bm,l0,me)}.`);
       if(r1m!=null&&r1m>0)bad.unshift("Cuidado: ahora tu rey puede recibir mate.");
-      else if(oc&&oc!=="K")bad.unshift(`Descuidaste ${PNA[oc]} de ${coSq(om.t)}: queda sin buena defensa.`);
-      else bad.unshift("Tu posición empeora: el rival gana terreno.");
-      const bm=(r0.best||"")&&legal(P0).find(x=>uci(x)===r0.best.slice(0,4));if(bm&&(P0.b[bm.t]!=="."||inCheck(play(P0,bm))))bad.push("Se te escapó una oportunidad: había una jugada fuerte con "+(P0.b[bm.t]!=="."?"captura":"jaque")+".")}}
+      else if(loss>120&&oc&&oc!=="K"&&pierde>=80)bad.push(`Ahora el rival puede tomar ${PNA[oc]} de ${coSq(om.t)}${coBotin(pierde)&&coBotin(pierde)!=="un peón"?" y ganar "+coBotin(pierde):""}.`);
+      if(loss>120&&r1m==null)cambio=coVa(best)===coVa(after)?"":`Antes ${coVa(best)}; ahora ${coQueda(after)}.`}}
   else{lab="Jugada hecha";cls="ok"}
   if(!legal(P1).length)good.unshift(inCheck(P1)?"¡Jaque mate! Ganaste la partida.":"Es tablas por ahogado.");else if(F0)good.unshift(F0.n+": "+F0.tx[0].toLowerCase()+F0.tx.slice(1));
-  const parts=(cls==="err"||cls==="grave"||cls==="imp")?[...good.slice(0,1).map(x=>x.replace(/\.$/,"")+", pero…"),...bad.slice(0,2)]:[...good.slice(0,2),...bad.slice(0,1)];
+  const parts=(cls==="err"||cls==="grave"||cls==="imp")?[...good.slice(0,1).map(x=>x.replace(/\.$/,"")+", pero…"),...bad.slice(0,3)]:[...good.slice(0,2),...bad.slice(0,1)];
   // valoración técnica de Stockfish en palabras (sin decir qué jugar)
-  if(r1&&r1.lines[0]){const a2=-coScore(r1.lines[0]),m1=r1.lines[0].mate;let ev;
+  if(cambio)parts.push(cambio);else if(r1&&r1.lines[0]){const a2=-coScore(r1.lines[0]),m1=r1.lines[0].mate;let ev;
     if(m1!=null)ev=m1<0?"Stockfish ve mate a tu favor.":"Stockfish ve mate en contra: hay que defender ya.";
     else ev=a2>=300?"Stockfish: estás claramente mejor.":a2>=100?"Stockfish: estás algo mejor.":a2>-100?"Stockfish: posición equilibrada.":a2>-300?"Stockfish: el rival está algo mejor.":"Stockfish: el rival está claramente mejor.";
     parts.push(ev)}
@@ -2759,7 +2774,7 @@ async function coachMove(P0,m){const tok=++CO.tok,F0=finGame(),me=P0.w,P1=play(P
   const san0=hist.length?hist[hist.length-1].san:"",t=parts.join(" ");CO.last={cls,lab,san:san0,t};CO.list.push(CO.last);
   if(CM.run)cmCoach(finGame());drawAll();anuncia(lab+". "+t)}
 function guiaPanel(){const c=CO.last,started=hist.length>0;
-  const card=c?`<div class="coach c-${c.cls}">${c.cls==="wait"?`<span class="cdot"></span>${c.t}`:`<b>${c.lab}${c.san?" · "+esc(c.san):""}</b> ${esc(c.t)}`}</div>`:`<div class="coach c-ok"><b>Juega tú</b> Comento cada jugada tuya, sin adelantarte nada.</div>`;
+  const card=c?`<div class="coach c-${c.cls}">${c.cls==="wait"?`<span class="cdot"></span>${c.t}`:`<b>${c.lab}${c.san?" · "+esc(c.san):""}</b> ${esc(c.t)}`}</div>`:`<div class="coach c-ok"><b>Juega tú</b> Comento cada jugada tuya, buena o mala, sin adelantarte la siguiente.</div>`;
   if(CM.run)return`${card}<div class="fila">${bt("cmLec","plan","El reto","plan")}</div>`;
   return`${card}${started?"":`<div class="gurow">${seg("guCol",[["w","Blancas"],["b","Negras"]],S.color)}${nivSel("guLv")}</div>`}
   <div class="fila">${bt("guNew","restart","Nueva","paso")}${bt("aSaved","carpeta","Guardadas","estudio")}${btAna()}</div>`}
@@ -2777,9 +2792,9 @@ async function gdSave(isPos){const ahora=new Date(),f=ahora.toLocaleDateString("
 function gdOpen(g){$("gdSheet").classList.remove("on");stopDemo();if(T.on)tourStop();br=null;const h=g.how||{};S.mode=h.mode==="guia"?"guia":"free";S.rec=false;S.rival="none";S.flip=!!g.flip;
   if(S.mode==="guia"){S.color=h.color||"w";S.level=nivOf(h.level).e;CO.tok++;CO.last={cls:"ok",lab:"Partida retomada",san:"",t:"Sigue desde aquí: comento cada jugada tuya."};CO.list=[];CO.flags={}}
   newGame(g.start);S.rj=null;
-  if(g.moves&&g.moves.length){const at=g.at==null?g.moves.length:Math.min(g.at,g.moves.length);S.all=g.moves.slice();S.moves=g.moves.slice(0,at);rebuild();if(at<S.all.length)S.all=S.moves.slice();else S.fin=g.fin||null;if(g.rj){S.rj={...g.rj,t:at<g.moves.length?0:g.rj.t};S.cad=g.cad}fullDraw();drawAll()}
+  if(g.moves&&g.moves.length){const at=g.at==null?g.moves.length:Math.min(g.at,g.moves.length);S.all=g.moves.slice();S.moves=g.moves.slice(0,at);rebuild();S.fin=g.fin||null;if(g.rj){S.rj={...g.rj,t:at<g.moves.length?0:g.rj.t};S.cad=g.cad}fullDraw();drawAll()}
   if(h.rival&&h.rival!=="none"){S.rival=h.rival;S.level=nivOf(h.level||S.level).e;S.flip=h.rival==="w";fullDraw();drawAll();setTimeout(auto,500)}
-  toast("Abierta: "+g.n+". Sigue desde donde la dejaste",1800)}
+  toast(browsing()?`Abierta en la jugada ${S.moves.length} de ${S.all.length}, donde la dejaste`:"Abierta: "+g.n+". Sigue desde donde la dejaste",2200)}
 function gdHtml(){const L=gdAll(),per=innerHeight<720?5:7,pages=Math.max(1,Math.ceil(L.length/per));gdPage=Math.min(gdPage,pages-1);
   const it=L.slice(gdPage*per,gdPage*per+per).map(g=>{const d=new Date(g.d),n=g.moves.length,j=Math.ceil(n/2);
     return`<div class="gdr"><button class="gdo" data-o="${g.id}"><span class="gdi ${g.k==="pos"?"k-jugar":"k-estudio"}">${g.k==="pos"?IC.peon:IC.plan}</span><span class="gdn"><b>${esc(g.n)}</b><small>${g.k==="pos"?"Posición":n?`Partida · ${j} jugada${j===1?"":"s"}`:"Partida sin jugadas"} · ${d.toLocaleDateString("es-CO",{day:"numeric",month:"short"})}</small></span></button><button class="gdx k k-borrar" data-x="${g.id}" aria-label="Borrar">${IC.borrar}</button></div>`}).join("");
@@ -3416,8 +3431,11 @@ function vmSpeak(t){if(!VM.talk)return;const R=vozResolve();VM.mute=true;const d
   if(R.k==="sys")return sys();sys()}
 // anuncia en voz (la natural si ya está; la del teléfono solo si el usuario la eligió). Respeta el botón Sonido.
 let anEl=null;const anUnlock=()=>{try{if(!anEl)anEl=new Audio();anEl.src=SIL;anEl.play().catch(()=>{})}catch(e){}};
-function anuncia(t){if(!sound||T.on)return;const R=vozResolve();
-  if(R.k==="piper"&&VZ.ok[vzBase(R.id)]){withTimeout(audioFor(hablable(t),R.id),isK(R.id)?15000:4000).then(u=>{if(!anEl)anEl=new Audio();anEl.src=u;anEl.play().catch(()=>{})}).catch(()=>{});return}
+// frase por frase: un comentario largo entero tardaba más que el tope de espera y no se oía nada (les pasaba a los errores, que explican más)
+let anTok=0;
+function anuncia(t){if(!sound||T.on)return;const R=vozResolve(),tok=++anTok;if(anEl&&!anEl.paused)anEl.pause();
+  if(R.k==="piper"&&VZ.ok[vzBase(R.id)]){const F=(hablable(t).match(/[^.!?]+[.!?]*/g)||[]).map(x=>x.trim()).filter(x=>/[\p{L}\d]/u.test(x)),da=i=>{if(i<F.length){const a=audioFor(F[i],R.id);a.catch(()=>{});return a}};
+    (async()=>{for(let i=0;i<F.length;i++){let u;try{u=await withTimeout(da(i),25000)}catch(e){if(tok!==anTok)return;continue}if(tok!==anTok||!sound||T.on)return;da(i+1);if(!anEl)anEl=new Audio();await new Promise(z=>{anEl.onended=anEl.onerror=anEl.onpause=z;anEl.src=u;anEl.play().catch(z)});if(tok!==anTok)return}})();return}
   if(R.k==="sys")try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=sysBest();if(v){u.voice=v;u.lang=v.lang}else u.lang="es-MX";speechSynthesis.speak(u)}catch(e){}}
 ["pointerdown","touchend"].forEach(ev=>document.addEventListener(ev,function f(){anUnlock();document.removeEventListener(ev,f,true)},true));
 const juegan=w=>anuncia(w?"Juegan blancas":"Juegan negras");
@@ -3498,7 +3516,7 @@ const studyBind=()=>{const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};on("stAna
   const vg=$("vGrid");if(vg){vg.onclick=e=>{const b=e.target.closest("[data-sv]");if(!b)return;stop();const r=ODB[+b.dataset.sv],st=S.study;S.stTab="j";startStudy({n:st.n,v:r[1].includes(":")?r[1].split(":").slice(1).join(":").trim():"Línea principal",m:r[2].split(" "),eco:r[0],off:r[1],idea:st.idea,id:"db"+b.dataset.sv})};
     requestAnimationFrame(()=>pgGrid(vg,famVariants(S.study.fam,S.study.m).map(i=>{const r=ODB[i];return`<button class="op" data-sv="${i}"><div><b>${esc(r[1].includes(":")?r[1].split(":").slice(1).join(":").trim():"Línea principal")}</b><small>${esc(r[0])} · ${r[2].split(" ").length} jugadas</small></div></button>`}),"var"+S.study.fam,2))}};
 const startDb=i=>{const r=ODB[i],u=r[2].split(" "),k=r[1].indexOf(":");S.dbOp={id:"db"+i,g:"db",n:famEs(r[1]).split(":")[0],v:k<0?"Línea principal":r[1].slice(k+1).trim(),lv:u.length<=8?1:u.length<=14?2:3,idea:"Línea oficial de la base de datos de Lichess. Al terminarla sigues contra Stockfish.",m:u,eco:r[0],off:r[1]};startOpening(S.dbOp.id)};
-$("list").onclick=e=>{const d=e.target.closest("[data-del]");if(d){e.stopPropagation();mine=mine.filter(o=>o.id!==d.dataset.del);store.set("ajedrez-lineas",mine);if(S.op===d.dataset.del)S.op=null;openSheet();return}
+$("list").onclick=e=>{const d=e.target.closest("[data-del]");if(d){e.stopPropagation();const id=d.dataset.del,o=mine.find(x=>x.id===id);if(o)preguntar({t:"¿Borrar esta línea?",txt:o.n,ok:"Borrar",ic:"borrar",k:"borrar"}).then(si=>{if(!si)return;mine=mine.filter(x=>x.id!==id);store.set("ajedrez-lineas",mine);if(S.op===id)S.op=null;openSheet()});return}
   const db=e.target.closest("[data-db]");if(db){startDb(+db.dataset.db);return}
   const b=e.target.closest(".op");if(b)startOpening(b.dataset.id)};
 $("opQ").oninput=()=>openSheet();$("opG").onclick=e=>{const b=e.target.closest("[data-g]");if(b){S.opG=b.dataset.g;openSheet()}};
@@ -3612,11 +3630,17 @@ const fmtEval=e=>e.mate!=null?(e.mate>0?"+M":"-M")+Math.abs(e.mate):(e.cp>0?"+":
 const enSan=s=>s.replace(/^[CATDR]/,x=>({C:"N",A:"B",T:"R",D:"Q",R:"K"}[x])).replace(/=([CATD])/,(a,x)=>"="+{C:"N",A:"B",T:"R",D:"Q"}[x]).replace(/[+#]/g,"");
 const parsePgn=txt=>{const H={};txt.replace(/\[(\w+)\s+"([^"]*)"\]/g,(a,k,v)=>{H[k]=v});
   let body=txt.replace(/\[[^\]]*\]/g," ").replace(/\{[^}]*\}/g," ").replace(/;[^\n]*/g," ");let prev;do{prev=body;body=body.replace(/\([^()]*\)/g," ")}while(body!==prev);
-  body=body.replace(/\$\d+/g," ").replace(/\d+\.(\.\.)?/g," ").replace(/(1-0|0-1|1\/2-1\/2|\*)\s*$/," ");
-  const start=H.FEN?H.FEN.split(" ").slice(0,3).join(" "):START;let P=fromFen(start);const moves=[];
-  for(let tok of body.split(/\s+/).filter(Boolean)){tok=tok.replace(/[!?]+/g,"").replace(/0-0-0/g,"O-O-O").replace(/0-0/g,"O-O").replace(/[+#]/g,"");if(!tok||/^(1-0|0-1|1\/2-1\/2|\*)$/.test(tok))continue;
-    const L=legal(P),m=L.find(x=>{if(P.b[x.f].toUpperCase()==="P"&&(x.t<8||x.t>55)){for(const q of"QRBN"){if(enSan(san(P,{...x,p:q},L))===tok){x.p=q;return true}}return false}return enSan(san(P,x,L))===tok});
-    if(!m)throw new Error("No entiendo la jugada «"+tok+"» (jugada "+(moves.length+1)+")");moves.push(uci(m)+(m.p?m.p.toLowerCase():""));P=play(P,m)}
+  body=body.replace(/\$\d+/g," ").replace(/\be\.?\s?p\./g," ").replace(/\d+\.(\.\.)?/g," ");
+  const start=H.FEN?H.FEN.split(" ").slice(0,/^[a-h][36]$/.test(H.FEN.split(" ")[3]||"")?4:3).join(" "):START,toks=body.split(/\s+/).filter(Boolean),FIN=/^(1-0|0-1|1\/2-1\/2|½-½|\*)$/;
+  // si vienen varias partidas pegadas, se lee la primera. En inglés; si no se entiende, en español (C A T D R)
+  const lee=es=>{let P=fromFen(start);const moves=[],nom=(m,L)=>{const x=san(P,m,L);return es?x.replace(/[+#]/g,""):enSan(x)};
+    for(let tok of toks){if(FIN.test(tok)){if(moves.length)break;continue}const tok0=tok;tok=tok.replace(/[!?+#]+/g,"").replace(/0-0-0/g,"O-O-O").replace(/0-0/g,"O-O").replace(/([a-h][18])([QRBNCATD])$/,"$1=$2");if(!tok)continue;
+      const L=legal(P);let m=L.find(x=>{if(P.b[x.f].toUpperCase()==="P"&&(x.t<8||x.t>55)){for(const q of"QRBN"){if(nom({...x,p:q},L)===tok){x.p=q;return true}}return false}return nom(x,L)===tok});
+      // algunos programas dan más señas de las necesarias (Ng1f3)
+      if(!m){const g=/^([A-Z])([a-h]?)([1-8]?)x?([a-h][1-8])$/.exec(tok),c=g?L.filter(x=>sqName(x.t)===g[4]&&(es?ES[P.b[x.f].toUpperCase()]:P.b[x.f].toUpperCase())===g[1]&&(!g[2]||sqName(x.f)[0]===g[2])&&(!g[3]||sqName(x.f)[1]===g[3])):[];if(c.length===1)m=c[0]}
+      if(!m)throw new Error("No entiendo la jugada «"+tok0+"» (jugada "+(moves.length+1)+")");moves.push(uci(m)+(m.p?m.p.toLowerCase():""));P=play(P,m)}
+    return moves};
+  let moves;try{moves=lee(false)}catch(e){try{moves=lee(true)}catch(x){throw e}}
   if(!moves.length)throw new Error("No encontré jugadas en ese texto");return{H,start,moves}};
 // ---------- base de aperturas de Lichess (3.865 líneas con nombre oficial y código ECO) ----------
 const FAMES={"Sicilian Defense":"Defensa Siciliana","Ruy Lopez":"Apertura Española (Ruy López)","French Defense":"Defensa Francesa","Queen's Gambit Declined":"Gambito de Dama Declinado","Italian Game":"Apertura Italiana","English Opening":"Apertura Inglesa","King's Gambit Accepted":"Gambito de Rey Aceptado","King's Gambit Declined":"Gambito de Rey Declinado","King's Gambit":"Gambito de Rey","King's Indian Defense":"Defensa India de Rey","Caro-Kann Defense":"Defensa Caro-Kann","Nimzo-Indian Defense":"Defensa Nimzo-India","Queen's Pawn Game":"Juego de Peón de Dama","Semi-Slav Defense":"Defensa Semieslava","Dutch Defense":"Defensa Holandesa","Benoni Defense":"Defensa Benoni","Queen's Gambit Accepted":"Gambito de Dama Aceptado","Queen's Gambit":"Gambito de Dama","Grünfeld Defense":"Defensa Grünfeld","Queen's Indian Defense":"Defensa India de Dama","Alekhine Defense":"Defensa Alekhine","Indian Defense":"Defensa India","Scotch Game":"Apertura Escocesa","Slav Defense":"Defensa Eslava","Petrov's Defense":"Defensa Petrov","Four Knights Game":"Cuatro Caballos","Zukertort Opening":"Apertura Zukertort","Scandinavian Defense":"Defensa Escandinava","Philidor Defense":"Defensa Philidor","Réti Opening":"Apertura Réti","Nimzowitsch Defense":"Defensa Nimzowitsch","Bishop's Opening":"Apertura de Alfil","Vienna Game":"Apertura Vienesa","Modern Defense":"Defensa Moderna","King's Pawn Game":"Juego de Peón de Rey","Catalan Opening":"Apertura Catalana","Bird Opening":"Apertura Bird","Pirc Defense":"Defensa Pirc","Tarrasch Defense":"Defensa Tarrasch","Polish Opening":"Apertura Polaca","Neo-Grünfeld Defense":"Defensa Neo-Grünfeld","Bogo-Indian Defense":"Defensa Bogo-India","King's Indian Attack":"Ataque Indio de Rey","Center Game":"Apertura del Centro","Old Indian Defense":"Defensa India Antigua","Danish Gambit":"Gambito Danés","Danish Gambit Accepted":"Gambito Danés Aceptado","Three Knights Opening":"Tres Caballos","Latvian Gambit":"Gambito Letón","Latvian Gambit Accepted":"Gambito Letón Aceptado","Ponziani Opening":"Apertura Ponziani","Trompowsky Attack":"Ataque Trompowsky","Benko Gambit":"Gambito Benko","Benko Gambit Accepted":"Gambito Benko Aceptado","Benko Gambit Declined":"Gambito Benko Declinado","Englund Gambit":"Gambito Englund","Torre Attack":"Ataque Torre","English Defense":"Defensa Inglesa","Owen Defense":"Defensa Owen","Blackmar-Diemer Gambit":"Gambito Blackmar-Diemer","Blackmar-Diemer Gambit Accepted":"Gambito Blackmar-Diemer Aceptado","Hungarian Opening":"Apertura Húngara","Grob Opening":"Apertura Grob","Van Geet Opening":"Apertura Van Geet","Elephant Gambit":"Gambito Elefante","Rat Defense":"Defensa Rata","Pterodactyl Defense":"Defensa Pterodáctilo","Nimzo-Larsen Attack":"Ataque Nimzo-Larsen","Richter-Veresov Attack":"Ataque Richter-Veresov","London System":"Sistema Londres"};
@@ -4162,6 +4186,29 @@ async function atras(){snd("tap");
   if(m==="ana"){if(br&&$("brX"))return $("brX").click();if(DE.ana)return equis("ana");if(pendingG){pendingG=null;return panel()}if(S.ana&&!["input","run"].includes(S.ana.state))return $("bAna").click()}
   homeOpen()}
 $("bAtras").onclick=atras;
+// la tecla Esc (DISENO 1.12c): en el computador hace lo mismo que la equis de lo que esté encima, o que la flecha de volver si no hay
+// nada encima. Siempre un paso; repetida, llega al inicio. Los videos de Estudiar la atienden ellos mismos (animadas/motor.js)
+function escGo(){const de=q=>{const e=document.querySelector(q);return e&&e.getClientRects().length?e:null},x=q=>{const b=de(q);if(b)b.click();return!!b},a=document.activeElement;
+  if(drag)return finDrag();
+  // con texto a medio escribir, el primer Esc solo suelta el cuadro (el buscador, además, se limpia)
+  if(a&&a.value&&a.matches("textarea,input:not([type=file])")&&!a.closest("#prSheet")){if(a.id==="opQ"){a.value="";a.dispatchEvent(new Event("input",{bubbles:true}))}return a.blur()}
+  if(de(".surp.on")||de(".home.out"))return;
+  if(x("#l3 #l3X"))return;
+  const h=[...document.querySelectorAll(".sheet.on")].sort((p,q)=>(+getComputedStyle(p).zIndex||0)-(+getComputedStyle(q).zIndex||0)).pop();
+  if(h){const c=h.querySelector(".shh .close");return c?c.click():h.classList.remove("on")}
+  if(x("#vc.on #vcX"))return;
+  if($("home").classList.contains("on"))return;
+  if(x("#rev.on #rvX"))return;
+  if(document.body.classList.contains("menu"))return menuT(false);
+  if($("promo").classList.contains("on"))return promoNo();
+  if(x("#lpw.on #lpClose")||x("#vmCard.on #vmOff"))return;
+  return atras()}
+addEventListener("keydown",e=>{if(e.key!=="Escape"||e.defaultPrevented||e.repeat||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();escGo()});
+// las flechas ← y → (DISENO 1.12) hacen lo mismo que los botones ‹ › de lo que se está viendo: partida, análisis, línea guiada, explicación o videoclase.
+// No hacen nada con una ventana encima, coronando ni mientras se escribe
+addEventListener("keydown",e=>{const d={ArrowLeft:"Prev",ArrowRight:"Next"}[e.key];if(!d||e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.target.closest&&e.target.closest("input,textarea,select,[contenteditable]")||$("l3")||document.querySelector(".sheet.on,.surp.on,.promo.on,.rev.on"))return;
+  const vc=$("vc").classList.contains("on");if(!vc&&($("home").classList.contains("on")||document.body.classList.contains("menu"))||drag)return;if(e.repeat&&vc)return;
+  const b=(vc?["vc"]:T.on?["tb"]:["a","s","n"]).map(x=>$(x+d)).find(x=>x);if(!b)return;e.preventDefault();if(!b.disabled)b.click()});
 $("casClose").onclick=()=>hojaX("casSheet");$("casSheet").onclick=e=>{if(e.target.id==="casSheet")return hojaX("casSheet");const b=e.target.closest("[data-cas]");if(b)startCas(+b.dataset.cas)};
 $("bCas").onclick=()=>{DE.casSheet=null;openCas()};
 
@@ -4295,7 +4342,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="111";
+const APPV="114";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}

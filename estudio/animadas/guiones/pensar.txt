@@ -13,7 +13,7 @@ cierre: Juégalo en tu tablero. El rival elige su respuesta y tú te haces las c
 
 # Las cinco preguntas
 = Tres jugadas, muchas respuestas |
-En esta clase no vas a aprender una apertura. Vas a aprender a pensar.
+Hoy no vas a memorizar ninguna apertura. Vas a aprender algo mejor: a pensar frente al tablero.
 Peón e4, peón e5, y sacas el caballo a f3. | e4 e5 Nf3
 Tu caballo ya ataca el peón de e5. Y ahora el rival puede contestar muchas cosas. | | r:f3 e5 oro
 No hace falta memorizarlas. Antes de cada jugada te haces cinco preguntas, siempre en el mismo orden.
@@ -27,18 +27,18 @@ Vamos a probarlas una por una, contra cada respuesta del rival.
 # Uno: ¿qué amenaza?
 = Si no preguntas | A
 El rival saca el caballo a c6, tú el alfil a c4, y de pronto salta: caballo d4. | Nd4
-Parece un descuido, porque dejó solo el peón de e5. | | l:e5 rojo
+Parece un descuido, porque dejó solo el peón de e5. Huele a queso, y todo queso tiene su trampa. | | l:e5 rojo
 Y si no preguntas nada, lo tomas. Caballo por e5. | Nxe5?
 Dama g5. Ahora ataca dos cosas a la vez: tu caballo y tu peón de g2. | Qg5! | r:g5 e5 rojo, g5 g2 rojo
 Sigues tomando: caballo por f7. | Nxf7?
 Dama por g2. La torre se mueve a f1, y dama por e4, jaque. | Qxg2 Rf1 Qxe4+
 Tapas con el alfil en e2. Y caballo f3. | Be2 Nf3#
-JAQUE MATE! Pero te lo dieron a ti. | | gol
+JAQUE MATE! El detalle es que te lo dieron a ti. | | gol
 = Si preguntas | A
 Volvamos. Caballo d4. Primera pregunta: ¿qué amenaza? | Nd4
 Quiere que tomes en e5 para sacar la dama. Entonces no tomas ahí: cambias el caballo. Caballo por d4. | Nxd4!
 Peón por d4, y te enrocas. | exd4 O-O
-Tu rey está seguro, tienes una pieza fuera y el rival ninguna. Una pregunta te salvó la partida.
+Tu rey está seguro, tienes una pieza fuera y el rival ninguna. Una sola pregunta evitó el desastre.
 = Una amenaza sencilla | A
 Otras veces la amenaza es pequeña. Caballo f6: ¿qué amenaza? Tomar tu peón de e4. | Nf6 | r:f6 e4 rojo
 La respuesta también es sencilla. Peón d3, y todo queda defendido. | d3
@@ -59,7 +59,7 @@ Si el rey sale a e7, sigues con jaque: dama por e5. | Ke7 Qxe5+!
 Rey f7. ¿Hay otro jaque? Alfil c4. | Kf7 Bc4+!
 Tapa con peón d5, y alfil por d5, jaque. El rey se va a g6. | d5 Bxd5+ Kg6
 ¿Queda otro jaque? Dama g3. Tapa con la dama en g5, y tú tomas en c7. | Qg3+! Qg5 Qxc7
-Cinco jaques seguidos, y él nunca pudo respirar. Tienes cuatro peones por la pieza y su rey está en medio del tablero.
+Cinco jaques seguidos, y no tuvo tiempo ni de pestañear. Tienes cuatro peones por la pieza y su rey está en medio del tablero.
 = Si no toma | F
 ¿Y si es prudente y no toma tu caballo? Dama e7: ataca al caballo y al peón de e4. | Qe7
 Pregunta uno: qué amenaza. Tomar tu caballo, ahora sí. Lo retiras a f3. | Nf3
@@ -69,7 +69,7 @@ Quedaron iguales en peones, pero su dama está en medio del tablero y la vas a p
 # Dos: después las capturas
 = Una captura que parece locura | L
 Mira ahora esta posición. El rival defendió con peón d6 y clavó tu caballo con el alfil en g4. | | r:g4 d1 rojo
-Si el caballo se mueve, toman la dama. Eso cree él. Juega peón g6. | g6??
+Si el caballo se mueve, toman la dama. Eso cree él, y se queda tan tranquilo. Juega peón g6. | g6??
 Capturas: ¿puedo tomar en e5? Es fácil saltársela, porque deja la dama. Tú mírala. | | r:f3 e5 oro
 Caballo por e5. Y él toma la dama: alfil por d1. | Nxe5!! Bxd1??
 Ahora busca jaques. Alfil por f7, jaque. El rey solo puede ir a e7. | Bxf7+! Ke7
@@ -83,7 +83,7 @@ Ganaste un peón y tienes más piezas en juego. La captura era buena en los dos 
 # Dos: y las amenazas
 = El jaque escondido | P
 Otra respuesta: caballo f6. Tú tomas en e5 y él, con prisa, toma en e4. Dama e2 amenaza su caballo. | | r:e2 e4 oro
-Él solo ve esa amenaza, y retira el caballo a f6. | Nf6??
+Él solo ve esa amenaza, se asusta, y retira el caballo a f6. | Nf6??
 Mira la columna: tu dama, tu caballo, y detrás su rey. | | r:e2 e8 oro
 Cualquier salto del caballo descubre un jaque. ¿A dónde salta? A donde más duela: caballo c6. | Nc6+!!
 Hay jaque, y a la vez atacas su dama. | | r:c6 d8 oro
@@ -95,11 +95,11 @@ Dama por e5, y peón por d5. Cuenta: tienes un peón de más. | Qxe5 exd5
 = La mejor respuesta | e4 e5 Nf3 Nf6 Nxe5
 Un buen rival no toma con prisa. Primero echa a tu caballo con peón d6, y tú vuelves a f3. | d6 Nf3
 Ahora sí, caballo por e4. Peón d4, peón d5, alfil d3. | Nxe4 d4 d5 Bd3
-La partida queda pareja. Las preguntas no hacen magia: evitan que regales y te avisan cuando el rival regala.
+La partida queda pareja. Las preguntas no hacen magia: evitan que regales, y te avisan cuando el regalo es para ti.
 
 # Tres: tus candidatas
 = Una posición tranquila | A
-¿Y si no hay amenaza, ni jaque bueno, ni captura? El rival juega alfil c5. | Bc5
+¿Y si no hay ningún incendio que apagar? El rival juega alfil c5. | Bc5
 Entonces eliges entre dos o tres ideas, y las nombras antes de calcular. Aquí hay tres buenas.
 Peón c3, para preparar el centro. | | r:c2 c3 oro
 Peón d3, para dar salida a tu alfil. | | r:d2 d3 cian
@@ -112,13 +112,13 @@ Ojo: que un jaque se mire primero no quiere decir que se juegue. Alfil c5. | Bc5
 ¿Y alfil por f7, jaque? El rey toma. | Bxf7+? Kxf7
 Caballo por e5, jaque, y el otro caballo toma. | Nxe5+ Nxe5
 Peón d4. El alfil toma, tu dama toma, y recuperas una pieza. Pero cuenta bien. | d4 Bxd4 Qxd4
-Entregaste dos piezas y un peón, y te dieron una pieza y dos peones. No alcanza. Se mira, se descarta, y se pasa a la siguiente.
+Entregaste dos piezas y un peón, y te dieron una pieza y dos peones. Mal negocio. Se mira, se descarta, y se pasa a la siguiente.
 
 # Cuatro: ¿y qué me contesta?
 = La misma idea, otra respuesta | N
 Esta pregunta salva muchas partidas. ¿Recuerdas la captura en e5 que daba mate?
 Aquí el rival no jugó peón g6. Sacó el caballo a c6, y todo cambia. | | r:c6 e5 rojo
-Si juegas de memoria, caballo por e5... | Nxe5?
+Si juegas en piloto automático, caballo por e5... | Nxe5?
 Él no toca tu dama. Toma con el caballo, y además defiende a su alfil. | Nxe5! | r:e5 g4 rojo
 Perdiste una pieza por un peón. La idea era la misma, pero la respuesta era otra.
 = Cambia una cosa | N
@@ -151,7 +151,7 @@ Peón d6, para sostener el centro. Y peón d4, lo abres cuando tú tienes más p
 
 # Cinco: la última mirada
 = Antes de soltar | A
-Ya elegiste tu jugada. Falta un segundo, el más barato de todos: mira qué dejas solo.
+Ya elegiste tu jugada. Falta un segundo, el más barato de toda la partida: mira qué dejas solo.
 Alfil c5. Imagina que te gusta el salto del caballo a g5, contra f7. | Bc5 | r:f3 g5 oro
 La idea suena bien. Pero antes de soltar la pieza mira esa casilla. | | r:d8 g5 rojo
 La dama negra la ve. Si juegas caballo g5, dama por g5, y regalaste una pieza. | Ng5?? Qxg5

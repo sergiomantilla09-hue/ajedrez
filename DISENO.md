@@ -133,6 +133,8 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 | Cerrar y volver al menú anterior, cancelar | equis | `k-cerrar` gris (1.12c) |
 
 - `‹ ›` avanza una jugada; el triángulo reproduce solo. No se usan uno por otro.
+- En el computador, las flechas ← y → del teclado tocan el `‹ ›` de lo que se está viendo (partida, análisis, línea guiada,
+  explicación o videoclase). No hacen nada al escribir ni con una ventana encima. Las revisa el tramo `flechas`.
 - Un botón nuevo se hace con `bt(id, ícono, nombre, color)` o la clase `btn k k-…`; no se inventan
   degradados ni colores sueltos.
 - El texto nunca se sale de su botón.
@@ -161,7 +163,7 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   casillas abajo.
 - La mascota no copia a nadie (ni Duolingo ni otras): es una pieza de caballo con cara.
 
-### 1.6b Botones "a punto" (30-dic, v111)
+### 1.6b Botones "a punto" (30-dic, v114)
 - Pedido de Sergio: al pasar el mouse, los botones se ven **como que están a punto de activarse**; no "marcados" ni elegidos. Por eso **no
   llevan borde**: el botón toma impulso (crece apenas), se aclara y le sale un resplandor. Al pulsarlo se hunde.
 - **En el celular**, lo mismo mientras el dedo está encima: se enciende, **se hunde** (pedido de Sergio, 30-dic) y al soltar vuelve y se apaga despacio. Nunca se queda pegado.
@@ -277,6 +279,10 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   a Castígalos; un ejercicio, a Ejercicios; la línea guiada, a su apertura; el editor y el análisis, a la partida tal como
   estaba; jugar y el juego guiado, al inicio. Después, la equis sigue subiendo hasta el inicio, sin regresar al tablero.
   Dejar una partida del examen pregunta antes, porque cuenta como perdida. Un modo nuevo se agrega en `atras()`.
+- **La tecla Esc** (computador, 30-dic) sube un solo paso: hace lo mismo que la equis de lo que esté encima y, si no hay nada
+  encima, que la flecha de volver. Repetida, siempre llega al inicio; en el inicio no hace nada. Con texto a medio escribir,
+  el primer Esc suelta el cuadro (el buscador se limpia); coronando, cancela la coronación; con una pieza en la mano, la devuelve.
+  Está en `escGo()`; la videoclase la atiende en `animadas/motor.js`. Una capa nueva sin `.shh .close` se agrega ahí y al tramo `esc`.
 - En el teléfono el turno se abrevia («Blancas») para que quepan la flecha y el título completo.
 - La tarjeta «Qué plantea esta línea» se cierra sola al salir de su línea.
 - **Cómo se hace:** si lo anterior quedó abierto debajo, basta cerrar. Si no, quien abre la ventana guarda en
@@ -395,6 +401,10 @@ errores, Estudio). Todos usan la misma forma de explicar cada jugada. En las dem
 - Descargas que no se cuelgan: si la red se detiene 25 s se reintenta (hasta 4 veces); solo
   se guarda lo completo. Los motores de la voz (~25 MB) también quedan guardados.
 - Al jugar por voz, la confirmación de jugadas usa la voz natural si ya está descargada.
+- **Los errores se comentan igual que los aciertos** (Sergio, 30-dic: "no me comentó nada"). `anuncia` fabrica y dice el comentario frase por frase; entero, uno
+  largo pasaba el tope de espera y la voz se callaba, y los errores son los más largos. Un comentario nuevo corta al anterior.
+- **Juego guiado y partida comentada**: tras un error se dice cuál era la buena, por qué ("tomaba el peón y atacaba la dama"), qué puede tomar ahora el
+  rival y cómo cambió la posición ("Antes ganabas con claridad; ahora solo estás algo mejor"). Nunca se adelanta la jugada que sigue. `coEra` y `coLinea`.
 - **Al empezar cada ejercicio la voz dice "Juegan blancas" o "Juegan negras"** (y arriba se
   lee igual; nunca "turno de…"). Usa la voz elegida; si la natural aún no está descargada,
   no se dice nada (nunca la robótica sin pedirla). Se calla si el Sonido está apagado o si hay
@@ -448,7 +458,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   💾 pequeño en Análisis y en Estudio. Guarda la posición de inicio, las jugadas y **en qué
   jugada estabas**; pide un nombre. En el editor, Guardar guarda la posición.
 - Al abrirla se sigue **justo desde donde quedó**: si era contra la máquina, la máquina sigue
-  con el mismo nivel; si era Juego guiado, se retoma guiado con el mismo color y nivel.
+  con el mismo nivel; si era Juego guiado, se retoma guiado con el mismo color y nivel. Si se guardó mirando una jugada de
+  atrás, se abre en ella **con todas las jugadas siguientes** a la mano (antes se perdían).
 - **Guardadas** muestra la lista (nombre, tipo, número de jugadas y fecha), paginada si
   son muchas; tocar una la abre en Jugar para seguirla o analizarla; la caneca la borra (pide
   confirmar).
@@ -1133,6 +1144,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
 - 29-dic (v97): el plan de 11 escalones y el camino dibujado, con 11 mundos, laboratorio y 18 jugadores (5.4p).
 - 29-dic (v96): caricaturas propias de seis grandes jugadores en el camino de Estudiar, en lugar de las fotos (5.4p).
+- 30-dic (v111): la voz ya no se calla en los errores, y el error explica cuál era la buena y por qué (sección 3).
 - 30-dic (v110): en la práctica por caminos, la tarjeta dice "Ejercicio 8 de 17", la raya de ese ejercicio parpadea y al subir medallas el título dice "Oro 1/6" (5.4p). Cada jugada del reto dice qué busca el plan y las otras jugadas buenas ya no cuentan como error (5.4p). Ventana "Videoclase del día" (5.4r). Las piezas "se toman" y reglas nuevas de guion y voz (5.4q).
 - 30-dic (v109): la ficha de cada lección aprovecha el espacio y dice con palabras el estado de cada práctica (5.4p).
 - 30-dic (v107): videoclase "Cómo pensar" (11:26, 10 capítulos, 17 caminos), la primera de El Ascenso, `casillas.py` (5.4q) y la hoja "Lecciones" en páginas cuando no caben todas.
@@ -1152,7 +1164,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v90): Estudiar pasa a 35 estudios completos y los 40 temas sueltos van a Ejercicios (5.4p). Reto nuevo: todos los caminos de un estudio.
 - 29-dic (v89): el camino hacia 2200 (5.4p): 212 peldaños con retos, repasos, refuerzo y examen por tramo; 12 lecciones de trampas con las dos caras. Junta v83 a v88.
 - 29-dic (v87): sección "Estudiar" (5.4o): tres lecciones propias con 20 patrones y práctica en la que el rival elige al azar por dónde seguir. El inicio en horizontal y computador pasa a cuatro tarjetas por fila.
-- **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v111).
+- **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v114).
 
 ## 9. Pendientes
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.
