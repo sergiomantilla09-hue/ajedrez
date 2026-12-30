@@ -686,7 +686,13 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   - A Sergio se le dice **nivel**, no "escalón".
 - **Se sabe sin abrirlo si una lección tiene videoclase**: etiqueta azul "Videoclase" (con chulo si ya la viste). La duración va en el botón de la
   ficha. A los videos de Estudiar se les dice **videoclase**, nunca solo "video" o "lección".
-- Pestañas: El Ascenso, Refuerzo y Tu día. La ficha del estudio dice qué recorre, abre su videoclase y lista sus prácticas.
+- Pestañas: El Ascenso, Refuerzo y Tu día.
+- **La ficha de una lección** (`cmFichaE`): a un lado el cuadro, el plan y la videoclase; al otro, las prácticas. **La hoja mide lo que ocupa su contenido: sin
+  espacio vacío** (pedido de Sergio, 30-dic). **Todo dice su estado con palabras** (`cmVa1`, `cmVidE`), nunca solo con un ícono:
+  - **Pendiente** (dorado, borde punteado, "Sin empezar"): no se ha hecho nada. **En curso** (azul): ya hay algo hecho, y dice cuánto falta. **Aprobada** o
+    **Dominada** (verde, con sus medallas y el próximo repaso). **Toca repasar** y **Repetir** (rojo). **Bloqueada** (candado).
+  - La videoclase: Sin ver, Vas en m:ss, Vista o En preparación.
+  - El botón principal dice qué se hará: Empezar, Continuar, Repasar o Repetir. En la lista del nivel, "En curso" solo sale si ya hay algo hecho.
 - **Ejercicios** (`openCam(null,null,"ej")`): 32 temas sueltos con su reto, y "Mezclados, a tu nivel" (`exGo`) para resolver sin tema.
 - **Un estudio = un solo video con todos sus caminos**, con capítulos marcados para volver a ver una parte, y al terminar se juega.
   Orden del video: la foto, las reglas, los caminos, castiga y cuídate, el plan con una partida modelo, el final, tu turno.
@@ -713,7 +719,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
     de antes de la v103 se respetan (`cmG` las traduce).
   - **La ficha muestra un solo total** ("7 de 26 hechos", una casilla por ejercicio pintada con su medalla), nunca "x de 26" por cada medalla: Sergio
     entendió que había que sacar 26 de cada una (v105). **"Subir N a oro"** repite solo los de plata y bronce, también sin haber terminado el reto.
-  - **En qué ejercicio vas** (REGLA de Sergio, v108, para los retos de todos los niveles, también los que vengan; `cmBarra`): la tarjeta dice "Ejercicio 8 de 17" (antes "Tu turno") y qué medalla tiene; su raya en la barra
+  - **En qué ejercicio vas** (REGLA de Sergio, v110, para los retos de todos los niveles, también los que vengan; `cmBarra`): la tarjeta dice "Ejercicio 8 de 17" (antes "Tu turno") y qué medalla tiene; su raya en la barra
     es más alta, con borde, y parpadea. El título lleva otra cuenta, la de la tanda: "Reto 1/17", o "Oro 1/6" si solo repites los que faltan.
   - **Qué busca el plan, siempre a la vista** (REGLA de Sergio, 30-dic, para los retos de todos los niveles, también los que vengan): en cada jugada tuya,
     la tarjeta orienta "por dónde van los tiros" sin nombrar la jugada, la casilla ni la pieza que la resuelve ("Su caballo está adelantado. Desarrolla
@@ -843,7 +849,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - Si la jugada es mala, primero lo bueno que tenía ("Desarrollas el alfil, pero…") y luego
   lo que descuidaste. Máximo tres frases.
 
-### 5.4r Videoclase del día (30-dic, v108)
+### 5.4r Videoclase del día (30-dic, v110)
 - Pedido de Sergio: al abrir la app por primera vez cada día sale una ventana, "Videoclase del día", con el botón "Mírala ahora", que lleva a El Ascenso
   con esa lección a la vista. `vdDia` en `index.html`; el día ya mostrado se guarda en `ajedrez-videodia` al cerrarla o tocar el botón.
 - Elige la más nueva sin terminar de ver. Con todas vistas, la primera cuyo reto falta. Sin nada pendiente, no sale.
@@ -1117,7 +1123,8 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   listas de los videos por páginas, jugar con la voz y las voces sin deslizar, «¿Cuál eres tú?» con botones normales. Junta v83 a v86.
 - 29-dic (v97): el plan de 11 escalones y el camino dibujado, con 11 mundos, laboratorio y 18 jugadores (5.4p).
 - 29-dic (v96): caricaturas propias de seis grandes jugadores en el camino de Estudiar, en lugar de las fotos (5.4p).
-- 30-dic (v108): en la práctica por caminos, la tarjeta dice "Ejercicio 8 de 17", la raya de ese ejercicio parpadea y al subir medallas el título dice "Oro 1/6" (5.4p). Cada jugada del reto dice qué busca el plan y las otras jugadas buenas ya no cuentan como error (5.4p). Ventana "Videoclase del día" (5.4r). Las piezas "se toman" y reglas nuevas de guion y voz (5.4q).
+- 30-dic (v110): en la práctica por caminos, la tarjeta dice "Ejercicio 8 de 17", la raya de ese ejercicio parpadea y al subir medallas el título dice "Oro 1/6" (5.4p). Cada jugada del reto dice qué busca el plan y las otras jugadas buenas ya no cuentan como error (5.4p). Ventana "Videoclase del día" (5.4r). Las piezas "se toman" y reglas nuevas de guion y voz (5.4q).
+- 30-dic (v109): la ficha de cada lección aprovecha el espacio y dice con palabras el estado de cada práctica (5.4p).
 - 30-dic (v107): videoclase "Cómo pensar" (11:26, 10 capítulos, 17 caminos), la primera de El Ascenso, `casillas.py` (5.4q) y la hoja "Lecciones" en páginas cuando no caben todas.
 - 30-dic (v106): flecha para volver atrás en todas las pantallas con tablero, y la tarjeta de una línea ya no se queda sobre otra (1.12c).
 - 29-dic (v101): la equis vuelve siempre al menú anterior, un nivel a la vez (1.12c).
