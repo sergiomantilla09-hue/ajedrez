@@ -133,6 +133,8 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 | Cerrar y volver al menú anterior, cancelar | equis | `k-cerrar` gris (1.12c) |
 
 - `‹ ›` avanza una jugada; el triángulo reproduce solo. No se usan uno por otro.
+- En el computador, las flechas ← y → del teclado tocan el `‹ ›` de lo que se está viendo (partida, análisis, línea guiada,
+  explicación o videoclase). No hacen nada al escribir ni con una ventana encima. Las revisa el tramo `flechas`.
 - Un botón nuevo se hace con `bt(id, ícono, nombre, color)` o la clase `btn k k-…`; no se inventan
   degradados ni colores sueltos.
 - El texto nunca se sale de su botón.
