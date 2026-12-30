@@ -37,7 +37,7 @@
   const visto = (b, x, y) => Object.fromEntries(Object.entries(mapa(max)(undefined, x, y)).sort((p, q) => q[1] - p[1] || (p[0] < q[0] ? -1 : 1)).slice(0, 3000));
 
   const K = {
-    "camino": 0, "estudio": mapa(conj), "vc-vistos": mapa(conj), "animadas": mapa(max), "video": mapa(max), "videodia": fijo,
+    "camino": 0, "estudio": mapa(conj), "vc-vistos": mapa(conj), "animadas": mapa(max), "trofeos": mapa(max), "video": mapa(max), "videodia": fijo,
     "hoy": dia(["rep", "vid", "ej", "gui"]), "racha": racha, "repaso": mapa(repaso), "repertorio": mapa(fijo),
     "err-srs": mapa(caja), "mis-errores": lista(e => e.id, () => 0, 120), "momentos": lista(e => e.k, e => num(e.due), 60, caja),
     "progreso": lista(e => e.id, e => num(e.date), 60, (b, x, y) => num(x.date) >= num(y.date) ? x : y), "recientes": lista(e => e.start + "|" + arr(e.moves).join(" "), e => num(e.when), 8, (b, x, y) => num(x.when) >= num(y.when) ? x : y),

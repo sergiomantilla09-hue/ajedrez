@@ -62,7 +62,7 @@ if(!tocar){const c=q&&!e.contains(q)&&q.closest('.home.on,.rev.on,.sheet.on,.sur
 if(e.disabled)return'apagado '+s;if(q&&q!==e&&!e.contains(q)&&!q.contains(e))return'tapado '+s+' por '+(q.id?'#'+q.id:q.tagName.toLowerCase()+'.'+[...q.classList].join('.'));return''}"""
 # azar fijo (cada corrida ve lo mismo), un micrófono de mentira que solo escucha, y registro de las ventanas que se abrieron y las entradas que se tocaron
 PREPARA = r"""(()=>{let a=20261229;Math.random=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}})();
-if(!sessionStorage.getItem('vd'))localStorage.setItem('ajedrez-videodia',JSON.stringify(new Date().toLocaleDateString('en-CA')));
+window.__sinTrofeos=1;if(!sessionStorage.getItem('vd'))localStorage.setItem('ajedrez-videodia',JSON.stringify(new Date().toLocaleDateString('en-CA')));
 window.SpeechRecognition=window.webkitSpeechRecognition=class{start(){this.onstart&&this.onstart()}stop(){}abort(){}addEventListener(){}};"""
 CAPAS = ".home,.rev,.sheet,.surp,.vc,.lpw,.tourbar,.promo,.cdown,.vmcard"
 ENTRADAS = "#home [data-go],#home [data-hoy],#home #hProg,#home #hEst,.tabs .mb"
@@ -597,6 +597,24 @@ if(!d||d.closest('button,select,[role=button]')!==e)return[];const i=(window.__b
         r.anota(nombre, sorted(set(malos)))
     await r.abre(RAPIDO); dedo = await r.ctx.new_cdp_session(r.pg); await todos("a-punto-inicio"); await r.entra("bAna"); await r.ver("a-punto-analizar", "#pgnIn"); await todos("a-punto-analizar")
     await r.js("()=>{LECCION.abrir('colle')}"); await r.hasta("#l3 [data-a=ver]:not([disabled])", 40000); await todos("a-punto-videoclase")
+async def t_trofeos(r):
+    """Trofeos y premios (DISENO.md 5.4s): la ceremonia sale sola una vez, trae su premio, la vitrina cabe y el tablero ganado se queda puesto."""
+    ya = time.time() * 1000; hecho = lambda g: {"ok": 1, "r": 0, "f": 0, "t": ya, "due": ya + 2 * DIA, "g": g, "m": min(g)}
+    await r.abre({**RAPIDO, "ajedrez-camino": {"v": 2, "a": 1, "p": {"trampas-dama": hecho([3, 2]), "trampas-raras": hecho([2, 3])}}})
+    abierta = "()=>document.querySelector('#trSheet').classList.contains('on')"
+    await r.js("()=>__tr.entra()"); await r.ver("trofeo-ganado", "#trSheet.on #trSig"); await r.clic("#trSig"); await r.ver("trofeo-premio", "#trSheet.on #trPon"); await r.clic("#trPon")
+    if await r.js(abierta): r.anota("trofeo-cierra", ["la ceremonia no se cerró"])
+    if (c := await r.js("()=>getComputedStyle(document.documentElement).getPropertyValue('--dk').trim()")) != "#b58863": r.anota("trofeo-tablero", ["el tablero ganado no se puso: " + c])
+    await r.js("()=>__tr.entra()"); await r.espera(300)
+    if await r.js(abierta): r.anota("trofeo-otra-vez", ["la ceremonia salió dos veces por lo mismo"])
+    await r.entra("bEst"); await r.clic('#cmTab [data-v="tro"]')
+    for n in range(1, 4): await r.ver(f"trofeos-vitrina-{n}", "#trTabs"); await r.clic('#cmSheet [data-pag="1"]')
+    await r.clic("#cmSheet .trco"); await r.ver("trofeo-copa", "#trSheet.on #trX"); await r.clic("#trX")
+    await r.clic("#trTabs"); await r.ver("trofeos-tableros", '#cmSheet [data-tab="nogal"].on'); await r.clic("#cmX"); await r.hasta("#trTabs")
+    await r.js("()=>__tr.vid('pensar')"); await r.ver("trofeo-videoclase", "#trSheet.on #trJuega"); await r.clic("#trX")
+    # jugado de verdad hasta el final: el otro reto de la lección sube el trofeo de plata a oro
+    await r.js("()=>{const c=__cm.f.cmGet();c.p['trampas-dama'].g=[3,3];c.p['trampas-dama'].m=3;__cm.f.cmPut(c);document.querySelector('#cmSheet').classList.remove('on');__cm.reto('trampas-raras')}"); await r.espera(900)
+    await r.js("()=>{__cm.pzErr(0);__cm.pzFin()}"); await r.hasta("#trSheet.on .m3", 6000); await r.ver("trofeo-sube-a-oro", "#trSheet.on #trSig"); await r.clic("#trSig"); await r.hasta("#trPon"); await r.clic("#trSheet [data-cab]"); await r.hasta("#home.on [data-go]")
 async def t_version_nueva(r):
     await r.abre(); await r.entra("bReset"); await r.pg.route("**/version.txt*", lambda q: q.fulfill(body="9999"))
     await r.js("()=>document.dispatchEvent(new Event('visibilitychange'))"); await r.ver("version-nueva", ".updbar")
