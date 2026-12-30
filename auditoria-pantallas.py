@@ -62,6 +62,7 @@ if(!tocar){const c=q&&!e.contains(q)&&q.closest('.home.on,.rev.on,.sheet.on,.sur
 if(e.disabled)return'apagado '+s;if(q&&q!==e&&!e.contains(q)&&!q.contains(e))return'tapado '+s+' por '+(q.id?'#'+q.id:q.tagName.toLowerCase()+'.'+[...q.classList].join('.'));return''}"""
 # azar fijo (cada corrida ve lo mismo), un micrófono de mentira que solo escucha, y registro de las ventanas que se abrieron y las entradas que se tocaron
 PREPARA = r"""(()=>{let a=20261229;Math.random=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}})();
+if(!sessionStorage.getItem('vd'))localStorage.setItem('ajedrez-videodia',JSON.stringify(new Date().toLocaleDateString('en-CA')));
 window.SpeechRecognition=window.webkitSpeechRecognition=class{start(){this.onstart&&this.onstart()}stop(){}abort(){}addEventListener(){}};"""
 CAPAS = ".home,.rev,.sheet,.surp,.vc,.lpw,.tourbar,.promo,.cdown,.vmcard"
 ENTRADAS = "#home [data-go],#home [data-hoy],#home #hProg,#home #hEst,.tabs .mb"
@@ -470,6 +471,19 @@ async def t_analisis_guiado(r):
 async def t_version_nueva(r):
     await r.abre(); await r.entra("bReset"); await r.pg.route("**/version.txt*", lambda q: q.fulfill(body="9999"))
     await r.js("()=>document.dispatchEvent(new Event('visibilitychange'))"); await r.ver("version-nueva", ".updbar")
+
+async def t_video_del_dia(r):
+    # la ventana del día sale sola una vez, lleva a El Ascenso con esa lección a la vista y no vuelve a salir ese día
+    abrir = "()=>{sessionStorage.setItem('vd',1);localStorage.removeItem('ajedrez-videodia');return __vd.ya()}"
+    await r.abre(); await r.js(abrir); await r.ver("video-del-dia", "#vdSheet.on #vdVer")
+    await r.clic("#vdVer"); await r.ver("video-del-dia-ascenso", "#cmSheet.on .cml.nueva"); await r.clic("#cmX"); await r.hasta("#home.on [data-go]")
+    await r.js("()=>__vd.ya()"); await r.espera(500)
+    if await r.js("()=>document.querySelector('#vdSheet').classList.contains('on')"): r.anota("video-del-dia-otra-vez", ["la ventana salió dos veces el mismo día"])
+    await r.clic("#hEst"); await r.js("()=>localStorage.setItem('ajedrez-video',JSON.stringify(Object.fromEntries(['pensar','seguras','colle'].map(k=>[k,272]))))"); await r.js(abrir); await r.ver("video-del-dia-suave", "#vdSheet.on #vdNo")
+    await r.clic("#vdNo"); await r.hasta("#home.on [data-go]")
+    await r.pg.reload(); await r.js("()=>localStorage.removeItem('ajedrez-videodia')"); await r.hasta("#vdSheet.on #vdX", 9000); await r.clic("#vdX")
+    # todas vistas: ofrece el reto que falta
+    await r.js("async()=>{const L=await LECCION.lista();localStorage.setItem('ajedrez-animadas',JSON.stringify(Object.fromEntries(L.map(x=>[x.id,2]))))}"); await r.js(abrir); await r.ver("video-del-dia-vistas", "#vdSheet.on #vdVer")
 
 TRAMOS = {k[2:].replace("_", "-"): f for k, f in list(globals().items()) if k.startswith("t_")}
 ANALISIS = {"datos": None, "llave": None}

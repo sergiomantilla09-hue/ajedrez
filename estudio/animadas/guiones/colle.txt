@@ -37,14 +37,14 @@ La torre va a h3. Ya serán tres piezas contra el rey: alfil, torre y dama. | | 
 = Si se descuidan | F
 Mira qué pasa si las negras siguen como si nada. Torre e8, torre h3. | Re8 Rh3
 Alfil f8. Parece defender, pero es un error grave. | Bf8??
-¡Alfil por h7, jaque! La torre protege al alfil, así que el rey no puede comer. | Bxh7+!!
-Come el caballo. Y entra la dama: dama h5. | Nxh7 Qh5!
+¡Alfil por h7, jaque! La torre protege al alfil, así que el rey no puede tomar. | Bxh7+!!
+Toma el caballo. Y entra la dama: dama h5. | Nxh7 Qh5!
 Amenazas mate en h7. Las negras se desesperan con dama h4. | Qh4
 Dama por f7, jaque. El rey solo puede ir a h8. | Qxf7+ Kh8
 ¡Y caballo g6! | Ng6#
 JAQUE MATE! | | gol
 = Si van por tu alfil | F
-Otro descuido muy común. Torre e8, torre h3, y las negras saltan con caballo b4 para comerse tu alfil. | Re8 Rh3 Nb4??
+Otro descuido muy común. Torre e8, torre h3, y las negras saltan con caballo b4 para tomar tu alfil. | Re8 Rh3 Nb4??
 Llegan tarde. Alfil por h7, jaque. Caballo por h7, y dama h5. | Bxh7+!! Nxh7 Qh5!
 Para evitar el mate toman ^tu caballo con el alfil. Dama por ^h7, jaque. El rey sale a ^f8, y ahora tomas en ^e5 con el peón. | Bxe5 Qxh7+ Kf8 fxe5!
 Mira el resultado: un peón de más, el rey negro al descubierto y todas tus piezas encima.
@@ -73,7 +73,7 @@ Entonces: contra g6, más piezas. Contra h6, peón a g4.
 = Toma el caballo | E
 ¿Y si no te dejan el caballo en e5? Hay dos formas de tomarlo. Si toma el ^caballo, es un error grave. | Nxe5??
 Recuperas con el ^peón, y mira: atacas al alfil y al caballo a la vez. | dxe5! | r:e5 d6 oro, e5 f6 oro
-Se va el alfil a e7. Comes el caballo. | Be7 exf6
+Se va el alfil a e7. Tomas el caballo. | Be7 exf6
 Alfil por f6, alfil por f6, dama por f6: ganaste una pieza entera. | Bxf6 Bxf6 Qxf6
 Es la horquilla de peón. Va a aparecer muchas veces: búscala siempre.
 = Toma el alfil | E
@@ -89,7 +89,7 @@ Las casillas negras alrededor del rey ya no tienen quien las cuide. Tu caballo l
 = Tapan con h6 | d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Bd6 Bb2 O-O Nbd2 b6 Ne5 Bxe5 dxe5 Nd7 Qh5
 La segunda, peón h6: es la mejor. Respondes peón f4, y tu torre ya está lista para el ataque. | h6 f4!
 = Tapan con f5 | d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Bd6 Bb2 O-O Nbd2 b6 Ne5 Bxe5 dxe5 Nd7 Qh5
-Y la tercera, peón f5. Pierde material: lo comes al paso. | f5? exf6!
+Y la tercera, peón f5. Pierde material: lo tomas al paso. | f5? exf6!
 Caballo por f6. Ahora tu alfil de b2 elimina al defensor. | Nxf6 Bxf6!
 Torre por f6, y dama por h7, jaque. Peón de más y el rey negro sin casa. | Rxf6 Qxh7+
 = Salta a e4 | d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Bd6 Bb2 O-O Nbd2 b6 Ne5 Bxe5 dxe5
@@ -120,11 +120,11 @@ Tú tenías dos piezas mirando e5, más el peón. Ellas solo tenían dos. Cuenta
 = Caballo a e4 | B
 Si el caballo salta a e4, también es un error. | Ne4?
 Caballo por e4, peón por e4, alfil por e4: un peón de más. | Nxe4 dxe4 Bxe4!
-Cuidado con el truco. Alfil por ^h2, jaque. Come tranquilo, pero con el ^caballo. | Bxh2+?? Nxh2! | l:d1 cian
+Cuidado con el truco. Alfil por ^h2, jaque. Toma tranquilo, pero con el ^caballo. | Bxh2+?? Nxh2! | l:d1 cian
 Tu dama sigue defendida, y ganaste una pieza.
 = Avanzan a c4 | d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3
 A veces, muy temprano, empujan el peón a c4 contra tu alfil. | c4?
-No comas con el alfil, porque lo pierdes. Primero toma el peón de ^b. | bxc4!
+No tomes con el alfil, porque lo pierdes. Primero toma el peón de ^b. | bxc4!
 Peón por c4, y ahora sí, alfil por c4. Un peón de más. | dxc4 Bxc4!
 
 # Cuídate de esto
@@ -154,12 +154,12 @@ Atacas b7 y d5 a la vez. Si defienden con peón b6, desarrollas caballo c3. | b6
 Si defienden con peón ^c6, cambias ^en ^d5 y sacas la ^dama. | c6 cxd5 cxd5 Qb3!
 Y si juegan peón e6 sin mirar, dama por b7: peón ganado. | e6 Qxb7!
 = Cambian en b1 | d4 d5 Nf3 Nf6 e3 Bf5 c4
-Si el alfil come tu caballo en ^b1, recuperas con la ^torre. | Bxb1 Rxb1!
+Si el alfil toma tu caballo en ^b1, recuperas con la ^torre. | Bxb1 Rxb1!
 Tienes los dos alfiles y más espacio: estás claramente mejor.
 = Alfil a g4 | T
 Lo mismo si el alfil sale a g4. Peón c4, peón e6, dama b3. | Bg4 c4! e6 Qb3! | r:b3 b7 oro
 Si cambia en ^f3, recuperas con el ^peón, porque la dama ya mira a b7. | Bxf3 gxf3!
-Caballo d7, y te comes el peón. | Nbd7 Qxb7!
+Caballo d7, y tomas el peón. | Nbd7 Qxb7!
 = Cambia enseguida | d4 d5 Nf3 Nf6 e3 Bg4 c4
 Si cambia en f3 antes, tomas con la dama. Luego peón e6, y caballo c3. | Bxf3 Qxf3! e6 Nc3!
 Guárdalo así: si el alfil negro sale, peón a c4 y dama a b3.
