@@ -370,7 +370,8 @@ async def t_aparatos(r):
         copia = json.dumps({"app": "ajedrez-progreso", "fecha": "2026-12-20T10:00:00Z", "nivel": 1200, "datos": {"ajedrez-camino": json.dumps(cam([1, 3], "torre-7", 1))}})
         await r.clic("#hProg"); await r.clic("#prApa"); await r.pg.set_input_files("#bkF", {"name": "copia.txt", "mimeType": "text/plain", "buffer": copia.encode()}); await r.clic("#prSi"); await r.espera(2500); await r.hasta("#home.on [data-go]", 15000)
         q = await r.js(lee); igual("copia", [q["g"], q["p"], q["z"]], [[3, 3], ["e-colle", "lucena", "philidor", "torre-7"], 8])
-        await r.entra("bReset"); await r.ir("bApa"); await r.ver("aparatos-menu", "#nbSheet #nbCo"); await r.clic("#nbX"); await r.hasta("#rivSeg")
+        await r.js(MIRA); await r.entra("bReset"); await r.ir("bApa");  # juntar la copia recarga la página: se vuelve a anotar lo que se toca
+        await r.ver("aparatos-menu", "#nbSheet #nbCo"); await r.clic("#nbX"); await r.hasta("#rivSeg")
     finally: r.malas += b.malas; r.errs += b.errs; await b.cierra()
 async def t_flechas(r):
     """Las flechas del teclado recorren las jugadas, y no estorban al escribir ni con una ventana encima."""
