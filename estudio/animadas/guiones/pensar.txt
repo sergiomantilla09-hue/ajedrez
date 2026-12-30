@@ -111,8 +111,8 @@ Peón d6, y te enrocas. Sin prisa y sin regalar nada. | d6 O-O
 Ojo: que un jaque se mire primero no quiere decir que se juegue. Alfil c5. | Bc5
 ¿Y alfil por f7, jaque? El rey come. | Bxf7+? Kxf7
 Caballo por e5, jaque, y el otro caballo come. | Nxe5+ Nxe5
-Peón d4, y recuperas una pieza. Pero cuenta bien. | d4 Bxd4 Qxd4
-Entregaste dos piezas y ganaste una con dos peones. No alcanza. Se mira, se descarta, y se pasa a la siguiente.
+Peón d4. El alfil come, tu dama come, y recuperas una pieza. Pero cuenta bien. | d4 Bxd4 Qxd4
+Entregaste dos piezas y un peón, y te dieron una pieza y dos peones. No alcanza. Se mira, se descarta, y se pasa a la siguiente.
 
 # Cuatro: ¿y qué me contesta?
 = La misma idea, otra respuesta | N
@@ -129,7 +129,7 @@ Vuelve a calcular. Caballo por e5. Si caballo por e5, tu dama come en h5. | Nxe5
 Tapa con peón c6, y tu dama recupera la pieza en c4. | c6 Qxc4
 Paras cuando ya no quedan jaques ni capturas, y cuentas. Tienes un peón de más.
 = La respuesta correcta | N
-Y si el alfil, en vez de irse, come tu caballo, tú comes con la dama. | h3! Bxf3 Qxf3
+Otra vez peón h3. Si el alfil, en vez de irse, come tu caballo, tú comes con la dama. | h3! Bxf3 Qxf3
 Tienes los dos alfiles y tu dama ya mira a f7. No ganaste nada todavía, pero estás más cómodo. | | r:f3 f7 oro, c4 f7 oro
 
 # Si atacan tu centro
