@@ -891,6 +891,19 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - `ajedrez-trofeos` guarda lo ya celebrado y se junta entre aparatos (5b.4): **un trofeo nunca se pierde**. El tablero puesto (`ajedrez-tablero`) es gusto de cada aparato.
 - Un premio nuevo es una línea en `TRT`; sus ids no cambian. Lo revisa el tramo `trofeos`; las demás pruebas apagan la ceremonia de la entrada con `window.__sinTrofeos`.
 
+### 5.4t Refuerzo con calendario y puntos (30-dic, v117)
+- Pedido de Sergio, aprobado con "Sí, hazlo así". Reemplaza la lista sin fechas.
+- **Cada fallo vuelve a 1, 3, 7 y 21 días** (`RFV`). Pasar las cuatro vueltas lo saca, y solo regresa con fallos nuevos. Fallar una lo devuelve a la primera, al día siguiente.
+- Sale de los retos fallados, los temas flojos en ejercicios y los errores de las partidas analizadas (`rfCand`), siempre con su razón. Los repasos de las lecciones siguen a los
+  3, 10 y 30 días (5.4p) y se muestran primero.
+- **Unos 10 minutos al día**: cinco cosas como mucho (`RFMAX`); lo demás pasa al día siguiente. Un refuerzo es corto: 3 ejercicios o caminos, o 1 final, línea, cara o partida.
+  No toca las medallas ni abre o cierra retos.
+- **Domingo**: 10 ejercicios de los tres temas más flojos. Se guarda uno por uno; ese día solo.
+- **Puntos**: 10 sin errores, 5 con uno, 0 con más o viendo la respuesta; en el del domingo, por cada ejercicio. Un repaso aprobado da 10. **Solo suma lo que toca, una vez
+  por tema y día**: no se puede inflar. Los puntos son de Refuerzo; las medallas de los retos siguen sin puntos.
+- **Medalla de la semana** (lunes a domingo): bronce 100, plata 180, oro 260 (`RFM`). **Piezas de colores** con el total: 300, 800, 1500, 2500 y 4000 (`TRZ`), en Trofeos, Premios.
+- Se guarda en `ajedrez-refuerzo`: `i` (cada tema) y `h` (puntos por día y tema). El total siempre se calcula de `h`; así dos aparatos no cuentan doble. Lo revisa el tramo `refuerzo`.
+
 ### 5.5 Jugar con la voz
 - Español de Latinoamérica: "y cuatro" = e4, "be larga", "se" = c, "reina", "se la come",
   "me enroco", "de una", "hágale"…
@@ -1172,6 +1185,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v97): el plan de 11 escalones y el camino dibujado, con 11 mundos, laboratorio y 18 jugadores (5.4p).
 - 29-dic (v96): caricaturas propias de seis grandes jugadores en el camino de Estudiar, en lugar de las fotos (5.4p).
 - 30-dic (v111): la voz ya no se calla en los errores, y el error explica cuál era la buena y por qué (sección 3).
+- 30-dic (v117): Refuerzo con calendario de 1, 3, 7 y 21 días, reto del domingo, puntos, medalla de la semana y piezas de premio (5.4t).
 - 30-dic (v116): trofeo por lección, copa por nivel, ceremonia al ganar, vitrina y tableros de premio (5.4s).
 - 30-dic (v110): en la práctica por caminos, la tarjeta dice "Ejercicio 8 de 17", la raya de ese ejercicio parpadea y al subir medallas el título dice "Oro 1/6" (5.4p). Cada jugada del reto dice qué busca el plan y las otras jugadas buenas ya no cuentan como error (5.4p). Ventana "Videoclase del día" (5.4r). Las piezas "se toman" y reglas nuevas de guion y voz (5.4q).
 - 30-dic (v109): la ficha de cada lección aprovecha el espacio y dice con palabras el estado de cada práctica (5.4p).
