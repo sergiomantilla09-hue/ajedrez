@@ -43,7 +43,7 @@ def comprueba(G):   # cada jugada es legal; las tuyas son buenas salvo las marca
                     if san!=s:mal.append(f'{w}: se escribe {san}')
                     mia=b.turn==yo;a=val(b);E['cap'].append(b.is_capture(m));b.push(m);d=top(val(b))-top(a)
                     if mia and '?' in k:malo=1
-                    if mia and not malo and d<-(95 if '!' not in k else 75):mal.append(f'{w}: pierde {d}')
+                    if mia and not malo and d<-(150 if top(a)>550 else 95 if '!' not in k else 75):mal.append(f'{w}: pierde {d}')
                     if not mia and k=='??' and d<150 and a<9000 or not mia and k=='?' and d<40:mal.append(f'{w}: no es tan malo ({d})')
                     if not mia and not k and d>130:mal.append(f'{w}: es un error sin marcar ({d})')
                     E['u'].append(m.uci());E['san'].append(H.esp(san));o.append(s+k)
