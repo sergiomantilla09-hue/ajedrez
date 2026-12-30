@@ -29,7 +29,7 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
 ### 1.1 Nada se desliza y nada queda escondido
 - Ninguna pantalla obliga a deslizar. Si algo no cabe: se compacta, se pasa a iconos, se
   reparte en pestañas o se pagina (‹ 1/3 ›). Única excepción: la planilla, que corre de lado
-  en su propia franja, y el camino de Estudiar, que Sergio pidió deslizar (5.4p).
+  en su propia franja, la franja de niveles de Estudiar, que corre de lado, y sus lecciones, que bajan (5.4p).
 - **Ningún botón queda cortado abajo.** Una pantalla puede "no deslizar" y aun así esconder
   botones: la auditoría lo revisa con las opciones que más ocupan (p. ej. Jugar contra la
   máquina, que agrega el selector de nivel).
@@ -40,7 +40,7 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
   inicio) todo cabe sin deslizar.
 - **Cómo se hace caber un texto largo:** se compacta por pasos (`cabe()` en index.html). Si ni así
   entra, la pantalla se reparte en pestañas o se pagina. Nunca se deja deslizando.
-- **Una hoja nunca desliza ni esconde nada, en ninguna medida** (salvo el camino de Estudiar), tampoco en Safari con sus barras. Listas largas:
+- **Una hoja nunca desliza ni esconde nada, en ninguna medida** (salvo las lecciones de Estudiar), tampoco en Safari con sus barras. Listas largas:
   por páginas con `pgGrid()` (también las de los videos, con `vcLista()`, que abre en la página de lo que sigue).
   Hojas con varios temas: en pestañas. Mi progreso tiene tres: Resumen, Aperturas y Repertorio.
 - Con la voz encendida, en el teléfono se guarda el selector de nivel para que todo quepa; al apagarla vuelve.
@@ -160,7 +160,7 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   casillas abajo.
 - La mascota no copia a nadie (ni Duolingo ni otras): es una pieza de caballo con cara.
 
-### 1.6b Botones "a punto" (30-dic, v104)
+### 1.6b Botones "a punto" (30-dic, v105)
 - Pedido de Sergio: al pasar el mouse, los botones se ven **como que están a punto de activarse**; no "marcados" ni elegidos. Por eso **no
   llevan borde**: el botón toma impulso (crece apenas), se aclara y le sale un resplandor. Al pulsarlo se hunde.
 - **En el celular**, lo mismo mientras el dedo está encima: se enciende de una, se hunde y al soltar se apaga despacio. Nunca se queda pegado.
@@ -665,27 +665,28 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - El plan escrito, aprobado por Sergio, manda sobre todos los hilos: https://claude.ai/artifact/1cferpQEoMtHr8JDXBEa1C .
 - **El plan son 11 escalones de unos 100 puntos** (aprobado por Sergio, v97): 113 videoclases de base y 18 de laboratorio. Cada estudio lleva
   escrito **el plan que enseña** (`pl`), y la ficha lo muestra. Una apertura sin plan no entra.
-- **Estudiar** (`openCam`) es un **mapa dibujado que se desliza** (pedido y aprobado por Sergio con imagen; `cmPlano` y `cmCamino`): sube de
-  escaque en escaque, desde abajo hasta el castillo de 2200. Es la única hoja que desliza, y solo por dentro.
-  - Tomó como modelo de avance a Candy Crush y Chess.com, pero **todo el dibujo es propio**: nada de copiar su arte. Se llama **El Ascenso**.
-  - **Un escalón es un mundo y cada mundo va a la manera de un artista** (pedido y aprobado por Sergio, para que no se vea infantil): 1 Pollock,
-    2 Dalí, 3 Van Gogh, 4 Mondrian, 5 Hokusai, 6 Botero, 7 Leonardo, 8 Picasso, 9 Warhol, 10 Magritte y 11 Klimt. Siempre ajedrez y siempre
-    caricatura. Se evoca el estilo con composición propia: no se copia ninguna obra ni firma, y el nombre del artista no sale en la app.
-  - Los dibujos salen de `python3 ascenso/construir.py`: objetos y jugadores (`j-*.svg`), puertas (`p*.svg`), fondos que se repiten sin costura
-    (`f*.webp`) y los escaques `#i-esc1` a `#i-esc11`, que escribe dentro de `index.html`. No se editan a mano. `--rapido` deja los fondos como
-    están. `mFondo` dibuja los paisajes y `MNV` dice qué lleva cada mundo. Un archivo nuevo va también en `FILES` de `sw.js`.
-  - El color de estado del escaque (`--c`, `--b`) es igual en los once mundos: el estilo cambia la forma, nunca lo que el color significa.
-  - **El laboratorio** (aperturas para probar) es un escaque morado con un frasco, en un desvío que vuelve al camino. No frena la subida.
-  - **El examen es la puerta de un castillo.** En el letrero de cada mundo, dos barras: partidas revisadas (`n[t].j`, sale de Analizar; las
-    rápidas con reloj de menos de 10 minutos no cuentan) y ejercicios resueltos (`n[t].z`). Informan, no bloquean.
-  - El peón marca dónde vas; el mapa abre ahí y, al aprobar un estudio, salta al escaque siguiente. Si te alejas, el botón de abajo cambia a
-    "Volver a donde voy".
-  - Colores: naranja, donde vas; verde con su medalla, aprobado o dominado; rojo con brillo, toca repasarlo; morado, laboratorio.
-  - `cmPlano` acomoda todo según el ancho, sin tapar nunca un escaque ni el sendero. El jugador que no cabe baja al mundo anterior. Cada mundo es
-    un SVG aparte con `content-visibility`, para que el mapa largo se deslice fluido.
+- **Estudiar** (`openCam`) abre en **El Ascenso** (`cmMapa` y `cmCamino`), rediseñado a pedido de Sergio el 30-dic: elegante pero **no minimalista**.
+  Reemplaza el mapa que se deslizaba hacia arriba; ese quedó guardado en la v103. Es solo otra vista de los mismos datos: no tiene progreso propio.
+  - **Arriba, los once niveles** en una franja que sube y corre de lado (`.cmfr`). Cada uno es un medallón con su pieza (`CMS`), su Elo y su nombre,
+    en los colores de su artista. Donde vas: anillo del acento; completado: chulo; bloqueado: candado y apagado; la meta de 2200, en dorado.
+  - **Debajo, las lecciones del nivel elegido** (`cmLecc`), numeradas, en el orden del plan y unidas por una línea que se pinta con lo hecho. Cada una lleva
+    icono y color de su clase (`CMK`), estado, porcentaje si está en curso (ejercicios con medalla sobre el total, `cmPct`), etiqueta de
+    videoclase, conteo de medallas y la medalla más baja. El examen cierra la lista en dorado, con la puerta de su castillo. El laboratorio va aparte, al final.
+  - **Al lado, el panel del nivel** (en el celular, debajo de las lecciones): el cuadro, el objetivo (`obj`, en `plan/peldanos.txt`), lo que se desarrolla (sale de la
+    clase de sus lecciones), y las barras de lecciones, partidas revisadas (`n[t].j`) y ejercicios (`n[t].z`). Las dos últimas informan, no bloquean.
+  - El botón de abajo sigue con lo pendiente (`cmSigue`). Si miras otro nivel (`CM.niv`), cambia a "Volver a tu nivel".
+  - Todo nivel y toda lección se pueden abrir para mirar, también bloqueados; el reto es el que no deja empezar.
+  - **En los dos estilos.** Clásico: siempre de noche, verde y dorado, aunque el teléfono esté en claro. Suave: los colores y relieves de ese estilo. Los colores
+    salen de las variables de `.noche`: no se escriben colores sueltos en las piezas.
+  - **Cada nivel conserva a su artista** en el cuadro de marco dorado (`cmCuadro`, `MNV`, `mFondo`) y en su medallón: 1 Pollock,
+    2 Dalí, 3 Van Gogh, 4 Mondrian, 5 Hokusai, 6 Botero, 7 Leonardo, 8 Picasso, 9 Warhol, 10 Magritte y 11 Klimt. Se evoca el estilo con
+    composición propia: no se copia ninguna obra ni firma, y el nombre del artista no sale en la app.
+  - Los dibujos salen de `python3 ascenso/construir.py`: objetos y jugadores (`j-*.svg`), puertas (`p*.svg`) y fondos (`f*.webp`). No se editan a mano.
+    `--rapido` deja los fondos como están. Un archivo nuevo va también en `FILES` de `sw.js`.
   - **Grandes jugadores: caricaturas propias, no fotos** (pedido de Sergio). 18 por ahora, y quiere más. La cara base está en `grandes/*.svg` y
     `ascenso/construir.py` la pasa al estilo de su mundo; su texto está en `MGR`. Con respeto: simpáticas, nunca burlonas, sin logos ni frases que parezcan un aval.
-- **Se sabe sin abrirlo si un escaque tiene videoclase**: etiqueta azul "Videoclase" (con chulo si ya la viste). La duración va en el botón de la
+  - A Sergio se le dice **nivel**, no "escalón".
+- **Se sabe sin abrirlo si una lección tiene videoclase**: etiqueta azul "Videoclase" (con chulo si ya la viste). La duración va en el botón de la
   ficha. A los videos de Estudiar se les dice **videoclase**, nunca solo "video" o "lección".
 - Pestañas: El Ascenso, Refuerzo y Tu día. La ficha del estudio dice qué recorre, abre su videoclase y lista sus prácticas.
 - **Ejercicios** (`openCam(null,null,"ej")`): 32 temas sueltos con su reto, y "Mezclados, a tu nivel" (`exGo`) para resolver sin tema.
@@ -715,7 +716,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   - **Platino**: el reto entero, seguido y sin un error (la racha, `p.pl`), y otra racha igual al menos 3 días después, en el repaso o por el botón.
     Si la racha se corta en el repaso con la muestra normal ya limpia, el repaso queda aprobado.
   - El repaso sigue pidiendo cero errores. Durante el reto, la medalla junto al título dice cuál lleva el ejercicio de ahora.
-  - El escaque lleva la medalla **más baja** de sus prácticas y, debajo, **cuántos ejercicios van en oro, plata y bronce y de cuántos** (`.cmqt`,
+  - La lección lleva la medalla **más baja** de sus prácticas y, debajo, **cuántos ejercicios van en oro, plata y bronce y de cuántos** (`.cmqt`,
     pedido de Sergio). El examen no lleva.
   - Se guarda en `p[id].g` (una por ejercicio, 0 a 3), `p[id].pl` y `p[id].m` (4 = platino). Todo pasa por `cmPaso` y `cmPremio`. Se prueba con
     `plan/probar-medallas.py`. No se ablanda sin que él lo pida.
@@ -1095,6 +1096,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v100): El Ascenso, el camino de Estudiar con once mundos a la manera de once artistas (5.4p).
 - 29-dic (v99): el plan arranca con «Cómo pensar». El escalón 1 no lleva laboratorio y tiene una sola apertura de blancas y dos defensas; el Colle y el Stonewall pasan al 2. Una práctica ya empezada sigue abierta aunque el plan mueva su estudio (5.4p).
 - 29-dic (v102): medallas en los retos (5.4p) y el Colle como modelo escrito de toda videoclase (5.4q).
+- 30-dic (v104): El Ascenso rediseñado: franja de once niveles, lecciones en lista y panel del nivel, en los dos estilos (5.4p).
 - 30-dic (v103): la medalla se gana ejercicio por ejercicio y El Ascenso cuenta cuántos van en oro, plata y bronce (5.4p).
 - 29-dic (v98): botón "Saltar variante", "Saltar" en la práctica y botones propios de cada estilo en la videoclase (5.4q).
 - 29-dic (v95): la videoclase pasa a 2D con cuatro estilos para elegir, y la voz ya no se devuelve en el iPhone (5.4q).
@@ -1104,7 +1106,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v90): Estudiar pasa a 35 estudios completos y los 40 temas sueltos van a Ejercicios (5.4p). Reto nuevo: todos los caminos de un estudio.
 - 29-dic (v89): el camino hacia 2200 (5.4p): 212 peldaños con retos, repasos, refuerzo y examen por tramo; 12 lecciones de trampas con las dos caras. Junta v83 a v88.
 - 29-dic (v87): sección "Estudiar" (5.4o): tres lecciones propias con 20 patrones y práctica en la que el rival elige al azar por dónde seguir. El inicio en horizontal y computador pasa a cuatro tarjetas por fila.
-- **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v104).
+- **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v105).
 
 ## 9. Pendientes
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.
