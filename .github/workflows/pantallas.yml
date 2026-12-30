@@ -32,6 +32,8 @@ jobs:
           echo '<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd"><fontconfig><alias><family>system-ui</family><prefer><family>Inter</family></prefer></alias><alias><family>sans-serif</family><prefer><family>Inter</family></prefer></alias></fontconfig>' | sudo tee /etc/fonts/conf.d/56-inter.conf
           fc-cache -f
           fc-match system-ui | tee /dev/stderr | grep -q Inter
+      - name: Probar que los avances se unen bien
+        run: node pruebas/avances.mjs
       - name: Recorrer las pantallas en claro y en oscuro
         run: python auditoria-pantallas.py ${{ matrix.tam }} capturas/
       - name: Guardar las capturas
