@@ -886,6 +886,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - Si no hay videoclase que toque, avisa del primer reto a medias de las ya vistas, una sola vez al día (`ajedrez-videodia`).
 - Nunca interrumpe un reto, una partida con reloj, un video ni otra ventana. Si hay versión nueva, espera a que se aplique.
 - **Las videoclases se publican al terminarlas y revisarlas** (Sergio: "no esperes que yo te diga que publiques"), una por noche.
+- **Los domingos no se publica videoclase** (REGLA de Sergio, 31-dic): el cupo de voz de ese día es para el «Maestro de la semana». El orden sigue el lunes.
+  Si quedó una sin ver, la ventana la recuerda también el domingo, después de la ceremonia del maestro.
 
 ### 5.4s Trofeos y premios (30-dic, v116)
 - Pedido de Sergio: terminar una lección "fue como si nada". Quiere un trofeo por lección, ir platinándolo todo y ganarse algo.
