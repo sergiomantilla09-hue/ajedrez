@@ -1,10 +1,13 @@
 # Dibujos de «El Ascenso»: los once mundos del camino de Estudiar, cada uno a la manera de un artista (DISENO 5.4p).
 # Todo es composición propia: se evoca el estilo, no se copia ninguna obra ni firma. Las caras salen de ../grandes/*.svg.
-# python3 ascenso/construir.py  -> *.svg (jugadores j-, puertas p, objetos), f*.webp (fondos)
+# Las caras salen de grandes/construir.py; aquí se ponen en el mundo de su nivel.
+# python3 ascenso/construir.py  -> *.svg (puertas p, objetos), f*.webp (fondos), j-*.webp (jugadores) y ../grandes/*.webp (los de los trofeos)
 import re,math,random,os,sys
 K='#1b1410';W,H=360,620
 AQ=os.path.dirname(os.path.abspath(__file__));RA=os.path.dirname(AQ)
-B={f[:-4]:re.sub(r'^.*?<svg[^>]*>|</svg>\s*$','',open(RA+'/grandes/'+f).read(),flags=re.S) for f in sorted(os.listdir(RA+'/grandes')) if f.endswith('.svg')}
+sys.path.insert(0,RA+'/grandes')
+import construir as GR
+B={k:re.sub(r'^.*?<svg[^>]*>|</svg>\s*$','',GR.retrato(k,**v),flags=re.S) for k,v in GR.JUG.items()}
 PZ=dict(p="M50 14a15 15 0 0 1 9 27l8 6H58c1 16 6 26 15 34H27c9-8 14-18 15-34H33l8-6a15 15 0 0 1 9-27ZM22 85h56v11H22Z",b="M50 6a6 6 0 0 1 4 10c12 9 18 19 18 29 0 8-4 14-10 18 1 8 4 13 9 18H29c5-5 8-10 9-18-6-4-10-10-10-18 0-10 6-20 18-29a6 6 0 0 1 4-10ZM20 85h60v11H20Z",r="M26 12h11v8h8v-8h10v8h8v-8h11v22l-8 7 3 32 8 8H23l8-8 3-32-8-7ZM18 85h64v11H18Z",q="M50 6a7 7 0 0 1 4 13l9 23 12-18a6 6 0 1 1 8 4L73 70l4 11H23l4-11L17 28a6 6 0 1 1 8-4l12 18 9-23a7 7 0 0 1 4-13ZM18 85h64v11H18Z",k="M46 2h8v7h8v8h-8v8c5 1 8 4 8 8l12 3-9 25 5 20H30l5-20-9-25 12-3c0-4 3-7 8-8v-8h-8V9h8ZM18 85h64v11H18Z",
 n="M30 90C31 78 36 68 43 60C38 58 35 55 33 52L19 54C12 54 9 50 10 45L15 37C21 29 29 21 37 15L42 1L48 10L53 0L57 12C68 19 77 31 78 48C79 62 76 76 75 90ZM18 100C20 92 25 88 30 86H80C86 89 91 94 92 100Z")
 g=lambda x,y,s,h,r=0,sy=None:f'<g transform="translate({x} {y}) rotate({r}) scale({s} {sy or s})">{h}</g>'
@@ -38,7 +41,9 @@ def arbol(n,v,copa,tronco,rot,ro,tj='#fff',st=K): # el árbol de aperturas, a la
 COPA='M-46 -78C-74 -96 -60 -130 -52 -134C-66 -172 -30 -186 -22 -182C-10 -212 30 -206 34 -184C62 -184 66 -150 54 -138C72 -116 56 -82 36 -86C16 -68 -26 -66 -46 -78Z'
 TRON='M-15 -2C-9 -50 -9 -80 -8 -118H8C9 -80 9 -50 15 -2Z'
 som=lambda r,o=.2:f'<ellipse cx="0" cy="-4" rx="{r}" ry="{r*.16:.1f}" fill="#000" opacity="{o}"/>'
-JUG={1:['polgar','morphy'],2:['alekhine'],3:['steinitz','menchik'],4:['lasker'],5:['anand'],6:['hou'],7:['capablanca','ding','nakamura'],8:['karpov','caruana','kasparov'],9:['fischer','tal'],10:['carlsen'],11:['gukesh']}
+JUG={1:['polgar','morphy'],2:['alekhine','euwe'],3:['steinitz','menchik'],4:['lasker','nimzowitsch'],5:['anand','kramnik'],6:['hou','gaprindashvili'],7:['capablanca','ding','nakamura'],8:['karpov','caruana','kasparov'],9:['fischer','tal','spassky'],10:['carlsen','botvinnik'],11:['gukesh','smyslov','petrosian']}
+sube=lambda k:busto(k,0,3,1.13)
+duo=lambda a,b:lambda h:GR.mez(a,b,min(1,max(0,(lum(h)-18)/215)))
 jug=lambda k,s,d='':obj('j-'+k,120,132,g(0,0,1,s),d)
 
 # ---- 1 Pollock
@@ -61,7 +66,7 @@ cr=''.join(mancha(q,x,y,r,c) for x,y,r,c in((0,-138,50,'#2c6f74'),(-24,-110,34,'
 arbol('1t',0,cr,P(TRON,'#1a1712','#1a1712',3),'#fff',lambda x,y,w,i:R(x-w/2,y-12,w,24,['#a92c22','#1d5a60','#1a1712','#8a4414'][i],'rx="9" stroke="#fbf7ea" stroke-width="1.6"'))
 for i,k in enumerate(JUG[1]):
   a,b=(('#2c6f74','#d6a22a'),('#a92c22','#fbf7ea'))[i]
-  jug(k,mancha(q,0,-66,52,a)+mancha(q,0,-66,43,b)+busto(k,0,-14,1.06,rampa('#1a1712','#1a1712','#a92c22' if i==0 else '#2c6f74','#d6a22a','#fff8e6'))+''.join(chorro(q,c,1.6,4,q.uniform(-30,30),-60,30) for c in(a,'#1a1712')))
+  jug(k,mancha(q,0,-70,54,a)+mancha(q,0,-70,45,b)+''.join(chorro(q,c,1.7,6,q.uniform(-40,40),-80,46) for c in('#1a1712',a,'#fbf7ea'))+sube(k))
 
 # ---- 2 Dalí
 lin=lambda i,a,b,x2=1,y2=0:f'<linearGradient id="{i}" x1="0" y1="0" x2="{x2}" y2="{y2}"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient>'
@@ -71,7 +76,8 @@ rel=P('M322 346V238M300 226Q322 246 344 226','none','#7a4a22',5)+P('M284 222Q280
 obj('2b',84,180,som(20)+g(-319,-352,1,rel))
 obj('2c',84,140,som(22)+P('M-24-6V-70M-34-74Q-24-62-14-74','none','#7a4a22',4)+P(PZ['q'],'url(#d3)','#7a4a22',3,'transform="translate(-34 -132) rotate(9 50 50) scale(.74 1)"')+P('M-30-54Q-34-20-26-16Q-18-14-18-46M8-46Q8-22 16-22Q24-24 24-52','#c98d3c','#7a4a22',2),dG)
 obj('2d',70,104,som(26)+P(PZ['r'],'url(#d3)','#7a4a22',4,'transform="translate(-38 -98) scale(.76 .98)"')+''.join(R(-14,y,28,13,'#e2b06a','stroke="#7a4a22" stroke-width="1.8"')+C(0,y+7,2,'#7a4a22') for y in(-62,-45))+P('M-14-30h28l5 9h-38Z','#8a5526','#7a4a22',1.8)+R(-19,-21,38,8,'#e2b06a','stroke="#7a4a22" stroke-width="1.8"'),dG)
-jug('alekhine','<ellipse cx="6" cy="-7" rx="46" ry="5" fill="#4a2510" opacity=".35"/>'+P('M0-6V-44M-13-46Q0-32 13-46','none','#6b4326',5)+'<g transform="translate(0 -40) skewX(-9) rotate(-5)">'+g(-44,-94,1,B['alekhine'],0,1)+'</g>'+P('M-40-44Q-46-22-36-12Q-28-8-28-24Q-28-38-20-42Q10-32 24-42Q30-26 28-16Q34-8 38-20Q40-34 42-46Q0-52-40-44Z','#3a3f52',K,2))
+for i,k in enumerate(JUG[2]):
+  jug(k,P('M-57-70A57 57 0 0 1 57-70L56-34H-56Z','url(#dc)')+P('M-56-46H56Q58-18 40 0H-40Q-58-18-56-46Z','#d9a75c')+P('M-56-46L-30-60-12-48 14-56 34-47 56-50V-40H-56Z','#a8743c')+P('M-50-8L-14-26M52-10L20-28','none','#8a5526',2,'opacity=".5"')+f'<ellipse cx="0" cy="-66" rx="57" ry="63" fill="none" stroke="#7a4a22" stroke-width="2.4"/>'+sube(k)+g(-46 if i else 44,-104,.8,P('M-16-8Q-14-22 4-20Q20-18 18-4Q17 6 16 20Q14 30 8 22Q6 10-2 8Q-18 6-16-8Z','#e9dcc0','#6b3f1a',2.4)+P('M2-6L2-16M2-6L11-2','none','#3a1f0c',2)+C(2,-6,1.8,'#3a1f0c')),'<linearGradient id="dc" x2="0" y2="1"><stop stop-color="#6f9fb4"/><stop offset="1" stop-color="#f0d9a4"/></linearGradient>')
 
 # ---- 3 Van Gogh
 def trazo(x,y,a,l,c,w,cu=0,x2=''):return P(f'M{x-math.cos(a)*l/2:.1f} {y-math.sin(a)*l/2:.1f}q{math.cos(a)*l/2-math.sin(a)*cu:.1f} {math.sin(a)*l/2+math.cos(a)*cu:.1f} {math.cos(a)*l:.1f} {math.sin(a)*l:.1f}','none',c,w,x2)
@@ -88,10 +94,7 @@ def gira(x,y,r,a0=0):
 obj('3d',96,150,P('M0-4Q-6-50 4-104M0-30Q-26-40-34-62','none','#3f7f3a',6)+P('M2-46Q24-66 38-54Q26-34 2-40ZM-4-22Q-30-26-36-10Q-18-2-2-14Z','#5a9a48','#234a22',2)+gira(6,-108,30)+gira(-28,-66,17,10))
 def vg(k,x0,cs_t,extra=''):
   halo=C(0,-62,54,'#2a7f86' if x0==0 else '#d99a1e')+''.join(trazo(math.cos(a)*r,-62+math.sin(a)*r,a+1.57,14,q.choice(['#1f5f70','#5fb3a8','#9fd6c0','#2a7f86'] if x0==0 else ['#f4c430','#ffe27a','#c97a12','#e8a317']),4) for a,r in((q.uniform(0,6.3),q.uniform(30,56)) for _ in range(150)))
-  o=halo+busto(k,0,-10,1.04);bx=lambda u,v:((u-44)*1.04,-10+(v-104)*1.04)
-  for u0,v0,su,sv,n,cs,a in cs_t:
-    for _ in range(n):
-      x,y=bx(q.gauss(u0,su*.75),min(101,q.gauss(v0,sv*.75)));o+=trazo(x,y,a+q.gauss(0,.25),8,q.choice(cs),2.2)
+  o=halo+sube(k)
   jug(k,o)
 piel=['#e59a70','#ffd9a8','#c9d08a','#ffe6c0'];az=['#6f7fc4','#2c2f6b','#9c6fb0']
 vg('steinitz',0,((44,82,12,8,55,['#e0702a','#b8481a','#f39a3f','#7d2f10'],1.45),(44,30,10,3.5,14,['#ffe0b0','#f0b98a','#fff0c8'],.1),(32,59,3,2,7,piel,.7),(57,59,3,2,7,piel,2.4),(16,34,2.5,5,8,['#e0702a','#7d2f10'],1.3),(72,34,2.5,5,8,['#e0702a','#7d2f10'],1.8),(15,97,5,3,12,az,-.6),(73,97,5,3,12,az,.6)))
@@ -105,7 +108,8 @@ obj('4b',62,90,blo(-25,-86,14,[(.9,0,1.8,1.8,aM),(.8,1.8,2,2.7,bM),(0,4.5,3.6,1.
 obj('4c',84,100,blo(-34,-94,15,[(0,1.2,2.4,1.6,bM),(1.5,0,2.6,1.8,aM),(1.9,1.8,2.2,2.8,zM),(.9,4.6,3.9,1.3,rM)]))
 obj('4d',88,104,blo(-36,-100,14,[(0,0,1,2.2,aM),(2.05,-.1,1,2.3,rM),(4.1,0,1,2.2,zM),(0,2.2,5.1,1.1,bM),(.9,3.3,3.3,2.4,aM),(-.1,5.7,5.3,1.1,rM)]))
 arbol('4t',1,blo(-70,-204,1,[(0,0,62,70,zM),(62,0,78,44,bM),(62,44,78,46,rM),(0,70,40,60,aM),(40,90,60,40,bM),(100,90,40,40,zM)],5),R(-13,-76,26,74,'#fff',f'stroke="{kM}" stroke-width="5"'),kM,lambda x,y,w,i:R(x-w/2,y-12,w,24,'#fff',f'stroke="{kM}" stroke-width="3"'),kM)
-m=lambda i,j,w,h,c:(i,j,w,h,c);jug('lasker',R(-57,-129,114,126,bM,f'stroke="{kM}" stroke-width="5"')+blo(-57,-129,1,[(0,96,114,30,zM),(0,0,24,50,aM),(92,0,22,36,rM),(26,24,62,72,'#f3d3ad'),(26,10,62,18,kM),(17,22,12,34,kM),(85,22,12,34,kM),(31,46,24,17,'#fff'),(61,46,24,17,'#fff'),(52,50,11,22,'#e2a878'),(34,73,48,10,kM),(47,86,22,6,rM),(46,98,22,28,bM),(53,101,8,25,rM)],3.6)+R(-57+40,-129+49,9,11,kM)+R(-57+70,-129+49,9,11,kM)+R(-57+30,-129+38,25,5,kM)+R(-57+61,-129+38,25,5,kM))
+for i,k in enumerate(JUG[4]):
+  jug(k,R(-57,-129,114,129,bM)+blo(-57,-129,1,[(0,0,30,46,[aM,rM][i]),(30,0,54,30,bM),(84,0,30,64,[rM,zM][i]),(0,46,30,50,bM),(0,96,34,33,[zM,aM][i]),(84,64,30,40,bM),(84,104,30,25,[aM,rM][i])],4)+sube(k)+R(-57,-129,114,129,'none',f'stroke="{kM}" stroke-width="5"'))
 
 # ---- 5 Hokusai
 az0,az2,az3,cr,ar='#17335f','#3c6e9e','#9cc3cf','#f4ead0','#d8b98a';q=random.Random(3)
@@ -116,7 +120,8 @@ obj('5b',84,96,pz('q',0,-18,72,cr,az0,4.5)+barca(80))
 obj('5c',84,96,pz('r',0,-18,68,'#c23b22',az0,4.5)+barca(80))
 obj('5d',34,50,R(-16,-49,32,48,'#c23b22','rx="3"')+pz('p',0,-8,36,cr,'#c23b22',0))
 obj('5e',60,120,P('M-2-4Q-6-60 4-116M-1-40Q-24-52-28-72M1-70Q22-80 26-98','none','#4a3222',5)+''.join(C(x+a,y+b,5.4,'#e8a0a8',f'stroke="{az0}" stroke-width="1.2"') for x,y in((-20,-70),(20,-98),(2,-108),(-12,-50),(14,-78)) for a,b in((-5,0),(5,0),(0,-6),(0,5))))
-jug('anand',busto('anand',0,-20,1.06,lambda h:{0:az0,1:az2,2:ar,3:'#eccb9c',4:cr}[min(4,int(lum(h)/52))])+P('M-59-38Q0-12 59-44Q52-8 38-6H-34Q-54-10-59-38Z',ar,az0,2.6)+P('M-52-27Q0-6 54-32M-44-16Q0-2 48-20','none',az0,1.6)+P('M-59-3q14-11 28 0t28 0 28 0 28 0','none',cr,3))
+for i,k in enumerate(JUG[5]):
+  jug(k,C(0,-70,56,cr,f'stroke="{az0}" stroke-width="2.2"')+C([28,-30][i],-100,17,'#c23b22')+P('M-22-88L-4-116 2-112 8-117 28-88Z' if 0 else 'M-55-62Q-30-70-20-84T8-86Q34-84 55-58V-40H-55Z',az2 if i else '#8fb3c4',az0,2)+P('M-55-52Q-30-66-10-56T30-60T55-50','none',cr,2.4)+sube(k)+P('M-60 0V-20q8-10 16 0t16 0 16 0 16 0 16 0 16 0 16 0 10-4V0Z',az2,az0,2)+P('M-60-20q8-10 16 0t16 0 16 0 16 0 16 0 16 0 16 0','none','#fff',2.2)+P('M-60-8q8-8 16 0t16 0 16 0 16 0 16 0 16 0 16 0','none',cr,1.6))
 
 # ---- 6 Botero
 rad=lambda i,a,b,m='':f'<radialGradient id="{i}" cx=".36" cy=".28" r=".9"><stop offset="0" stop-color="{a}"/>'+(f'<stop offset=".65" stop-color="{m}"/>' if m else '')+f'<stop offset="1" stop-color="{b}"/></radialGradient>'
@@ -126,8 +131,8 @@ go=lambda t,z,f:som(z*40,.22)+g(0,-9,z,GO[t].replace('"F"',f'"url(#{f})"'))
 obj('6a',100,120,go('n',.96,'b2'),dB);obj('6b',84,108,go('r',.96,'b3'),dB);obj('6c',66,92,go('p',.94,'b6'),dB)
 obj('6d',112,86,som(50,.2)+''.join(P(f'M{x} {y}q-5 24 0 44q22 6 44 0q5-20 0-44Z',c,kB,1.6)+P(f'M{x-6} {y+3}Q{x+22} {y-32} {x+50} {y+3}Q{x+22} {y+10} {x-6} {y+3}Z',t,kB,1.6)+P(f'M{x+16} {y+44}v-14q6-8 12 0v14Z','#5a7f86',kB,1.4) for x,y,c,t in((-48,-58,'#f2e2c4','#b8492f'),(4,-50,'#e9b7a0','#a03f28'))))
 obj('6e',84,98,som(28,.22)+P('M-7-6Q-3-20-6-38H6Q4-20 8-6Z','#8a5a34',kB,1.8)+P('M-30-34Q-48-60-24-80Q0-102 26-78Q46-56 28-34Q0-24-30-34Z','url(#b5)',kB,2)+''.join(C(x,y,6.5,'url(#b7)',f'stroke="{kB}" stroke-width="1.3"') for x,y in((-20,-54),(2,-72),(20,-52),(0,-44))),dB)
-ho=P('M-70 0Q-78-40-34-48H34Q78-40 70 0Q0 12-70 0Z','url(#b6)',kB,2)+P('M-52-50Q-66-134 0-136Q66-134 52-50Q48-34 38-42H-38Q-48-34-52-50Z','#2a2020',kB,2)+P('M-14-52h28v14q-14 10-28 0Z','#d99a6e',kB,1.4)+P('M-47-84Q-46-126 0-126Q46-126 47-84Q48-42 0-40Q-48-42-47-84Z','url(#b1)',kB,2)+P('M-48-84Q-46-130 2-130Q48-128 48-84Q38-108 4-114Q-34-110-48-84Z','#2a2020',kB,1.6)+''.join(P(f'M{a-6} -86q6-5 12 0q-6 5-12 0Z','#fff',kB,1.4)+C(a,-86,2.3,kB)+P(f'M{a-7} -95q7-4 14 0','none',kB,1.6) for a in(-13,13))+P('M-1-85q-4 9 0 11q3 1 5-1','none','#a8623c',1.6)+P('M-6-64q6-4 12 0q-6 6-12 0Z','#c0392b','#7d2118',1)+C(-28,-70,8,'#e58a6a','opacity=".45"')+C(28,-70,8,'#e58a6a','opacity=".45"')+P('M-18-38Q0-22 18-38','none','#ffe0a0',4,'stroke-dasharray="1 6"')+P('M-30-8Q-34-26-14-28Q2-28 2-16Q0-2-16-1Q-28 0-30-8Z','url(#b1)',kB,1.7)+pz('p',-14,-20,24,'#fff6e0',kB,7)
-jug('hou',g(0,-12,.8,ho),dB)
+for i,k in enumerate(JUG[6]):
+  jug(k,R(-55,-127,110,127,['#d98f84','#8fae8a'][i],f'rx="10" stroke="{kB}" stroke-width="2"')+P('M-55-30Q0-40 55-30V-10Q55 0 45 0H-45Q-55 0-55-10Z',['#a9564a','#5d7f5c'][i],kB,1.4)+P('M-55-127Q-24-120-34-84Q-44-60-55-56ZM55-127Q24-120 34-84Q44-60 55-56Z',['#7d2f33','#c98f3c'][i],kB,1.6)+P('M-46-122Q-34-100-48-66M46-122Q34-100 48-66','none','#fff',1.2,'opacity=".35"')+busto(k,0,3,1.24,None,0,1.1),dB)
 
 # ---- 7 Leonardo
 kL='#5a3216';q=random.Random(8);ll=lambda d,w=1.4,o=.85,x='':P(d,'none',kL,w,f'opacity="{o}" {x}')
@@ -145,7 +150,7 @@ obj('7c',104,86,g(0,-22,1,pz('p',0,0,50,'#f4e6c0',kL,3)+''.join(f'<g transform="
 obj('7d',84,110,pz('b',0,-22,80,'#f1e0b4',kL,2.6)+ll('M0-108V-18M-34-60H34M-30-100L30-24M30-100L-30-24',.7,.5)+f'<circle cx="0" cy="-62" r="36" fill="none" stroke="{kL}" stroke-width="1" opacity=".6"/>'+letra(-34,-12,68,2))
 arbol('7t',0,P(COPA,'#f1e0b4',kL,2)+''.join(ll(f'M{x} {y}q6-9 13-2',1,.6) for x,y in((q.uniform(-52,40),q.uniform(-190,-84)) for _ in range(26))),P(TRON,'#d9b67c',kL,1.8)+''.join(ll(f'M{-5+i*3} -8q2-40 0-60',.9,.5) for i in range(4)),'#43230d',lambda x,y,w,i:R(x-w/2,y-12,w,24,'#fbf1d2',f'stroke="{kL}" stroke-width="1.4"'),'#43230d')
 for k in JUG[7]:
-  jug(k,f'<circle cx="0" cy="-72" r="54" fill="#f4e6c0" opacity=".6"/>'+ll('M0-130V-10M-56-72H56',.8,.5)+f'<ellipse cx="0" cy="-70" rx="46" ry="56" fill="none" stroke="{kL}" stroke-width=".8" opacity=".5"/>'+busto(k,0,-12,1.12,lambda h:'#f4e6c0' if lum(h)>165 else ('#d9b67c' if lum(h)>105 else ('#9c6a38' if lum(h)>62 else '#6a3d1c')))+''.join(ll(f'M{-38+i*3.4} {-76+i*2.5}l-9 13',1,.55) for i in range(8))+''.join(ll(f'M{16+i*3} {-66-i*1.5}l-10 15',1,.6) for i in range(8))+''.join(ll(f'M{-54+i*6} -12l12-16',1,.6) for i in range(17)))
+  jug(k,C(0,-70,56,'#f1e0b4',f'stroke="{kL}" stroke-width="1.4"')+ll('M0-130V-10M-56-70H56M-40-110L40-30M40-110L-40-30',.8,.45)+f'<circle cx="0" cy="-70" r="46" fill="none" stroke="{kL}" stroke-width=".9" opacity=".5"/>'+busto(k,0,3,1.13,duo('#3f210d','#fdf0d0'))+letra(-56,-118,34,2)+''.join(ll(f'M{-56+i*5} 0l11-15',.9,.45) for i in range(5))+''.join(ll(f'M{26+i*5} 0l9-14',.9,.45) for i in range(5)))
 
 # ---- 8 Picasso
 kP='#17130f';cS=['#c8a878','#8f7a5c','#e3cfa2','#6f8791','#a9b8b4','#4d5f6b','#b5673f','#d9c08a','#7d8f6a'];LP=lambda p,f,w=3:P('M'+'L'.join(f'{a} {b}' for a,b in p)+'Z',f,kP,w)
@@ -153,27 +158,18 @@ obj('8a',120,146,'<g transform="translate(-56 -138)">'+LP([(18,120),(34,64),(78,
 obj('8b',84,122,g(0,-18,1,LP([(-28,0),(-20,-54),(0,-60),(0,0)],'#6f8791')+LP([(0,0),(0,-60),(20,-50),(30,0)],'#d99a3a')+LP([(-22,-54),(-34,-88),(-14,-70),(-2,-100),(0,-56)],'#f5ead0')+LP([(0,-56),(4,-92),(16,-70),(36,-82),(22,-50)],'#b5673f')+LP([(-34,0),(34,0),(38,14),(-36,12)],kP)+C(-10,-34,5,'#fff',f'stroke="{kP}" stroke-width="2"')+C(-9,-34,2,kP)))
 obj('8c',84,84,'<g transform="translate(-22 -76) rotate(14)">'+R(-2,-2,64,64,kP)+''.join(R(i*15,j*15,15,15,'#f3e6c4' if (i+j)%2 else kP) for i in range(4) for j in range(4))+'</g>')
 obj('8d',80,112,g(0,-16,1,LP([(-26,0),(-16,-48),(4,-52),(2,0)],'#e3cfa2')+LP([(2,0),(4,-52),(18,-46),(28,0)],'#4d5f6b')+LP([(-22,-66),(0,-92),(4,-50),(-14,-46)],'#b5673f')+LP([(0,-92),(22,-64),(16,-46),(4,-50)],'#d9c08a')+P('M6-84L-4-62','none',kP,3.4)+LP([(-32,0),(32,0),(36,13),(-34,12)],'#7d8f6a')))
-def cubo(k,pe1,pe2,ca,cb,o1,o2,tj,ex=''):
-  o=LP([(-66,0),(-46,-32),(0,-26),(0,0)],tj[0])+LP([(0,0),(0,-26),(44,-36),(66,0)],tj[1])+LP([(-14,-40),(16,-44),(10,-8),(-8,-6)],'#c78a5a')+LP([(-10,-26),(10,-28),(4,0),(-6,0)],tj[2])
-  o+=LP([(-40,-96),(-6,-124),(0,-36),(-24,-42),(-42,-66)],ca)+LP([(-6,-124),(38,-108),(40,-66),(22,-38),(0,-36)],cb)+LP([(-6,-124),(-4,-94),(-26,-62),(-4,-56),(0,-80)],'#e0a068')
-  o+=LP([(-46,-88),(-44,-124),(-8,-142),(-4,-118),(-28,-112)],pe1)+LP([(-8,-142),(36,-132),(48,-92),(38,-104),(-4,-118)],pe2)+''.join(P(f'M{-36+i*8} {-112-i*3}l4-16','none',kP,1.4) for i in range(4))+''.join(P(f'M{8+i*8} {-116+i*2}l2-17','none',kP,1.4) for i in range(4))
-  o+=P('M-38-86q10-11 20 0q-10 10-20 0Z','#fff',kP,2.6)+C(-28,-86,4,o1,f'stroke="{kP}" stroke-width="1.6"')+LP([(8,-98),(32,-94),(30,-76),(10,-78)],'#fff',2.6)+C(21,-87,5,o2,f'stroke="{kP}" stroke-width="1.6"')+P('M-40-98l22-4M8-106l26 6','none',kP,4)+LP([(-20,-54),(14,-50),(6,-44),(-14,-46)],'#a5302a',2)+P('M-18-52L10-48','none',kP,1.6)+LP([(38,-92),(48,-88),(44,-68),(38,-70)],'#e0a068',2.2)+ex
-  jug(k,g(0,-12,.82,o))
-cubo('karpov','#6b4a2a','#a9773f','#f4d9ae','#a9b8b4','#2f6b8a','#2f6b8a',('#4d5f6b','#8f7a5c','#a5302a'))
-cubo('caruana','#3a2318','#5a3a24','#f0c59a','#d9c08a','#4a2c17','#4a2c17',('#2f5d8c','#6f8791','#c23b3b'),P('M-42-96H-14V-75H-40ZM4-102L36-97 34-72 6-74ZM-14-88L4-90','none',kP,3.4)+''.join(C(x,y,7,c,f'stroke="{kP}" stroke-width="2"') for x,y,c in((-40,-116,'#3a2318'),(-24,-136,'#5a3a24'),(-4,-142,'#3a2318'),(16,-140,'#5a3a24'),(34,-128,'#3a2318'),(44,-108,'#5a3a24'))))
-cubo('kasparov','#2a2426','#4a4248','#e0a878','#b98d6a','#3d2615','#3d2615',('#27364f','#4d5f6b','#c22f2f'),P('M-42-101L-14-94-15-88-42-94ZM6-101L38-108 37-101 8-94Z',kP,kP,2)+P('M-16-47L10-43','none',kP,2))
-
+for i,k in enumerate(JUG[8]):
+  t=[['#6f8791','#b5673f','#e3cfa2','#4d5f6b','#d99a3a'],['#7d8f6a','#4d5f6b','#d99a3a','#e3cfa2','#b5673f'],['#b5673f','#4d5f6b','#6f8791','#d9c08a','#7d3a30']][i]
+  jug(k,LP([(-57,-120),(-10,-130),(-22,-70),(-58,-52)],t[0])+LP([(-10,-130),(50,-124),(24,-76),(-22,-70)],t[1])+LP([(50,-124),(58,-60),(24,-76)],t[2])+LP([(-58,-52),(-22,-70),(-30,0),(-54,0)],t[3])+LP([(24,-76),(58,-60),(54,0),(26,0)],t[4])+LP([(-22,-70),(24,-76),(26,0),(-30,0)],t[2])+sube(k)+''.join(P(d,f,'none',0,f'opacity="{o}"') for d,f,o in(('M-34-84L-4-100-6-58-26-44Z','#1c2a3a',.13),('M4-104L26-92 22-66 6-72Z','#fff4d8',.2),('M-46-20L-18-34-12 0H-46Z','#fff4d8',.16),('M12-30L44-16V0H8Z','#1c2a3a',.2)))+P('M-34-84L-4-100-6-58M4-104L26-92 22-66M-46-20L-18-34-12 0M12-30L44-16','none',kP,.9,'opacity=".45"'))
 # ---- 9 Warhol
 kW='#17131a'
 def dos(n,k,c,b): obj(n,96,102,pz(k,5,-9,88,b,'none',0)+pz(k,-1,-6,88,c,kW,5))
 dos('9a','n','#ff6a2b','#00b8d9');dos('9b','q','#ffd400','#ff4f9a');dos('9c','r','#7ed321','#9b4dff');dos('9d','k','#ff4f9a','#ffd400');dos('9e','b','#00b8d9','#ff6a2b')
 pal=[('#17131a','#ffd400','#ff4f9a','#ffe9f2'),('#17131a','#ff4f9a','#00b8d9','#fff6a8'),('#17131a','#9b4dff','#7ed321','#ffd9c2'),('#17131a','#00b8d9','#ff6a2b','#ffe100')];fo=['#00b8d9','#ff6a2b','#ffd400','#9b4dff']
 for v,k in enumerate(JUG[9]):
-  o='';d=''
-  for n,(a,b) in enumerate(((0,0),(1,0),(0,1),(1,1))):
-    x,y=-58+a*58,-126+b*58;d+=f'<clipPath id="c{n}"><rect x="{x}" y="{y}" width="58" height="58"/></clipPath>';p=pal[(n+v)%4]
-    o+=R(x,y,58,58,fo[(n+v*3)%4])+f'<g clip-path="url(#c{n})">'+busto(k,x+30,y+65,.66,lambda h,p=p:p[0] if lum(h)<62 else p[1] if lum(h)<125 else p[2] if lum(h)<190 else p[3])+'</g>'+R(x,y,58,58,'none','stroke="#fff" stroke-width="3"')
-  jug(k,o+R(-58,-126,116,116,'none',f'stroke="{kW}" stroke-width="3.4"'),d)
+  p=[('#1b1220','#7a2f8f','#ff5f8f','#ffc2a0','#fff3c9'),('#10131f','#0f6f96','#ff8f52','#ffd59a','#fff6dc'),('#1d1210','#b3321f','#ff7a3a','#ffd08a','#fff6d8')][v]
+  a,b,c1,d1=[('#ffd400','#00b8d9','#7ed321','#ff6a2b'),('#ff4f9a','#ff6a2b','#9b4dff','#ff4f9a'),('#00b8d9','#7ed321','#ffd400','#9b4dff')][v]
+  jug(k,R(-57,-129,57,65,a)+R(0,-129,57,65,b)+R(-57,-64,57,64,c1)+R(0,-64,57,64,d1)+''.join(C(-52+x*8,-124+y*8,1.2+y*.12,'#fff','opacity=".35"') for x in range(14) for y in range(16))+busto(k,-3,3,1.13,lambda h:'#fff')+busto(k,0,3,1.13,rampa(p[0],p[0],p[1],p[2],p[3],p[3],p[4]))+R(-57,-129,114,129,'none',f'stroke="{kW}" stroke-width="3.4"'))
 
 # ---- 10 Magritte
 kG='#141a26';bomb=P('M-24-66Q0-60 24-66L22-71H15Q17-90 0-90T-15-71H-22Z','#10141f','#5a6786',2)
@@ -186,11 +182,10 @@ hoja='M0-78C-58-84-70-140-46-176C-32-198-10-206 0-214C10-206 32-198 46-176C70-14
 arbol('10t',1,P(hoja,'#4f8a3c',kG,2.2)+P('M0-206V-80M0-180L-26-196M0-180L26-196M0-150L-40-172M0-150L40-172M0-118L-42-140M0-118L42-140','none','#a7d27a',1.8),P('M-17-2Q-12-40-10-90H10Q12-40 17-2Z','#6b4a2e',kG,2),kG,lambda x,y,w,i:R(x-w/2,y-12,w,24,'#f6f2e6',f'stroke="{kG}" stroke-width="1.6"'))
 BL=P('M-44-86Q0-74 44-86L40-94H30Q34-138 0-138T-30-94H-40Z','#171b27','#5a6786',2)+P('M-29-99Q0-91 29-99','none','#5a6786',3)
 dG2=rad('m4','#b9e07a','#4f8a2c')
-sv=lambda k:busto(k,0,-10,1.08)
-_jug=jug;jug=lambda k,o,d='':_jug(k,g(0,-1,.91,o),d)
-jug('carlsen',g(0,7,1,sv('carlsen'))+g(0,1,1.04,BL)+g(0,-31,.38,g(-50,-98,1,P(PZ['p'],'url(#m4)','#27481a',5)))+P('M1-66q4-8 12-7q-3 8-12 7Z','#6fae3c','#27481a',1.4),dG2)
+bom=lambda x,y,z:g(x,y,z,P('M-26 0Q0 7 26 0L23-5H17Q19-28 0-28T-17-5H-23Z','#171b27','#5a6786',1.6)+P('M-17-7Q0-1 17-7','none','#5a6786',2.6))
+for i,k in enumerate(JUG[10]):
+  jug(k,P('M-57 0V-74A57 57 0 0 1 57-74V0Z','url(#cg)',kG,2.4)+P('M-54-70C-52-84-38-84-34-76C-28-88-12-82-14-72C-8-70-10-62-16-62H-50C-58-62-58-70-54-70ZM14-96C16-106 26-106 30-100C36-108 48-102 46-94C52-92 50-84 44-84H16C8-84 8-94 14-96ZM30-48C32-58 42-56 44-50C52-52 56-46 56-40H28C22-40 24-48 30-48Z','#fff','none',0,'opacity=".92"')+bom(-34,-98,.62)+bom(40,-68 if i else -66,.5)+bom(-46,-44,.42)+sube(k)+g([44,-44][i],-1,1,P('M0-20Q-13-25-14-10Q-13 1-4 1Q0 0 4 1Q13 1 14-10Q13-25 0-20Z','url(#m4)','#27481a',1.8)+P('M0-20q0-6 3-9M1-23q6-7 12-4q-3 7-12 4Z','#6fae3c','#27481a',1.4)),dG2+'<linearGradient id="cg" x2="0" y2="1"><stop stop-color="#5f9fd0"/><stop offset="1" stop-color="#cfe5ef"/></linearGradient>')
 
-jug=_jug
 # ---- 11 Klimt
 o1,o2,o3,kK='#e2b23c','#c48f22','#f8dc82','#3a2408';q=random.Random(4)
 def esp(x,y,r,v=2.6,sg=1,a0=0,w=4,c=kK):
@@ -204,11 +199,10 @@ def mos(n,k0,z,w,h,col):
 mos('11a','k',100,92,112,['#17120c','#f3e8c8','#e2b23c','#17120c','#c0392b']);mos('11b','q',98,94,104,['#2f6b8a','#7d3f8c','#e2b23c','#3f8f6a','#f3e8c8','#c0392b']);mos('11c','n',92,96,98,['#f3e8c8','#e2b23c','#c0392b','#f8dc82','#17120c'])
 tK='#6b4212'
 obj('11d',130,190,P('M-9 0Q-4-60-6-110M0-60Q26-80 34-104M-4-80Q-30-84-36-112','none',tK,11)+''.join(esp(x,y,r,2.7,s1,a,6,tK)+esp(x,y,r-1,2.7,s1,a,1.6,o3) for x,y,r,s1,a in((-4,-150,34,1,1.57),(40,-122,20,-1,1.9),(-40,-126,20,1,1.2)))+''.join(g(x,y,.6,P('M-14 0Q0-13 14 0Q0 13-14 0Z','#fff6d8',kK,2)+C(0,0,6,'#2f6b8a')+C(0,0,2.8,kK)) for x,y in((-26,-70),(24,-56))))
-m='M-60 0Q-58-52-22-60Q0-34 22-60Q58-52 60 0Z';o=C(0,-74,52,o3,f'stroke="{kK}" stroke-width="2"')+''.join(g(0,-74,1,R(-4,-51,8,11,['#c0392b','#2f6b8a','#f3e8c8'][i%3],f'stroke="{kK}" stroke-width="1"'),i*15) for i in range(24))+busto('gukesh',0,-26,.94)+'<g clip-path="url(#km)">'+R(-62,-64,124,66,o1)
-for i in range(11):
-  for j in range(6):
-    x,y=-62+i*12,-62+j*12;o+=R(x,y,11,11,q.choice([o1,o3,'#17120c','#f3e8c8','#c0392b','#2f6b8a','#3f8f6a',o2]))+(C(x+5.5,y+5.5,3,q.choice([kK,o3])) if q.random()<.3 else '')
-jug('gukesh',o+esp(-34,-32,12,2,1,0,2.6)+esp(34,-32,12,2,-1,3.14,2.6)+'</g>'+P(m,'none',kK,2.4)+P('M-20-108L-26-127-12-118 0-131 12-118 26-127 20-108Q0-113-20-108Z',o3,kK,2.2)+C(0,-114,3.4,'#c0392b')+C(-14,-113,2.2,'#2f6b8a')+C(14,-113,2.2,'#2f6b8a'),f'<clipPath id="km"><path d="{m}"/></clipPath>')
+for v,k in enumerate(JUG[11]):
+  co=[['#c0392b','#2f6b8a','#f3e8c8'],['#3f8f6a','#f3e8c8','#7d3f8c'],['#2f6b8a','#c0392b','#3f8f6a']][v]
+  o=R(-57,-129,114,129,o1)+''.join(R(-57+a*9.5,-129+b*9.9,8.9,9.300,q.choice([o1,o3,o2,'#f3e8c8','#17120c']+co)) for a in range(12) for b in range(13) if math.hypot(-52+a*9.5,-124+b*9.9+76)>46)+C(0,-76,47,o3,f'stroke="{kK}" stroke-width="2"')+''.join(g(0,-76,1,R(-4,-46,8,10,co[i%3],f'stroke="{kK}" stroke-width="1"'),i*15) for i in range(24))+esp(-20,-88,12,2,1,0,2)+esp(20,-88,12,2,-1,3.14,2)
+  jug(k,o+sube(k)+R(-57,-129,114,129,'none',f'stroke="{kK}" stroke-width="3"'))
 
 # ---- la puerta del examen de cada mundo (mismo castillo, distinta mano)
 CAS='M-82 0V-74h12v-11h14v11h12v-11h14v11h12v-22h12v-12h12v12h12v22h12v-11h14v11h12v-11h14v11h8V0Z'
@@ -278,14 +272,19 @@ if __name__=='__main__':
   for f in os.listdir(D):
     if f.endswith('.svg'):os.remove(D+f)
   for n,(w,h,s) in SA.items():
+    if n[:2]=='j-':continue
     s=re.sub(r'(\d+\.\d)\d+',r'\1',s);open(D+n+'.svg','w').write(s)
-  if '--rapido' not in sys.argv:
-    from playwright.sync_api import sync_playwright
-    from PIL import Image
-    import io
-    with sync_playwright() as p:
+  from playwright.sync_api import sync_playwright
+  from PIL import Image
+  import io
+  with sync_playwright() as p:
       b=p.chromium.launch(executable_path='/opt/pw-browsers/chromium')
-      for n,(w,h,c,s) in fondos().items():
+      # los retratos llevan mucho detalle: van como imagen, a tres veces su tamaño. En los trofeos miran siempre hacia la copa
+      for w,h,z,L in((120,132,2.7,[(D+n,s) for n,(_,_,s) in SA.items() if n[:2]=='j-']),(88,104,2.7,[(RA+'/grandes/'+k,GR.retrato(k,**{**v,'espejo':1})) for k,v in GR.JUG.items()])):
+        t=b.new_page(viewport={'width':w,'height':h},device_scale_factor=z)
+        for n,s in L:
+          t.set_content('<body style="margin:0;background:none">'+s.replace('<svg ','<svg style="display:block" ',1));Image.open(io.BytesIO(t.screenshot(omit_background=True))).save(n+'.webp',quality=80,method=6)
+      for n,(w,h,c,s) in (fondos() if '--rapido' not in sys.argv else {}).items():
         t=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1.6);t.set_content(f'<body style="margin:0"><svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="display:block"><defs><g id="a">{s}</g></defs>{R(0,0,w,h,c)}'+''.join(f'<use href="#a" x="{x}" y="{y}"/>' for y in(-h,0,h) for x in(-w,0,w))+'</svg>')
         Image.open(io.BytesIO(t.screenshot())).convert('RGB').save(f'{D}f{n}.webp',quality=62 if n in('1','3a','3b','8','11') else 80,method=6);t.close()
       b.close()

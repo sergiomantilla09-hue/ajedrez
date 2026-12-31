@@ -1144,7 +1144,7 @@ html.t-suave .esc{background:var(--bg);box-shadow:var(--nu-s)}
 
 /* trofeos y premios (DISENO 5.4s) */
 #trSheet{z-index:126}#trSheet .trsh{position:relative;display:flex!important;flex-direction:column;gap:10px;height:auto!important;max-width:460px!important;overflow:hidden}.trsh>.shh,.trsh>.trbt{position:relative;z-index:1}
-.tr{display:block;flex:none;--trs:color-mix(in srgb,var(--soft) 60%,transparent);overflow:visible}.trh path{fill:var(--hoyo);stroke:var(--trs)}.trh path:first-child{fill:none}.trh>svg{color:var(--trs)}.trn{--cn:var(--trs)}.trh .trn path:not([fill]){fill:currentColor;stroke:none}
+.tr{display:block;flex:none;--trs:color-mix(in srgb,var(--soft) 60%,transparent);overflow:visible}.trh path{fill:var(--hoyo);stroke:var(--trs)}.trh path:first-child{fill:none}.trh>svg{color:var(--trs)}.trn{--cn:var(--trs)}.tr0 .trz{opacity:.55}
 .trce{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.trhe{position:relative;display:grid;place-items:center;min-height:200px;width:100%;isolation:isolate}.trhe>*{filter:drop-shadow(0 10px 14px #0007)}
 .trfx u{position:absolute;left:calc(50% - 210px);top:-44px;width:420px;height:420px;border-radius:50%;background:repeating-conic-gradient(color-mix(in srgb,var(--trm) 42%,transparent) 0 9deg,transparent 9deg 22.5deg);-webkit-mask:radial-gradient(circle,#000 12%,transparent 66%);mask:radial-gradient(circle,#000 12%,transparent 66%);animation:trgira 26s linear infinite}.trce,.trbt{z-index:1}.m1{--trm:#d98a4b}.m2{--trm:#c3ced8}.m3{--trm:#ffd23f}.m4{--trm:#8fdcf2}
 .gana .trhe>*{animation:trsale .75s cubic-bezier(.2,1.5,.4,1) both}@keyframes trsale{0%{transform:translateY(40px) scale(.3) rotate(-14deg);opacity:0}}@keyframes trgira{to{transform:rotate(360deg)}}
@@ -2468,16 +2468,16 @@ const mG=(x,y,e,h)=>`<g transform="translate(${x} ${y}) scale(${e})">${h}</g>`,m
 // cada mundo, a la manera de un artista: color y borde de su medallón, objetos [archivo, ancho, alto] y jugadores. Los dibujos salen de ascenso/construir.py
 const MNV=[
   {l:"#17130f",e:"#d6a22a",d:[["1a",96,122],["1b",92,118],["1c",78,102],["1d",72,100]],j:["polgar","morphy"]},
-  {l:"#6b3f1a",e:"#f8d58a",d:[["2a",124,176],["2b",84,180],["2d",70,104],["2c",84,140]],j:["alekhine"]},
+  {l:"#6b3f1a",e:"#f8d58a",d:[["2a",124,176],["2b",84,180],["2d",70,104],["2c",84,140]],j:["alekhine","euwe"]},
   {l:"#1d3f7a",e:"#ffd94a",d:[["3a",60,190],["3b",96,96],["3d",96,150],["3c",84,84]],j:["steinitz","menchik"]},
-  {l:"#b81f17",e:"#fff",d:[["4a",78,100],["4c",84,100],["4d",88,104],["4b",62,90]],j:["lasker"]},
-  {l:"#17335f",e:"#9cc3cf",d:[["5a",130,176],["5b",84,96],["5e",60,120],["5c",84,96],["5d",34,50]],j:["anand"]},
-  {l:"#8c211d",e:"#ffd9a0",d:[["6a",100,120],["6d",112,86],["6b",84,108],["6e",84,98],["6c",66,92]],j:["hou"]},
+  {l:"#b81f17",e:"#fff",d:[["4a",78,100],["4c",84,100],["4d",88,104],["4b",62,90]],j:["lasker","nimzowitsch"]},
+  {l:"#17335f",e:"#9cc3cf",d:[["5a",130,176],["5b",84,96],["5e",60,120],["5c",84,96],["5d",34,50]],j:["anand","kramnik"]},
+  {l:"#8c211d",e:"#ffd9a0",d:[["6a",100,120],["6d",112,86],["6b",84,108],["6e",84,98],["6c",66,92]],j:["hou","gaprindashvili"]},
   {l:"#5a3216",e:"#e9d5a6",d:[["7a",142,164],["7b",96,124],["7c",104,86],["7d",84,110]],j:["capablanca","ding","nakamura"]},
   {l:"#17130f",e:"#e0a068",d:[["8a",120,146],["8b",84,122],["8c",84,84],["8d",80,112]],j:["karpov","caruana","kasparov"]},
-  {l:"#17131a",e:"#ff8fc0",d:[["9a",96,102],["9b",96,102],["9c",96,102],["9d",96,102],["9e",96,102]],j:["fischer","tal"]},
-  {l:"#141a26",e:"#9cc8ec",d:[["10a",46,76],["10d",108,108],["10b",34,56],["10c",92,124],["10a",46,76],["10e",84,96],["10b",34,56]],j:["carlsen"]},
-  {l:"#3a2408",e:"#e2b23c",d:[["11a",92,112],["11d",130,190],["11b",94,104],["11c",96,98]],j:["gukesh"]}];
+  {l:"#17131a",e:"#ff8fc0",d:[["9a",96,102],["9b",96,102],["9c",96,102],["9d",96,102],["9e",96,102]],j:["fischer","tal","spassky"]},
+  {l:"#141a26",e:"#9cc8ec",d:[["10a",46,76],["10d",108,108],["10b",34,56],["10c",92,124],["10a",46,76],["10e",84,96],["10b",34,56]],j:["carlsen","botvinnik"]},
+  {l:"#3a2408",e:"#e2b23c",d:[["11a",92,112],["11d",130,190],["11b",94,104],["11c",96,98]],j:["gukesh","smyslov","petrosian"]}];
 const mIm=(f,x,y,w,h)=>`<image href="ascenso/${f}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
 // el fondo de cada mundo, de T a T+h y del ancho que haga falta: los de textura se repiten sin costura; los de paisaje se dibujan aquí
 const mTela=(f,w,h,A,y0,y1)=>{let s="";for(let y=y0;y<y1;y+=h)for(let x=0;x<A;x+=w)s+=mIm(f,x,Math.round(y),w,h);return s},mCaja=(y,h,A,c)=>`<rect y="${y}" width="${A}" height="${h}" fill="${c}"/>`,mOnda=(y,A,p,am,f,st,w)=>{let d=`M${-p/2} ${y}q${p/4} ${-am} ${p/2} 0`;for(let x=0;x<A+p;x+=p/2)d+=`t${p/2} 0`;return`<path d="${d}${f?"V"+(y+200)+"H-60Z":""}" fill="${f||"none"}" stroke="${st}" stroke-width="${w}"/>`};
@@ -2496,7 +2496,8 @@ function mFondo(n,A,T,h){const F=T+h;
   return s+`<path d="M-5 ${y0+20}Q${A*.1} ${y0-24} ${A*.2} ${y0}Q${A*.3} ${y0-40} ${A*.42} ${y0-4}Q${A*.55} ${y0-32} ${A*.66} ${y0}Q${A*.78} ${y0-34} ${A*.88} ${y0-6}Q${A*.96} ${y0-22} ${A+5} ${y0-4}V${F+5}H-5Z" fill="url(#mg0)" stroke="#0c1322"/>`+[...Array(14).keys()].map(i=>`<circle cx="${Math.round(mAzar(i+77)*A)}" cy="${Math.round(y0+50+mAzar(i+5)*(F-y0-90))}" r="1.8" fill="#ffe9a0"/>`).join("")}
 // cada grande: lo que se lee al tocarlo y su nombre en el cartel
 const MGR={morphy:["Paul Morphy (1837-1884). Ganó el primer congreso de Estados Unidos, en 1857.","Morphy"],alekhine:["Alexander Alekhine (1892-1946). Campeón del mundo que jugaba con su gato Chess cerca.","Alekhine"],steinitz:["Wilhelm Steinitz (1836-1900). Primer campeón oficial del mundo, en 1886.","Steinitz"],lasker:["Emanuel Lasker (1868-1941). Campeón del mundo durante 27 años, de 1894 a 1921.","Lasker"],menchik:["Vera Menchik (1906-1944). Primera campeona del mundo, desde 1927.","Menchik"],capablanca:["José Raúl Capablanca (1888-1942). Campeón del mundo de 1921 a 1927.","Capablanca"],
-  polgar:["Judit Polgár (1976). Llegó al puesto 8 del mundo y venció a varios campeones.","Judit Polgár"],anand:["Viswanathan Anand (1969). Primer gran maestro de India y cinco veces campeón del mundo.","Anand"],hou:["Hou Yifan (1994). Campeona del mundo por primera vez a los 16 años.","Hou Yifan"],ding:["Ding Liren (1992). Campeón del mundo de 2023 a 2024.","Ding Liren"],karpov:["Anatoli Kárpov (1951). Campeón del mundo de 1975 a 1985.","Kárpov"],caruana:["Fabiano Caruana (1992). En 2018 empató las 12 partidas clásicas de la final del mundo.","Caruana"],fischer:["Bobby Fischer (1943-2008). Campeón del mundo de 1972 a 1975.","Fischer"],tal:["Mijaíl Tal (1936-1992). El Mago de Riga, campeón del mundo en 1960.","Tal"],carlsen:["Magnus Carlsen (1990). Campeón del mundo de 2013 a 2023.","Carlsen"],kasparov:["Garri Kaspárov (1963). Campeón del mundo de 1985 a 2000.","Kaspárov"],nakamura:["Hikaru Nakamura (1987). Cinco veces campeón de Estados Unidos.","Nakamura"],gukesh:["Gukesh Dommaraju (2006). En 2024 fue campeón del mundo con 18 años, el más joven.","Gukesh"]};
+  polgar:["Judit Polgár (1976). Llegó al puesto 8 del mundo y venció a varios campeones.","Judit Polgár"],anand:["Viswanathan Anand (1969). Primer gran maestro de India y cinco veces campeón del mundo.","Anand"],hou:["Hou Yifan (1994). Campeona del mundo por primera vez a los 16 años.","Hou Yifan"],ding:["Ding Liren (1992). Campeón del mundo de 2023 a 2024.","Ding Liren"],karpov:["Anatoli Kárpov (1951). Campeón del mundo de 1975 a 1985.","Kárpov"],caruana:["Fabiano Caruana (1992). En 2018 empató las 12 partidas clásicas de la final del mundo.","Caruana"],fischer:["Bobby Fischer (1943-2008). Campeón del mundo de 1972 a 1975.","Fischer"],tal:["Mijaíl Tal (1936-1992). El Mago de Riga, campeón del mundo en 1960.","Tal"],carlsen:["Magnus Carlsen (1990). Campeón del mundo de 2013 a 2023.","Carlsen"],kasparov:["Garri Kaspárov (1963). Campeón del mundo de 1985 a 2000.","Kaspárov"],nakamura:["Hikaru Nakamura (1987). Cinco veces campeón de Estados Unidos.","Nakamura"],gukesh:["Gukesh Dommaraju (2006). En 2024 fue campeón del mundo con 18 años, el más joven.","Gukesh"],
+  euwe:["Max Euwe (1901-1981). Campeón del mundo de 1935 a 1937, y profesor de matemáticas.","Euwe"],botvinnik:["Mijaíl Botvinnik (1911-1995). Tres veces campeón del mundo entre 1948 y 1963.","Botvinnik"],smyslov:["Vasili Smyslov (1921-2010). Campeón del mundo de 1957 a 1958, y cantante de ópera.","Smyslov"],petrosian:["Tigran Petrosian (1929-1984). Campeón del mundo de 1963 a 1969, maestro de la defensa.","Petrosian"],spassky:["Borís Spassky (1937-2025). Campeón del mundo de 1969 a 1972.","Spassky"],kramnik:["Vladímir Krámnik (1975). Le ganó el título a Kaspárov en 2000 y lo tuvo hasta 2007.","Krámnik"],nimzowitsch:["Aron Nimzowitsch (1886-1935). Autor de «Mi sistema», el libro que explicó la estrategia.","Nimzowitsch"],gaprindashvili:["Nona Gaprindashvili (1941). Campeona del mundo de 1962 a 1978 y primera mujer gran maestro.","Gaprindashvili"]};
 const MFRA=`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9"/></svg>`;
 // ---- El Ascenso (DISENO 5.4p): arriba, los once niveles en una franja que corre de lado; debajo, las lecciones del nivel elegido y, al lado, su panel. No guarda nada propio salvo el nivel que se está mirando (CM.niv)
 const cmPieza=(k,x,y,s)=>`<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 100 100"><path d="${MPZ[k]}"/></svg>`,cmCab1=(x,y,s)=>`<svg x="${x}" y="${y}" width="${s}" height="${s}" style="--cab-f:currentColor;--cab-e:var(--cn)"><use href="#i-cab"/></svg>`;
@@ -2538,7 +2539,7 @@ const cmNivE=(t,yo,c)=>t.n===yo?"act":!cmDom(t.n,c).falta&&c.e[t.n]&&c.e[t.n].ok
 const cmMonte=n=>`<svg class="cmmo" viewBox="0 0 1100 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150V128L90 112 150 122 270 92 330 104 460 72 520 86 640 54 700 68 820 36 880 48 985 14H1100V150Z" fill="var(--acc)" opacity=".10"/><path d="M0 150V142L120 130 210 138 350 112 430 124 580 92 660 106 790 76 860 88 960 58 1100 44V150Z" fill="var(--acc)" opacity=".13"/></svg><svg class="cmli" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100L100 0" stroke="var(--oro)" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M0 100L${(n-1)*10} ${110-n*10}" stroke="var(--acc)" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>`;
 // el cuadro del nivel: un recorte de su mundo, a la manera de su artista, con sus jugadores
 function cmCuadro(n){const M=MNV[n],A=340,H=118,J=M.j,w=A-(J.length*96+6);let x=8;const D=M.d.map(([f,a,b])=>{const e=Math.min(1,(H-12)/b),W=a*e;if(x+W>w)return"";const s=mIm(f+".svg",Math.round(x),Math.round(H-6-b*e),Math.round(W),Math.round(b*e));x+=W+9;return s}).join("");
-  return`<div class="cmcu"><svg viewBox="0 0 ${A} ${H}" preserveAspectRatio="xMinYMid slice" aria-hidden="true">${mFondo(n,A,0,H)}${D}</svg>${J.map(k=>`<button data-gr="${k}" aria-label="${MGR[k][0]}"><img src="ascenso/j-${k}.svg" alt="" width="92" height="101"></button>`).join("")}</div>`}
+  return`<div class="cmcu"><svg viewBox="0 0 ${A} ${H}" preserveAspectRatio="xMinYMid slice" aria-hidden="true">${mFondo(n,A,0,H)}${D}</svg>${J.map(k=>`<button data-gr="${k}" aria-label="${MGR[k][0]}"><img src="ascenso/j-${k}.webp" alt="" width="92" height="101"></button>`).join("")}</div>`}
 function cmLecc(x,c,B,yo,ult){const s=x.s,e=x.ex?cmEstado(s,c,B):cmEsEst(s,c,B),y=s.id===yo.s.id,lab=!x.ex&&s.lab,he=e==="ok"||e==="dom",v=!x.ex&&cmVideo(s),vi=v&&cmVista(s)>=2,o=x.ex?null:cmCta(s.p,c),hay=o&&o.n>o[0],md=x.ex?0:trN(s,c),pc=x.ex?0:cmPct(s),
   emp=pc||!x.ex&&(cmVista(s)||((store.get("ajedrez-video",{}))[s.id]||0)>20),t=e==="abre"?x.ex?"Listo para presentar":emp?"En curso":"Pendiente, sin empezar":x.ex&&e==="dom"?"Aprobado":{dom:"Dominada",ok:"Completada",vence:"Toca repasarla",falla:"Hay que repetirla",cierra:x.ex?"Bloqueado":"Bloqueada",prep:"En preparación"}[e],curso=!x.ex&&pc>0&&["abre","falla"].includes(e);
   return`<button class="cml e-${e}${y?" yo":""}${x.ex?" ex":lab?" lab":""}${ult?" ult":""}" ${x.ex?"data-cm":"data-es"}="${s.id}" aria-label="${x.ex?"Examen del nivel "+x.t.n:(lab?"Laboratorio. ":s.n+". ")+esc(s.ti)}: ${t}${curso?`, ${pc} por ciento`:""}${md?", trofeo de "+MDN[md]:""}${hay?". "+cmCtaT(o):""}${x.ex?"":v?vi?", videoclase vista":", con videoclase":", videoclase en preparación"}">
@@ -2749,23 +2750,184 @@ $("bEst").onclick=()=>{DE.cmSheet=null;openCam(null,null,"est")};window.__cm={ic
 // ---- trofeos y premios (DISENO 5.4s): cada lección tiene el suyo. Se llena con sus ejercicios, sale en bronce al aprobar todas sus prácticas y sube con la medalla más baja, hasta platino.
 // No cambia cómo se ganan las medallas: todo se calcula de ellas. "ajedrez-trofeos" solo recuerda lo ya celebrado: {lección: trofeo*1000 + % hacia el siguiente, copa-N: trofeo, tab-X: 1}; por eso un trofeo nunca se pierde. También las medallas de la semana (sem-fecha del lunes) y las piezas (pie-X)
 const TRC=[null,["#f6c594","#c9773a","#7a3f14","#ffe3c4"],["#ffffff","#b4bfc9","#5f6b77","#ffffff"],["#fff3b0","#f2b91d","#8a5a00","#fffbe0"],["#ffffff","#8fdcf2","#2a7896","#ffffff"]];
-document.body.insertAdjacentHTML("beforeend",`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${TRC.map((c,i)=>c?`<linearGradient id="trg${i}" x1="0" x2="1"><stop offset="0" stop-color="${c[1]}"/><stop offset=".2" stop-color="${c[0]}"/><stop offset=".34" stop-color="${c[3]}"/><stop offset=".5" stop-color="${c[1]}"/><stop offset=".84" stop-color="${c[2]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>`:"").join("")}<linearGradient id="trgb" x2="0" y2="1"><stop stop-color="#6b4426"/><stop offset="1" stop-color="#2b1a12"/></linearGradient></defs></svg>`);
-const TRF={asa:"M27 22H13C11 40 18 51 34 54M73 22H87C89 40 82 51 66 54",cop:"M23 13H77C77 42 69 60 55 66L54 76H46L45 66C31 60 23 42 23 13ZM40 76H60L66 90H34ZM20 8H80V15H20ZM26 90H74V98H26Z",pie:"M20 98H80V116H20Z",cor:"M34 7L31-12 42-3 50-16 58-3 69-12 66 7Z",
+document.body.insertAdjacentHTML("beforeend",`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${TRC.map((c,i)=>c?`<linearGradient id="trg${i}" x1="0" x2="1"><stop offset="0" stop-color="${c[1]}"/><stop offset=".2" stop-color="${c[0]}"/><stop offset=".34" stop-color="${c[3]}"/><stop offset=".5" stop-color="${c[1]}"/><stop offset=".84" stop-color="${c[2]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>`:"").join("")}<linearGradient id="trgb" x2="0" y2="1"><stop stop-color="#8a5a34"/><stop offset=".45" stop-color="#5b3720"/><stop offset="1" stop-color="#26150d"/></linearGradient>${[["trm","#fbf0d6 #fffaf0 #ecd6ab #b58a55 #cfa873"],["tre","#4a352b #7d6150 #3a2820 #120b08 #3b2920"]].map(([i,c])=>`<linearGradient id="${i}">${c.split(" ").map((x,k)=>`<stop offset="${[0,.24,.52,.88,1][k]}" stop-color="${x}"/>`).join("")}</linearGradient>`).join("")}${[["tra","#7db8ec","#1f4f8c"],["trv","#f2fbff","#8dbdd6"],["trp","#fffaf0","#dcc59a"],["trr","#f07a62","#9c2a22"]].map(([i,a,b])=>`<linearGradient id="${i}" x2=".6" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join("")}</defs></svg>`);
+const TRF={asa:"M26 21C9 14 4 31 13 41 19 48 30 49 36 55M74 21C91 14 96 31 87 41 81 48 70 49 64 55",cop:"M22 13H78C78 41 69 58 54 65L55 72Q57 76 61 78 66 82 67 90H33C34 82 39 78 39 78 43 76 45 72 46 65 31 58 22 41 22 13ZM20 8H80V15H20ZM26 90H74V98H26Z",pie:"M20 98H80V116H20Z",cor:"M34 7L31-12 42-3 50-16 58-3 69-12 66 7Z",
   lau:"M9 92Q-3 70 7 48M91 92Q103 70 93 48M5 60l-7-6M3 72l-8-3M5 83l-8 1M95 60l7-6M97 72l8-3M95 83l8 1"};
+// ---- la miniatura de cada trofeo (pedido de Sergio, 31-dic): un tablerito de 3x3 con la idea de su lección. Pieza (MAYÚSCULA blanca, minúscula negra), objeto (@) o casilla encendida (*), con columna y fila;
+// 00 atrás, 22 adelante, 02 izquierda, 20 derecha. Lo primero que se nombra es la figura que queda cuando el trofeo se ve pequeño. Tras la barra, el gran maestro que lo acompaña. Una lección nueva lleva su línea
+const TRE=Object.fromEntries(`pensar:N11 @l20 *00 *02
+seguras:B11 @e22 r00
+castiga:q11 N02 P22 *11|morphy
+alfil-ap:B22 P02 p00 *00 k20
+analizar:Q20 @s00 @l22 p02
+negras-e4:n02 n20 P22 p00
+negras-d4:b11 p00 p20 P22
+convertir:R00 N20 B02 k22
+rey-peon:K02 P11 k20|capablanca
+italiana:B02 N20 P22
+contra-caro:P11 P22 p00 b20
+abiertas-n:P11 P02 p20 k00
+contra-londres:q11 B20 P22
+colle:N11 B02 P20 k00
+ataque-enroque:R02 B22 k00 p20 *20|lasker
+rey-centro-e:R22 k00 *11 B02|morphy
+columnas:R00 R22 *11
+reloj:@t11 K02 k20
+torres-1:R20 P11 K00 k02
+stonewall:N00 P11 P22 P20
+evans:B22 P02 b11 @r20|kasparov
+londres:B02 N11 P22 P20
+siciliana:P11 P02 p20 R22
+contra-escandinava:N22 q11 P00
+petrov-e:N02 n20 P22 p00
+tras-e4e5:p11 P22 n00 n02
+contra-gambitos:p11 P20 P02 @e22
+piezas-menores:N20 b02 p22|steinitz
+planear:K22 @b00 P11 *00 *20
+calculo-1:Q02 @l11 r20|menchik
+peones-2:P02 p20 K00 k22
+repertorio-prov:@s11 K02 k20
+escocesa:N11 P00 P22 @r20
+caro-n:p11 p00 b02 P22
+contra-pirc:P11 P00 P22 n20
+contra-c4:p11 P02 N22
+carlsbad:p11 P02 P22 p00 *11|karpov
+aislado:P11 b00 N22 *00|botvinnik
+cadenas:P11 P02 P20 p01 p10|nimzowitsch
+enroques-op:K02 k20 P00 p22
+golpes-e6:N11 k00 B22 *11|gaprindashvili
+defender:@e11 k00 Q22|steinitz
+alfiles-f:B02 b20 P11
+torres-2:R22 P11 k00
+gambito-rey:K22 P02 p11 R20|spassky
+gd-blancas:P22 P02 p11 @r00
+espanola-e:B02 n11 K22|fischer
+abierta-e:N11 P20 p02 P22
+india-e:P11 P00 b22
+profilaxis-e:K11 @e20 n02|karpov
+dos-debil:Q11 *02 *20 p02 p20
+pasado-e:P11 @a00 r20
+casillas-e:N11 *00 *22 *02 *20
+pareja-e:B02 B12 k20
+sac-calidad-e:R11 b02 @r20 *11|kasparov
+calculo-2:Q22 @l00 n02 r20
+torres-3:R02 P11 K20 r00
+holandesa:q20 n11 p02 K22
+siciliana-n:r00 p11 p02 N22
+espanola-cerrada:N00 B22 P11 P20|spassky
+contra-dragon:B11 b00 R22 P20|karpov
+india-n:p11 p02 p20 b00|kasparov
+nimzo-e:b11 N02 P22|nimzowitsch
+colgantes-e:P11 P00 r20 r02
+apertura-final:R02 @h11 r20
+iniciativa-e:Q02 @r11 N20 k00|alekhine
+restringir-e:n11 P02 P20 B22|petrosian
+defensa-2:k00 @e11 r20 r02
+calculo-3:k00 @l22 @e20 Q02
+torres-4v3:R22 P02 P11 P20 p00
+preparacion:N02 @s00 @x22 b20|hou
+francesa-n:q02 p00 p11 P22
+trompowsky:B11 n00 P22
+campeon:R02 K11 P20 @c00|capablanca
+defensa-e4:n20 @e11 P22 k00
+defensa-d4:b20 @e11 P02 k00
+berlin:k00 r20 K22 P11|kramnik
+minoria-e:P11 P00 p02 p20 p22
+centro-movil:P20 P11 @r00 N22
+maniobras-e:N02 *11 *20 *00 @h22
+ataque-largo-e:Q22 N00 @r11 k20|tal
+desequilibrios-e:Q02 r20 r00 K22
+calculo-4:B22 @l11 N00 *02 *20|anand
+torres-exactas:R00 r22 K02 k20|smyslov
+damas-f:Q02 q20 K22 P11
+cuatro-caballos:N22 N02 n00 n20
+benko:r02 r00 p11 P22
+karpov-e:B11 R02 n20 *20 @c00|karpov
+blancas-fondo:K11 @s00 P22 N20
+estructuras:P20 P02 p11 p00 @s22
+estructuras-2:P11 p02 p20 P22
+maroczy:N11 P00 P22 p02
+dama-piezas:Q11 r00 n22 b02|tal
+transformacion:B02 @h11 R20
+ganar-iguales:R11 r00 K22 P02|carlsen
+defensa-exacta:k11 *11 Q02 Q20|petrosian
+calculo-5e:N11 @l00 @t22|caruana
+alfil-caballo-e:B02 n20 K11
+torre-menor:R00 N22 k20 K02
+benoni:r11 p00 p02 P20
+jobava:N20 B02 P22 k00
+fischer-e:Q11 B00 k20 @c02|fischer
+tal-e:N11 @r00 Q22 k02|tal
+blancas-nuevas:B02 @a11 P22 N20
+negras-nuevas:b02 @a11 p00 n20
+rival-e:k11 @l20 @s02
+complicar-e:Q20 @r11 n02 b22|polgar
+ciegas-e:q20 @v11 N02|alekhine
+finales-varias:N20 B00 K02 k22|smyslov
+damas-torres-e:R20 Q02 k11 *11
+rutina-torneo:K11 @t00 @e22
+grunfeld:b22 P00 P11 n02|caruana
+ataque-india:N11 P02 P22 k00
+kasparov-e:n11 Q20 b02 @c00|kasparov
+carlsen-e:K11 R20 P02 @c00|carlsen
+novedades-e:Q11 @a00 @s22|gukesh
+intuicion-e:N11 @r00 @t20
+torre-alfil-e:B20 R02 k00 r22
+conversion-apuro:Q11 @t02 k00|nakamura
+estudios-e:P11 @a20 K02 k00|hou
+diez-tuyas:Q20 @s11 N02 K22
+catalana-e:B22 *11 *00 p20 P02|ding
+inglesa:N11 P02 B22 *00
+repertorio-blanco:K11 Q02 N20 @s22
+repertorio-negro:k11 q02 n20 @s22
+tu-campeon:@c11 K02 N20|gukesh
+conversion-perf:Q11 k00 K22 @a02
+finales-reloj:R02 @t11 P20 k00
+coronacion-e:Q11 @c00 P22 P02|botvinnik
+najdorf-e:n11 p00 p02 N20|fischer
+eslava:b02 p00 p11 p20|euwe`.split("\n").map(l=>{const[id,r]=l.split(":"),[e,g]=r.split("|");return[id,{e:e.split(" "),g}]}));
+const TRO={t:'<circle cx="50" cy="56" r="30" fill="url(#trp)"/><path d="M50 38V56L62 64M42 18H58M50 18V26" fill="none"/>',e:'<path d="M50 14 80 25V50C80 70 66 82 50 90 34 82 20 70 20 50V25Z" fill="url(#tra)"/><path d="M50 26V78M31 46H69" fill="none" stroke="#f6ecd2"/>',l:'<path d="M60 62 82 88" fill="none" stroke-width="12"/><circle cx="44" cy="42" r="25" fill="url(#trv)"/><path d="M33 38Q36 29 46 28" fill="none" stroke="#fff"/>',x:'<path d="M50 6 59 20V62H41V20Z" fill="url(#trg2)"/><path d="M28 62H72V71H28Z" fill="url(#trg3)"/><path d="M45 71H55V92H45Z" fill="url(#trgb)"/>',c:'<path d="M18 78 12 32 34 50 50 20 66 50 88 32 82 78Z" fill="url(#trg3)"/><path d="M20 78H80V90H20Z" fill="url(#trg3)"/>',r:'<path d="M58 6 24 54H46L38 94 78 40H54Z" fill="url(#trg3)"/>',b:'<path d="M30 8V94" fill="none" stroke-width="7"/><path d="M32 12H80L68 30 80 48H32Z" fill="url(#trr)"/>',s:'<path d="M50 28C38 18 22 18 12 22V80C24 76 38 78 50 86 62 78 76 76 88 80V22C78 18 62 18 50 28Z" fill="url(#trp)"/><path d="M50 28V86M22 38H40M22 52H40M60 38H78M60 52H78" fill="none"/>',a:'<path d="M50 10 62 38 92 41 69 61 76 91 50 75 24 91 31 61 8 41 38 38Z" fill="url(#trg3)"/>',h:'<path d="M28 12H72C72 34 56 42 56 50 56 58 72 66 72 88H28C28 66 44 58 44 50 44 42 28 34 28 12Z" fill="url(#trv)"/><path d="M36 84Q50 64 64 84Z" fill="#e8973d"/><path d="M22 11H78M22 89H78" stroke-width="8"/>',v:'<path d="M8 50Q50 12 92 50 50 88 8 50Z" fill="url(#trp)"/><circle cx="50" cy="50" r="14" fill="url(#tra)"/><path d="M16 84 84 16" stroke="#ee5f4b" stroke-width="10"/>'};
+// piezas Staunton torneadas, con luz y sombra: base común, cuerpo, collares y cabeza. Marfil y ébano salen de los degradados #trm y #tre
+const TRA=(x,y,a,b)=>`M${x-a} ${y}A${a} ${b} 0 1 0 ${x+a} ${y}A${a} ${b} 0 1 0 ${x-a} ${y}Z`,TRPB=["M23 85C23 80 28 78 34 77H66C72 78 77 80 77 85V89Q50 97 23 89Z","M31 78C32 72 37 70 40 68H60C63 70 68 72 69 78Q50 84 31 78Z"],TRP={
+P:["M41 69C46 59 46 51 44 44H56C54 51 54 59 59 69Q50 73 41 69Z",TRA(50,44,12.5,3.8),TRA(50,30,12.5,12.5)],
+R:["M37 69C41 57 41 47 39 38H61C59 47 59 57 63 69Q50 73 37 69Z",TRA(50,38,15.5,4),"M33 35 31 15H39.500V20.500H45.500V15H54.500V20.500H60.500V15H69L67 35Q50 40 33 35Z"],
+B:["M40 69C46 56 46 47 42 40H58C54 47 54 56 60 69Q50 73 40 69Z",TRA(50,40,14,3.8),TRA(50,35.5,10,3.2),"M50 7C61 15 65 25 59 34Q50 37 41 34C35 25 39 15 50 7Z",TRA(50,6,3.8,3.8)],
+Q:["M38 69C45 53 45 41 41 32H59C55 41 55 53 62 69Q50 73 38 69Z",TRA(50,33,15.5,4),TRA(50,27.5,11.5,3.4),"M39 26 30 7 40 13 44 3 50 11 56 3 60 13 70 7 61 26Q50 30 39 26Z",TRA(50,2,3.6,3.6)],
+K:["M38 69C45 53 45 41 41 32H59C55 41 55 53 62 69Q50 73 38 69Z",TRA(50,33,15.5,4),TRA(50,27.5,11.5,3.4),"M40 26 35 11Q50 4 65 11L60 26Q50 30 40 26Z","M47.500 7V1H42V-4H47.500V-9H52.500V-4H58V1H52.500V7Z"],
+N:["M36 70C33 57 44 51 48 42 42 45 38 48 33 50 27 51 22 46 24 41 27 34 31 24 40 18L40 7 48 13C62 14 72 29 70 48 69 58 65 64 64 70Q50 75 36 70Z"]};
+// el gran maestro de la copa de cada nivel
+const TRGN="morphy steinitz menchik lasker capablanca alekhine tal karpov fischer kasparov carlsen".split(" ");
+// el tablerito visto de frente, algo desde arriba: v va de 0 (fondo) a 1 (borde de adelante)
+const TRY=v=>36*v-10,TRX=(u,v)=>50+(u*2-1)*(38+13*v),TRH={P:42,K:59,Q:55,R:46,"@":38};
+// los escaques del tablerito, un color por nivel, de los tableros de la app y de sus artistas
+const TRB=["#ebecd0 #739552","#f0d9b5 #b58863","#e6eef5 #5b8db8","#f6e3b4 #c8553d","#efe6d2 #8a7452","#f9e08b #2d5fa8","#ffe08a #e0564a","#e9ddf5 #8465a8","#dff0ea #3f9488","#fbe6ec #c65f86","#f7ecc8 #3a3f52"].map(x=>x.split(" "));
+function trFig(k,x,y,h){if(k[0]==="@")return`<g transform="translate(${(x-h/2).toFixed(1)} ${(y-h*.94).toFixed(1)}) scale(${(h/100).toFixed(3)})" stroke="#2b1a12" stroke-width="3.600" stroke-linejoin="round" stroke-linecap="round">${TRO[k[1]]}</g>`;
+  const u=k.toUpperCase(),w=u===k,l=w?"#fffdf2":"#c9a98a",c=w?"#4a2f18":"#0a0605",d=w?"#a57c48":"#8c6a50";
+  return`<g transform="translate(${(x-h/2).toFixed(1)} ${(y-h*.9).toFixed(1)}) scale(${(h/100).toFixed(3)})" stroke-linejoin="round" stroke-linecap="round"><g fill="url(#${w?"trm":"tre"})" stroke="${c}" stroke-width="2.600">${TRPB.concat(TRP[u]).map(p=>`<path d="${p}"/>`).join("")}</g><g fill="none" stroke="${l}" stroke-width="2.200" opacity="${w?.95:.55}"><path d="M30 86Q38 89 46 89.500M38 75Q42 77 47 77"/>${u==="N"?'<path d="M43 19Q34 27 30 38M44 65Q45 57 52 50"/>':`<path d="M46.500 65Q48.500 57 48 ${u==="P"?50:46}"/>`+(u==="P"?'<path d="M42.500 31Q43 23 49 21.500"/>':u==="B"?'<path d="M44 29Q43 20 48.500 14"/>':u==="R"?'<path d="M37 21 38 33"/>':'<path d="M38 13 42 24"/>')}</g>${u==="N"?`<path d="M50 15C61 22 65 34 63 50M54 15C67 24 69 38 66 56M29 44Q32 46 35 44M34 50Q42 47 48 42" fill="none" stroke="${d}" stroke-width="2"/><path d="M36 29Q40 25 44 28 41 32 36 29Z" fill="${c}"/><circle cx="27.500" cy="42" r="1.300" fill="${c}"/>`:u==="B"?`<path d="M54 13 47 25" stroke="${c}" stroke-width="2.600"/>`:""}</g>`}
+// chico: solo la figura principal; grande: el tablerito completo
+function trEsc(E,m,chico,n){const c=TRC[m];if(chico)return trFig(E[0].replace(/\d+$/,""),50,14,72);
+  const Q=(u,v)=>`${TRX(u,v).toFixed(1)} ${TRY(v).toFixed(1)}`,P=E.map(t=>[t.slice(0,-2),+t[t.length-2],+t[t.length-1]]),on=P.filter(p=>p[0]==="*").map(p=>p[1]+""+p[2]),q=(a,b,w,v)=>`M${Q(a,b)}L${Q(w,b)}L${Q(w,v)}L${Q(a,v)}Z`;
+  let s=`<path d="M${Q(-.04,1.08)}L${Q(1.04,1.08)}l-4 8H${(TRX(-.04,1.08)+4).toFixed(1)}Z" fill="${c[2]}"/><path d="${q(-.04,-.08,1.04,1.08)}" fill="url(#trg${m})" stroke="${c[2]}" stroke-width="1.400" stroke-linejoin="round"/><path d="${q(-.018,-.036,1.018,1.036)}" fill="url(#trgb)"/><path d="M${Q(-.02,1.08)}l0 4.500L${TRX(1.02,1.08).toFixed(1)} ${(TRY(1.08)+4.5).toFixed(1)}" fill="none" stroke="${c[3]}" stroke-width="1.200" opacity=".7"/>`;
+  for(let x=0;x<3;x++)for(let y=0;y<3;y++)s+=`<path d="${q(x/3,y/3,(x+1)/3,(y+1)/3)}" fill="${on.includes(x+""+y)?"#ffcf3d":TRB[n-1][(x+y)%2]}"/>`;
+  s+=`<path d="M${Q(0,0)}L${Q(.42,0)}L${Q(.16,1)}L${Q(0,1)}Z" fill="#fff" opacity=".13"/>`;
+  const hay=(x,y)=>P.some(p=>p[0]!=="*"&&p[1]===x&&p[2]===y);// dos en la misma columna: la de atrás se corre hacia el centro para que se vea
+  return s+P.filter(p=>p[0]!=="*").sort((a,b)=>a[2]-b[2]).map(([k,x,y])=>{const v=(y+.5)/3,X=TRX((x+.5)/3,v)+(y===0&&hay(x,2)&&x!==1?(1-x)*(hay(1,0)?6:12):0)-(y===2&&hay(x,0)?(1-x)*3:0),Y=TRY(v)+4,e=.84+.2*v,h=(TRH[k[0]==="@"?"@":k.toUpperCase()]||51)*e;return`<ellipse cx="${X.toFixed(1)}" cy="${(Y-1).toFixed(1)}" rx="${(h*.3).toFixed(1)}" ry="4" fill="#0005"/>`+trFig(k,X,Y,h)}).join("")}
+const trMae=k=>`<image href="grandes/${k}.webp" x="66" y="56" width="48" height="56.700"/><path d="M69 112H112L114 119H67Z" fill="url(#trgb)" stroke="#160c07" stroke-width="1.400" stroke-linejoin="round"/><path d="M83 114H98V117H83Z" fill="url(#trg3)"/>`;
+const trEstr=(m,c)=>m>3?`<path d="M36 50 33 27 43 36 50 22 57 36 67 27 64 50Z" fill="${c[3]}" stroke="${c[2]}" stroke-width="2" stroke-linejoin="round"/>`:[...Array(m).keys()].map(i=>`<path transform="translate(${50+(i-(m-1)/2)*15-7} ${27+(m===3&&i!==1?-3:2)}) scale(.145)" d="M50 4 63 36 97 39 71 61 79 95 50 77 21 95 29 61 3 39 37 36Z" fill="${c[3]}" stroke="${c[2]}" stroke-width="9" stroke-linejoin="round"/>`).join("");
 let trNum=0;
-// el trofeo dibujado. t: 0 sin ganar a 4 platino; p: cuánto va lleno (0 a 100) si aún no se gana; k: de qué metal se va llenando; em: el dibujo del centro; n: es la copa de ese nivel
-function trSvg(t,z,{p=0,k=1,em="",n=0}={}){const m=t||k,c=TRC[m],id="trc"+ ++trNum,met=`<path d="${TRF.asa}" fill="none" stroke="${c[2]}" stroke-width="9" stroke-linecap="round"/><path d="${TRF.asa}" fill="none" stroke="url(#trg${m})" stroke-width="5.500" stroke-linecap="round"/><path d="${TRF.cop}" fill="url(#trg${m})" stroke="${c[2]}" stroke-width="2.200" stroke-linejoin="round"/>`,
+// el trofeo dibujado. t: 0 sin ganar a 4 platino; p: cuánto va lleno (0 a 100) si aún no se gana; k: de qué metal se va llenando; em: el dibujo del centro (copas de nivel); n: es la copa de ese nivel; mi: su miniatura (una de TRE); gm: el gran maestro que lo acompaña. Por debajo de 60 px solo sale la figura principal
+function trSvg(t,z,{p=0,k=1,em="",n=0,mi=null,gm="",nv=n||1}={}){const m=t||k,c=TRC[m],ch=z<60,g=ch?"":gm,ob=mi&&!ch,X=ob?118:g?126:116,Y=mi?ch?170:168:139,y0=119-Y,id="trc"+ ++trNum,met=`<path d="${TRF.asa}" fill="none" stroke="${c[2]}" stroke-width="9" stroke-linecap="round"/><path d="${TRF.asa}" fill="none" stroke="url(#trg${m})" stroke-width="5.500" stroke-linecap="round"/><path d="${TRF.cop}" fill="url(#trg${m})" stroke="${c[2]}" stroke-width="2.200" stroke-linejoin="round"/><path d="M50 64V50M43 61Q38 55 37 46M57 61Q62 55 63 46M36 55Q30 48 28 39M64 55Q70 48 72 39M42 78Q50 81 58 78M34 86Q50 90 66 86M27 94H73" fill="none" stroke="${c[2]}" stroke-width="1.300" stroke-linecap="round" opacity=".75"/><path d="M28 19Q29 36 38 49M39 80Q36 83 36 87M22 10.500H60" fill="none" stroke="${c[3]}" stroke-width="2" stroke-linecap="round" opacity=".85"/><path d="${TRA(50,70.500,8.5,3.2)}" fill="url(#trg${m})" stroke="${c[2]}" stroke-width="1.600"/><path d="M19 33q5 4 8-1M81 33q-5 4-8-1" fill="none" stroke="${c[2]}" stroke-width="2.200" stroke-linecap="round"/>`,
   y=t?-20:98-p*.9,luz=t||p?em.replace(/^<svg/,`<svg style="color:${c[2]}"`):"";
-  return`<svg class="tr tr${t}" width="${z}" height="${Math.round(z*1.2)}" viewBox="-8 -20 116 139" aria-hidden="true">${t<1?`<g class="trh"><path d="${TRF.asa}" fill="none" stroke-width="7" stroke-linecap="round"/><path d="${TRF.cop}" stroke-width="2.500" stroke-linejoin="round"/>${em}</g>`:""}${t||p?`<clipPath id="${id}"><rect class="trl" x="-20" y="${y}" width="140" height="${120-y}"/></clipPath><g clip-path="url(#${id})">${t>2||n&&t?`<path d="${TRF.lau}" fill="none" stroke="url(#trg${m})" stroke-width="5" stroke-linecap="round"/>`:""}${t>3||n&&t?`<path d="${TRF.cor}" fill="url(#trg${m})" stroke="${c[2]}" stroke-width="2.200" stroke-linejoin="round"/>`:""}${met}${luz}</g>`:""}
-  <path d="${TRF.pie}" fill="${t?n?MNV[n-1].l:"url(#trgb)":"var(--hoyo)"}" stroke="${t?"#160c07":"var(--trs)"}" stroke-width="2"/><path d="M34 103H66V111H34Z" fill="${t?`url(#trg${m})`:"none"}" stroke="${t?c[2]:"var(--trs)"}" stroke-width="1.200"/></svg>`}
-const trEm=e=>{const[P]=cmIp(e),z=(k,x,y,s)=>k==="n"?cmCab1(x,y,s):cmPieza(k,x,y,s),L=P.toLowerCase();return`<svg class="trn" x="33" y="19" width="34" height="34" viewBox="0 0 48 48" fill="currentColor">${L[1]?z(L[0],0,14,29)+z(L[1],21,5,27):z(L,4,4,40)}</svg>`},trEmN=n=>CMS[n-1].replace(/^<svg class="cmsi"/,'<svg class="trn" x="33" y="19" width="34" height="34"');
+  return`<svg class="tr tr${t}" width="${z}" height="${Math.round(z*Y/X)}" viewBox="${ob?-9:-8} ${y0} ${X} ${Y}" aria-hidden="true">${ob?`<g transform="translate(13 30.900) scale(.74)">`:""}${t<1?`<g class="trh"><path d="${TRF.asa}" fill="none" stroke-width="7" stroke-linecap="round"/><path d="${TRF.cop}" stroke-width="2.500" stroke-linejoin="round"/>${em}</g>`:""}${t||p?`<clipPath id="${id}"><rect class="trl" x="-20" y="${y}" width="140" height="${120-y}"/></clipPath><g clip-path="url(#${id})">${t>2||n&&t?`<path d="${TRF.lau}" fill="none" stroke="url(#trg${m})" stroke-width="5" stroke-linecap="round"/>`:""}${n&&t?`<path d="${TRF.cor}" fill="url(#trg${m})" stroke="${c[2]}" stroke-width="2.200" stroke-linejoin="round"/>`:""}${met}${luz}${mi&&t?trEstr(m,c):""}</g>`:""}
+  <path d="${TRF.pie}" fill="${t?n?MNV[n-1].l:"url(#trgb)":"var(--hoyo)"}" stroke="${t?"#160c07":"var(--trs)"}" stroke-width="2"/><path d="M34 103H66V111H34Z" fill="${t?`url(#trg${m})`:"none"}" stroke="${t?c[2]:"var(--trs)"}" stroke-width="1.200"/>${ob?"</g>":""}${mi?`<g class="trz">${trEsc(mi,m,ch,nv)}</g>`:""}${g?`<g class="trz">${trMae(g)}</g>`:""}</svg>`}
+const trEmN=n=>CMS[n-1].replace(/^<svg class="cmsi"/,'<svg class="trn" x="33" y="19" width="34" height="34"');
 const TRK="ajedrez-trofeos",trGet=()=>store.get(TRK,{});
 const trN=(e,c=cmGet(),v=trGet())=>e.p.length||v[e.id]?Math.max(e.p.length?cmMdE(e,c):0,Math.floor((v[e.id]||0)/1000)):0;
 // cuántos ejercicios faltan para el trofeo t+1; para el platino, cuántas prácticas
 const trFal=(e,t,c)=>{const L=t===3?e.p.map(s=>cmMd(s,c)===4):e.p.flatMap(s=>cmG(s,c.p[s.id]).map(x=>x>t));return[L.filter(x=>!x).length,L.length]};
 const trPct=(e,t,c)=>{if(t>3||!e.p.length)return 0;const[f,n]=trFal(e,t,c);return Math.min(99,Math.round(100*(n-f)/n))};
 const trK=(e,c)=>{const g=e.p.flatMap(s=>cmG(s,c.p[s.id])).filter(x=>x);return g.length?Math.min(...g):1};
-const trDib=(e,z,c=cmGet(),v=trGet(),p=null)=>{const t=trN(e,c,v);return trSvg(t,z,{p:p==null?trPct(e,0,c):p,k:trK(e,c),em:trEm(e)})};
+const trDib=(e,z,c=cmGet(),v=trGet(),p=null)=>{const t=trN(e,c,v);return trSvg(t,z,{p:p==null?trPct(e,0,c):p,k:trK(e,c),mi:(TRE[e.id]||TRE.pensar).e,gm:(TRE[e.id]||{}).g,nv:e.t||1})};
 const trCopa=(n,c=cmGet(),v=trGet())=>Math.max(v["copa-"+n]||0,c.e[n]&&c.e[n].ok?Math.min(...CMD[n-1].E.filter(e=>!e.lab).map(e=>trN(e,c,v))):0);
 const trCta=(c=cmGet(),v=trGet())=>{const o=[0,0,0,0,0];CMD.E.forEach(e=>o[trN(e,c,v)]++);return{o,n:CMD.E.length,t:CMD.E.length-o[0],g:o[3]+o[4],p:o[4],c:CMD.filter(t=>trCopa(t.n,c,v)).length}};
 // los premios: tableros de colores para toda la app. [id, nombre, casilla clara, casilla oscura, qué se cuenta (t trofeos, g oros, p platinos, c copas), cuántos]
@@ -2786,12 +2948,12 @@ let trCola=[];
 function trAbre(L){trCola=L.slice();if(trCola.length)trPinta()}
 function trPinta(){const x=trCola.shift(),sh=$("trSheet"),c=cmGet(),v=trGet(),s=sh.querySelector(".sh");let ti,tx,h,ex="",bt="",cab="Trofeo",fx=0;const nom=t=>MDN[t][0].toUpperCase()+MDN[t].slice(1);
   if(x.k==="lec"||x.k==="vid"){const e=x.e,t=trN(e,c,v),q=trPct(e,t,c),sube=!x.ver&&x.k==="lec"&&t>x.t0,[f,n]=e.p.length?trFal(e,t,c):[0,0],ej=k=>k===1?"1 ejercicio":k+" ejercicios";fx=sube?t:0;
-    h=trDib(e,170,c,v,t?100:x.ver||x.k==="vid"?null:Math.max(x.p0,.01));ti=x.k==="vid"?"¡Videoclase vista!":sube?t===4?"¡Platino!":`¡Trofeo de ${MDN[t]}!`:t?`Trofeo de ${MDN[t]}`:q?`Tu trofeo va en ${q} %`:"Trofeo por ganar";
+    h=trDib(e,150,c,v,t?100:x.ver||x.k==="vid"?null:Math.max(x.p0,.01));ti=x.k==="vid"?"¡Videoclase vista!":sube?t===4?"¡Platino!":`¡Trofeo de ${MDN[t]}!`:t?`Trofeo de ${MDN[t]}`:q?`Tu trofeo va en ${q} %`:"Trofeo por ganar";
     tx=!e.p.length?"Estamos preparando esta lección. Su trofeo se podrá ganar cuando tenga su práctica.":t===4?"Lección platinada. No hay trofeo más alto.":t===3?"Para el platino: con todo en oro, a los 3 días, un examen corto sin un solo error en cada práctica.":t?`Para subirlo a ${MDN[t+1]}: ${ej(f)} por mejorar.`:x.k==="vid"?`Ahora gánate su trofeo jugando: ${ej(f)}.`:q?`${f===1?"Falta":"Faltan"} ${ej(f)} de ${n} para ganarlo.`:`Se gana jugando: ${ej(n)} en ${e.p.length===1?"una práctica":e.p.length+" prácticas"}.`;
     if(x.mas)tx+=` Y ganaste ${x.mas===1?"otro trofeo":`otros ${x.mas} trofeos`}: míralos en tu vitrina.`;
     ex=`<div class="trpr">${e.p.map(s=>`<span>${cmMed(cmMd(s,c),24)}${esc(s.ti)}</span>`).join("")}</div>${t&&t<4?`<div class="trba"><i style="width:${q}%"></i></div><small>Camino ${t===3?"al platino":t===2?"al oro":"a la plata"}: ${q} %</small>`:""}`;
     ti=`<small>${esc(e.ti)}</small>${ti}`;bt=x.ver?`<button class="btn trsi" data-ir="${e.id}">${IC.play}Ir a la lección</button>`:x.k==="vid"?`<button class="btn trsi" id="trJuega">${IC.peon}A ganarlo</button>`:""}
-  else if(x.k==="copa"){const T=CMD[x.n-1],E=T.E.filter(e=>!e.lab),q=E.filter(e=>trN(e,c,v)).length,t=trCopa(x.n,c,v);fx=x.ver?0:t;cab="Copa del nivel";h=trSvg(t,180,{em:trEmN(x.n),n:x.n});ti=`<small>Nivel ${x.n}: ${esc(T.nombre)}</small>${t?x.ver?`Copa de ${MDN[t]}`:`¡Copa de ${MDN[t]}!`:"Copa por ganar"}`;
+  else if(x.k==="copa"){const T=CMD[x.n-1],E=T.E.filter(e=>!e.lab),q=E.filter(e=>trN(e,c,v)).length,t=trCopa(x.n,c,v);fx=x.ver?0:t;cab="Copa del nivel";h=trSvg(t,180,{em:trEmN(x.n),n:x.n,gm:TRGN[x.n-1]});ti=`<small>Nivel ${x.n}: ${esc(T.nombre)}</small>${t?x.ver?`Copa de ${MDN[t]}`:`¡Copa de ${MDN[t]}!`:"Copa por ganar"}`;
     tx=t===4?"Nivel platinado, completo.":t?`Sube a ${MDN[t+1]} cuando todos sus trofeos sean de ${MDN[t+1]}.`:`Se gana con los ${E.length} trofeos del nivel y su examen aprobado. Llevas ${q}.`}
   else if(x.k==="med"){const s=x.s;fx=x.t;cab="Medalla";h=cmMed(x.t,140);ti=`<small>${esc(s.ti)}</small>${x.t===4?"¡Platino!":`¡Medalla de ${MDN[x.t]}!`}`;tx=x.t===4?"Ejercicio dominado del todo.":x.t===3?"Todo en oro. En 3 días puedes ir por el platino.":`Sube a ${MDN[x.t+1]} mejorando los que quedaron más bajos.`}
   else if(x.k==="rf"){const w=rfSuma(rfGet().h,rfLunes()),P=rfPlan(),q=P.V[0]?`data-cm="${P.V[0].id}"`:P.L[0]?`data-rf="${P.L[0].id}"`:"";fx=x.pt>=10?3:0;cab="Refuerzo";h=`<div class="trpt">${x.pt?"+":""}${x.pt}<small>puntos</small></div>`;ti=`<small>${x.dom?"Reto del domingo":esc(x.s.ti)}</small>${x.dom?"¡Semana cerrada!":x.pt===10?"¡Sin errores!":x.ok?"Pasó, con un error":"Este vuelve mañana"}`;
@@ -4562,7 +4724,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="118";
+const APPV="119";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}
