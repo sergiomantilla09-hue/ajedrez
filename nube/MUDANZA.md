@@ -1,6 +1,8 @@
 # Mudanza a Cloudflare
 
-Estado: **preparada, sin ejecutar** (puesta al día el 31-dic-2026).
+Estado: **publicada el 31-dic-2026** en <https://ajedrez.sergiomantilla09.workers.dev/>. Falta pasar el progreso en cada equipo (paso 6) y probar en el iPhone.
+Hechos: pasos 1, 2, 3, 5 y 7, y el aviso del paso 6 encendido. Probado en la cuenta real, desde un computador: abre, la versión coincide,
+el modelo de Dora llega idéntico y el motor responde.
 
 ## Cómo queda
 - **La app con todo su audio** se publica como archivos de un Worker llamado `ajedrez`. No usa R2 ni ningún otro servicio,

@@ -4467,6 +4467,7 @@ function nbSheet(){const sh=$("nbSheet");sh.querySelector(".sh").innerHTML=`<div
     if(b.id==="nbNo"){if(await preguntar({t:"¿Salir de tu cuenta?",txt:"Tu avance se queda en este aparato, pero deja de juntarse con los demás hasta que vuelvas a entrar.",ok:"Salir",ic:"x",k:"borrar"})){nbVa("/salir",{method:"POST"},c.c).catch(()=>{});nbBorra("nube","nube-base");nbPinta()}return}
     if(b.id==="nbBo"&&await preguntar({t:"¿Borrar tu cuenta?",txt:"Se borra lo guardado en internet y se cierra en todos tus aparatos. Cada aparato conserva su avance. No se puede deshacer.",ok:"Borrar",ic:"x",k:"borrar"})){try{const r=await nbVa("/cuenta",{method:"DELETE"},c.c);if(r.s!==204&&r.s!==401)throw 0;nbBorra("nube","nube-base","nube-de");NB.mal="";toast("Tu cuenta quedó borrada",2400)}catch(x){toast("No se pudo borrar ahora. Revisa el internet.",2600)}nbPinta()}}}
 window.__nb={sync:nbSync,lee:nbLee,cfg:nbCfg,copia:bkMake};
+window.__copia={guardar:bkSave,traer:bkLoad};
 let lvTmp=0;
 function lvSheet(){const sh=$("pzSheet");lvTmp=pzR();
   sh.querySelector(".sh").innerHTML=`<div class="shh">${CAB}<h2 class="k-ejercicio">${IC.barras}Tu nivel</h2>${cerrar("lvX")}</div>
@@ -4827,7 +4828,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="131";
+const APPV="133";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}
@@ -4838,5 +4839,6 @@ const APPV="131";
   async function aplicar(){try{const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith("voz-")).map(k=>caches.delete(k)))}catch(e){}location.replace(location.pathname+"?v="+Date.now())}
   addEventListener("load",()=>setTimeout(revisar,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)revisar()});setInterval(revisar,5*60*1000)})();
 </script>
+<script src="aviso-mudanza.js"></script>
 </body>
 </html>
