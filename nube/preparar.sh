@@ -5,9 +5,13 @@ set -e
 cd "$(dirname "$0")/.."
 sueltos=$(git ls-files -o --exclude-standard -x dist -x .wrangler -x node_modules)
 [ -z "$sueltos" ] || { echo "Hay archivos sin agregar a git, que no se publicarían: $sueltos" >&2; exit 1; }
+# cada videoclase anunciada tiene su audio: en git (las primeras) o en Cloudflare (materiales.txt, lo escribe nube/subir.sh)
+grep -o '"id":"[^"]*"\|"h":"[^"]*"' animadas/indice.json | cut -d'"' -f4 | paste -d- - - | while read -r l; do
+  { git ls-files; cut -d' ' -f3 materiales.txt; } | grep -qx "voz/lecciones/$l.m4a" || { echo "Falta el audio de $l: sh nube/subir.sh voz/lecciones/$l.m4a" >&2; exit 1; }
+done
 rm -rf dist; mkdir dist
 # solo archivos de git, sin las herramientas con las que se construye la app
-git ls-files -z | grep -zvE '^(nube|nube-avances|pruebas|niveles|estudio|foto|plan|\.github)/|\.(py|sh|md|jsonc|jsonl)$|^\.gitignore$' \
+git ls-files -z | grep -zvE '^(nube|nube-avances|pruebas|niveles|estudio|foto|plan|\.github)/|\.(py|sh|md|jsonc|jsonl)$|^\.gitignore$|^materiales\.txt$' \
   | xargs -0 cp --parents -t dist
 find dist -type f -size +26214400c | while read -r f; do
   split -b 20971520 -d -a 2 "$f" "$f.parte-"

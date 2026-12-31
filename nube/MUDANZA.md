@@ -6,10 +6,13 @@ el modelo de Dora llega idéntico y el motor responde.
 
 ## Cómo queda
 - **La app con todo su audio** se publica como archivos de un Worker llamado `ajedrez`. No usa R2 ni ningún otro servicio,
-  así que no pide medio de pago.
+  así que esa parte no pide medio de pago.
 - `nube/preparar.sh` arma la carpeta que se publica. Lo que pasa de 25 MiB (hoy solo el modelo de Dora, 88 MiB) se parte, y
   `nube/worker.js` lo entrega entero en la misma ruta. La app no cambia.
-- **GitHub** sigue guardando el código. Unir a `main` publica en Cloudflare y también en la dirección vieja.
+- **Los materiales pesados nuevos** van en R2, en el almacén `ajedrez-materiales`, y no en GitHub: se suben con `nube/subir.sh` y los entrega
+  `nube/worker.js` en la misma ruta (DISENO.md 0.2). Sergio lo eligió el 31-dic-2026; R2 pide un medio de pago aunque no se pase de lo gratis.
+  **Para encenderlo:** crear el almacén, quitar las barras de `r2_buckets` en `wrangler.jsonc`, unir y probar `subir.sh`.
+- **GitHub** guarda solo el código. Unir a `main` publica en Cloudflare y también en la dirección vieja.
 - El guardado de «Tu cuenta» (`nube-avances/`) es otro Worker y no se toca.
 
 | Límite del plan gratis | Tope | Hoy (v129) |
@@ -18,6 +21,7 @@ el modelo de Dora llega idéntico y el motor responde.
 | Archivos | 20.000 | 6.373 |
 | Peticiones a los archivos | Gratis y sin tope | |
 | Peticiones al código del Worker | 100.000 al día | Solo la portada, el modelo de Dora y lo que no existe |
+| Almacén de materiales (R2) | 10 GB | Sin encender |
 | Minutos de publicación | 3.000 al mes, 20 por vez | Falta medir |
 
 Fuentes: [límites](https://developers.cloudflare.com/workers/platform/limits/),

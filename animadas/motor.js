@@ -160,7 +160,9 @@ ${D.caps ? `<div class="ct-m" role="dialog" aria-label="Capítulos"><h2>Capítul
 
   // ---- reproducción: manda el audio ----
   // entero en memoria: así se puede saltar a cualquier segundo aunque el servidor no lo permita
-  const url = URL.createObjectURL(await fetch(op.audio || D.audio).then(r => { if (!r.ok) throw new Error('audio ' + r.status); return r.blob(); })); const au = new Audio(url); au.preload = 'auto'; au.playsInline = true; let modo = 'inicio', T0 = 0, ref = 0, base = 0, raf = 0, fallos = 0, muerto = false;
+  // las lecciones nuevas solo están en la dirección oficial (DISENO 0.2): desde la vieja, o al probar, se piden allá
+  const OFICIAL = 'https://ajedrez.sergiomantilla09.workers.dev/', bajar = u => fetch(u).then(r => r.ok || location.href.startsWith(OFICIAL) || /^(blob|data|https?):/.test(u) ? r : fetch(OFICIAL + u));
+  const url = URL.createObjectURL(await bajar(op.audio || D.audio).then(r => { if (!r.ok) throw new Error('audio ' + r.status); return r.blob(); })); const au = new Audio(url); au.preload = 'auto'; au.playsInline = true; let modo = 'inicio', T0 = 0, ref = 0, base = 0, raf = 0, fallos = 0, muerto = false;
   // El reloj del video es el del teléfono y arranca cuando el audio de verdad suena. En algunos iPhone currentTime se queda pegado aunque la
   // voz siga: por eso solo se corrige cuando el audio da una hora nueva, y NUNCA se mueve el audio para alcanzar al reloj (eso repetía la voz).
   let aU = -1, suena = false; const ya = () => performance.now() / 1000;

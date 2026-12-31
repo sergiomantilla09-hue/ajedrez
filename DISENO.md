@@ -24,27 +24,41 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
 - Después de subir, **se comprueba en la dirección pública** que `version.txt` ya diga el
   número nuevo; recién ahí se avisa que está listo.
 
-### 0.1 Mudanza a Cloudflare (publicada el 31-dic-2026)
-La dirección es <https://ajedrez.sergiomantilla09.workers.dev/>. El plan, con la vuelta atrás, está en `nube/MUDANZA.md`. Unir a `main` publica allá y también en GitHub Pages.
-Estas reglas valen **desde ya**, para que el cambio no rompa nada:
+### 0.1 La app vive en Cloudflare (desde el 31-dic-2026)
+**La dirección oficial es <https://ajedrez.sergiomantilla09.workers.dev/>.** Todo lo que se actualiza debe quedar ahí, se comprueba ahí
+y es la única que se le da a Sergio. La de GitHub Pages queda de respaldo hasta que Sergio confirme que pasó su progreso (mínimo hasta el
+30-ene-2027): no se anuncia ni se prueba en ella, y no se apaga sin su permiso. El plan y la vuelta atrás están en `nube/MUDANZA.md`.
 - **Un archivo puede pasar de 25 MiB solo si la app lo pide entero con `fetch`**: `nube/preparar.sh` lo parte y
   `nube/worker.js` lo une. Un audio o video que se reproduce directo no puede pasar de ese tope.
 - **Lo que solo sirve para construir la app no se publica**: una carpeta nueva de herramientas se agrega a la lista de
   `nube/preparar.sh`. En total caben 20.000 archivos.
 - **Rutas siempre relativas** (`voz/dora/…`), nunca con el dominio escrito: la app debe abrir igual en cualquier dirección.
+  Única excepción: `OFICIAL` en `animadas/motor.js`, para que la dirección vieja encuentre las videoclases nuevas.
 - **Un audio no cambia de contenido con el mismo nombre**: el nombre lleva el resumen del contenido, porque el teléfono
   lo guarda y no lo vuelve a pedir. Si cambia la frase, cambia el nombre.
-- **Los videos MP4 no van al repositorio.**
 - **Lo que guarda la app empieza por `ajedrez-`**. Con otro nombre no entra en la copia del progreso y se perdería al mudar.
 - **La dirección no se cambia sin pasar antes el progreso** (copia en la vieja, recuperar en la nueva) y la vieja no
   redirige sola. El ícono viejo se borra solo después de ver el progreso en la nueva.
 - **Ninguna llave en el repositorio ni en el chat**: van en los secretos del entorno.
 
-Desde la mudanza, publicar una versión es:
+Publicar una versión es:
 1. `./publicar.sh`, como siempre.
 2. Unir a `main`: Cloudflare publica solo. `nube/preparar.sh` se detiene si algo pasa de los límites, si la versión no
    coincide o si quedó un archivo sin agregar a git.
-3. Comprobar `version.txt` en la dirección pública. Si salió mal: `npx wrangler@4 rollback`.
+3. Comprobar `version.txt` en la dirección oficial. Si salió mal: `npx wrangler@4 rollback`.
+
+### 0.2 GitHub, solo lo mínimo; lo pesado va en Cloudflare (regla de Sergio, 31-dic-2026)
+- **A GitHub va solo el código**: programa, reglas, guiones, listas y dibujos livianos. **Todo audio, video, imagen o documento nuevo
+  de más de 200 KB, y toda tanda de archivos que sume más de 1 MB, va a R2, el almacén de Cloudflare** (`ajedrez-materiales`).
+- **Cómo se guarda**: `sh nube/subir.sh voz/lecciones/tema-resumen.m4a` antes del commit. Lo sube, lo baja, comprueba que quedó idéntico,
+  lo anota en `materiales.txt` (ese sí va a GitHub) y lo saca de git. La app lo pide con la misma ruta de siempre.
+- **Mientras el almacén no esté encendido, o si `subir.sh` no tiene acceso**, el archivo va a GitHub como antes, para no frenar la publicación, y se avisa.
+- **El nombre lleva el resumen del contenido** y nunca se reusa: el teléfono lo guarda un año.
+- **Topes**: 10 GB gratis, unas 1.800 videoclases; las descargas no se cobran. `subir.sh` se detiene antes de pasarlos, porque desde ahí
+  se paga (cerca de 0,015 dólares al mes por GB) y eso lo decide Sergio. Cada archivo, hasta 25 MiB.
+- **Materiales de trabajo** (tomas de voz, borradores, originales): en los archivos del proyecto, no en GitHub ni en el almacén.
+- Lo pesado que ya estaba (Dora, su modelo y las tres primeras videoclases, unos 250 MB) sigue en GitHub. Sacarlo, o reescribir la historia
+  para que pese menos, solo con permiso de Sergio.
 
 ## 1. Pantallas: celular y computador
 
@@ -843,6 +857,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   `--entero`) y `probar-audio.py`. El motor es `animadas/motor.js`, a mano y sin librerías: no hay que juntar nada.
 - **Archivos**: `animadas/indice.json`, `animadas/<id>-<resumen>.json` y `voz/lecciones/<id>-<resumen>.m4a` (56 kbps, unos 0,4 MB por minuto). El
   resumen cambia con el contenido: nunca se reusa un nombre. La base del audio está en una sola constante, `VOZ_LECC`, siempre relativa.
+  El .m4a nuevo no va a GitHub: después de `publicar.py`, `sh nube/subir.sh voz/lecciones/<id>-<resumen>.m4a` (0.2).
 - **Voz**: Gemini, voz Puck; el plan gratis da unas 10 tomas al día por modelo y un estudio usa una por capítulo.
 - Guion, voz y dibujo propios: de los canales y del libro se toma el tema, no el material.
 - **Para otras partes de la app**: `LECCION.tiene(id)`, `lista()`, `vista(id)` y `abrir(id, alCerrar)`. Visto en `ajedrez-animadas`; por dónde iba, en
