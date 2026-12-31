@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Entrar · Ajedrez</title><link rel="icon" href="icon-192.png">
+<style>:root{color-scheme:light dark}body{margin:0;min-height:100dvh;display:grid;place-items:center;background:light-dark(#eef1ec,#111412);color:light-dark(#151a16,#eef2ec);font:17px/1.45 Manrope,system-ui,sans-serif}main{box-sizing:border-box;width:min(100%,430px);padding:28px 24px;text-align:center}img{width:76px;border-radius:18px}h1{font-size:25px;margin:14px 0 8px}p{margin:0 0 16px;overflow-wrap:anywhere}.n{font-size:44px;font-weight:800;letter-spacing:.08em;margin:0 0 14px}button,a{display:block;box-sizing:border-box;width:100%;padding:15px;margin:0 0 10px;border:0;border-radius:14px;background:#5d8f33;color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}button.no{background:light-dark(#dfe3dc,#2b312c);color:inherit}</style></head>
+<body><main><img src="icon-192.png" alt=""><h1 id="t">Entrando…</h1><div id="x" aria-live="polite"></div></main>
+<script src="cuenta.js"></script>
+<script>
+// Aquí vuelve Google después de elegir el correo (DISENO.md 5b.4). La credencial llega detrás de # y se borra de la dirección enseguida.
+(async()=>{const H=new URLSearchParams(location.hash.slice(1)),cr=H.get("id_token");history.replaceState(null,"",location.pathname);
+  const pon=(t,...n)=>{document.getElementById("t").textContent=t;document.getElementById("x").replaceChildren(...n)},el=(k,t,f,c)=>{const e=document.createElement(k);e.textContent=t;if(c)e.className=c;if(f)e.onclick=f;return e};
+  const mal=t=>pon("No entraste",el("p",t),el("p","Vuelve a la app y toca «Entrar con Google» otra vez."));
+  if(!cr)return mal(H.get("error")==="access_denied"?"Cancelaste la entrada.":"Google no confirmó tu correo.");
+  let d;try{d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(cr.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))))}catch(e){return mal("La respuesta de Google llegó incompleta.")}
+  // si la app que pidió entrar es la de este mismo navegador, no hace falta preguntar
+  let mio=false;try{const b=JSON.parse(localStorage.getItem("ajedrez-boleto"));mio=!!b&&b.n===d.nonce}catch(e){}
+  const va=async()=>{pon("Entrando…");let r;try{r=await fetch(CUENTA.nube+"/entrar",{method:"POST",body:JSON.stringify({credencial:cr})})}catch(e){return pon("Sin conexión",el("p","Revisa el internet."),el("button","Intentar otra vez",va))}
+    if(!r.ok)return mal(r.status===409?"Esta entrada ya se usó.":r.status===507?"No hay cupo para cuentas nuevas.":"No se pudo confirmar tu correo.");
+    const p=el("p",`Entraste como ${d.email}. `+(mio?"Ya puedes cerrar esta ventana.":"Cierra esta ventana y vuelve a la app: ahí aparece tu avance."));if(!mio)return pon("Listo",p);const a=el("a","Ir a la app");a.href="./";pon("Listo",p,a)};
+  if(mio)return va();
+  // en el iPhone la app del ícono no comparte nada con esta ventana. El número evita que alguien te mande un enlace para entrar a TU cuenta desde SU aparato
+  pon("¿Es tu aparato?",el("p",`Vas a entrar como ${d.email}. La app debe mostrar este número:`),el("div",String(1000+parseInt(String(d.nonce).slice(0,8),16)%9000),null,"n"),el("button","Sí, es el mismo número",va),el("button","No, cancelar",()=>pon("No entraste",el("p","No se abrió tu cuenta en ningún aparato.")),"no"));
+})();
+</script></body></html>

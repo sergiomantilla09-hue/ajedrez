@@ -1024,22 +1024,28 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   después K 24. Nunca baja de 400. El cambio se ve al terminar: "¡Resuelto! (+28)".
 - La voz anuncia "Juegan blancas/negras" al empezar (sección 3).
 - **"Tu nivel"** (debajo del ejercicio) abre una hoja para fijar el nivel a mano (después
-  se mueve con K 24). Desde ahí también se llega a "Tus aparatos" (5b.4).
+  se mueve con K 24). Desde ahí también se llega a "Tu cuenta" (5b.4).
 - El progreso vive en el equipo. **Borrar el ícono de la pantalla de inicio borra todo en el
-  iPhone**: nunca pedir que se borre sin avisar que primero guarde la copia o empareje el aparato.
+  iPhone**: nunca pedir que se borre sin avisar que primero guarde la copia o entre con su correo.
 
-### 5b.4 Tus aparatos: un solo avance (30-dic, v115)
+### 5b.4 Tu cuenta: un solo avance en todos los aparatos (30-dic, v115; con correo desde el 31-dic)
 - Pedido de Sergio: lo que avanza en el computador y en el celular se complementa. **Nunca uno reemplaza al otro.**
-- Hoja "Tus aparatos" (menú, Mi progreso y Tu nivel): crear un código en un aparato, escribirlo en el otro, y la copia en un archivo.
+- Hoja "Tu cuenta" (menú, Mi progreso y Tu nivel): "Entrar con Google" asocia el avance al correo, y la copia en un archivo.
   La copia también **se junta**; ya no reemplaza.
 - `avances.js` une dos avances y no toca pantalla ni red. Con `base` (lo último en que coincidieron) suma los contadores y respeta lo
   borrado; sin ella, queda lo mejor de cada uno y no se borra nada. Una medalla nunca baja. Prueba: `node pruebas/avances.mjs`.
 - **Una clave nueva de `localStorage` que sea avance se agrega a la tabla `K` de `avances.js`** con su forma de unirse (y a `NBB` si suma o
   se puede borrar). Las que son gustos del aparato (estilo, voz, sonido, pantalla) o la partida abierta no se comparten.
 - `nube-avances/` es el guardado en Cloudflare, aparte de la app. Solo guarda el texto y su versión: si otro aparato escribió antes, la app
-  lee, une y vuelve a mandar. Conserva un día por separado de los últimos 14 con cambios. `NUBE` en index.html es su dirección; vacía, esa parte no se muestra.
+  lee, une y vuelve a mandar. Conserva por separado los últimos 7 días con cambios. `cuenta.js` tiene su dirección y el «ID de cliente» de Google; si falta uno, entrar no se muestra.
 - La app junta al abrir, al volver a ella, 4 segundos después de un avance y cada 2 minutos. Sin internet no molesta: lo hace al volver.
-- El código es una clave: no se escribe en el repositorio. Lo revisa el tramo `aparatos` de la auditoría.
+- **Escribir un correo nunca basta para ver un avance**: Google lo confirma y el guardado revisa la firma. La cuenta es la persona en Google, no el texto del correo.
+- Entrar: la app inventa un secreto y Google recibe solo su resumen; vuelve a `entrar.html`, que lleva la credencial al guardado, y la app recoge
+  la sesión con el secreto. Así sirve en la app del ícono del iPhone, que no comparte nada con Safari. Si la ventana no es del mismo navegador, muestra un
+  número que debe coincidir con el de la app: evita que un enlace ajeno abra tu cuenta en otro aparato. No quitar ese paso.
+- La sesión y el secreto nunca van en la copia (`BK_NO`), en el repositorio ni en una dirección. Salir, o una sesión vencida, no borra el avance del aparato.
+  Si el aparato ya tuvo otra cuenta, pregunta antes de juntar.
+- Lo revisan el tramo `aparatos` y `nube-avances/prueba.mjs` (el guardado, con un Google de mentira).
 
 ---
 
@@ -1219,6 +1225,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v90): Estudiar pasa a 35 estudios completos y los 40 temas sueltos van a Ejercicios (5.4p). Reto nuevo: todos los caminos de un estudio.
 - 29-dic (v89): el camino hacia 2200 (5.4p): 212 peldaños con retos, repasos, refuerzo y examen por tramo; 12 lecciones de trampas con las dos caras. Junta v83 a v88.
 - 29-dic (v87): sección "Estudiar" (5.4o): tres lecciones propias con 20 patrones y práctica en la que el rival elige al azar por dónde seguir. El inicio en horizontal y computador pasa a cuatro tarjetas por fila.
+- 31-dic: "Tu cuenta": se entra con Google y el avance queda asociado al correo; reemplaza el código entre aparatos (5b.4).
 - 30-dic (v115): "Tus aparatos": los avances del computador y el celular se juntan (5b.4).
 - **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v114).
 
