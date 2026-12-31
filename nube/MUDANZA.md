@@ -18,7 +18,7 @@ el modelo de Dora llega idéntico y el motor responde.
 | Archivos | 20.000 | 6.373 |
 | Peticiones a los archivos | Gratis y sin tope | |
 | Peticiones al código del Worker | 100.000 al día | Solo la portada, el modelo de Dora y lo que no existe |
-| Minutos de publicación | 3.000 al mes, 20 por vez | Unos 1,5 la primera vez |
+| Minutos de publicación | 3.000 al mes, 20 por vez | Falta medir |
 
 Fuentes: [límites](https://developers.cloudflare.com/workers/platform/limits/),
 [costo de los archivos](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/),
