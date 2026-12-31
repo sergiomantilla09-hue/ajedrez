@@ -24,9 +24,9 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
 - Después de subir, **se comprueba en la dirección pública** que `version.txt` ya diga el
   número nuevo; recién ahí se avisa que está listo.
 
-### 0.1 Mudanza a Cloudflare (preparada, sin ejecutar)
-El plan completo, con la vuelta atrás, está en `nube/MUDANZA.md`. Hasta ese día se publica en GitHub Pages como siempre.
-Estas reglas valen **desde ya**, para que el cambio no rompa nada:
+### 0.1 La app vive en Cloudflare (desde el 31-dic-2026)
+Dirección pública: **https://ajedrez.sergiomantilla09.workers.dev/**. La vieja de GitHub Pages sigue publicada como respaldo y con un aviso
+para pasar el progreso. Detalles y vuelta atrás: `nube/MUDANZA.md`.
 - **Un archivo puede pasar de 25 MiB solo si la app lo pide entero con `fetch`**: `nube/preparar.sh` lo parte y
   `nube/worker.js` lo une. Un audio o video que se reproduce directo no puede pasar de ese tope.
 - **Lo que solo sirve para construir la app no se publica**: una carpeta nueva de herramientas se agrega a la lista de
@@ -40,7 +40,7 @@ Estas reglas valen **desde ya**, para que el cambio no rompa nada:
   redirige sola. El ícono viejo se borra solo después de ver el progreso en la nueva.
 - **Ninguna llave en el repositorio ni en el chat**: van en los secretos del entorno.
 
-Desde la mudanza, publicar una versión es:
+Publicar una versión es:
 1. `./publicar.sh`, como siempre.
 2. Unir a `main`: Cloudflare publica solo. `nube/preparar.sh` se detiene si algo pasa de los límites, si la versión no
    coincide o si quedó un archivo sin agregar a git.
@@ -1273,6 +1273,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v90): Estudiar pasa a 35 estudios completos y los 40 temas sueltos van a Ejercicios (5.4p). Reto nuevo: todos los caminos de un estudio.
 - 29-dic (v89): el camino hacia 2200 (5.4p): 212 peldaños con retos, repasos, refuerzo y examen por tramo; 12 lecciones de trampas con las dos caras. Junta v83 a v88.
 - 29-dic (v87): sección "Estudiar" (5.4o): tres lecciones propias con 20 patrones y práctica en la que el rival elige al azar por dónde seguir. El inicio en horizontal y computador pasa a cuatro tarjetas por fila.
+- 31-dic (v133): la app se muda a Cloudflare (0.1), con un aviso que guía cómo pasar el progreso.
 - 31-dic: "Tu cuenta": se entra con Google y el avance queda asociado al correo; reemplaza el código entre aparatos (5b.4).
 - 30-dic (v115): "Tus aparatos": los avances del computador y el celular se juntan (5b.4).
 - **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v114).

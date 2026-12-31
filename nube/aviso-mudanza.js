@@ -2,7 +2,7 @@
 // En la dirección vieja ayuda a guardar la copia del progreso; en la nueva, a traerla. Usa la copia de progreso de la app (window.__copia).
 // No redirige sola: en la dirección vieja está el progreso, y si la app saltara a la nueva no se podría sacar.
 (() => {
-  const NUEVA = "";
+  const NUEVA = "https://ajedrez.sergiomantilla09.workers.dev/";
   if (!NUEVA) return;
   const vieja = location.hostname.endsWith(".github.io"), nueva = location.origin === new URL(NUEVA).origin;
   if (!vieja && !nueva) return;
@@ -17,7 +17,7 @@
     d.style.cssText = "position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);max-width:460px;margin:auto;z-index:210;padding:16px;border-radius:18px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.35);font-size:15px;line-height:1.4";
     const boton = (id, t) => `<button class="btn" id="${id}" style="font-size:14px;padding:0 6px">${t}</button>`;
     d.innerHTML = vieja
-      ? `<b>La app se mudó</b><p style="margin:6px 0 12px">1. Guarda la copia de tu progreso.<br>2. Abre la app nueva y agrégala al inicio.<br>3. Ábrela desde su ícono y toca «Traer mi progreso».<br>No borres este ícono hasta ver tu progreso allá.</p><div class="row">${boton("mdGuardar", "Guardar copia")}${boton("mdAbrir", "Abrir la nueva")}${boton("mdNo", "Ahora no")}</div>`
+      ? `<b>La app se mudó</b><p style="margin:6px 0 12px">1. Guarda la copia de tu progreso.<br>2. Abre la app nueva y agrégala al inicio.<br>3. Ábrela desde su ícono y toca «Traer mi progreso», o entra con tu correo en «Tu cuenta».<br>No borres este ícono hasta ver tu progreso allá.</p><div class="row">${boton("mdGuardar", "Guardar copia")}${boton("mdAbrir", "Abrir la nueva")}${boton("mdNo", "Ahora no")}</div>`
       : enIphone && !instalada
         ? `<b>Primero, agrégala al inicio</b><p style="margin:6px 0 12px">Toca Compartir y luego «Agregar a pantalla de inicio». Ábrela desde el ícono: ahí te pido la copia de tu progreso.</p><div class="row">${boton("mdNo", "Entendido")}</div>`
         : `<b>¿Vienes de la app anterior?</b><p style="margin:6px 0 12px">Elige el archivo «Ajedrez-progreso» que guardaste allá.</p><div class="row">${boton("mdTraer", "Traer mi progreso")}${boton("mdCero", "Empezar sin él")}</div><input type="file" id="mdArchivo" hidden>`;

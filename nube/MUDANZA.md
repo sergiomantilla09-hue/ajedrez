@@ -1,6 +1,7 @@
 # Mudanza a Cloudflare
 
-Estado: **preparada, sin ejecutar** (puesta al día el 31-dic-2026).
+Estado: **publicada el 31-dic-2026** en https://ajedrez.sergiomantilla09.workers.dev/ . Falta que Sergio pase su progreso en cada equipo y
+borre los íconos viejos. No apagar GitHub Pages antes del 30-ene-2027.
 
 ## Cómo queda
 - **La app con todo su audio** se publica como archivos de un Worker llamado `ajedrez`. No usa R2 ni ningún otro servicio,
@@ -16,7 +17,7 @@ Estado: **preparada, sin ejecutar** (puesta al día el 31-dic-2026).
 | Archivos | 20.000 | 6.373 |
 | Peticiones a los archivos | Gratis y sin tope | |
 | Peticiones al código del Worker | 100.000 al día | Solo la portada, el modelo de Dora y lo que no existe |
-| Minutos de publicación | 3.000 al mes, 20 por vez | Falta medir |
+| Minutos de publicación | 3.000 al mes, 20 por vez | Unos 1,5 la primera vez |
 
 Fuentes: [límites](https://developers.cloudflare.com/workers/platform/limits/),
 [costo de los archivos](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/),
