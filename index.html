@@ -958,7 +958,17 @@ html.t-suave .vca{stroke:#6c5ce7}html.t-suave .vcah{fill:#6c5ce7}html.t-suave .v
 /* botón de estilo en el inicio: interruptor pequeño arriba a la derecha (como el del video de referencia) */
 .hest{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:14px;z-index:5;display:flex;align-items:center;gap:7px;padding:4px 12px 4px 4px;border:0;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:12.5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
 .hest-k{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#81b64c;color:#fff;transition:transform .3s}.hest-k .i{width:16px;height:16px}
-.hest b{font-weight:800}
+.hest b,.hcta b{font-weight:800}
+/* inicio: tu cuenta junto al caballo y el mismo menú + del tablero (DISENO 1.8c) */
+.hest{right:62px}
+.hcta,.hmas{position:absolute;z-index:5;top:calc(env(safe-area-inset-top) + 12px);border:0;background:rgba(255,255,255,.1);color:#fff;font:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);display:flex;align-items:center}
+.hcta{left:68px;gap:7px;padding:4px 12px 4px 4px;border-radius:999px;font-size:12.5px;max-width:min(230px,calc(100vw - 182px))}.hcta b{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hcta .hest-k{flex:none;font-size:14px;font-weight:800;text-transform:uppercase}
+.hmas{right:14px;width:38px;height:38px;margin-top:-1px;justify-content:center;border-radius:13px}.hmas .i{width:20px;height:20px;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+/* con el menú abierto, el fondo se apaga dentro del inicio: así el caballo y el + siguen encendidos */
+body.menu:has(#home.on) .tabs{z-index:82}#home::after{content:"";position:fixed;inset:0;z-index:4;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s}body.menu #home::after{opacity:1;pointer-events:auto}body.menu :is(.hest,.hcta){z-index:3}body.menu .hmas .i{transform:rotate(45deg)}
+@media (max-width:899px) and (orientation:portrait){.hest{padding:4px}.hest b,#home .spk{display:none}}
+@media (min-width:900px) and (min-height:561px){.hcta{left:92px;top:30px;max-width:300px}.hest,.hmas{top:30px}body.menu:has(#home.on) .tabs{position:fixed;top:82px;right:14px}}
+html.t-suave :is(.hcta,.hmas){background:var(--bg);color:var(--ink);box-shadow:var(--nu-s)}
 html.t-suave .hest{background:var(--bg);color:var(--ink);box-shadow:var(--nu-in)}html.t-suave .hest-k{background:var(--bg);color:var(--acc);box-shadow:var(--nu-s);transform:translateX(0)}
 
 .updbar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);z-index:200;border:0;border-radius:999px;padding:10px 16px;background:#81b64c;color:#fff;font:inherit;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);display:flex;gap:8px;align-items:center;animation:fadeup .3s both}
@@ -1017,7 +1027,7 @@ html.t-suave .pc svg,html.t-suave .vcp svg{filter:drop-shadow(0 1px 0 rgba(0,0,0
   .vcbw{grid-column:1;grid-row:1/5;width:calc(100dvh - 20px);height:calc(100dvh - 20px);align-self:center}
   .vctop{grid-column:2;grid-row:1}.vchead{grid-column:2;grid-row:2}.vccap{grid-column:2;grid-row:3;align-self:stretch;height:auto!important;text-align:left}.vcctl{grid-column:2;grid-row:4;margin-top:0;justify-content:flex-start}
   .vccard.full{inset:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) calc(100dvh + 10px)}
-  .hest{top:max(8px,env(safe-area-inset-top))}
+  .hest,.hcta,.hmas{top:max(8px,env(safe-area-inset-top))}.hcta{left:calc(max(12px,env(safe-area-inset-left)) + 44px);max-width:190px}.hmas{right:max(14px,env(safe-area-inset-right))}.hest{right:calc(max(14px,env(safe-area-inset-right)) + 48px)}
   #home .hero{--hz:44px!important}#home .hm{gap:6px!important}#home .hm h2{font-size:20px!important}#home .hcont{padding:6px 14px!important;font-size:13px!important}
   .sheet .sh{height:calc(100dvh - 12px)!important;max-height:none!important;max-width:min(980px,100vw - 24px)!important}.list.grid{grid-template-columns:repeat(3,1fr)!important}
 }
@@ -1290,7 +1300,7 @@ button,select,summary,[role=button]{--hve:1.03;--hun:.94}
 <div class="lpw" id="lpw"><div class="lpc"><div class="lph"><b class="k-estudio"><svg class="i" aria-hidden="true"><use href="#i-plan"/></svg>Qué plantea esta línea</b><button class="close k k-cerrar" id="lpClose" aria-label="Cerrar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="lpb" id="lpb"></div><div class="fila"><button class="btn" id="lpShow"><svg class="i" aria-hidden="true"><use href="#i-audif"/></svg>Muéstramelo</button><button class="btn k k-jugar" id="lpOk"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Entendido</button></div></div></div>
 <div class="wait" id="wait" aria-live="polite"><i class="wspin"></i><div><b id="waitT">Pensando…</b><small id="waitP"></small></div><span id="waitS"></span></div>
 <div class="surp" id="surp"><div class="sc"><small>¡Sorpresa!</small><b id="surpN"></b><span id="surpV"></span></div></div>
-<div class="home" id="home" aria-modal="true" role="dialog"><button class="logo hcab" type="button" data-cab aria-label="Volver a donde iba"><svg aria-hidden="true"><use href="#i-cab"/></svg></button><button class="hest" id="hEst" aria-label="Cambiar estilo" title="Cambiar estilo"><span class="hest-k"><svg class="i" aria-hidden="true"><use href="#i-ojo"/></svg></span><b id="hEstL">Estilo</b></button><div class="hbg" aria-hidden="true"><b></b><b></b><b></b><span>♞</span><span>♛</span><span>♜</span><span>♝</span><span>♟&#xFE0E;</span><span>♚</span></div><div class="hm">
+<div class="home" id="home" aria-modal="true" role="dialog"><button class="logo hcab" type="button" data-cab aria-label="Volver a donde iba"><svg aria-hidden="true"><use href="#i-cab"/></svg></button><button class="hest" id="hEst" aria-label="Cambiar estilo" title="Cambiar estilo"><span class="hest-k"><svg class="i" aria-hidden="true"><use href="#i-ojo"/></svg></span><b id="hEstL">Estilo</b></button><button class="hcta" id="hCta" aria-label="Tu cuenta"><span class="hest-k" id="hCtaI"><svg class="i" aria-hidden="true"><use href="#i-aparatos"/></svg></span><b id="hCtaL">Tu cuenta</b></button><button class="hmas" id="hMenu" aria-label="Menú"><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></button><div class="hbg" aria-hidden="true"><b></b><b></b><b></b><span>♞</span><span>♛</span><span>♜</span><span>♝</span><span>♟&#xFE0E;</span><span>♚</span></div><div class="hm">
   <div class="hero" aria-hidden="true"><div class="hsq"><i></i><i></i><i></i><i></i><i></i></div><div class="hstage"><div class="ksh"></div><div class="kpos"><div class="knf"><svg viewBox="0 0 100 120"><defs>
 <linearGradient id="kI" x1="0" y1="0" x2="1" y2=".9"><stop offset="0" stop-color="#fffdf6"/><stop offset=".55" stop-color="#ece3cf"/><stop offset="1" stop-color="#c9b896"/></linearGradient>
 <linearGradient id="kE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ecdc"/><stop offset="1" stop-color="#bfae8a"/></linearGradient></defs>
@@ -4481,7 +4491,9 @@ async function nbEntra(d){const de=store.get("ajedrez-nube-de","");if(de&&de!==d
   store.set("ajedrez-nube-de",d.u);store.set("ajedrez-nube",{...d,v:0});nbPinta();if(await nbSync()){celebrate();toast("Listo: tu avance quedó en tu cuenta",2400)}}
 const nbReloj=()=>{clearInterval(NB.reloj);if(nbEsp())NB.reloj=setInterval(()=>{if(!nbEsp()||nbCfg()){clearInterval(NB.reloj);return nbPinta()}if(!document.hidden)nbMira()},2500)};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)nbMira()});nbReloj();setTimeout(nbMira,800);
-function nbPinta(){const e=$("nbCu"),c=nbCfg(),b=nbEsp();if(!e||!$("nbSheet").classList.contains("on"))return;
+// el nombre de la cuenta en el inicio: lo que va antes de la @; sin entrar, invita a hacerlo
+function nbNombre(){const c=nbCfg(),n=c&&NUBE?String(c.m||"").split("@")[0]:"";$("hCtaL").textContent=n||(NUBE?"Entrar":"Tu cuenta");$("hCtaI").innerHTML=n?esc(n[0]):IC.aparatos;$("hCta").setAttribute("aria-label",n?"Tu cuenta: "+c.m:NUBE?"Entrar en tu cuenta":"Tu cuenta")}
+function nbPinta(){nbNombre();const e=$("nbCu"),c=nbCfg(),b=nbEsp();if(!e||!$("nbSheet").classList.contains("on"))return;
   e.innerHTML=!NUBE?"":c?`<p class="lvp"><b>${esc(c.m)}</b><br>${NB.mal||(c.t?`Tu avance está guardado en tu cuenta. Última vez: ${nbHace(c.t)}.`:"Guardando tu avance…")}</p><p class="lvp">Entra con el mismo correo en tus otros aparatos y todos tendrán el mismo avance.</p>
   <div class="row"><button class="btn k k-paso" id="nbYa">${IC.restart}Juntar ahora</button><button class="btn k k-cerrar" id="nbNo">${IC.x}Salir</button></div><p class="lvp nbpie"><button id="nbBo">Borrar mi cuenta</button> · <a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a></p><div class="lvsep"></div>`
   :b?`<p class="lvp"><b>Termina de entrar en la ventana de Google.</b> Si te pregunta por un número, es este:</p><div class="nbc">${nbNum(b.n)}</div><div class="row"><button class="btn k k-cerrar" id="nbVu">${IC.x}Cancelar</button></div><div class="lvsep"></div>`
@@ -4499,7 +4511,7 @@ function nbSheet(){const sh=$("nbSheet");sh.querySelector(".sh").innerHTML=`<div
     if(b.id==="nbYa"){b.disabled=true;return toast(await nbSync()?"Avance al día":"No se pudo juntar. Revisa el internet.",1800)}
     if(b.id==="nbNo"){if(await preguntar({t:"¿Salir de tu cuenta?",txt:"Tu avance se queda en este aparato, pero deja de juntarse con los demás hasta que vuelvas a entrar.",ok:"Salir",ic:"x",k:"borrar"})){nbVa("/salir",{method:"POST"},c.c).catch(()=>{});nbBorra("nube","nube-base");nbPinta()}return}
     if(b.id==="nbBo"&&await preguntar({t:"¿Borrar tu cuenta?",txt:"Se borra lo guardado en internet y se cierra en todos tus aparatos. Cada aparato conserva su avance. No se puede deshacer.",ok:"Borrar",ic:"x",k:"borrar"})){try{const r=await nbVa("/cuenta",{method:"DELETE"},c.c);if(r.s!==204&&r.s!==401)throw 0;nbBorra("nube","nube-base","nube-de");NB.mal="";toast("Tu cuenta quedó borrada",2400)}catch(x){toast("No se pudo borrar ahora. Revisa el internet.",2600)}nbPinta()}}}
-window.__nb={sync:nbSync,lee:nbLee,cfg:nbCfg,copia:bkMake};
+nbNombre();window.__nb={sync:nbSync,lee:nbLee,cfg:nbCfg,copia:bkMake};
 window.__copia={guardar:bkSave,traer:bkLoad};
 let lvTmp=0;
 function lvSheet(){const sh=$("pzSheet");lvTmp=pzR();
@@ -4671,11 +4683,11 @@ const estSet=v=>{if(!EST[v])v="clasico";const h=document.documentElement;h.class
 estSet(store.get("ajedrez-estilo","clasico"));$("bEstilo").onclick=e=>{e.stopPropagation();const O=["clasico","suave","noche"],v=O[(O.indexOf(store.get("ajedrez-estilo","clasico"))+1)%O.length];estSet(v);toast("Estilo "+EST[v][0],1200)};
 const homeOpen=()=>{tourStop();vzPaint();const h=$("home");$("hCont").textContent="Seguir donde iba · "+(MODEN[S.mode]||"el tablero");h.classList.remove("out");h.classList.add("on");snd("tap")};
 const homeClose=f=>{const h=$("home");h.classList.add("out");setTimeout(()=>{h.classList.remove("on","out");f&&f()},260)};
-$("home").onclick=e=>{if(e.target.closest("#hEst")){$("bEstilo").click();return}
+$("home").onclick=e=>{if(document.body.classList.contains("menu")&&!e.target.closest("#hMenu"))return menuT(false);if(e.target.closest("#hEst")){$("bEstilo").click();return}if(e.target.closest("#hMenu"))return menuT(!document.body.classList.contains("menu"));if(e.target.closest("#hCta")){DE.nbSheet=null;return nbSheet()}
   {const hb=e.target.closest("[data-hoy]");if(hb){snd("whoosh");homeClose(()=>{DE.vc=homeOpen;hoyGo(hb.dataset.hoy)});return}if(e.target.closest("#hProg")){progOpen();return}}const b=e.target.closest("[data-go]");if(b){snd("whoosh");homeClose(()=>{const g=b.dataset.go,w={cas:"casSheet",bOp:"sheet",bEx:"cmSheet",bEst:"cmSheet"}[g];$(g==="cas"?"bCas":g).click();if(w)DE[w]=homeOpen});return}if(e.target.id==="hCont")homeClose(()=>{if(S.mode==="ana"&&S.ana&&S.ana.state==="done"&&S.ana.showRev)revOpen()})};
 // el caballo (DISENO 1.12b): en todas las pantallas; cierra lo que esté abierto y va al inicio. En el inicio, vuelve a donde ibas.
 function cabGo(){const H=$("home"),l3=$("l3"),hoja=[...document.querySelectorAll(".sheet.on")];CABV=true;try{hoja.forEach(x=>{const c=x.querySelector(".shh .close");c?c.click():x.classList.remove("on")})}finally{CABV=false}
-  if(H.classList.contains("on")){if(l3)LECCION.cerrar();else if(!hoja.length)$("hCont").click();return}
+  if(H.classList.contains("on")){if(l3)LECCION.cerrar();else if(!hoja.length){document.body.classList.remove("menu");$("hCont").click()}return}
   if(VC.on)vcClose();LECCION.cerrar();$("rev").classList.remove("on");menuT(false);homeOpen()}
 // el botón bajo el dedo se enciende (.toc, DISENO 1.6b) y se apaga al soltar, al deslizar o si el sistema corta el toque; en un toque corto dura lo justo para verse
 document.addEventListener("touchstart",()=>{},{passive:true}); // sin esto el iPhone no hunde los botones al tocarlos
@@ -4713,9 +4725,9 @@ function escGo(){const de=q=>{const e=document.querySelector(q);return e&&e.getC
   const h=[...document.querySelectorAll(".sheet.on")].sort((p,q)=>(+getComputedStyle(p).zIndex||0)-(+getComputedStyle(q).zIndex||0)).pop();
   if(h){const c=h.querySelector(".shh .close");return c?c.click():h.classList.remove("on")}
   if(x("#vc.on #vcX"))return;
+  if(document.body.classList.contains("menu"))return menuT(false);
   if($("home").classList.contains("on"))return;
   if(x("#rev.on #rvX"))return;
-  if(document.body.classList.contains("menu"))return menuT(false);
   if($("promo").classList.contains("on"))return promoNo();
   if(x("#lpw.on #lpClose")||x("#vmCard.on #vmOff"))return;
   return atras()}
@@ -4751,6 +4763,9 @@ $("bSurp").onclick=async()=>{await loadODB();let o;
   setTimeout(()=>{sp.classList.remove("on");if(o.db!=null)startDb(o.db);else startOpening(o.id)},2300)};
 const menuT=on=>{document.body.classList.toggle("menu",on);snd(on?"whoosh":"tap")};
 $("bMenu").onclick=()=>menuT(!document.body.classList.contains("menu"));$("scrim").onclick=()=>menuT(false);
+// abierto desde el inicio, el menú lleva a cada sección igual que su tarjeta (así la equis vuelve al inicio); «Inicio» solo lo cierra
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest(".mb"),H=$("home");if(!b||!H.classList.contains("on")||!document.body.classList.contains("menu"))return;
+  const g=H.querySelector(`[data-go="${b.id==="bCas"?"cas":b.id}"]`);if(!g&&b.id!=="bInicio")return;e.stopPropagation();menuT(false);if(g)g.click()},true);
 document.querySelector(".tabs").addEventListener("click",e=>{if(e.target.closest(".mb"))setTimeout(()=>document.body.classList.remove("menu"),120)});
 // ================= APRENDIZAJE (DISENO 5c) =================
 // 1) Repaso inteligente de aperturas: cada línea guarda en qué jugada fallas y cuándo toca repasarla
@@ -4861,7 +4876,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="134";
+const APPV="135";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}

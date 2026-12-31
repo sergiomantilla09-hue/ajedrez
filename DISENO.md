@@ -229,9 +229,15 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   videoclases y la mascota siguen el mismo estilo.
 - Los colores salen medidos del video de referencia (no inventados): fondo #d8d6d3, superficie
   #d3d1ce, texto #2f2e2c, sombras #b3afa9 y luces #f3f1ee.
-- **El botón para cambiarlo está en la pantalla principal**: interruptor pequeño arriba a la
-  derecha que dice "Estilo clásico" / "Estilo suave". También está en el menú +.
+- **El botón para cambiarlo está en la pantalla principal**, arriba a la derecha, junto al +. En el teléfono parado es solo
+  el círculo con el ojo; con más ancho dice "Estilo clásico" / "Estilo suave". También está en el menú +.
 - El estilo cambia **toda** la app, no solo el tablero, y se guarda.
+
+### 1.8c Tu cuenta y el menú + en el inicio (pedido de Sergio, 31-dic, v135)
+- **El nombre de la cuenta se ve en la pantalla principal**, junto al caballo: su inicial y lo que va antes de la @. Sin entrar dice
+  "Entrar". Tocarlo abre "Tu cuenta" y la equis vuelve al inicio. Lo pinta `nbNombre()`, que corre cada vez que cambia la sesión.
+- **El + del inicio abre el mismo menú del tablero** (no una copia). Desde ahí cada sección se abre igual que con su tarjeta, "Inicio" solo
+  lo cierra, y tocar fuera o Esc también.
 
 ### 1.10 Pantalla siempre encendida
 - Mientras la app está abierta, el teléfono **no apaga la pantalla** (Screen Wake Lock; en el iPhone
@@ -1297,6 +1303,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 31-dic: "Tu cuenta": se entra con Google y el avance queda asociado al correo; reemplaza el código entre aparatos (5b.4).
 - 30-dic (v115): "Tus aparatos": los avances del computador y el celular se juntan (5b.4).
 - **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v114).
+- **31-dic-2026** · El nombre de la cuenta y el menú + en la pantalla principal (1.8c, v135).
 - **31-dic-2026** · La app queda publicada en Cloudflare y se enciende el aviso para pasar el progreso (v133).
 
 ## 9. Pendientes

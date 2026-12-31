@@ -65,7 +65,7 @@ PREPARA = r"""(()=>{let a=20261229;Math.random=()=>{a|=0;a=a+0x6D2B79F5|0;let t=
 window.__sinTrofeos=1;window.__sinVd=!sessionStorage.getItem('vd');if(window.__sinVd)localStorage.setItem('ajedrez-videodia',JSON.stringify(new Date().toLocaleDateString('en-CA')));
 window.SpeechRecognition=window.webkitSpeechRecognition=class{start(){this.onstart&&this.onstart()}stop(){}abort(){}addEventListener(){}};"""
 CAPAS = ".home,.rev,.sheet,.surp,.vc,.lpw,.tourbar,.promo,.cdown,.vmcard"
-ENTRADAS = "#home [data-go],#home [data-hoy],#home #hProg,#home #hEst,.tabs .mb"
+ENTRADAS = "#home [data-go],#home [data-hoy],#home #hProg,#home #hEst,#home #hCta,#home #hMenu,.tabs .mb"
 NOMBRE = "e=>e.id?'#'+e.id:e.dataset.go?'inicio '+e.dataset.go:'hoy '+e.dataset.hoy"
 MIRA = """()=>{window.__vistas=new Set();window.__tocadas=new Set();const nom=%s;
 const mira=()=>document.querySelectorAll('%s').forEach(e=>{if(e.classList.contains('on'))window.__vistas.add('#'+e.id)});mira();
@@ -185,6 +185,13 @@ RAPIDO = {"ajedrez-vc-vel": 1.5, "ajedrez-sonido": False}  # videos sin voz y a 
 async def t_jugar(r):
     await r.abre()
     await r.ver("inicio", '#home.on [data-go="bPlan"]')
+    # el menú + y la cuenta, desde el inicio (DISENO 1.8c)
+    await r.clic("#hMenu"); await r.ver("inicio-menu", ".tabs #bApa"); await r.pg.mouse.click(r.W / 2, r.sa + 110); await r.espera(300)
+    if await r.js("()=>document.body.classList.contains('menu')||!document.querySelector('#home.on')||!!document.querySelector('.sheet.on')"): r.anota("inicio-menu", ["tocar fuera no solo cierra el menú"])
+    await r.clic("#hMenu"); await r.clic(".tabs #bApa"); await r.ver("inicio-menu-cuenta", "#nbSheet.on #bkS"); await r.clic("#nbX"); await r.hasta("#home.on #hCta")
+    await r.clic("#hCta"); await r.ver("inicio-cuenta", "#nbSheet.on #bkS"); await r.clic("#nbX"); await r.hasta("#home.on #hCta")
+    await r.clic("#hMenu"); await r.clic(".tabs #bInicio"); await r.espera(400); await r.hasta("#home.on #hMenu", tocar=True)
+    await r.clic("#hMenu"); await r.clic(".tabs #bOp"); await r.hasta("#sheet.on"); await r.clic("#sheet .shh .close"); await r.hasta("#home.on #hMenu", tocar=True)
     for e in ("suave", "noche"): await r.clic("#hEst"); await r.ver("inicio-estilo-" + e, "#home.on.home")
     await r.clic("#hEst"); await r.clic("#hProg"); await r.ver("progreso-vacio", "#prSheet .prk")
     for v in ("ape", "rep"): await r.clic(f'#prTab [data-v="{v}"]'); await r.ver("progreso-vacio-" + v, f'#prSheet .prb.on[data-p="{v}"]')
@@ -299,6 +306,8 @@ async def t_esc(r):
         r.anota("esc-" + nombre, [])
     for go in ("bOp", "cas", "bEst", "bEx", "bReset", "bPlan", "bAna"): await r.entra(go); await va("inicio-" + go, inicio)
     await va("en-el-inicio", inicio)
+    await r.clic("#hMenu"); await va("menu-del-inicio", (inicio, "body.menu"))
+    await r.clic("#hMenu"); await r.clic("#home .hcab"); await r.espera(400); await r.hasta("#bMenu,#rivSeg"); r.anota("caballo-con-menu", ["quedó abierto el menú"] if await r.js("()=>document.body.classList.contains('menu')") else []); await r.clic(".top .logo"); await r.hasta(inicio)
     await r.clic("#hProg"); await r.clic("#prMom"); await r.hasta("#vc.on", 15000); await va("video", ("#prSheet.on #prX", "#vc.on"), inicio)
     await r.entra("bEst"); await r.hasta("#cmSheet .cmesc"); await r.clic('[data-niv="2"]'); await r.js("()=>document.querySelector('.cmesc [data-es=colle]').click()"); await r.clic("#cmVerE")
     await r.hasta("#l3 [data-a=ver]:not([disabled])", 40000); await r.clic("#l3 [data-a=lista]"); await va("videoclase", ("#l3 [data-a=ver]", "#l3 .ct-m.on"), ("#cmVerE", "#l3"), "#cmSheet .cmesc", inicio)
@@ -385,7 +394,7 @@ async def t_aparatos(r):
         junto.update(z=7, m=[2]); igual("despues-uno", await r.js(lee), junto); igual("despues-otro", await b.js(lee), junto)
         # se junta solo: avanzar en uno, sin tocar nada, llega al otro
         await r.js("()=>__cm.f.cmSuma('z')"); await r.espera(5200); await b.js("()=>__nb.sync()"); igual("solo", (await b.js(lee))["z"], 8)
-        await r.clic("#nbX"); await r.hasta("#prSheet.on #prX"); await r.clic("#prX"); await r.hasta("#home.on [data-go]"); await b.clic("#nbX"); await b.hasta("#rivSeg")
+        await r.clic("#nbX"); await r.hasta("#prSheet.on #prX"); await r.clic("#prX"); await r.hasta("#home.on [data-go]"); igual("nombre-en-el-inicio", await r.js("()=>document.querySelector('#hCtaL').textContent"), yo.split("@")[0]); await b.clic("#nbX"); await b.hasta("#rivSeg")
         # una copia en un archivo se junta, no reemplaza
         copia = json.dumps({"app": "ajedrez-progreso", "fecha": "2026-12-20T10:00:00Z", "nivel": 1200, "datos": {"ajedrez-camino": json.dumps(cam([1, 3], "torre-7", 1))}})
         await r.clic("#hProg"); await r.clic("#prApa"); await r.pg.set_input_files("#bkF", {"name": "copia.txt", "mimeType": "text/plain", "buffer": copia.encode()}); await r.clic("#prSi"); await r.espera(2500); await r.hasta("#home.on [data-go]", 15000)
