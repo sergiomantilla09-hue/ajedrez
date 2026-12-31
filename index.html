@@ -2415,11 +2415,12 @@ function estBind(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f},e=S.est;on(
 // ---- lecciones animadas (DISENO 5.4q): el motor se baja solo al abrir la primera ----
 const VOZ_LECC="voz/lecciones/";let LAS=null;const lecData=()=>LAS?Promise.resolve(LAS):fetchT("animadas/indice.json",9000).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>LAS=d);
 // 2 = vista hasta el final. El motor de las videoclases guardaba 1 al terminar y por eso ninguna contaba como vista
+const vdNum=()=>+hoyKey().replace(/-/g,""); // el día en que se terminó cada videoclase: se anuncia una por día
 const lecVio=id=>store.get("ajedrez-animadas",{})[id]?2:0;
 let lecCorre=null;const LECCION=window.LECCION={tiene:id=>!!(LAS&&LAS.some(x=>x.id===id)),lista:lecData,vista:lecVio,motor:()=>lecCorre,cerrar(){if(lecCorre){try{lecCorre.cierra()}catch(e){}lecCorre=null}const c=$("l3");if(c)c.remove()},
   async abrir(id,al){try{await lecData()}catch(e){toast("No pude cargar la lección. Revisa la conexión.",2200);return false}const L=LAS.find(x=>x.id===id);if(!L)return false;
     LECCION.cerrar();if(T.on)tourStop();stopDemo();try{speechSynthesis.cancel()}catch(e){}const c=document.createElement("div");c.id="l3";c.className="on";c.setAttribute("role","dialog");c.setAttribute("aria-label",L.n);c.innerHTML=`${CAB}<p>Preparando el tablero…</p>${cerrar("l3X")}`;document.body.appendChild(c);const fuera=()=>{LECCION.cerrar();if(al)al(lecVio(id))},jugar=()=>{LECCION.cerrar();if($("home").classList.contains("on"))homeClose();$("esSheet").classList.remove("on");$("cmSheet").classList.remove("on");cmData().then(()=>cmDe("e-"+id)?cmReto("e-"+id):estPlay(id)).catch(()=>estPlay(id))};$("l3X").onclick=fuera;
-    try{const[m,d]=await Promise.all([import("./animadas/motor.js"),fetchT("animadas/"+id+"-"+L.h+".json",12000).then(r=>{if(!r.ok)throw 0;return r.json()})]);if(!c.isConnected)return false;const k=await m.abrir(c,d,{audio:VOZ_LECC+id+"-"+L.h+".m4a",cerrar:fuera,marca:CAB,piezas:{arte:ART,detalle:DET},estilo:store.get("ajedrez-video-estilo","clasico"),alEstilo:n=>store.set("ajedrez-video-estilo",n),...(L.e?{fin:[{t:"Practicar en el tablero",f:jugar}],desde:(store.get("ajedrez-video",{}))[id]||0,avance:t=>{const A=store.get("ajedrez-video",{});A[id]=Math.round(t);store.set("ajedrez-video",A)}}:{}),alTerminar:g=>{const A=store.get("ajedrez-animadas",{});A[id]=2;store.set("ajedrez-animadas",A)}});if(!c.isConnected){k.cierra();return false}lecCorre=k;c.querySelector("p").remove();$("l3X").remove();c.querySelector(":scope>.logo").remove();return true}
+    try{const[m,d]=await Promise.all([import("./animadas/motor.js"),fetchT("animadas/"+id+"-"+L.h+".json",12000).then(r=>{if(!r.ok)throw 0;return r.json()})]);if(!c.isConnected)return false;const k=await m.abrir(c,d,{audio:VOZ_LECC+id+"-"+L.h+".m4a",cerrar:fuera,marca:CAB,piezas:{arte:ART,detalle:DET},estilo:store.get("ajedrez-video-estilo","clasico"),alEstilo:n=>store.set("ajedrez-video-estilo",n),...(L.e?{fin:[{t:"Practicar en el tablero",f:jugar}],desde:(store.get("ajedrez-video",{}))[id]||0,avance:t=>{const A=store.get("ajedrez-video",{});A[id]=Math.round(t);store.set("ajedrez-video",A)}}:{}),alTerminar:g=>{const A=store.get("ajedrez-animadas",{});if(!A[id]){const F=store.get("ajedrez-videofecha",{});F[id]=vdNum();store.set("ajedrez-videofecha",F)}A[id]=2;store.set("ajedrez-animadas",A)}});if(!c.isConnected){k.cierra();return false}lecCorre=k;c.querySelector("p").remove();$("l3X").remove();c.querySelector(":scope>.logo").remove();return true}
     catch(e){console.error(e);if(c.isConnected)c.querySelector("p").textContent="No pude abrir la lección. Revisa la conexión y prueba otra vez.";return false}}};
 lecData().catch(()=>{});
 async function openEst(){try{await estData()}catch(e){toast("No pude cargar las lecciones. Revisa la conexión.",2200);return}
@@ -4773,16 +4774,17 @@ window.__lr={topple:()=>{const k=document.querySelector(".board .pc[data-p=\"K\"
 hoyPaint();
 homeOpen();
 // ---- la videoclase pendiente (DISENO 5.4r): una ventana cada vez que se entra a la app, mientras quede una sin ver; el reto pendiente, una vez al día ----
-// la más nueva sin ver; si ya las viste todas, la primera con el reto a medias; si no hay nada pendiente, no sale
-async function vdCual(){await cmData();const L=(await lecData()).filter(x=>x.e&&cmEs(x.id)),c=cmGet(),or=CMD.flatMap(t=>t.E.map(e=>e.id)),i=x=>or.indexOf(x.id);
-  const nu=L.filter(x=>lecVio(x.id)<2).sort((a,b)=>b.f.localeCompare(a.f)||i(a)-i(b))[0];if(nu)return{L:nu,e:cmEs(nu.id),nu:L.filter(x=>lecVio(x.id)<2).length};
-  const q=L.filter(x=>{const s=cmDe("e-"+x.id);return s&&!cmOk(s,c)}).sort((a,b)=>i(a)-i(b))[0];return q?{L:q,e:cmEs(q.id)}:null}
+// una al día y en el orden de El Ascenso: una ya hecha que va más adelante (el Colle) espera a que estén listas las de antes. Sin videoclase que toque, el primer reto a medias
+async function vdCual(){await cmData();const L=await lecData(),c=cmGet(),va=[];
+  for(const e of CMD.flatMap(t=>t.E))if(!e.lab){const l=L.find(x=>x.e&&x.id===e.id);if(!l)break;va.push({L:l,e})}
+  const nu=va.find(x=>lecVio(x.L.id)<2);if(nu&&!Object.values(store.get("ajedrez-videofecha",{})).includes(vdNum()))return{...nu,nu:1};
+  return va.find(x=>{const q=cmDe("e-"+x.L.id);return q&&lecVio(x.L.id)>1&&!cmOk(q,c)})||null}
 const vdOcupado=()=>document.hidden||CM.run||T.on||VC.on||$("l3")||rjOn()&&!finGame()||document.querySelector(".updbar,.sheet.on,.rev.on,.surp.on,.lpw.on,.promo.on,.cdown.on");
 let vdVa=false,vdYa=false,vdSal=0;async function vdDia(){if(vdVa||vdYa||window.__sinVd||vdOcupado())return;vdVa=true;
   try{const v=await vdCual();if(v&&(v.nu||store.get("ajedrez-videodia","")!==hoyKey())&&!vdOcupado())vdAbre(v)}catch(e){}vdVa=false}
 function vdAbre({L,e,nu}){const sh=$("vdSheet"),se=(store.get("ajedrez-video",{}))[e.id]||0,listo=()=>{vdYa=true;store.set("ajedrez-videodia",hoyKey());sh.classList.remove("on")};
-  sh.querySelector(".sh").innerHTML=`<div class="shh">${CAB}<h2 class="k-recree">${IC.play}${nu&&L.f<hoyKey()?"Videoclase sin ver":"Videoclase del día"}</h2>${cerrar("vdX")}</div>${cmCuadro(e.t-1)}
-  <div class="vdt"><small>Nivel ${e.t}${e.n?` · Lección ${e.n}`:""} · ${Math.max(1,Math.round(L.s/60))} min</small><b>${esc(e.ti)}</b></div><p>${nu?se>20?`La dejaste en ${Math.floor(se/60)}:${String(Math.floor(se%60)).padStart(2,"0")}. Sigue desde ahí.`:esc(e.pl)+".":"Ya la viste. Te falta completar su reto."}${nu>1?` <b>Tienes ${nu} videoclases sin ver.</b>`:""}</p>
+  sh.querySelector(".sh").innerHTML=`<div class="shh">${CAB}<h2 class="k-recree">${IC.play}Videoclase del día</h2>${cerrar("vdX")}</div>${cmCuadro(e.t-1)}
+  <div class="vdt"><small>Nivel ${e.t}${e.n?` · Lección ${e.n}`:""} · ${Math.max(1,Math.round(L.s/60))} min</small><b>${esc(e.ti)}</b></div><p>${nu?se>20?`La dejaste en ${Math.floor(se/60)}:${String(Math.floor(se%60)).padStart(2,"0")}. Sigue desde ahí.`:esc(e.pl)+".":"Ya la viste. Te falta completar su reto."}</p>
   <button class="btn" id="vdVer">${IC.play}${nu?"Mírala ahora":"Ir a su reto"}</button><button class="btn k k-cerrar" id="vdNo">Más tarde</button>`;
   sh.classList.add("on");sh.onclick=ev=>{const q=x=>ev.target.closest(x);if(ev.target===sh||q("#vdX,#vdNo"))return listo();if(q("[data-gr]"))return gmAbre(q("[data-gr]").dataset.gr);if(!q("#vdVer"))return;listo();snd("whoosh");
     const va=async()=>{DE.cmSheet=homeOpen;await openCam(null,null,"est");CM.tab="cam";CM.niv=e.t===cmGet().a?0:e.t;CM.y=null;cmPinta();const f=$("cmSheet").querySelector(`[data-es="${e.id}"]`);if(f)requestAnimationFrame(()=>{f.scrollIntoView({block:"center"});f.classList.add("nueva")})};
@@ -4807,7 +4809,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="127";
+const APPV="129";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}
