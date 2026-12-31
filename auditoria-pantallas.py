@@ -8,7 +8,7 @@
 #   tramo: una parte del recorrido (ver TRAMOS, al final), para revisar rápido lo que se está cambiando
 # Los tramos son independientes y corren a la vez (A_LA_VEZ=4 por defecto): si uno se rompe, los demás siguen.
 # En GitHub corre sola con cada cambio: .github/workflows/pantallas.yml
-import asyncio, contextlib, re, subprocess, time, sys, os, json, socket
+import asyncio, base64, contextlib, hashlib, re, subprocess, time, sys, os, json, socket, urllib.parse, urllib.request
 from playwright.async_api import async_playwright
 AQUI = os.path.dirname(os.path.abspath(__file__))
 # (ancho, alto, borde de arriba, borde de abajo): la app instalada usa toda la pantalla y respeta esos bordes
@@ -330,21 +330,40 @@ async def t_datos(r):
         igual("pgn-" + nombre, await r.js("p=>{try{return __fin.lee(p).moves.join(' ')}catch(e){return e.message}}", pgn), debe)
     igual("pgn-malo", await r.js("()=>{try{return __fin.lee('1. e4 e5 2. Ke3').moves.join(' ')}catch(e){return e.message}}"), "No entiendo la jugada «Ke3» (jugada 3)")
 async def t_aparatos(r):
-    """Con un código, dos aparatos quedan con el mismo avance y ninguno pisa al otro (DISENO.md 5b.4). La nube es de mentira; con NUBE_PRUEBA=http://localhost:8787 se usa el guardado de verdad."""
-    nube = {}; real = os.environ.get("NUBE_PRUEBA"); corta = [False]
+    """Entrando con el mismo correo, dos aparatos quedan con el mismo avance y ninguno pisa al otro (DISENO.md 5b.4). Google y la nube son de mentira; con NUBE_PRUEBA=http://127.0.0.1:8799 se usa el guardado de verdad (ver nube-avances/prueba.mjs)."""
+    nube = {}; boletos = {}; real = os.environ.get("NUBE_PRUEBA"); corta = [False]; yo = f"yo-{time.time_ns()}@x.co"
     async def sirve(q):
-        k = q.request; c = k.headers.get("authorization", ""); v = int(k.headers.get("x-version") or 0); h = {"access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type, x-version", "access-control-allow-methods": "GET, PUT", "access-control-expose-headers": "x-version"}
+        k = q.request; ruta = k.url.split("nube.prueba")[1]; c = k.headers.get("authorization", "")[7:].split(":")[0]; v = int(k.headers.get("x-version") or 0); h = {"access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type, x-version", "access-control-allow-methods": "GET, PUT, POST, DELETE", "access-control-expose-headers": "x-version"}
         if corta[0]: return await q.abort()
-        if real: return await q.fulfill(response=await q.fetch(url=real + "/avance"))
+        if real: return await q.fulfill(response=await q.fetch(url=real + ruta))
         if k.method == "OPTIONS": return await q.fulfill(status=204, headers=h)
+        if ruta == "/entrar": d = json.loads(base64.urlsafe_b64decode(json.loads(k.post_data)["credencial"].split(".")[1] + "==")); boletos[d["nonce"]] = d["email"]; return await q.fulfill(headers=h, json={"correo": d["email"]})
+        if ruta == "/boleto": m = boletos.pop(hashlib.sha256(json.loads(k.post_data)["secreto"].encode()).hexdigest(), None); return await (q.fulfill(headers=h, json={"c": m + ":x", "m": m, "u": m}) if m else q.fulfill(status=204, headers=h))
+        if ruta == "/salir": return await q.fulfill(status=204, headers=h)
+        if ruta == "/cuenta": nube.pop(c, None); return await q.fulfill(status=204, headers=h)
+        if c == "cerrada": return await q.fulfill(status=401, headers=h)
         d = nube.get(c)
         if k.method == "GET": return await q.fulfill(status=404 if not d else 304 if d[0] == v else 200, headers={**h, **({"x-version": str(d[0])} if d else {})}, body=d[1] if d and d[0] != v else "")
         if (d[0] if d else 0) != v: return await q.fulfill(status=409, headers=h)
         nube[c] = (v + 1, k.post_data); await q.fulfill(status=200, headers={**h, "x-version": str(v + 1)})
-    async def pagina(q):
-        with open(os.path.join(AQUI, "index.html"), encoding="utf8") as f: await q.fulfill(content_type="text/html", body=re.sub(r'const NUBE="[^"]*"', 'const NUBE="https://nube.prueba"', f.read(), count=1))
+    config = lambda q: q.fulfill(content_type="text/javascript", body='window.CUENTA={nube:"https://nube.prueba",google:"prueba"}')
     async def aparato(x, datos):
-        await x.abre(datos); await x.pg.route("https://nube.prueba/**", sirve); await x.pg.route("**/index.html", pagina); await x.pg.reload(); await x.js(MIRA); await x.hasta("#home.on [data-go]", 15000)
+        await x.abre(datos); await x.ctx.route("https://nube.prueba/**", sirve); await x.ctx.route("https://accounts.google.com/**", lambda q: q.fulfill(content_type="text/html", body="Google")); await x.pg.unroute_all(); await x.pg.route("**/cuenta.js", config); await x.pg.reload(); await x.js(MIRA); await x.hasta("#home.on [data-go]", 15000)
+    async def credencial(correo, n):
+        if real: return await asyncio.to_thread(lambda: urllib.request.build_opener(urllib.request.ProxyHandler({})).open(f"http://127.0.0.1:8798/firma?email={correo}&nonce={n}").read().decode())
+        return "x." + base64.urlsafe_b64encode(json.dumps({"email": correo, "nonce": n}).encode()).decode().rstrip("=") + ".x"
+    async def vuelve(x, correo, propio):
+        """Toca «Entrar con Google», elige el correo y vuelve a la app: en el mismo navegador, o en otro, como en la app del ícono del iPhone."""
+        u = urllib.parse.parse_qs(urllib.parse.urlparse(await x.js("()=>document.querySelector('#nbG').href")).query); n = u["nonce"][0]
+        if u["response_type"] != ["id_token"] or not u["redirect_uri"][0].endswith("/entrar.html"): r.anota("aparatos-google", [f"dirección rara: {u}"])
+        async with x.ctx.expect_page() as nueva: await x.clic("#nbG")
+        await (await nueva.value).close(); await x.hasta("#nbVu"); num = await x.js("()=>document.querySelector('.nbc').textContent")
+        otro = x.ctx if propio else await x.nav.new_context(viewport={"width": x.W, "height": x.H}); pg = await otro.new_page(); await pg.route("**/cuenta.js", config); await pg.route("https://nube.prueba/**", sirve)
+        await pg.goto(f"http://localhost:{x.puerto}/entrar.html#id_token={await credencial(correo, n)}&state=x")
+        if not propio: igual("numero", await pg.text_content(".n"), num); await pg.click("button:not(.no)")
+        await pg.wait_for_function("()=>document.querySelector('#t').textContent==='Listo'", timeout=8000); igual("sin-credencial-en-la-direccion", "#" in pg.url, False)
+        if x.cap: await pg.screenshot(path=f"{x.cap}/{x.tag}-entrar-{'propio' if propio else 'otro'}.png")
+        await (pg.close() if propio else otro.close())
     lee = "()=>{const d=__nb.lee(),c=d['ajedrez-camino']||{p:{},n:{}};return{g:(c.p['e-colle']||{}).g,p:Object.keys(c.p).sort(),z:((c.n||{})[1]||{}).z||0,m:(d['ajedrez-guardadas']||[]).map(x=>x.id),v:d['ajedrez-animadas']}}"
     def igual(nombre, hay, debe): r.anota("aparatos-" + nombre, [] if hay == debe else [f"quedó {hay} y debía ser {debe}"])
     cam = lambda g, otro, z: {"v": 2, "p": {"e-colle": {"r": 0, "f": 0, "t": 1, "g": g}, otro: {"ok": 1, "r": 0, "f": 0, "t": 1, "due": 9e12, "g": [3]}}, "e": {}, "n": {"1": {"z": z}}, "a": 1, "r": 0}
@@ -353,12 +372,10 @@ async def t_aparatos(r):
     b = Rec(r.nav, r.puerto, r.tam, r.tema, r.tramo, r.cap)
     try:
         await aparato(b, {"ajedrez-camino": cam([1, 2], "philidor", 2), "ajedrez-animadas": {"seguras": 2}, "ajedrez-guardadas": G(2)})
-        await r.clic("#hProg"); await r.ver("aparatos-progreso", "#prApa"); await r.clic("#prApa"); await r.ver("aparatos", "#nbSheet #nbCr"); await r.clic("#nbCr"); await r.hasta("#nbCo"); await r.espera(500); await r.ver("aparatos-codigo", "#nbCo")
-        await r.clic("#nbNo"); await r.ver("aparatos-desconectar", "#prSheet #prSi"); await r.clic("#prNo"); cod = await r.js("()=>document.querySelector('.nbc').textContent")
-        await b.entra("bReset"); await b.ir("bApa"); await b.clic("#nbTe"); await r.espera(200)
-        await b.clic("#nbOk"); igual("codigo-corto", await b.js("()=>document.querySelector('#nbMal').textContent"), "El código tiene 16 letras y números. Aquí hay 0.")
-        await b.pg.fill("#nbCod", "0000-0000-0000-0000"); await b.clic("#nbOk"); await b.espera(500); igual("codigo-ajeno", await b.js("()=>document.querySelector('#nbMal').textContent"), "Ese código no existe. Revísalo en el otro aparato.")
-        r.malas += b.malas; b.malas = []; await b.ver("aparatos-escribir", "#nbOk"); await b.pg.fill("#nbCod", cod.lower()); await b.clic("#nbOk"); await b.hasta("#nbCo", 9000); await b.pg.wait_for_function("()=>__nb.cfg().h"); await r.clic("#nbYa"); await r.espera(700)
+        await r.clic("#hProg"); await r.ver("aparatos-progreso", "#prApa"); await r.clic("#prApa"); await r.ver("aparatos", "#nbSheet #nbG[href]"); await vuelve(r, yo, True); await r.hasta("#nbYa", 9000); await r.pg.wait_for_function("()=>__nb.cfg().h"); await r.ver("aparatos-dentro", "#nbYa")
+        await r.clic("#nbNo"); await r.ver("aparatos-salir", "#prSheet #prSi"); await r.clic("#prNo")
+        await b.entra("bReset"); await b.ir("bApa"); await b.hasta("#nbG[href]"); await b.js("()=>document.querySelector('#nbG').addEventListener('click',e=>e.preventDefault())"); await b.clic("#nbG"); await b.ver("aparatos-esperando", "#nbVu"); await b.clic("#nbVu"); await b.hasta("#nbG[href]")
+        await vuelve(b, yo, False); await b.hasta("#nbYa", 9000); await b.pg.wait_for_function("()=>__nb.cfg().h"); await r.clic("#nbYa"); await r.espera(700)
         junto = {"g": [3, 2], "p": ["e-colle", "lucena", "philidor"], "z": 4, "m": [2, 1], "v": {"pensar": 2, "seguras": 2}}
         igual("el-primero", await r.js(lee), junto); igual("el-segundo", await b.js(lee), junto)
         # los dos avanzan sin internet; al volver, cuenta lo de ambos y lo borrado se queda borrado
@@ -374,7 +391,17 @@ async def t_aparatos(r):
         await r.clic("#hProg"); await r.clic("#prApa"); await r.pg.set_input_files("#bkF", {"name": "copia.txt", "mimeType": "text/plain", "buffer": copia.encode()}); await r.clic("#prSi"); await r.espera(2500); await r.hasta("#home.on [data-go]", 15000)
         q = await r.js(lee); igual("copia", [q["g"], q["p"], q["z"]], [[3, 3], ["e-colle", "lucena", "philidor", "torre-7"], 8])
         await r.js(MIRA); await r.entra("bReset"); await r.ir("bApa");  # juntar la copia recarga la página: se vuelve a anotar lo que se toca
-        await r.ver("aparatos-menu", "#nbSheet #nbCo"); await r.clic("#nbX"); await r.hasta("#rivSeg")
+        await r.ver("aparatos-menu", "#nbSheet #nbYa")
+        # la copia en un archivo no lleva la sesión; si la sesión se cierra, el avance sigue aquí y se vuelve a entrar; con otra cuenta, pregunta antes de juntar
+        igual("copia-sin-sesion", await r.js("()=>Object.keys(__nb.copia().datos).filter(k=>/nube|boleto/.test(k))"), [])
+        await r.js("()=>{const c=__nb.cfg();c.c='cerrada'+(c.c.length>40?'x'.repeat(36):'');localStorage.setItem('ajedrez-nube',JSON.stringify(c));return __nb.sync()}"); await r.ver("aparatos-cerrada", "#nbG[href]"); igual("cerrada", (await r.js(lee))["z"], 8)
+        await vuelve(r, "otra-" + yo, True); await r.ver("aparatos-otra-cuenta", "#prSheet #prSi", 9000); await r.clic("#prNo"); await r.hasta("#nbG[href]"); igual("otra-cuenta", await r.js("()=>__nb.cfg()"), None)
+        # borrar la cuenta la quita de internet y deja el avance en el aparato
+        await b.ir("bApa"); await b.hasta("#nbYa", 9000); await b.clic("#nbBo"); await b.ver("aparatos-borrar", "#prSheet #prSi"); await b.clic("#prSi"); await b.hasta("#nbG[href]", 9000); igual("borrada", [await b.js("()=>__nb.cfg()"), (await b.js(lee))["z"]], [None, 8]); real or igual("borrada-de-la-nube", yo in nube, False)
+        pg = await r.ctx.new_page(); await pg.goto(f"http://localhost:{r.puerto}/privacidad.html"); igual("privacidad", "Borrar mi cuenta" in await pg.inner_text("main") and await pg.evaluate("()=>document.documentElement.scrollWidth<=innerWidth"), True)
+        if r.cap: await pg.screenshot(path=f"{r.cap}/{r.tag}-privacidad.png", full_page=True)
+        await pg.close()
+        await r.clic("#nbX"); await r.hasta("#rivSeg")
     finally: r.malas += b.malas; r.errs += b.errs; await b.cierra()
 async def t_flechas(r):
     """Las flechas del teclado recorren las jugadas, y no estorban al escribir ni con una ventana encima."""

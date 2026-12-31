@@ -1,0 +1,17 @@
+// Publicación en Cloudflare (ver nube/MUDANZA.md). Mientras nadie corra "wrangler deploy", este archivo no hace nada.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "ajedrez",
+  "main": "nube/worker.js",
+  "compatibility_date": "2026-12-28",
+  "workers_dev": true,
+  "preview_urls": false,
+  "build": { "command": "sh nube/preparar.sh" },
+  "assets": {
+    "directory": "./dist",
+    // "none" sirve index.html tal cual, sin redirigir: sw.js guarda "./index.html" y una página redirigida no abre sin internet
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "binding": "ASSETS"
+  }
+}

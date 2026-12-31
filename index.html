@@ -403,7 +403,7 @@ body.vmon .pl{display:flex;max-height:none;overflow-x:auto;overflow-y:hidden;gap
 .lvb{background:var(--panel2);color:var(--ink);border-radius:99px;padding:5px 11px;font-size:13px;font-weight:700}.lvb b{color:inherit}
 .lvbox{text-align:center;margin:8px 0 12px}.lvbox b{display:block;font-size:46px;line-height:1.05;font-weight:900;color:var(--acc)}.lvbox span{font-size:14px;color:var(--soft)}
 .lvst{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:9px}.lvst .btn{padding:0 4px;font-size:16px}#lvOk:disabled{opacity:.45}
-.lvsep{height:1px;background:var(--panel2);margin:15px 0 12px}.lvp{margin:0 0 10px;font-size:13.5px;line-height:1.4;color:var(--soft)}.lvp b{color:var(--ink)}#pzSheet .row .btn,#nbSheet .row .btn{font-size:14.5px;padding:0 8px}#nbSheet{z-index:125}#nbSheet .sh{height:auto;max-width:560px;padding:18px}#nbSheet .row{margin-bottom:8px}.nbc{margin:0 0 10px;padding:12px 6px;border-radius:14px;background:var(--panel2);text-align:center;font-size:clamp(17px,5.4vw,25px);font-weight:900;letter-spacing:.04em;white-space:nowrap;user-select:all;-webkit-user-select:all}
+.lvsep{height:1px;background:var(--panel2);margin:15px 0 12px}.lvp{margin:0 0 10px;font-size:13.5px;line-height:1.4;color:var(--soft)}.lvp b{color:var(--ink)}#pzSheet .row .btn,#nbSheet .row .btn{font-size:14.5px;padding:0 8px}#nbSheet{z-index:125}#nbSheet .sh{height:auto;max-width:560px;padding:18px}#nbSheet .row{margin-bottom:8px}#nbG{text-decoration:none}#nbSheet .lvp a,.nbpie button{color:var(--soft);font:inherit;font-weight:700;text-decoration:underline;background:none;border:0;padding:6px 2px;box-shadow:none}.nbpie{text-align:center}#nbSheet .lvp{overflow-wrap:anywhere}.nbc{margin:0 0 10px;padding:12px 6px;border-radius:14px;background:var(--panel2);text-align:center;font-size:clamp(17px,5.4vw,25px);font-weight:900;letter-spacing:.04em;white-space:nowrap;user-select:all;-webkit-user-select:all}
 #gdSheet .sh{height:auto!important;max-width:560px!important;grid-template-rows:auto minmax(0,1fr) auto!important}
 .gdl{display:grid;gap:6px;align-content:start}.gdr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
 .gdo{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:10px;text-align:left;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.06)}
@@ -615,7 +615,7 @@ details.sum{font-size:14px}details.sum summary{font-weight:700;color:var(--soft)
   <button class="mb k k-recree" id="bEst"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Estudiar</span></button>
   <button class="mb k k-analizar" id="bAna"><svg class="i" aria-hidden="true"><use href="#i-ana"/></svg><span>Analizar</span></button>
   <button class="mb k k-plan" id="bPlan"><svg class="i" aria-hidden="true"><use href="#i-voz"/></svg><span>Juego guiado</span></button>
-  <button class="mb k k-voz" id="bVozM"><svg class="i" aria-hidden="true"><use href="#i-voz"/></svg><span>Voz</span></button><button class="mb k k-ojo" id="bEstilo"><svg class="i" aria-hidden="true"><use href="#i-ojo"/></svg><span id="estLbl">Estilo: clásico</span></button><button class="mb k k-ojo" id="bPant"><svg class="i" aria-hidden="true"><use href="#i-ojo"/></svg><span id="pantLbl">Pantalla: siempre encendida</span></button><button class="mb k k-paso" id="bApa"><svg class="i" aria-hidden="true"><use href="#i-aparatos"/></svg><span>Tus aparatos</span></button>
+  <button class="mb k k-voz" id="bVozM"><svg class="i" aria-hidden="true"><use href="#i-voz"/></svg><span>Voz</span></button><button class="mb k k-ojo" id="bEstilo"><svg class="i" aria-hidden="true"><use href="#i-ojo"/></svg><span id="estLbl">Estilo: clásico</span></button><button class="mb k k-ojo" id="bPant"><svg class="i" aria-hidden="true"><use href="#i-ojo"/></svg><span id="pantLbl">Pantalla: siempre encendida</span></button><button class="mb k k-paso" id="bApa"><svg class="i" aria-hidden="true"><use href="#i-aparatos"/></svg><span>Tu cuenta</span></button>
 </nav>
 
 <style>
@@ -1281,7 +1281,7 @@ button,select,summary,[role=button]{--hve:1.03;--hun:.94}
   <div class="row" style="gap:8px"><button class="btn k k-sorpresa" id="bSurpC" style="flex:1"><svg class="i" aria-hidden="true"><use href="#i-dado"/></svg>Sorpresa</button><button class="btn k k-explica" id="bCasVid" style="flex:1.4"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Repaso en video</button></div>
   <button class="btn k k-explica" id="bCelVid" style="width:100%"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Celadas clásicas en video</button>
   <div class="list grid" id="casList"></div></div></div>
-<div class="sheet" id="cmSheet"><div class="sh cmsh"></div></div><div class="sheet" id="trSheet" role="dialog" aria-label="Trofeos"><div class="sh trsh noche"></div></div><div class="sheet" id="gmSheet" role="dialog" aria-label="Gran maestro"><div class="sh gmsh noche"></div></div><div class="sheet" id="vdSheet" role="dialog" aria-label="Videoclase del día"><div class="sh vdsh noche"></div></div><div class="sheet" id="esSheet"><div class="sh essh"></div></div><div class="sheet" id="prSheet"><div class="sh prsh"></div></div><div class="sheet" id="pzSheet"><div class="sh" style="height:auto;max-width:560px;padding:18px"></div></div><div class="sheet" id="nbSheet" role="dialog" aria-label="Tus aparatos"><div class="sh"></div></div><div class="sheet" id="gdSheet"><div class="sh gdsh"></div></div>
+<div class="sheet" id="cmSheet"><div class="sh cmsh"></div></div><div class="sheet" id="trSheet" role="dialog" aria-label="Trofeos"><div class="sh trsh noche"></div></div><div class="sheet" id="gmSheet" role="dialog" aria-label="Gran maestro"><div class="sh gmsh noche"></div></div><div class="sheet" id="vdSheet" role="dialog" aria-label="Videoclase del día"><div class="sh vdsh noche"></div></div><div class="sheet" id="esSheet"><div class="sh essh"></div></div><div class="sheet" id="prSheet"><div class="sh prsh"></div></div><div class="sheet" id="pzSheet"><div class="sh" style="height:auto;max-width:560px;padding:18px"></div></div><div class="sheet" id="nbSheet" role="dialog" aria-label="Tu cuenta"><div class="sh"></div></div><div class="sheet" id="gdSheet"><div class="sh gdsh"></div></div>
 <div class="sheet" id="foSheet"><div class="sh fosh"></div></div><input type="file" id="foCam" accept="image/*" capture="environment" hidden><input type="file" id="foGal" accept="image/*" hidden>
 <div class="sheet" id="prSheet"><div class="sh prsh"></div></div><div class="sheet" id="vzSheet"><div class="sh vzsh"></div></div>
 <div class="vmcard" id="vmCard"><div class="vmtop"><span class="vmdot"></span><small id="vmHear">Te escucho… di tu jugada</small><button class="k k-sonido" id="vmTalk" aria-label="Leer en voz alta"><svg class="i" aria-hidden="true"><use href="#i-sound"/></svg></button><button class="k k-cerrar" id="vmOff" aria-label="Apagar la voz"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="vmmove" id="vmMove"><div class="vmring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="vmbg"/><circle cx="22" cy="22" r="19" class="vmfg" id="vmFg"/></svg><b id="vmN">3</b></div><div class="vmtxt"><b id="vmSay"></b><small id="vmSan"></small></div></div><div class="vmbtns" id="vmBtns"><button class="btn k k-borrar" id="vmNo"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>No, para</button><button class="btn" id="vmYes"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Jugar ya</button></div><small class="vmhelp" id="vmHelp">Di «no» o «para» para cancelar · «dale» para jugar ya</small></div>
@@ -1349,6 +1349,7 @@ setTimeout(run,900)})();
 </script>
 <script src="wintr.js"></script>
 <script src="avances.js"></script>
+<script src="cuenta.js"></script>
 <script src="rough.js"></script>
 <script>
 {
@@ -4435,7 +4436,7 @@ const CLAS=[["c01","El sacrificio de dama de Morphy","Paulsen – Morphy","Nueva
 window.__pz=()=>S.pz&&{id:S.pz.id,sol:S.pz.sol,step:S.pz.step,done:S.pz.done,white:S.pz.white,flip:S.flip,r:S.pz.rating};window.__rating=()=>pzR();
 const pzCfg=()=>"";
 // Tu nivel: se puede fijar a mano, y guardar o recuperar una copia de todo el progreso (el iPhone borra lo guardado si se quita el ícono)
-const BK_NO=["ajedrez-cache","ajedrez-analisis","ajedrez-pz-reserva","ajedrez-camino-reserva","ajedrez-nube","ajedrez-nube-base"];
+const BK_NO=["ajedrez-cache","ajedrez-analisis","ajedrez-pz-reserva","ajedrez-camino-reserva","ajedrez-nube","ajedrez-nube-base","ajedrez-nube-de","ajedrez-boleto"];
 const bkMake=()=>{const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("ajedrez-")&&!BK_NO.includes(k))d[k]=localStorage.getItem(k)}return{app:"ajedrez-progreso",fecha:new Date().toISOString(),nivel:pzR(),datos:d}};
 async function bkSave(){const n="Ajedrez-progreso-"+new Date().toLocaleDateString("en-CA")+".txt",f=new File([JSON.stringify(bkMake())],n,{type:"text/plain"});
   try{if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});toast("Copia lista",1800);return}}catch(e){if(e&&e.name==="AbortError")return}
@@ -4445,15 +4446,15 @@ async function bkLoad(f){let j;try{j=JSON.parse(await f.text());if(j.app!=="ajed
   try{const o={};for(const k in j.datos)o[k]=JSON.parse(j.datos[k]);const U=AVANCES.une(null,nbLee(),o,cmExV2);for(const k in U)localStorage.setItem(k,JSON.stringify(U[k]));
     for(const k in j.datos)if(k.startsWith("ajedrez-")&&!BK_NO.includes(k)&&!(k in U)&&localStorage.getItem(k)===null)localStorage.setItem(k,j.datos[k])}catch(e){toast("No hubo espacio para recuperar todo",2400);return}
   store.lock=true;location.reload()}
-// ---- Tus aparatos (DISENO 5b.4): con un código, el computador y el celular comparten el avance por el guardado de nube-avances/. avances.js une; aquí se trae, se junta y se manda.
-// "ajedrez-nube" = {c: código, v: versión leída, h: resumen de lo ya mandado, t: última vez} · "ajedrez-nube-base" = en qué coincidían los aparatos (solo lo que la necesita)
-const NUBE="";
-const NB={t:null,va:null,mal:"",txt:""},NBAL="0123456789ABCDEFGHJKMNPQRSTVWXYZ",NBB=["camino","hoy","racha","repaso","repertorio","err-srs","momentos","lineas","guardadas","pz-rating","pz-fijo","usuario"].map(k=>"ajedrez-"+k);
+// ---- Tu cuenta (DISENO 5b.4): entrando con Google, el computador y el celular comparten el avance por el guardado de nube-avances/. avances.js une; aquí se trae, se junta y se manda.
+// "ajedrez-nube" = {c: sesión, m: correo, u: cuenta, v: versión leída, h: resumen de lo ya mandado, t: última vez} · "ajedrez-nube-base" = en qué coincidían los aparatos (solo lo que la necesita)
+// "ajedrez-nube-de" = última cuenta de este aparato · "ajedrez-boleto" = {s: secreto, n: su resumen, x: desde cuándo se espera a Google}
+const NUBE=window.CUENTA&&CUENTA.google?CUENTA.nube:"";
+const NB={t:null,va:null,mal:"",txt:""},NBB=["camino","hoy","racha","repaso","repertorio","err-srs","momentos","lineas","guardadas","pz-rating","pz-fijo","usuario"].map(k=>"ajedrez-"+k);
 const nbCfg=()=>store.get("ajedrez-nube",null),nbLee=()=>{const o={};AVANCES.claves.forEach(k=>{const v=store.get(k,undefined);if(v!==undefined)o[k]=v});return o};
 const nbBase=d=>Object.fromEntries(NBB.filter(k=>k in d).map(k=>[k,d[k]])),nbSuma=t=>{let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);return(h>>>0).toString(36)+t.length};
-const nbLimpia=t=>t.toUpperCase().replace(/O/g,"0").replace(/[IL]/g,"1").replace(/[^0-9A-Z]/g,""),nbVe=c=>c.match(/.{4}/g).join("-");
-const nbNuevo=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(x=>NBAL[x&31]).join("");
-const nbPide=(c,o={})=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),25000);return fetch(NUBE+"/avance",{cache:"no-store",signal:ac.signal,...o,headers:{authorization:"Bearer "+c,...o.headers}}).then(async r=>({s:r.status,v:+r.headers.get("x-version")||0,t:r.status===200?await r.text():""})).finally(()=>clearTimeout(t))};
+const nbVa=(ruta,o={},c="")=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),25000);return fetch(NUBE+ruta,{cache:"no-store",signal:ac.signal,...o,headers:{...(c?{authorization:"Bearer "+c}:{}),...o.headers}}).then(async r=>({s:r.status,v:+r.headers.get("x-version")||0,t:r.status===200?await r.text():""})).finally(()=>clearTimeout(t))},nbPide=(c,o)=>nbVa("/avance",o,c);
+const nbBorra=(...k)=>k.forEach(x=>{try{localStorage.removeItem("ajedrez-"+x)}catch(e){}});
 function nbPon(U,L){let n=0;for(const k in U)if(!AVANCES.eq(U[k],L[k])){const t=JSON.stringify(U[k]);try{localStorage.setItem(k,t)}catch(e){localStorage.removeItem("ajedrez-cache");localStorage.setItem(k,t)}n++}
   if(n){mine=store.get("ajedrez-lineas",[]);solved=store.get("ajedrez-resueltos",[]);hoyPaint();if($("cmSheet").classList.contains("on")&&CMD&&!CM.run)cmPinta();if(S.mode==="ana"&&S.ana&&S.ana.state==="input"&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName))drawAll()}return n}
 async function nbVuelta(){for(let i=0;i<5;i++){const c=nbCfg();if(!c)return;const g=await nbPide(c.c,{headers:{"x-version":String(c.v||0)}});let v=c.v||0;
@@ -4461,39 +4462,44 @@ async function nbVuelta(){for(let i=0;i<5;i++){const c=nbCfg();if(!c)return;cons
     if(g.s===200){const R=JSON.parse(g.t),L=nbLee(),U=AVANCES.une(c.v?store.get("ajedrez-nube-base",null):null,L,R,cmExV2);v=g.v;nbPon(U,L);
       // hasta que lo unido llegue a la nube, la base es lo que había en ella: si se corta aquí, la próxima vez no se cuenta nada dos veces
       const t=JSON.stringify(U);store.set("ajedrez-nube-base",nbBase(AVANCES.eq(U,R)?U:R));store.set("ajedrez-nube",{...c,v,h:AVANCES.eq(U,R)?nbSuma(t):"",t:Date.now()})}
-    else if(g.s===404)v=0;else if(g.s!==304)throw Error(g.s);
+    else if(g.s===404)v=0;else if(g.s===401){nbBorra("nube","nube-base");throw Error("sesion")}else if(g.s!==304)throw Error(g.s);
     const L=nbLee(),t=JSON.stringify(L),h=nbSuma(t),q=nbCfg();if(!q)return;if(q.h===h&&g.s!==404){store.set("ajedrez-nube",{...q,t:Date.now()});return}
     const p=await nbPide(c.c,{method:"PUT",body:t,headers:{"content-type":"application/json","x-version":String(v)}});if(!nbCfg()||nbCfg().c!==c.c)return;
     if(p.s===200){store.set("ajedrez-nube-base",nbBase(L));store.set("ajedrez-nube",{...c,v:p.v,h,t:Date.now()});return}if(p.s!==409)throw Error(p.s)}throw Error("ocupado")}
 // una sola vuelta a la vez, también entre pestañas; sin internet no molesta: lo intenta al volver
 function nbSync(){if(!NUBE||!nbCfg()||store.lock)return Promise.resolve(false);if(NB.va)return NB.va;clearTimeout(NB.t);NB.t=null;
-  return NB.va=(navigator.locks?navigator.locks.request("ajedrez-nube",nbVuelta):nbVuelta()).then(()=>{NB.mal="";return true},()=>{NB.mal="No se pudo ahora. La app lo intenta otra vez sola.";return false}).finally(()=>{NB.va=null;nbPinta()})}
+  return NB.va=(navigator.locks?navigator.locks.request("ajedrez-nube",nbVuelta):nbVuelta()).then(()=>{NB.mal="";return true},e=>{NB.mal=e&&e.message==="sesion"?"Tu sesión se cerró. Entra otra vez: tu avance sigue aquí.":"No se pudo ahora. La app lo intenta otra vez sola.";return false}).finally(()=>{NB.va=null;nbPinta()})}
 store.al=k=>{if(NUBE&&AVANCES.claves.includes(k)&&nbCfg()&&!NB.t)NB.t=setTimeout(()=>{NB.t=null;(NB.va||Promise.resolve()).then(nbSync)},4000)};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden||NB.t)nbSync()});addEventListener("online",nbSync);setInterval(()=>{if(!document.hidden)nbSync()},12e4);setTimeout(nbSync,1200);
 const nbHace=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?"hace un momento":m<60?`hace ${m} min`:"el "+new Date(t).toLocaleString("es-CO",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})};
-function nbPinta(){const e=$("nbCu"),c=nbCfg();if(!e||!$("nbSheet").classList.contains("on")||$("nbCod")&&!c)return;
-  e.innerHTML=!NUBE?"":c?`<p class="lvp"><b>${c.t?"Emparejado.":"Conectando…"}</b> En el otro aparato abre <b>Tus aparatos</b>, toca <b>Tengo un código</b> y escribe este:</p><div class="nbc">${nbVe(c.c)}</div>
-  <p class="lvp">${NB.mal||(c.t?`Última vez: ${nbHace(c.t)}. Se junta solo cada vez que avanzas.`:"")} Guarda el código como una clave: con él se ve y se cambia tu avance.</p>
-  <div class="row"><button class="btn k k-lista" id="nbCo">${IC.copiar}Copiar código</button><button class="btn k k-paso" id="nbYa">${IC.restart}Juntar ahora</button></div><div class="row"><button class="btn k k-borrar" id="nbNo">${IC.x}Desconectar este aparato</button></div><div class="lvsep"></div>`
-  :`<p class="lvp"><b>Un solo avance en todos tus aparatos.</b> Queda lo mejor de cada uno y no se borra nada. Crea el código en uno y escríbelo en el otro.</p>
-  <div class="row"><button class="btn" id="nbCr">${IC.mas}Crear código</button><button class="btn k k-paso" id="nbTe">${IC.codigo}Tengo un código</button></div><div class="lvsep"></div>`}
-function nbSheet(){const sh=$("nbSheet");sh.querySelector(".sh").innerHTML=`<div class="shh">${CAB}<h2 class="k-paso">${IC.aparatos}Tus aparatos</h2>${cerrar("nbX")}</div><div id="nbCu"></div>
-  <p class="lvp"><b>Copia en un archivo.</b> ${NUBE?"":"Sirve para pasar tu avance a otro aparato: guárdala en uno y júntala en el otro. "}Si borras el ícono de la app, el iPhone borra lo guardado${NUBE?", salvo que estés emparejado":": guarda una copia antes"}.</p>
+// ---- entrar: el aparato inventa un secreto, Google recibe solo su resumen y, cuando confirma el correo, la sesión se recoge con el secreto. Así sirve también en la app del ícono del iPhone, que no comparte nada con Safari
+const nbBol=()=>store.get("ajedrez-boleto",null),nbEsp=()=>{const b=nbBol();return b&&b.x&&Date.now()-b.x<6e5?b:null},nbNum=n=>1000+parseInt(n.slice(0,8),16)%9000;
+async function nbBoleto(){let b=nbBol();if(b&&(!b.x||nbEsp()))return b;const s=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=/g,""),n=[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(x=>x.toString(16).padStart(2,"0")).join("");store.set("ajedrez-boleto",b={s,n});return b}
+const nbGoogle=n=>"https://accounts.google.com/o/oauth2/v2/auth?"+new URLSearchParams({client_id:CUENTA.google,redirect_uri:new URL("entrar.html",location.href.split(/[?#]/)[0]).href,response_type:"id_token",scope:"openid email",nonce:n,prompt:"select_account"});
+async function nbMira(){const b=nbEsp();if(!NUBE||!b||NB.mira||nbCfg())return;NB.mira=true;try{const r=await nbVa("/boleto",{method:"POST",body:JSON.stringify({secreto:b.s})});if(r.s===200){nbBorra("boleto");await nbEntra(JSON.parse(r.t))}}catch(e){}finally{NB.mira=false}}
+async function nbEntra(d){const de=store.get("ajedrez-nube-de","");if(de&&de!==d.u&&!await preguntar({t:"¿Juntar con esta cuenta?",txt:`El avance de este aparato es de otra cuenta. Si sigues, se junta con el de ${d.m}.`,ok:"Juntar",ic:"aparatos"})){nbVa("/salir",{method:"POST"},d.c).catch(()=>{});return nbPinta()}
+  store.set("ajedrez-nube-de",d.u);store.set("ajedrez-nube",{...d,v:0});nbPinta();if(await nbSync()){celebrate();toast("Listo: tu avance quedó en tu cuenta",2400)}}
+const nbReloj=()=>{clearInterval(NB.reloj);if(nbEsp())NB.reloj=setInterval(()=>{if(!nbEsp()||nbCfg()){clearInterval(NB.reloj);return nbPinta()}if(!document.hidden)nbMira()},2500)};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)nbMira()});nbReloj();setTimeout(nbMira,800);
+function nbPinta(){const e=$("nbCu"),c=nbCfg(),b=nbEsp();if(!e||!$("nbSheet").classList.contains("on"))return;
+  e.innerHTML=!NUBE?"":c?`<p class="lvp"><b>${esc(c.m)}</b><br>${NB.mal||(c.t?`Tu avance está guardado en tu cuenta. Última vez: ${nbHace(c.t)}.`:"Guardando tu avance…")}</p><p class="lvp">Entra con el mismo correo en tus otros aparatos y todos tendrán el mismo avance.</p>
+  <div class="row"><button class="btn k k-paso" id="nbYa">${IC.restart}Juntar ahora</button><button class="btn k k-cerrar" id="nbNo">${IC.x}Salir</button></div><p class="lvp nbpie"><button id="nbBo">Borrar mi cuenta</button> · <a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a></p><div class="lvsep"></div>`
+  :b?`<p class="lvp"><b>Termina de entrar en la ventana de Google.</b> Si te pregunta por un número, es este:</p><div class="nbc">${nbNum(b.n)}</div><div class="row"><button class="btn k k-cerrar" id="nbVu">${IC.x}Cancelar</button></div><div class="lvsep"></div>`
+  :`<p class="lvp"><b>Un solo avance en todos tus aparatos.</b> ${NB.mal||"Entra con tu correo: queda lo mejor de cada aparato y no se borra nada."}</p>
+  <div class="row"><a class="btn" id="nbG" target="_blank" rel="noopener" role="button">Entrar con Google</a></div><p class="lvp">Solo usamos tu correo para reconocerte. <a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a></p><div class="lvsep"></div>`;
+  if($("nbG"))nbBoleto().then(b=>{const g=$("nbG");if(g)g.href=nbGoogle(b.n)})}
+function nbSheet(){const sh=$("nbSheet");sh.querySelector(".sh").innerHTML=`<div class="shh">${CAB}<h2 class="k-paso">${IC.aparatos}Tu cuenta</h2>${cerrar("nbX")}</div><div id="nbCu"></div>
+  <p class="lvp"><b>Copia en un archivo.</b> ${NUBE?"":"Sirve para pasar tu avance a otro aparato: guárdala en uno y júntala en el otro. "}Si borras el ícono de la app, el iPhone borra lo guardado${NUBE?", salvo que hayas entrado con tu correo":": guarda una copia antes"}.</p>
   <div class="row"><button class="btn k k-guardar" id="bkS">${IC.guardar}Guardar copia</button><button class="btn k k-paso" id="bkL">${IC.subir}Juntar una copia</button></div><input type="file" id="bkF" hidden>`;
   sh.classList.add("on");snd("tap");nbPinta();nbSync();
   $("bkF").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)bkLoad(f)};
-  sh.onclick=async e=>{if(e.target===sh||e.target.closest("#nbX"))return hojaX("nbSheet");const b=e.target.closest("button");if(!b||b.disabled)return;const c=nbCfg();
+  sh.onclick=async e=>{if(e.target===sh||e.target.closest("#nbX"))return hojaX("nbSheet");const g=e.target.closest("#nbG");if(g){const q=nbBol();if(!g.href||!q)return e.preventDefault();NB.mal="";store.set("ajedrez-boleto",{...q,x:Date.now()});nbReloj();setTimeout(nbPinta,50);return}const b=e.target.closest("button");if(!b||b.disabled)return;const c=nbCfg();
     if(b.id==="bkS")return bkSave();if(b.id==="bkL")return $("bkF").click();
-    if(b.id==="nbCr"){store.set("ajedrez-nube",{c:nbNuevo(),v:0});nbPinta();return nbSync()}
-    if(b.id==="nbCo"){try{await navigator.clipboard.writeText(nbVe(c.c));toast("Código copiado",1500)}catch(x){toast("No se pudo copiar. Escríbelo a mano.",2000)}return}
+    if(b.id==="nbVu"){nbBorra("boleto");nbReloj();return nbPinta()}
     if(b.id==="nbYa"){b.disabled=true;return toast(await nbSync()?"Avance al día":"No se pudo juntar. Revisa el internet.",1800)}
-    if(b.id==="nbNo"){if(await preguntar({t:"¿Desconectar este aparato?",txt:"Tu avance se queda aquí, pero deja de juntarse con los demás. Para volver necesitas el código.",ok:"Desconectar",ic:"x",k:"borrar"})){try{localStorage.removeItem("ajedrez-nube");localStorage.removeItem("ajedrez-nube-base")}catch(x){}nbPinta()}return}
-    if(b.id==="nbTe"){$("nbCu").innerHTML=`<p class="lvp">Escribe el código que ves en el otro aparato, en <b>Tus aparatos</b>. Los guiones no hacen falta.</p><div class="row"><input class="name" id="nbCod" placeholder="Código de 16 letras y números" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"></div><p class="lvp" id="nbMal"></p><div class="row"><button class="btn" id="nbOk">${IC.check}Emparejar</button><button class="btn k k-cerrar" id="nbVu">${IC.x}Cancelar</button></div><div class="lvsep"></div>`;return $("nbCod").focus()}
-    if(b.id==="nbVu"){$("nbCod").remove();return nbPinta()}
-    if(b.id==="nbOk"){const k=nbLimpia($("nbCod").value),mal=t=>{const m=$("nbMal");if(m)m.textContent=t;b.disabled=false;snd("bad")};if(!/^[0-9A-HJKMNP-TV-Z]{16}$/.test(k))return mal(`El código tiene 16 letras y números. Aquí hay ${k.length}.`);
-      b.disabled=true;let g;try{g=await nbPide(k)}catch(x){return mal("No hay conexión. Inténtalo otra vez.")}if(g.s!==200)return mal(g.s===404?"Ese código no existe. Revísalo en el otro aparato.":"No se pudo ahora. Inténtalo en un momento.");
-      store.set("ajedrez-nube",{c:k,v:0});if($("nbCod"))$("nbCod").remove();nbPinta();if(await nbSync()){celebrate();toast("Listo: ya tienes un solo avance",2400)}}}}
-window.__nb={sync:nbSync,lee:nbLee,cfg:nbCfg};
+    if(b.id==="nbNo"){if(await preguntar({t:"¿Salir de tu cuenta?",txt:"Tu avance se queda en este aparato, pero deja de juntarse con los demás hasta que vuelvas a entrar.",ok:"Salir",ic:"x",k:"borrar"})){nbVa("/salir",{method:"POST"},c.c).catch(()=>{});nbBorra("nube","nube-base");nbPinta()}return}
+    if(b.id==="nbBo"&&await preguntar({t:"¿Borrar tu cuenta?",txt:"Se borra lo guardado en internet y se cierra en todos tus aparatos. Cada aparato conserva su avance. No se puede deshacer.",ok:"Borrar",ic:"x",k:"borrar"})){try{const r=await nbVa("/cuenta",{method:"DELETE"},c.c);if(r.s!==204&&r.s!==401)throw 0;nbBorra("nube","nube-base","nube-de");NB.mal="";toast("Tu cuenta quedó borrada",2400)}catch(x){toast("No se pudo borrar ahora. Revisa el internet.",2600)}nbPinta()}}}
+window.__nb={sync:nbSync,lee:nbLee,cfg:nbCfg,copia:bkMake};
 let lvTmp=0;
 function lvSheet(){const sh=$("pzSheet");lvTmp=pzR();
   sh.querySelector(".sh").innerHTML=`<div class="shh">${CAB}<h2 class="k-ejercicio">${IC.barras}Tu nivel</h2>${cerrar("lvX")}</div>
@@ -4501,7 +4507,7 @@ function lvSheet(){const sh=$("pzSheet");lvTmp=pzR();
   <div class="lvst">${[-50,-10,10,50].map(d=>`<button class="btn k k-paso" data-d="${d}">${d>0?"+":"−"}${Math.abs(d)}</button>`).join("")}</div>
   <div class="row"><button class="btn" id="lvOk">${IC.check}Usar este nivel</button></div>
   <div class="lvsep"></div>
-  <div class="row"><button class="btn k k-paso" id="lvAp">${IC.aparatos}Tus aparatos y copia del avance</button></div>`;
+  <div class="row"><button class="btn k k-paso" id="lvAp">${IC.aparatos}Tu cuenta y copia del avance</button></div>`;
   const paint=()=>{$("lvN").textContent=lvTmp;$("lvT").textContent=`${pzLvName(lvTmp)} · te salen ejercicios de ${lvTmp+PZLO} a ${lvTmp+PZHI}`;$("lvOk").disabled=lvTmp===pzR()};paint();
   sh.classList.add("on");const close=()=>sh.classList.remove("on");
   sh.onclick=e=>{if(e.target===sh||e.target.closest("#lvX"))return close();const b=e.target.closest("button");if(!b)return;
@@ -4799,7 +4805,7 @@ function progOpen(){const sh=$("prSheet"),A=rpAll(),recs=Object.values(A),dom=re
   ${last.length?`<div class="prbar" aria-label="Últimos ejercicios">${last.map(x=>`<i class="${x.w?"w":"l"}"></i>`).join("")}</div>`:""}
   <h3>Tus errores</h3><p class="prp">En tus partidas analizadas: <b>${tot("hang")}</b> veces dejaste material, <b>${tot("miss")}</b> veces no viste la mejor, <b>${tot("allow")}</b> veces permitiste un golpe.${topTh.length?` En los ejercicios fallas más en: <b>${topTh.map(([t])=>TH_ES[t]).join(", ")}</b>.`:""}</p>
   ${errN?`<button class="btn k k-ejercicio" id="prErr">${IC.play}Practicar mis errores (${errN})</button>`:`<p class="prp">Cuando analices tus partidas, tus errores se vuelven ejercicios.</p>`}
-  ${vcMomDue().length?`<button class="btn k k-explica" id="prMom">${IC.play}Repasar mis momentos difíciles (${vcMomDue().length})</button>`:""}<button class="btn k k-paso" id="prApa">${IC.aparatos}Tus aparatos</button></div>
+  ${vcMomDue().length?`<button class="btn k k-explica" id="prMom">${IC.play}Repasar mis momentos difíciles (${vcMomDue().length})</button>`:""}<button class="btn k k-paso" id="prApa">${IC.aparatos}Tu cuenta</button></div>
   <div class="prb" data-p="ape"><p class="prp"><b>${dom}</b> líneas dominadas de <b>${recs.length}</b> practicadas · <b>${due}</b> por repasar hoy</p>
   <div class="prfam">${Object.entries(fam).sort((a,b)=>b[1].t-a[1].t).slice(0,10).map(([n,f])=>`<div><span>${esc(n)}</span><em style="--p:${Math.round(100*f.d/f.t)}%"></em><small>${f.d}/${f.t}</small></div>`).join("")||`<p class="prp">Practica una línea en Aperturas y aquí verás cuánto la dominas.</p>`}</div>
   ${due?`<button class="btn" id="prRep">${IC.play}Repasar ahora (${due})</button>`:""}</div>
@@ -4854,7 +4860,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="131";
+const APPV="132";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}

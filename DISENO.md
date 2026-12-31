@@ -24,6 +24,28 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
 - Después de subir, **se comprueba en la dirección pública** que `version.txt` ya diga el
   número nuevo; recién ahí se avisa que está listo.
 
+### 0.1 Mudanza a Cloudflare (preparada, sin ejecutar)
+El plan completo, con la vuelta atrás, está en `nube/MUDANZA.md`. Hasta ese día se publica en GitHub Pages como siempre.
+Estas reglas valen **desde ya**, para que el cambio no rompa nada:
+- **Un archivo puede pasar de 25 MiB solo si la app lo pide entero con `fetch`**: `nube/preparar.sh` lo parte y
+  `nube/worker.js` lo une. Un audio o video que se reproduce directo no puede pasar de ese tope.
+- **Lo que solo sirve para construir la app no se publica**: una carpeta nueva de herramientas se agrega a la lista de
+  `nube/preparar.sh`. En total caben 20.000 archivos.
+- **Rutas siempre relativas** (`voz/dora/…`), nunca con el dominio escrito: la app debe abrir igual en cualquier dirección.
+- **Un audio no cambia de contenido con el mismo nombre**: el nombre lleva el resumen del contenido, porque el teléfono
+  lo guarda y no lo vuelve a pedir. Si cambia la frase, cambia el nombre.
+- **Los videos MP4 no van al repositorio.**
+- **Lo que guarda la app empieza por `ajedrez-`**. Con otro nombre no entra en la copia del progreso y se perdería al mudar.
+- **La dirección no se cambia sin pasar antes el progreso** (copia en la vieja, recuperar en la nueva) y la vieja no
+  redirige sola. El ícono viejo se borra solo después de ver el progreso en la nueva.
+- **Ninguna llave en el repositorio ni en el chat**: van en los secretos del entorno.
+
+Desde la mudanza, publicar una versión es:
+1. `./publicar.sh`, como siempre.
+2. Unir a `main`: Cloudflare publica solo. `nube/preparar.sh` se detiene si algo pasa de los límites, si la versión no
+   coincide o si quedó un archivo sin agregar a git.
+3. Comprobar `version.txt` en la dirección pública. Si salió mal: `npx wrangler@4 rollback`.
+
 ## 1. Pantallas: celular y computador
 
 ### 1.1 Nada se desliza y nada queda escondido
@@ -930,7 +952,7 @@ Pedido de Sergio: al tocar a un gran maestro, saber quién es y qué logró, «c
 - **Sección «Álbum»** (31-dic, v130; Sergio: «una sección que diga Álbum… y que según avanzo se vayan desbloqueando»): quinta pestaña de Estudiar. Una página por nivel (dos en el computador), abre en el nivel en que va y arriba dice cuántos maestros tiene de 26. Los ganados salen a color; los que faltan, en gris, con candado, cuántos trofeos del nivel piden y la barra de lo que lleva. Un punto dorado en la pestaña avisa que hay un maestro nuevo sin leer. Los maestros no son paradas del camino ni están en Premios.
 - «Su lección» solo aparece si la lección ya está a su alcance (su nivel o uno anterior). 
 - La flecha de volver lleva al Álbum, en la página de ese maestro, con su ficha encima.
-- **Los domingos** (31-dic, v131, regla de Sergio): los trofeos ganan al maestro y queda en espera; cada domingo se desbloquea uno, en orden, con su ceremonia. El primero de todos llega enseguida. Mientras espera, su tarjeta dice «Ya te lo ganaste» y la fecha. `gmTurno` guarda `gme-<id>` (día en que lo ganó), `gm-<id>` (desbloqueado) y `gms-<domingo>` (el de esa semana).
+- **Los domingos** (31-dic, v132, regla de Sergio): los trofeos ganan al maestro y queda en espera; cada domingo se desbloquea uno, en orden, con su ceremonia. El primero de todos llega enseguida. Mientras espera, su tarjeta dice «Ya te lo ganaste» y la fecha. `gmTurno` guarda `gme-<id>` (día en que lo ganó), `gm-<id>` (desbloqueado) y `gms-<domingo>` (el de esa semana).
 - **Maestro de la semana**: el que se desbloqueó el domingo; si no había nadie en espera, uno de los suyos que aún no sea dorado. Va arriba del Álbum con la cuenta regresiva hasta el domingo y el botón «Adivina su partida». Si se acaba la semana no se pierde nada: solo el sello de esa semana (`gmx-<id>`).
 - **Acompaña los análisis**: sale con su retrato mientras se analiza, en el resumen y en cada error propio, con lo que se aprende de él. Son enseñanzas y datos comprobados, nunca frases puestas en su boca. En pantallas bajas se quita para que todo quepa.
 - **Adivina la partida**: hasta 20 jugadas de su partida real, desde su lado. 3 puntos si juega lo mismo, 2 si es otra buena según Stockfish, 1 al segundo intento y 0 si pide verla. Al terminarla, su lámina se vuelve dorada con el puntaje sobre 100 (`gmd-<id>`, se guarda el mejor). Las otras buenas vienen calculadas en `partidas.json` (`g`: primera jugada que se pregunta y la lista de cada una): una partida nueva las necesita.
@@ -1045,22 +1067,30 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   después K 24. Nunca baja de 400. El cambio se ve al terminar: "¡Resuelto! (+28)".
 - La voz anuncia "Juegan blancas/negras" al empezar (sección 3).
 - **"Tu nivel"** (debajo del ejercicio) abre una hoja para fijar el nivel a mano (después
-  se mueve con K 24). Desde ahí también se llega a "Tus aparatos" (5b.4).
+  se mueve con K 24). Desde ahí también se llega a "Tu cuenta" (5b.4).
 - El progreso vive en el equipo. **Borrar el ícono de la pantalla de inicio borra todo en el
-  iPhone**: nunca pedir que se borre sin avisar que primero guarde la copia o empareje el aparato.
+  iPhone**: nunca pedir que se borre sin avisar que primero guarde la copia o entre con su correo.
 
-### 5b.4 Tus aparatos: un solo avance (30-dic, v115)
+### 5b.4 Tu cuenta: un solo avance en todos los aparatos (30-dic, v115; con correo desde el 31-dic)
 - Pedido de Sergio: lo que avanza en el computador y en el celular se complementa. **Nunca uno reemplaza al otro.**
-- Hoja "Tus aparatos" (menú, Mi progreso y Tu nivel): crear un código en un aparato, escribirlo en el otro, y la copia en un archivo.
+- Hoja "Tu cuenta" (menú, Mi progreso y Tu nivel): "Entrar con Google" asocia el avance al correo, y la copia en un archivo.
   La copia también **se junta**; ya no reemplaza.
 - `avances.js` une dos avances y no toca pantalla ni red. Con `base` (lo último en que coincidieron) suma los contadores y respeta lo
   borrado; sin ella, queda lo mejor de cada uno y no se borra nada. Una medalla nunca baja. Prueba: `node pruebas/avances.mjs`.
 - **Una clave nueva de `localStorage` que sea avance se agrega a la tabla `K` de `avances.js`** con su forma de unirse (y a `NBB` si suma o
   se puede borrar). Las que son gustos del aparato (estilo, voz, sonido, pantalla) o la partida abierta no se comparten.
 - `nube-avances/` es el guardado en Cloudflare, aparte de la app. Solo guarda el texto y su versión: si otro aparato escribió antes, la app
-  lee, une y vuelve a mandar. Conserva un día por separado de los últimos 14 con cambios. `NUBE` en index.html es su dirección; vacía, esa parte no se muestra.
+  lee, une y vuelve a mandar. Conserva por separado los últimos 7 días con cambios. `cuenta.js` tiene su dirección y el «ID de cliente» de Google; si falta uno, entrar no se muestra.
 - La app junta al abrir, al volver a ella, 4 segundos después de un avance y cada 2 minutos. Sin internet no molesta: lo hace al volver.
-- El código es una clave: no se escribe en el repositorio. Lo revisa el tramo `aparatos` de la auditoría.
+- **Escribir un correo nunca basta para ver un avance**: Google lo confirma y el guardado revisa la firma. La cuenta es la persona en Google, no el texto del correo.
+- Entrar: la app inventa un secreto y Google recibe solo su resumen; vuelve a `entrar.html`, que lleva la credencial al guardado, y la app recoge
+  la sesión con el secreto. Así sirve en la app del ícono del iPhone, que no comparte nada con Safari. Si la ventana no es del mismo navegador, muestra un
+  número que debe coincidir con el de la app: evita que un enlace ajeno abra tu cuenta en otro aparato. No quitar ese paso.
+- La sesión y el secreto nunca van en la copia (`BK_NO`), en el repositorio ni en una dirección. Salir, o una sesión vencida, no borra el avance del aparato.
+  Si el aparato ya tuvo otra cuenta, pregunta antes de juntar.
+- "Borrar mi cuenta" quita todo de internet y deja el avance en cada aparato. `privacidad.html` cuenta qué se guarda: **si cambia lo que se
+  guarda o quién lo recibe, se cambia ahí en el mismo PR**. Google la exige para dejar entrar.
+- Lo revisan el tramo `aparatos` y `nube-avances/prueba.mjs` (el guardado, con un Google de mentira).
 
 ---
 
@@ -1221,7 +1251,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 31-dic (v127): la ventana de la videoclase sale cada vez que se entra, mientras quede una sin ver (5.4r).
 - 31-dic (v125): "Cómo pensar" grabada de nuevo, con una sola voz y un guion más ameno (10:23). `estudio.py` revisa a más profundidad las jugadas dudosas y acepta `!?` para una apuesta tuya, que el guion tiene que avisar.
 - 31-dic (v123): videoclase "Piezas seguras" (13:11, 10 capítulos, 17 ejercicios), la segunda de El Ascenso y la primera grabada entera con una sola voz.
-- 31-dic (v131): un maestro cada domingo, maestro de la semana en los análisis, «Adivina la partida» y lámina dorada (5.4u).
+- 31-dic (v132): un maestro cada domingo, maestro de la semana en los análisis, «Adivina la partida» y lámina dorada (5.4u).
 - 31-dic (v130): los maestros tienen su propia sección, Álbum, en Estudiar (5.4u).
 - 31-dic (v121): la partida real de cada maestro, jugada a jugada, y «Juega como él» (5.4u). La tira de jugadas sigue la jugada actual también en la línea guiada.
 - 31-dic (v120): historia de cada gran maestro al tocarlo y álbum de maestros que se gana nivel por nivel (5.4u).
@@ -1248,6 +1278,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v90): Estudiar pasa a 35 estudios completos y los 40 temas sueltos van a Ejercicios (5.4p). Reto nuevo: todos los caminos de un estudio.
 - 29-dic (v89): el camino hacia 2200 (5.4p): 212 peldaños con retos, repasos, refuerzo y examen por tramo; 12 lecciones de trampas con las dos caras. Junta v83 a v88.
 - 29-dic (v87): sección "Estudiar" (5.4o): tres lecciones propias con 20 patrones y práctica en la que el rival elige al azar por dónde seguir. El inicio en horizontal y computador pasa a cuatro tarjetas por fila.
+- 31-dic: "Tu cuenta": se entra con Google y el avance queda asociado al correo; reemplaza el código entre aparatos (5b.4).
 - 30-dic (v115): "Tus aparatos": los avances del computador y el celular se juntan (5b.4).
 - **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v114).
 
