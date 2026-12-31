@@ -888,6 +888,10 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - **Premios que se usan**: nueve tableros de colores (`TRT`), por trofeos, oros, platinos o copas. El primero llega con el primer trofeo. Cambian `--lt` y `--dk`, así que
   valen en todos los tableros de la app (1.7) y en los tres estilos; la videoclase conserva los suyos. El original siempre se puede volver a poner.
 - **Vitrina**: Estudiar, pestaña Trofeos; una repisa por nivel. El trofeo también sale en la lista de El Ascenso y en la ficha de la lección.
+- **Miniatura propia** (31-dic, pedido de Sergio: "en cada uno haya como una miniatura bien interesante de ajedrez"): sobre la copa va un tablerito de 3x3 con la idea de su
+  lección, tabla `TRE` en index.html (piezas de la app, objetos y casillas encendidas), dibujado por `trEsc`. Ninguna se repite. Los colores del tablerito son del nivel (`TRB`).
+  Una lección nueva lleva su línea en `TRE`: sin reyes pegados ni dos alfiles iguales en el mismo color. Por debajo de 60 px (lista y ficha) queda solo la primera figura.
+- **Un gran maestro acompaña a algunos** (37 trofeos y las 11 copas, `TRGN`), de vez en cuando y donde tiene que ver con el tema: es el busto de `grandes/`. Por ganar, todo sale apagado.
 - `ajedrez-trofeos` guarda lo ya celebrado y se junta entre aparatos (5b.4): **un trofeo nunca se pierde**. El tablero puesto (`ajedrez-tablero`) es gusto de cada aparato.
 - Un premio nuevo es una línea en `TRT`; sus ids no cambian. Lo revisa el tramo `trofeos`; las demás pruebas apagan la ceremonia de la entrada con `window.__sinTrofeos`.
 
