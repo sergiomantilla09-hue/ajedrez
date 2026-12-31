@@ -703,10 +703,13 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   - **Cada nivel conserva a su artista** en el cuadro de marco dorado (`cmCuadro`, `MNV`, `mFondo`) y en su medallón: 1 Pollock,
     2 Dalí, 3 Van Gogh, 4 Mondrian, 5 Hokusai, 6 Botero, 7 Leonardo, 8 Picasso, 9 Warhol, 10 Magritte y 11 Klimt. Se evoca el estilo con
     composición propia: no se copia ninguna obra ni firma, y el nombre del artista no sale en la app.
-  - Los dibujos salen de `python3 ascenso/construir.py`: objetos y jugadores (`j-*.svg`), puertas (`p*.svg`) y fondos (`f*.webp`). No se editan a mano.
+  - Los dibujos salen de `python3 ascenso/construir.py`: jugadores (`j-*.webp`), objetos, puertas (`p*.svg`) y fondos (`f*.webp`). No se editan a mano.
     `--rapido` deja los fondos como están. Un archivo nuevo va también en `FILES` de `sw.js`.
-  - **Grandes jugadores: caricaturas propias, no fotos** (pedido de Sergio). 18 por ahora, y quiere más. La cara base está en `grandes/*.svg` y
-    `ascenso/construir.py` la pasa al estilo de su mundo; su texto está en `MGR`. Con respeto: simpáticas, nunca burlonas, sin logos ni frases que parezcan un aval.
+  - **Grandes jugadores: caricatura adulta, dibujo propio, no fotos** (pedido de Sergio). Regla del 31-dic: las primeras eran "muy feitas", "descuidadas"; toda caricatura de la app va
+    **detallada, definida, con rasgos y adulta**: tres cuartos de perfil, ojos de tamaño real con párpado, planos de luz y sombra, arrugas según la edad, pelo hebra por hebra y ropa
+    de su época. Nada de ojos grandes, cachetes rosados ni caras iguales. Con respeto: nunca burlonas, sin logos ni frases que parezcan un aval.
+    Son 26: `grandes/construir.py` (una entrada en `JUG` por jugador) y `ascenso/construir.py` los pone en el mundo de su nivel; salen `ascenso/j-*.webp` y, mirando a la copa,
+    `grandes/*.webp`. Su texto está en `MGR`. Uno nuevo solo entra si queda así de bien hecho.
   - A Sergio se le dice **nivel**, no "escalón".
 - **Se sabe sin abrirlo si una lección tiene videoclase**: etiqueta azul "Videoclase" (con chulo si ya la viste). La duración va en el botón de la
   ficha. A los videos de Estudiar se les dice **videoclase**, nunca solo "video" o "lección".
@@ -894,7 +897,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - **Miniatura propia** (31-dic, pedido de Sergio: "en cada uno haya como una miniatura bien interesante de ajedrez"): sobre la copa va un tablerito de 3x3 con la idea de su
   lección, tabla `TRE` en index.html (piezas de la app, objetos y casillas encendidas), dibujado por `trEsc`. Ninguna se repite. Los colores del tablerito son del nivel (`TRB`).
   Una lección nueva lleva su línea en `TRE`: sin reyes pegados ni dos alfiles iguales en el mismo color. Por debajo de 60 px (lista y ficha) queda solo la primera figura.
-- **Un gran maestro acompaña a algunos** (37 trofeos y las 11 copas, `TRGN`), de vez en cuando y donde tiene que ver con el tema: es el busto de `grandes/`. Por ganar, todo sale apagado.
+- **Un gran maestro acompaña a algunos** (49 trofeos y las 11 copas, `TRGN`), de vez en cuando y donde tiene que ver con el tema: es el retrato de `grandes/`.
+- **Las piezas de los trofeos son Staunton torneadas** (`TRP`), con luz, sombra y collares, y la copa lleva asas, gallones y nudo: dibujo de verdad, no íconos planos. Por ganar, todo sale apagado.
 - `ajedrez-trofeos` guarda lo ya celebrado y se junta entre aparatos (5b.4): **un trofeo nunca se pierde**. El tablero puesto (`ajedrez-tablero`) es gusto de cada aparato.
 - Un premio nuevo es una línea en `TRT`; sus ids no cambian. Lo revisa el tramo `trofeos`; las demás pruebas apagan la ceremonia de la entrada con `window.__sinTrofeos`.
 
@@ -1193,7 +1197,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v96): caricaturas propias de seis grandes jugadores en el camino de Estudiar, en lugar de las fotos (5.4p).
 - 30-dic (v111): la voz ya no se calla en los errores, y el error explica cuál era la buena y por qué (sección 3).
 - 30-dic (v117): Refuerzo con calendario de 1, 3, 7 y 21 días, reto del domingo, puntos, medalla de la semana y piezas de premio (5.4t).
-- 31-dic (v119): cada trofeo con su miniatura de ajedrez, y algunos y las copas con un gran maestro; aprobado por Sergio (5.4s).
+- 31-dic (v119): caricaturas rehechas, adultas y detalladas, y ocho jugadores nuevos (5.4p). Cada trofeo con su miniatura de ajedrez y piezas torneadas; algunos y las copas, con un gran maestro (5.4s).
 - 30-dic (v118): icono propio para cada lección de El Ascenso, con piezas de ajedrez (5.4p).
 - 30-dic (v116): trofeo por lección, copa por nivel, ceremonia al ganar, vitrina y tableros de premio (5.4s).
 - 30-dic (v110): en la práctica por caminos, la tarjeta dice "Ejercicio 8 de 17", la raya de ese ejercicio parpadea y al subir medallas el título dice "Oro 1/6" (5.4p). Cada jugada del reto dice qué busca el plan y las otras jugadas buenas ya no cuentan como error (5.4p). Ventana "Videoclase del día" (5.4r). Las piezas "se toman" y reglas nuevas de guion y voz (5.4q).
