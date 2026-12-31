@@ -1,0 +1,199 @@
+id: castiga
+titulo: Castiga errores
+lado: b
+intro: La dama que madruga y la clavada con prisa: cómo cobrarlas, contra cada respuesta.
+patron: Ahora te toca a ti
+cierre: Juégalo en tu tablero. Primero defiende, después cobra.
+@base Q: e4 e5 Qh5 Nc6
+@base P: e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6
+@base F: e4 e5 Qf3 Nc6 Bc4 Nf6
+@base D: e4 e5 d4 exd4 Qxd4 Nc6
+@base E: e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 e5 Ng4
+@base I: e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3
+@base H: e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 h6 Bh4 g5 Bg3 h5
+@base M: e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 h6 Bh4 g5 Bg3 h5 Nxg5 h4 Nxf7 hxg3 Nxd8 Bg4 Qd2 Nd4
+
+# La dama madrugadora
+= Sale antes que todos |
+Hoy juegas con negras, y vas a cobrar dos errores que se ven todos los días. El primero: la dama que madruga.
+Peón e4, peón e5, y la dama sale corriendo a h5, sin tomarse ni el café. | e4 e5 Qh5
+Parece torpe, pero ataca algo. Mira la fila: tu peón de e5 no tiene quien lo cuide. | | r:h5 e5 rojo
+Así que el plan tiene dos pasos, y siempre en este orden. Primero defiendes. Después cobras.
+= El susto equivocado | e4 e5 Qh5
+La tentación es echarla enseguida con peón g6. Suena valiente, y sale carísimo. | g6??
+Dama por e5, jaque. Y mira la otra punta de la diagonal: tu torre de h8. | Qxe5+ | r:e5 h8 rojo, r:e5 e8 rojo
+Tapas con la dama en e7, y dama por h8. Echaste a la visita y se llevó el televisor. | Qe7 Qxh8
+= El rey valiente | e4 e5 Qh5
+Hay algo peor: defender el peón con el rey. Rey e7. | Ke7??
+Dama por e5. | Qxe5#
+JAQUE MATE! En tres jugadas. No da tiempo ni de acomodarse en la silla. | | gol
+= La buena | e4 e5 Qh5
+Lo correcto es sencillo: caballo c6. Defiendes el peón, y sacas una pieza. | Nc6 | r:c6 e5 cian
+Fíjate en la cuenta: tú ya desarrollaste un caballo. Él sacó una dama que tendrá que volver a moverse.
+
+# Quiere mate en f7
+= Si no preguntas | Q
+Ahora llega el alfil a c4. Dos piezas miran el mismo punto: f7. | Bc4 | r:h5 f7 rojo, r:c4 f7 rojo
+Si atacas a la dama sin mirar, con caballo f6, llega el final más famoso del recreo. | Nf6??
+Dama por f7. | Qxf7#
+JAQUE MATE! Es el mate del pastor. | | gol
+= Ahora sí, peón g6 | Q
+Volvamos. Alfil c4, y ahora sí es el momento de peón g6. | Bc4 g6
+La misma jugada que antes perdía una torre, ahora es la mejor. ¿Qué cambió? Que el caballo cuida e5. | | r:c6 e5 cian
+La dama se va a f3, y vuelve a amenazar mate en f7. | Qf3 | r:f3 f7 rojo
+Caballo f6. Tapas la columna, y sacas otra pieza. | Nf6
+Cuenta otra vez. Tú tienes dos caballos jugando. Él, una dama cansada y un alfil.
+Y guarda este salto, porque es tu manera de cobrar: el caballo de c6 quiere ir a d4. | | r:c6 d4 oro, r:d4 f3 oro, r:d4 c2 oro
+
+# Si insiste con el mate
+= Dama b3, otra vez contra f7 | P
+Muchos no se rinden. Dama b3, para volver a mirar f7. | Qb3?
+Y aquí cobras: caballo d4. Atacas a la dama, y si se descuida, también cae c2. | Nd4! | r:d4 b3 oro, r:d4 c2 oro
+Si da jaque con alfil por f7, tu rey pasa a e7, tranquilo. | Bxf7+ Ke7
+La dama escapa a c4. Y ahora, peón b5. | Qc4 b5! | r:b5 c4 oro
+Ningún sitio le sirve: el peón la persigue, y su alfil de f7 se queda sin nadie.
+Si la dama va a d3, rey por f7. Una pieza de más, y su ataque se acabó. | Qd3 Kxf7
+= Dama d3, la que resiste más | P
+Dama b3, caballo d4, y la dama vuelve a d3. | Qb3? Nd4! Qd3
+Entonces abres el centro con peón d5. | d5! | r:d5 c4 oro, r:d5 e4 oro
+El alfil se aparta a b3, y peón por e4. La dama tiene que correr otra vez, a g3. | Bb3 dxe4 Qg3
+Alfil d6. Tienes un peón de más, y ella ya hizo cinco viajes sin traer nada. | Bd6
+= Peón g4, para echar tu caballo | P
+Otra idea ruidosa: peón g4. Quiere quitarte el caballo que tapa f7. | g4?
+La misma medicina. Caballo d4. | Nd4! | r:d4 f3 oro, r:d4 c2 oro
+La dama regresa a d1, a su casa, y tú golpeas con peón d5. | Qd1 d5!
+Atacas al alfil y al peón de g4 a la vez. Él abrió todas sus ventanas, y afuera está lloviendo. | | r:d5 c4 oro, r:c8 g4 oro
+
+# Si se porta mejor
+= Caballo c3 | P
+¿Y si desarrolla con caballo c3? Es natural, pero olvida la casilla d4. | Nc3
+Caballo d4, y la dama se devuelve a d1. Tres viajes para terminar donde empezó. | Nd4 Qd1
+Peón c6, para golpear pronto con peón d5. Todavía no ganas nada, pero estás más cómodo. | c6
+= Peón d3 | P
+Con peón d3 pasa igual. Caballo d4, dama d1. | d3 Nd4 Qd1
+Y ahora peón d5. Si toma, peón por d5, sigues con peón b5. | d5! exd5 b5!
+El alfil se va a b3. Tú lo cambias, caballo por b3, y peón por b3. | Bb3 Nxb3 axb3
+Caballo por d5. Tienes la pareja de alfiles y las piezas sueltas para jugar. | Nxd5
+= La respuesta buena | P
+La mejor es humilde: caballo e2. Cuida la casilla d4. | Ne2 | r:e2 d4 cian
+Entonces no hay nada que cobrar. Alfil g7, peón d3, peón d6, y te enrocas pronto. | Bg7 d3 d6
+Estás un poco mejor, sin trucos. Castigar no siempre es ganar algo: a veces es quedar más cómodo.
+
+# Otros caminos hacia lo mismo
+= Primero el caballo | Q
+Tal vez no ponga el alfil. Saca el caballo a f3, y ataca e5 dos veces. | Nf3 | r:f3 e5 rojo, r:h5 e5 rojo
+Aquí caballo f6 es perfecto, porque ya no hay mate en f7. | Nf6! | r:f6 h5 oro
+¿Y si toma en e5, dama por e5, jaque? Caballo por e5, caballo por e5. Entregó una dama por un caballo y un peón. | Qxe5+?? Nxe5 Nxe5
+= Si la dama se esconde | Q
+Caballo f3, caballo f6. Lo mejor es dama h4. | Nf3 Nf6 Qh4
+Alfil e7. Fíjate quién está detrás de tu caballo: si él se mueve, el alfil saluda a la dama. | Be7 | r:e7 h4 oro
+Alfil c4, y golpeas con peón d5. Peón por d5, caballo por d5. | Bc4 d5! exd5 Nxd5
+La dama corre a g3, y te enrocas. Tres piezas fuera, y ella todavía buscando asiento. | Qg3 O-O
+= El alfil sale primero | e4 e5 Bc4
+También puede cambiar el orden. Alfil c4, y tú sacas el caballo a c6. | Nc6
+Dama h5. Ya conoces esta casa, solo que entraste por la otra puerta. Peón g6. | Qh5 g6
+Dama f3, caballo f6, y sigues con lo que ya sabes. | Qf3 Nf6
+
+# La dama en f3
+= Un paso más corto | F
+Algunos la sacan directo a f3. Contestas igual: caballo c6, alfil c4, caballo f6.
+La columna está tapada, y tu caballo ya mira hacia d4. | | r:c6 d4 oro
+= Si olvida la casilla | F
+Si juega caballo c3, saltas. Caballo d4, dama d1. | Nc3 Nd4 Qd1
+Y ahora una joya: caballo por e4. | Nxe4!
+¿Regalaste un caballo? Prestado, nada más. Caballo por e4, peón d5. | Nxe4 d5 | r:d5 c4 oro, r:d5 e4 oro
+Un peón ataca dos piezas. Si alfil por d5, dama por d5. Te devolvieron todo, con un peón de más y tu dama mandando en el centro. | Bxd5? Qxd5
+= La dama testaruda | F
+Caballo c3, caballo d4, y la dama no quiere volver a casa: dama g3. | Nc3 Nd4 Qg3?
+Pues entras por la ventana. Caballo por c2, jaque. | Nxc2+! | r:c2 e1 oro, r:c2 a1 oro
+El rey se mueve a d1, y caballo por a1. Una torre completa. | Kd1 Nxa1
+= Si la cuida | F
+Con caballo e2 defiende d4 y no hay golpe. Alfil c5, peón d3, y te enrocas. | Ne2 Bc5 d3 O-O
+Partida pareja, y tú con el rey seguro.
+
+# La dama en el centro
+= Gana un tiempo | e4 e5
+Tercera madrugadora. Peón d4, peón por d4, y dama por d4. | d4 exd4 Qxd4
+Caballo c6. La atacas mientras desarrollas: eso se llama ganar un tiempo. | Nc6 | r:c6 d4 oro
+La dama va a e3, y sacas el otro caballo a f6. | Qe3 Nf6
+= Si te persigue | D
+Dama e3, caballo f6, y le provoca espantarte con peón e5. | Qe3 Nf6 e5?
+Caballo g4. Ahora tus dos caballos atacan a la vez: uno a la dama, otro al peón. | Ng4! | r:g4 e3 oro, r:c6 e5 oro
+Dama e2, para cuidarlo. Peón d6, y lo rompes. | Qe2 d6!
+Peón por d6, jaque a la descubierta. Alfil e6, tapando. | exd6+ Be6
+Si toma otro, peón por c7, dama por c7. Regalaste un peón y tienes medio ejército encima de su rey. | dxc7? Qxc7
+= La dama en e4 | E
+¿Y si va a dama e4, para defenderlo desde ahí? Lo tomas igual, con el caballo de g4: caballo por e5. | Qe4 Ngxe5!
+Si alfil b5, para clavar, contestas alfil e7. El jaque queda tapado, y te enrocas. | Bb5 Be7
+Un peón de más, y ella otra vez en medio de la calle.
+= La respuesta buena | D
+Dama e3, caballo f6, y un buen rival sigue con caballo c3. | Qe3 Nf6 Nc3
+Alfil b4, alfil d2, y te enrocas. Se enroca largo, y torre e8. | Bb4 Bd2 O-O O-O-O Re8
+Tu torre ya mira a la dama a través del peón. Pareja, pero el que corre es él. | | r:e8 e3 oro
+
+# La clavada con prisa
+= Qué es y cuándo molesta | I
+Segundo error del día. Alfil c4, alfil c5, él ya se enrocó y tú todavía no. Eso es una ventaja escondida.
+Juegas peón d6, y llega el alfil a g5. Tu caballo queda clavado delante de la dama. | d6 Bg5 | r:g5 d8 rojo
+La clavada molesta. Pero pregunta: ¿mi rey ya se enrocó? No. Entonces tus peones de ese lado pueden correr.
+Peón h6. Le preguntas al alfil qué piensa hacer. | h6
+= Si cambia | I
+Lo más sensato es que tome. Peón d6, alfil g5, peón h6, alfil por f6. | d6 Bg5 h6 Bxf6
+Dama por f6. Tienes la pareja de alfiles, y nada más que hacer: partida pareja. | Qxf6
+= Si se queda | I
+Peón d6, alfil g5, peón h6. Pero casi todos retroceden a h4. | d6 Bg5 h6 Bh4
+Peón g5. Alfil g3. | g5 Bg3
+Y ahora, sin respirar, peón h5. Amenazas encerrar al alfil con peón h4. | h5! | r:h5 h4 oro, r:h4 g3 oro
+Tu torre ya no está en un rincón: está en la primera fila del espectáculo. | | r:h8 h5 oro
+= Cuándo no hacerlo | I
+Una advertencia. Si ya te enrocaste, esos peones son tu techo.
+Te enrocas, alfil g5, peón h6, alfil h4, y peón g5. | O-O Bg5 h6 Bh4 g5
+Caballo por g5, peón por g5, alfil por g5. | Nxg5 hxg5 Bxg5
+Una computadora se defiende. Tú y yo la pasaríamos mal. Con el rey ahí, mejor deja quietos los peones.
+
+# Si toma en g5
+= Entrega el caballo enseguida | I
+Peón d6, alfil g5, peón h6, alfil h4, peón g5. Y el rival toma ya: caballo por g5. | d6 Bg5 h6 Bh4 g5 Nxg5?
+Peón por g5, alfil por g5. Vuelve a clavarte, pero le faltan piezas. | hxg5 Bxg5
+Torre g8. Atacas al alfil, y la columna apunta a su rey. | Rg8! | r:g8 g5 oro
+Peón h4 para sostenerlo. No importa: torre por g5, peón por g5. | h4 Rxg5! hxg5
+Y ahora alfil g4. La dama va a d2, y caballo h5. | Bg4 Qd2 Nh5 | r:h5 f4 oro
+Tienes caballo y alfil por torre y dos peones, y todas tus piezas mirando a un rey sin techo.
+= Toma después de peón h5 | H
+Ahora con el alfil en g3. Peón h5, y caballo por g5. Aquí empieza la fiesta. | Nxg5?
+Nada de defenderse. Peón h4, y que suene la música. | h4!
+Caballo por f7. Ataca a tu dama y a tu torre. Cualquiera se asusta. | Nxf7 | r:f7 d8 rojo, r:f7 h8 rojo
+Y tú, peón por g3. Que elija. | hxg3!?
+También sirve dama e7, más tranquila. Pero mira lo que pasa si dejas la dama ahí.
+= Elige la torre | H
+Caballo por g5, peón h4, caballo por f7, peón por g3. Caballo por h8. | Nxg5? h4! Nxf7 hxg3!? Nxh8?
+Dama e7. Y si toma, peón por g3, dama h7. | Qe7 hxg3? Qh7! | r:h7 h1 oro
+Toda la columna es tuya, y amenazas mate en h1. Su caballo quedó mirando desde la esquina.
+
+# Si toma la dama
+= El golpe de los caballos | H
+Caballo por g5, peón h4, caballo por f7, peón por g3. Y casi todos eligen la dama: caballo por d8. | Nxg5? h4! Nxf7 hxg3!? Nxd8
+Te tomaron la dama. Respira, y mira cuántas piezas tuyas apuntan a su rey. Alfil g4. | Bg4!
+La dama se aparta a d2. Caballo d4, y el cerco está listo. | Qd2 Nd4!
+Te falta la dama, y aun así el que está en problemas es él.
+= Si saca una pieza | M
+Si juega caballo c3, saltas a f3 con jaque. | Nc3?? Nf3+!
+Peón por f3, alfil por f3. Mira la columna de la torre. | gxf3 Bxf3 | r:h8 h1 oro, r:f3 h1 oro
+Peón por g3, y torre h1. | hxg3 Rh1#
+JAQUE MATE! Sin dama, y con toda la familia ayudando. | | gol
+= Si frena la torre | M
+La mejor es peón h3. Caballo e2, jaque. | h3 Ne2+! | r:e2 g1 oro
+Si el rey va a h1, torre por h3, jaque. | Kh1?? Rxh3+!
+Peón por h3, y alfil f3. | gxh3 Bf3#
+JAQUE MATE! Este guárdalo para contarlo en las reuniones. | | gol
+= Lo mejor para él | M
+Peón h3, caballo e2, jaque. Tiene que entregar la dama: dama por e2, alfil por e2. | h3 Ne2+! Qxe2 Bxe2
+Quedan muchas piezas y la partida sigue, apenas mejor para ti. No todo termina en mate, y está bien.
+= No está obligado | H
+Y un buen rival ni siquiera toma en g5. Juega peón h4, y frena todo. | h4
+Alfil g4, clavas tú, y la partida está pareja. | Bg4 | r:g4 d1 cian
+= Repaso | e4 e5
+Repasemos. Si la dama madruga, tres cosas.
+Defiende primero lo que ataca. Desarrolla con amenaza. Y busca el salto a d4. | | l:d4 oro
+Si te clavan antes de tiempo, una pregunta: ¿mi rey sigue en el centro? Entonces suelta los peones.
+Y si no hay nada que cobrar, saca piezas. La factura llega sola.

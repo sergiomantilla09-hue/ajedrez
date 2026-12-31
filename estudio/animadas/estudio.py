@@ -1,7 +1,7 @@
 # Fábrica del video de un ESTUDIO (DISENO 5.4q): un tema completo, con todos sus caminos, en un solo video con capítulos.
 # Uso: python estudio.py [--jugadas] <id>   · lee guiones/<id>.txt y deja <id>.json y <id>.m4a en TRABAJO/salida
 # Un ^ dentro de la frase marca el punto exacto en que cae la jugada (si no, cae al nombrar la casilla).
-# Formato del guion: "# capítulo" · "= nombre del camino | posición de partida (SAN, fen:... o @base)" · "frase | jugadas con ! ? !! ?? | r:de a color, l:casilla color, gol"
+# Formato del guion: "# capítulo" · "= nombre del camino | posición de partida (SAN, fen:... o @base)" · "frase | jugadas con ! ? !! ?? !? (apuesta tuya: buena, pero no la más tranquila; el guion lo dice) | r:de a color, l:casilla color, gol"
 import json,os,re,sys,wave,zlib,subprocess,base64,chess,chess.engine,numpy as np,soundfile as sf
 from multiprocessing import Pool
 import hacer as H
@@ -31,7 +31,7 @@ def lee(i):
             S['esc'].append(E)
     return G
 def tramo(a):   # un camino con su propio motor; así los caminos se comprueban a la vez
-    C,S,yo=a;e=chess.engine.SimpleEngine.popen_uci(['node',H.SFISH],timeout=60);lim=chess.engine.Limit(depth=17);mal=[];V={};top=lambda v:max(-900,min(900,v))
+    C,S,yo=a;e=chess.engine.SimpleEngine.popen_uci(['node',H.SFISH],timeout=60);lim=chess.engine.Limit(depth=17);hondo=chess.engine.Limit(depth=20);mal=[];V={};top=lambda v:max(-900,min(900,v))
     def val(b):
         f=b.fen()
         if f not in V:V[f]=(-10000 if b.turn else 10000) if b.is_checkmate() else 0 if b.is_stalemate() else e.analyse(b,lim)['score'].white().score(mate_score=10000)
@@ -45,9 +45,12 @@ def tramo(a):   # un camino con su propio motor; así los caminos se comprueban 
             except ValueError:e.quit();return S,'',[f'{w}: ilegal en {b.fen()}']
             san=b.san(m)
             if san!=s:mal.append(f'{w}: se escribe {san}')
-            mia=b.turn==yo;a=val(b);E['cap'].append(b.is_capture(m));b.push(m);d=top(val(b))-top(a)
-            if mia and '?' in k:malo=1
-            if mia and not malo and d<-(150 if top(a)>550 else 95 if '!' not in k else 75):mal.append(f'{w}: pierde {d}')
+            mia=b.turn==yo;a=val(b);E['cap'].append(b.is_capture(m));f0=b.copy();b.push(m);d=top(val(b))-top(a)
+            if 60<abs(d)<200 and not malo:   # en el límite manda una mirada más honda (a profundidad 17 un sacrificio bueno parece un error)
+                for q in(f0,b):V.pop(q.fen(),None)
+                lim,h0=hondo,lim;a=val(f0);d=top(val(b))-top(a);lim=h0
+            if mia and '?' in k and k!='!?':malo=1
+            if mia and not malo and d<-(150 if top(a)>550 else 130 if k=='!?' else 95 if '!' not in k else 75):mal.append(f'{w}: pierde {d}')
             if not mia and k=='??' and d<150 and a<9000 or not mia and k=='?' and d<40:mal.append(f'{w}: no es tan malo ({d})')
             if not mia and not k and d>130:mal.append(f'{w}: es un error sin marcar ({d})')
             E['u'].append(m.uci());E['san'].append(H.esp(san));o.append(s+k)
