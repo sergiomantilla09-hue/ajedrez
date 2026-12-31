@@ -8,7 +8,7 @@ def ver(ok,t):
   if not ok:mal.append(t)
 try:
  with sync_playwright() as p:
-  b=p.chromium.launch(executable_path=os.environ.get('CHROME'));g=b.new_context(viewport={'width':W,'height':H},service_workers='block',device_scale_factor=float(os.environ.get('ESCALA','1'))).new_page();g.add_init_script("window.__sinTrofeos=1;localStorage.setItem('ajedrez-videodia',JSON.stringify(new Date().toLocaleDateString('en-CA')))");g.on('pageerror',lambda e:'aborted' in str(e) or mal.append('error: '+str(e)))
+  b=p.chromium.launch(executable_path=os.environ.get('CHROME'));g=b.new_context(viewport={'width':W,'height':H},service_workers='block',device_scale_factor=float(os.environ.get('ESCALA','1'))).new_page();g.add_init_script("window.__sinTrofeos=1;window.__sinVd=1;localStorage.setItem('ajedrez-videodia',JSON.stringify(new Date().toLocaleDateString('en-CA')))");g.on('pageerror',lambda e:'aborted' in str(e) or mal.append('error: '+str(e)))
   def foto(n):
     x=g.evaluate("(()=>{const z=document.querySelector('#cmSheet.on .cmsh,#cmSheet.on .sh');return z&&z.scrollHeight>z.clientHeight+2?z.scrollHeight-z.clientHeight:0})()")
     if x:mal.append(f'{n}: la hoja desliza {x} px')
