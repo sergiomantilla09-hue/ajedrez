@@ -876,15 +876,14 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - Si la jugada es mala, primero lo bueno que tenía ("Desarrollas el alfil, pero…") y luego
   lo que descuidaste. Máximo tres frases.
 
-### 5.4r Videoclase del día y pendientes (30-dic, v110; 31-dic, v127)
-- **Mientras quede una videoclase sin ver, la ventana sale cada vez que se entra a la app** (Sergio, 31-dic: "que siempre me aparezca cuando entro
-  a la aplicación que tengo como ese pendiente"; antes salía solo en la primera apertura del día). Al verla hasta el final deja de salir
-  (y ahora sí queda como vista: antes el video guardaba 1 al terminar y toda la app esperaba 2).
-  "Entrar" es abrirla o volver tras 5 minutos fuera, así que mirar un mensaje no la repite. "Más tarde" la quita hasta la próxima entrada.
-- El botón "Mírala ahora" lleva a El Ascenso con esa lección a la vista. Título: "Videoclase del día" si es de hoy, "Videoclase sin ver" si es de antes;
-  si hay varias, dice cuántas. Código: `vdDia` en `index.html`.
-- Con todas vistas, el aviso del reto que falta sale una sola vez al día (`ajedrez-videodia`).
-- Elige la más nueva sin terminar de ver. Con todas vistas, la primera cuyo reto falta. Sin nada pendiente, no sale.
+### 5.4r Videoclase del día y pendientes (30-dic, v110; 31-dic, v129)
+- **Una al día y en orden** (REGLA de Sergio, 31-dic). La ventana anuncia la primera sin ver en el orden de El Ascenso. Si ya terminó una hoy, la siguiente
+  se anuncia mañana. **Una ya hecha que va más adelante no se anuncia** hasta que estén publicadas todas las de antes (así espera el Sistema Colle);
+  en El Ascenso sí se puede abrir. Los laboratorios no cuentan. La fecha en que se terminó cada una va en `ajedrez-videofecha`.
+- **Mientras esa quede sin ver, la ventana sale cada vez que se entra a la app** (Sergio, 31-dic: "que siempre me aparezca cuando entro"). Al verla hasta
+  el final deja de salir. "Entrar" es abrirla o volver tras 5 minutos fuera. "Más tarde" la quita hasta la próxima entrada.
+- El botón "Mírala ahora" lleva a El Ascenso con esa lección a la vista. Código: `vdCual` y `vdDia` en `index.html`.
+- Si no hay videoclase que toque, avisa del primer reto a medias de las ya vistas, una sola vez al día (`ajedrez-videodia`).
 - Nunca interrumpe un reto, una partida con reloj, un video ni otra ventana. Si hay versión nueva, espera a que se aplique.
 - **Las videoclases se publican al terminarlas y revisarlas** (Sergio: "no esperes que yo te diga que publiques"), una por noche.
 
@@ -1212,6 +1211,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v97): el plan de 11 escalones y el camino dibujado, con 11 mundos, laboratorio y 18 jugadores (5.4p).
 - 29-dic (v96): caricaturas propias de seis grandes jugadores en el camino de Estudiar, en lugar de las fotos (5.4p).
 - 30-dic (v111): la voz ya no se calla en los errores, y el error explica cuál era la buena y por qué (sección 3).
+- 31-dic (v129): la ventana de la videoclase va en el orden de El Ascenso y anuncia una por día; el Colle espera su turno (5.4r).
 - 31-dic (v127): la ventana de la videoclase sale cada vez que se entra, mientras quede una sin ver (5.4r).
 - 31-dic (v125): "Cómo pensar" grabada de nuevo, con una sola voz y un guion más ameno (10:23). `estudio.py` revisa a más profundidad las jugadas dudosas y acepta `!?` para una apuesta tuya, que el guion tiene que avisar.
 - 31-dic (v123): videoclase "Piezas seguras" (13:11, 10 capítulos, 17 ejercicios), la segunda de El Ascenso y la primera grabada entera con una sola voz.
