@@ -87,6 +87,7 @@ class Rec:
     def __init__(s, nav, puerto, tam, tema, tramo, cap):
         s.nav, s.puerto, s.tam, s.tema, s.tramo, s.cap = nav, puerto, tam, tema, tramo, cap
         s.W, s.H, s.sa, s.sb = TAM[tam]; s.tag = f"{tam}-{tema}"; s.malas = []; s.pend = []; s.n = 0; s.errs = []; s.vistas = set(); s.tocadas = set(); s.ult = "inicio"
+    maestro = None
     async def abre(s, datos=None):
         s.ctx = await s.nav.new_context(viewport={"width": s.W, "height": s.H}, device_scale_factor=1, color_scheme={"claro": "light", "oscuro": "dark"}[s.tema], has_touch=s.tam != "pc", reduced_motion="reduce", service_workers="block", locale="es-CO", timezone_id="America/Bogota")
         pg = s.pg = await s.ctx.new_page(); pg.on("pageerror", lambda e: s.errs.append(str(e)))
@@ -104,6 +105,8 @@ class Rec:
         await pg.route("**/api.chess.com/**", chess)
         pg.on("dialog", lambda d: asyncio.ensure_future(d.accept(d.default_value or "")))
         await pg.add_init_script(PREPARA)
+        # con un maestro en el álbum, para revisar que acompañe los análisis sin tapar nada
+        if s.maestro: await pg.add_init_script("if(!localStorage['ajedrez-trofeos'])localStorage.setItem('ajedrez-trofeos','{\"gm-%s\":1,\"gmv-%s\":1}')" % (s.maestro, s.maestro))
         if datos: await pg.add_init_script("(()=>{if(sessionStorage.getItem('aud'))return;sessionStorage.setItem('aud',1);const d=%s;for(const k in d)localStorage.setItem(k,JSON.stringify(d[k]))})()" % json.dumps(datos))
         await pg.goto(f"http://localhost:{s.puerto}/index.html"); await s.js(MIRA)
         await s.hasta("#home.on [data-go]", 15000)
@@ -542,6 +545,7 @@ async def t_guiado(r):
     await r.casilla("e2", "e4"); await r.ver("juego-guiado-comentario", ".coach b", 40000)
     await r.hasta("#aBoard:not([disabled])", 20000)
 async def t_analizar(r):
+    r.maestro = "morphy"
     await r.abre(); await r.entra("bAna"); await r.ver("analizar", "#pgnIn")
     async def pestana(v):  # en el computador las tres partes se ven a la vez, sin pestañas
         if await r.hay("#anTab"): await r.clic(f'#anTab [data-v="{v}"]')
@@ -558,6 +562,7 @@ async def analizada(r):
         await r.hasta("#rev.on", 300000)
         if not ANALISIS["datos"]: ANALISIS["datos"] = await r.js("()=>Object.fromEntries(['ajedrez-cache'].map(k=>[k,JSON.parse(localStorage.getItem(k))]))")
 async def t_resumen(r):
+    r.maestro = "morphy"
     await analizada(r); await r.ver("resumen", "#rev.on #rvGuide", asienta=1000)
     await r.clic("#rvGo"); await r.ver("analisis-jugada", ".anab .ah")
     for i in (3, 6, 9, 14): await r.jugada(i); await r.ver(f"analisis-{i}", ".anab .ah")
@@ -614,7 +619,7 @@ async def t_trofeos(r):
     await r.clic("#cmSheet .trco"); await r.ver("trofeo-copa", "#trSheet.on #trX"); await r.clic("#trX")
     await r.clic('#cmTab [data-v="alb"]'); await r.ver("maestros-album", "#cmSheet .gmal .gmcr"); await r.js("()=>document.querySelector('#cmSheet .gmcr.no')||document.querySelector('#cmSheet [data-pag=\"1\"]').click()"); await r.clic("#cmSheet .gmcr.no"); await r.ver("maestro-por-ganar", "#gmSheet.on .gmfa"); await r.clic("#gmOk"); await r.hasta("#cmSheet .gmal"); await r.clic('#cmTab [data-v="tro"]'); await r.hasta("#trTabs")
     # las 26 fichas caben y cada una lleva a una lección que existe
-    r.anota("maestros-lecciones", await r.js("()=>__gm.les()")); r.anota("maestros-caben", await r.js("async()=>{const m=[],g=localStorage['ajedrez-trofeos'],t=JSON.parse(g);for(const k of __gm.todos())t['gm-'+k]=1;localStorage.setItem('ajedrez-trofeos',JSON.stringify(t));for(const k of __gm.todos()){await __gm.abre(k);const e=document.querySelector('.gmsh'),b=e.getBoundingClientRect();if(e.scrollHeight>e.clientHeight+1||b.top<0||b.bottom>innerHeight+1)m.push('no cabe la ficha de '+k)}localStorage.setItem('ajedrez-trofeos',g);return m}")); await r.clic("#gmOk")
+    r.anota("maestros-lecciones", await r.js("()=>__gm.les()")); r.anota("maestros-caben", await r.js("async()=>{const m=[],g=localStorage['ajedrez-trofeos'],t=JSON.parse(g);for(const k of __gm.todos())t['gm-'+k]=1;localStorage.setItem('ajedrez-trofeos',JSON.stringify(t));for(const k of __gm.todos()){await __gm.abre(k);const e=document.querySelector('.gmsh'),b=e.getBoundingClientRect();if(e.scrollHeight>e.clientHeight+1||b.top<0||b.bottom>innerHeight+1)m.push('no cabe la ficha de '+k)}localStorage.setItem('ajedrez-trofeos',g);return m}")); await r.clic("#gmX")
     # la partida de cada maestro: las 26 se cargan enteras, terminan en la jugada que dicen y sus textos caben; «Juega como él» acepta la jugada real y vuelve al álbum
     await r.js("()=>__gm.juega('polgar')"); await r.hasta("#gmRe"); await r.ver("maestro-partida", "#sNext")
     r.anota("maestros-partidas", await r.js("async()=>{const m=[],D=await __gm.datos(),w=t=>new Promise(r=>setTimeout(r,t));for(const k of __gm.todos()){const p=D[k];if(!p){m.push('sin partida: '+k);continue}await __gm.juega(k);await w(30);for(const n of Object.keys(p.c).sort((a,b)=>p.c[b].length-p.c[a].length).slice(0,1).concat(p.m.split(' ').length)){__gm.va1(+n);await w(30);if(__gm.st().k!==+n)m.push(k+' no llega a la jugada '+n);const e=document.querySelector('.anab');if(e.scrollHeight>e.clientHeight+2)m.push('no cabe el texto de '+k+' '+n+' por '+(e.scrollHeight-e.clientHeight))}}return m}"))
@@ -626,6 +631,11 @@ async def t_trofeos(r):
     # al volver queda en su página del Álbum; en el Álbum están los 26 y todo cabe
     await r.ver("maestro-en-album", '#cmSheet .gmcr[data-gr="polgar"]'); await r.clic('#cmSheet .gmcr[data-gr="polgar"]'); await r.hasta("#gmSheet.on #gmJu"); await r.clic("#gmX")
     r.anota("maestros-album-completo", await r.js("async()=>{const m=[],h=[],b=()=>document.querySelector('#cmSheet [data-pag=\"1\"]'),a=()=>document.querySelector('#cmSheet [data-pag=\"-1\"]');while(!a().disabled)a().click();for(let i=0;i<11;i++){h.push(...[...document.querySelectorAll('#cmSheet .gmcr')].map(e=>e.dataset.gr));for(const e of document.querySelectorAll('.v-alb,.gmal,.gmpg,.gmcr,.gmcr span,#cmTab button'))if(e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1)m.push('no cabe: '+e.textContent.slice(0,30));if(b().disabled)break;b().click()}const d=__gm.todos();if(h.join()!==d.join())m.push('en el álbum: '+h);return m}"))
+    # el maestro de la semana y «Adivina la partida»: igual, otra buena, dos fallos y verla; al terminar, lámina dorada
+    await r.js("()=>__gm.juega('polgar','ad')"); await r.hasta("#gmAdV"); await r.ver("maestro-adivina", "#gmAdV:not(:disabled)")
+    r.anota("maestro-adivina-puntos", await r.js("async()=>{const w=t=>new Promise(r=>setTimeout(r,t)),A=()=>__gm.ad(),m=A().m,[n0,g]=A().g,p=[];for(let i=0;i<g.length;i++){for(let q=0;q<80&&!(A().q&&A().i===i);q++)await w(50);const a=A().pts,u=m[n0+2*i-1],o=g[i].split(' ')[0],malo=()=>__gm.mal([u,...g[i].split(' ')]);if(i===1&&o)__gm.prueba(o);else if(i===2){__gm.prueba(malo());__gm.prueba(malo())}else if(i===3)document.querySelector('#gmAdV').click();else __gm.prueba(u);p.push(A().pts-a)}await w(200);const v=JSON.parse(localStorage['ajedrez-trofeos']),e=[3,2,0,0,...Array(g.length-4).fill(3)],x=Math.round(100*(3*g.length-7)/(3*g.length));return p.join()===e.join()&&A().fin&&v['gmd-polgar']===x?[]:[p.join()+' '+v['gmd-polgar']+' debía ser '+x]}"))
+    await r.ver("maestro-adivina-fin", "#gmAdA"); await r.clic("#gmAdA"); await r.hasta("#gmSheet.on #gmAd"); await r.clic("#gmX"); await r.ver("maestro-dorado", "#cmSheet .gmcr.or")
+    r.anota("maestros-domingos", await r.js("()=>__gm.domingos()"))
     await r.js("()=>{let e;while(!(e=document.querySelector('#cmSheet [data-pag=\"-1\"]')).disabled)e.click()}"); await r.clic('#cmSheet .gmcr[data-gr="polgar"]'); await r.clic("#gmPa"); await r.hasta("#gmRe"); await r.clic("#bAtras"); await r.hasta("#gmSheet.on"); await r.clic("#gmX"); await r.hasta("#cmSheet .gmal"); await r.clic('#cmTab [data-v="tro"]'); await r.hasta("#trTabs")
     await r.clic("#trTabs"); await r.ver("trofeos-tableros", '#cmSheet [data-tab="nogal"].on'); await r.clic("#cmX"); await r.hasta("#trTabs")
     await r.js("()=>__tr.vid('pensar')"); await r.ver("trofeo-videoclase", "#trSheet.on #trJuega"); await r.clic("#trX")

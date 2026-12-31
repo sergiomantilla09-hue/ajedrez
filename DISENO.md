@@ -928,9 +928,13 @@ Pedido de Sergio: al tocar a un gran maestro, saber quién es y qué logró, «c
 - **Su partida** (v121): una partida real de cada maestro, jugada en el tablero de la app, con texto en los momentos clave. Vive en `grandes/partidas.json`. Antes de agregar una: bajarla de una base de partidas, comprobar que cada jugada es legal y revisar los momentos con Stockfish. Cada texto dice solo lo que se ve en esa posición.
 - **Juega como él**: dos o tres momentos de esa partida donde hay que encontrar su jugada. Una jugada buena según Stockfish no cuenta como error («también es buena, pero Tal jugó otra»). Al segundo fallo se marca la pieza. No da medallas ni puntos: solo el visto en su ficha (`gmj-<id>`).
 - **Sección «Álbum»** (31-dic, v130; Sergio: «una sección que diga Álbum… y que según avanzo se vayan desbloqueando»): quinta pestaña de Estudiar. Una página por nivel (dos en el computador), abre en el nivel en que va y arriba dice cuántos maestros tiene de 26. Los ganados salen a color; los que faltan, en gris, con candado, cuántos trofeos del nivel piden y la barra de lo que lleva. Un punto dorado en la pestaña avisa que hay un maestro nuevo sin leer. Los maestros no son paradas del camino ni están en Premios.
-- «Su lección» solo aparece si la lección ya está a su alcance (su nivel o uno anterior). Si no, el botón principal es «Juega como él».
+- «Su lección» solo aparece si la lección ya está a su alcance (su nivel o uno anterior). 
 - La flecha de volver lleva al Álbum, en la página de ese maestro, con su ficha encima.
-- Un maestro nuevo tiene su ceremonia, después del trofeo; si llegan varios juntos, sale una sola.
+- **Los domingos** (31-dic, v131, regla de Sergio): los trofeos ganan al maestro y queda en espera; cada domingo se desbloquea uno, en orden, con su ceremonia. El primero de todos llega enseguida. Mientras espera, su tarjeta dice «Ya te lo ganaste» y la fecha. `gmTurno` guarda `gme-<id>` (día en que lo ganó), `gm-<id>` (desbloqueado) y `gms-<domingo>` (el de esa semana).
+- **Maestro de la semana**: el que se desbloqueó el domingo; si no había nadie en espera, uno de los suyos que aún no sea dorado. Va arriba del Álbum con la cuenta regresiva hasta el domingo y el botón «Adivina su partida». Si se acaba la semana no se pierde nada: solo el sello de esa semana (`gmx-<id>`).
+- **Acompaña los análisis**: sale con su retrato mientras se analiza, en el resumen y en cada error propio, con lo que se aprende de él. Son enseñanzas y datos comprobados, nunca frases puestas en su boca. En pantallas bajas se quita para que todo quepa.
+- **Adivina la partida**: hasta 20 jugadas de su partida real, desde su lado. 3 puntos si juega lo mismo, 2 si es otra buena según Stockfish, 1 al segundo intento y 0 si pide verla. Al terminarla, su lámina se vuelve dorada con el puntaje sobre 100 (`gmd-<id>`, se guarda el mejor). Las otras buenas vienen calculadas en `partidas.json` (`g`: primera jugada que se pregunta y la lista de cada una): una partida nueva las necesita.
+- **El domingo no hay videoclase** (regla de Sergio): la voz de ese día es para el Maestro.
 
 ### 5.5 Jugar con la voz
 - Español de Latinoamérica: "y cuatro" = e4, "be larga", "se" = c, "reina", "se la come",
@@ -1217,6 +1221,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 31-dic (v127): la ventana de la videoclase sale cada vez que se entra, mientras quede una sin ver (5.4r).
 - 31-dic (v125): "Cómo pensar" grabada de nuevo, con una sola voz y un guion más ameno (10:23). `estudio.py` revisa a más profundidad las jugadas dudosas y acepta `!?` para una apuesta tuya, que el guion tiene que avisar.
 - 31-dic (v123): videoclase "Piezas seguras" (13:11, 10 capítulos, 17 ejercicios), la segunda de El Ascenso y la primera grabada entera con una sola voz.
+- 31-dic (v131): un maestro cada domingo, maestro de la semana en los análisis, «Adivina la partida» y lámina dorada (5.4u).
 - 31-dic (v130): los maestros tienen su propia sección, Álbum, en Estudiar (5.4u).
 - 31-dic (v121): la partida real de cada maestro, jugada a jugada, y «Juega como él» (5.4u). La tira de jugadas sigue la jugada actual también en la línea guiada.
 - 31-dic (v120): historia de cada gran maestro al tocarlo y álbum de maestros que se gana nivel por nivel (5.4u).
