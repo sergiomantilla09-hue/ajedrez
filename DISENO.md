@@ -689,8 +689,11 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   - **Arriba, los once niveles** en una franja que sube y corre de lado (`.cmfr`). Cada uno es un medallón con su pieza (`CMS`), su Elo y su nombre,
     en los colores de su artista. Donde vas: anillo del acento; completado: chulo; bloqueado: candado y apagado; la meta de 2200, en dorado.
   - **Debajo, las lecciones del nivel elegido** (`cmLecc`), numeradas, en el orden del plan y unidas por una línea que se pinta con lo hecho. Cada una lleva
-    icono y color de su clase (`CMK`), estado, porcentaje si está en curso (ejercicios con medalla sobre el total, `cmPct`), etiqueta de
+    su icono propio, estado, porcentaje si está en curso (ejercicios con medalla sobre el total, `cmPct`), etiqueta de
     videoclase, conteo de medallas y la medalla más baja. El examen cierra la lista en dorado, con la puerta de su castillo. El laboratorio va aparte, al final.
+  - **Cada lección tiene su propio icono** (pedido de Sergio, 30-dic: el bombillo, la diana y el libro no le gustaban). `CMI` dice qué lleva: una o dos piezas de marfil,
+    o negras si se juega con ellas, sobre casillas del color de su clase (`CMK`), y en dorado el símbolo de lo que se hace (`CMY`). Lo dibuja `cmEmb`; el trofeo lleva las mismas piezas.
+    Dentro de un nivel no se repite ninguno y una lección nueva trae el suyo: lo revisa el tramo `trofeos` de la auditoría (`__cm.iconos`).
   - **Al lado, el panel del nivel** (en el celular, debajo de las lecciones): el cuadro, el objetivo (`obj`, en `plan/peldanos.txt`), lo que se desarrolla (sale de la
     clase de sus lecciones), y las barras de lecciones, partidas revisadas (`n[t].j`) y ejercicios (`n[t].z`). Las dos últimas informan, no bloquean.
   - El botón de abajo sigue con lo pendiente (`cmSigue`). Si miras otro nivel (`CM.niv`), cambia a "Volver a tu nivel".
@@ -1191,6 +1194,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 30-dic (v111): la voz ya no se calla en los errores, y el error explica cuál era la buena y por qué (sección 3).
 - 30-dic (v117): Refuerzo con calendario de 1, 3, 7 y 21 días, reto del domingo, puntos, medalla de la semana y piezas de premio (5.4t).
 - 31-dic (v119): cada trofeo con su miniatura de ajedrez, y algunos y las copas con un gran maestro; aprobado por Sergio (5.4s).
+- 30-dic (v118): icono propio para cada lección de El Ascenso, con piezas de ajedrez (5.4p).
 - 30-dic (v116): trofeo por lección, copa por nivel, ceremonia al ganar, vitrina y tableros de premio (5.4s).
 - 30-dic (v110): en la práctica por caminos, la tarjeta dice "Ejercicio 8 de 17", la raya de ese ejercicio parpadea y al subir medallas el título dice "Oro 1/6" (5.4p). Cada jugada del reto dice qué busca el plan y las otras jugadas buenas ya no cuentan como error (5.4p). Ventana "Videoclase del día" (5.4r). Las piezas "se toman" y reglas nuevas de guion y voz (5.4q).
 - 30-dic (v109): la ficha de cada lección aprovecha el espacio y dice con palabras el estado de cada práctica (5.4p).

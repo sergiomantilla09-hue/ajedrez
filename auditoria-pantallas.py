@@ -602,6 +602,7 @@ async def t_trofeos(r):
     ya = time.time() * 1000; hecho = lambda g: {"ok": 1, "r": 0, "f": 0, "t": ya, "due": ya + 2 * DIA, "g": g, "m": min(g)}
     await r.abre({**RAPIDO, "ajedrez-camino": {"v": 2, "a": 1, "p": {"trampas-dama": hecho([3, 2]), "trampas-raras": hecho([2, 3])}}})
     abierta = "()=>document.querySelector('#trSheet').classList.contains('on')"
+    r.anota("iconos-de-lecciones", await r.js("()=>__cm.iconos()"))
     await r.js("()=>__tr.entra()"); await r.ver("trofeo-ganado", "#trSheet.on #trSig"); await r.clic("#trSig"); await r.ver("trofeo-premio", "#trSheet.on #trPon"); await r.clic("#trPon")
     if await r.js(abierta): r.anota("trofeo-cierra", ["la ceremonia no se cerró"])
     if (c := await r.js("()=>getComputedStyle(document.documentElement).getPropertyValue('--dk').trim()")) != "#b58863": r.anota("trofeo-tablero", ["el tablero ganado no se puso: " + c])
