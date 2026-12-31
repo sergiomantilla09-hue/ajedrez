@@ -1,3 +1,0 @@
-voz/dora
-voz/kokoro
-voz/lecciones

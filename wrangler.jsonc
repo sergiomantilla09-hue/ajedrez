@@ -13,7 +13,5 @@
     "html_handling": "none",
     "not_found_handling": "none",
     "binding": "ASSETS"
-  },
-  // audio grande (nube/audio.txt): vive en R2 y sale por la misma dirección de la app
-  "r2_buckets": [{ "binding": "AUDIO", "bucket_name": "ajedrez-audio" }]
+  }
 }
