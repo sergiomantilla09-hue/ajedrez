@@ -21,5 +21,7 @@ if (!process.argv.includes("--sirve")) {
   const A2 = await entra("a" + id, "a@x.co"), B = await entra("b" + id, "a@x.co"); assert.equal(A2.u, A.u); assert.equal((await get(A2.c)).t, '{"a":"ñ"}'); // el mismo usuario en otro aparato
   assert.notEqual(B.u, A.u); assert.equal((await get(B.c)).s, 404); // otra persona no ve nada, aunque diga el mismo correo
   const g = '{"a":"' + "x".repeat(2e6) + '"}'; assert.equal((await put(A2.c, 1, g)).v, 2); assert.equal((await get(A.c, 1)).t, g); assert.equal((await put(A.c, 2, '{"a":"' + "x".repeat(3e6) + '"}')).s, 413);
-  assert.equal((await post("/salir", {}, A.c)).s, 204); assert.equal((await get(A.c)).s, 401); assert.equal((await get(A2.c)).s, 200); console.log("Todo OK"); srv.close();
+  assert.equal((await post("/salir", {}, A.c)).s, 204); assert.equal((await get(A.c)).s, 401); assert.equal((await get(A2.c)).s, 200); const B2 = await entra("b" + id);
+  assert.equal((await put(B2.c, 0, "{}")).v, 1); const bo = c => pide("/cuenta", { method: "DELETE" }, c); assert.equal((await bo()).s, 401); assert.equal((await bo(B2.c)).s, 204); assert.equal((await get(B2.c)).s, 401); assert.equal((await get(B.c)).s, 401); // borrar cierra todos sus aparatos
+  assert.equal((await get((await entra("b" + id)).c)).s, 404); assert.equal((await get(A2.c)).s, 200); console.log("Todo OK"); srv.close();
 }

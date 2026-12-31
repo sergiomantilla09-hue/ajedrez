@@ -1060,6 +1060,8 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   número que debe coincidir con el de la app: evita que un enlace ajeno abra tu cuenta en otro aparato. No quitar ese paso.
 - La sesión y el secreto nunca van en la copia (`BK_NO`), en el repositorio ni en una dirección. Salir, o una sesión vencida, no borra el avance del aparato.
   Si el aparato ya tuvo otra cuenta, pregunta antes de juntar.
+- "Borrar mi cuenta" quita todo de internet y deja el avance en cada aparato. `privacidad.html` cuenta qué se guarda: **si cambia lo que se
+  guarda o quién lo recibe, se cambia ahí en el mismo PR**. Google la exige para dejar entrar.
 - Lo revisan el tramo `aparatos` y `nube-avances/prueba.mjs` (el guardado, con un Google de mentira).
 
 ---

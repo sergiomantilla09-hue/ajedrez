@@ -330,13 +330,14 @@ async def t_aparatos(r):
     """Entrando con el mismo correo, dos aparatos quedan con el mismo avance y ninguno pisa al otro (DISENO.md 5b.4). Google y la nube son de mentira; con NUBE_PRUEBA=http://127.0.0.1:8799 se usa el guardado de verdad (ver nube-avances/prueba.mjs)."""
     nube = {}; boletos = {}; real = os.environ.get("NUBE_PRUEBA"); corta = [False]; yo = f"yo-{time.time_ns()}@x.co"
     async def sirve(q):
-        k = q.request; ruta = k.url.split("nube.prueba")[1]; c = k.headers.get("authorization", "")[7:].split(":")[0]; v = int(k.headers.get("x-version") or 0); h = {"access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type, x-version", "access-control-allow-methods": "GET, PUT, POST", "access-control-expose-headers": "x-version"}
+        k = q.request; ruta = k.url.split("nube.prueba")[1]; c = k.headers.get("authorization", "")[7:].split(":")[0]; v = int(k.headers.get("x-version") or 0); h = {"access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type, x-version", "access-control-allow-methods": "GET, PUT, POST, DELETE", "access-control-expose-headers": "x-version"}
         if corta[0]: return await q.abort()
         if real: return await q.fulfill(response=await q.fetch(url=real + ruta))
         if k.method == "OPTIONS": return await q.fulfill(status=204, headers=h)
         if ruta == "/entrar": d = json.loads(base64.urlsafe_b64decode(json.loads(k.post_data)["credencial"].split(".")[1] + "==")); boletos[d["nonce"]] = d["email"]; return await q.fulfill(headers=h, json={"correo": d["email"]})
         if ruta == "/boleto": m = boletos.pop(hashlib.sha256(json.loads(k.post_data)["secreto"].encode()).hexdigest(), None); return await (q.fulfill(headers=h, json={"c": m + ":x", "m": m, "u": m}) if m else q.fulfill(status=204, headers=h))
         if ruta == "/salir": return await q.fulfill(status=204, headers=h)
+        if ruta == "/cuenta": nube.pop(c, None); return await q.fulfill(status=204, headers=h)
         if c == "cerrada": return await q.fulfill(status=401, headers=h)
         d = nube.get(c)
         if k.method == "GET": return await q.fulfill(status=404 if not d else 304 if d[0] == v else 200, headers={**h, **({"x-version": str(d[0])} if d else {})}, body=d[1] if d and d[0] != v else "")
@@ -392,6 +393,11 @@ async def t_aparatos(r):
         igual("copia-sin-sesion", await r.js("()=>Object.keys(__nb.copia().datos).filter(k=>/nube|boleto/.test(k))"), [])
         await r.js("()=>{const c=__nb.cfg();c.c='cerrada'+(c.c.length>40?'x'.repeat(36):'');localStorage.setItem('ajedrez-nube',JSON.stringify(c));return __nb.sync()}"); await r.ver("aparatos-cerrada", "#nbG[href]"); igual("cerrada", (await r.js(lee))["z"], 8)
         await vuelve(r, "otra-" + yo, True); await r.ver("aparatos-otra-cuenta", "#prSheet #prSi", 9000); await r.clic("#prNo"); await r.hasta("#nbG[href]"); igual("otra-cuenta", await r.js("()=>__nb.cfg()"), None)
+        # borrar la cuenta la quita de internet y deja el avance en el aparato
+        await b.ir("bApa"); await b.hasta("#nbYa", 9000); await b.clic("#nbBo"); await b.ver("aparatos-borrar", "#prSheet #prSi"); await b.clic("#prSi"); await b.hasta("#nbG[href]", 9000); igual("borrada", [await b.js("()=>__nb.cfg()"), (await b.js(lee))["z"]], [None, 8]); real or igual("borrada-de-la-nube", yo in nube, False)
+        pg = await r.ctx.new_page(); await pg.goto(f"http://localhost:{r.puerto}/privacidad.html"); igual("privacidad", "Borrar mi cuenta" in await pg.inner_text("main") and await pg.evaluate("()=>document.documentElement.scrollWidth<=innerWidth"), True)
+        if r.cap: await pg.screenshot(path=f"{r.cap}/{r.tag}-privacidad.png", full_page=True)
+        await pg.close()
         await r.clic("#nbX"); await r.hasta("#rivSeg")
     finally: r.malas += b.malas; r.errs += b.errs; await b.cierra()
 async def t_flechas(r):
