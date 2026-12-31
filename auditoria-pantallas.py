@@ -676,6 +676,7 @@ async def t_video_del_dia(r):
     # el reto pendiente, en cambio, sale una vez al día
     await r.clic("#vdNo"); await r.pg.reload(); await r.js(MIRA); await r.espera(4500)
     if await r.js("()=>document.querySelector('#vdSheet').classList.contains('on')"): r.anota("video-del-dia-vistas-otra-vez", ["con todas vistas, la ventana volvió a salir el mismo día"])
+    await r.js(abrir); await r.hasta("#vdSheet.on #vdNo")  # al día siguiente sí
 
 TRAMOS = {k[2:].replace("_", "-"): f for k, f in list(globals().items()) if k.startswith("t_")}
 ANALISIS = {"datos": None, "llave": None}
