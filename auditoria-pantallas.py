@@ -624,7 +624,8 @@ async def t_trofeos(r):
     await r.abre({**RAPIDO, "ajedrez-camino": {"v": 2, "a": 1, "p": {"trampas-dama": hecho([3, 2]), "trampas-raras": hecho([2, 3])}}})
     abierta = "()=>document.querySelector('#trSheet').classList.contains('on')"
     r.anota("iconos-de-lecciones", await r.js("()=>__cm.iconos()"))
-    await r.js("()=>__tr.entra()"); await r.ver("trofeo-ganado", "#trSheet.on #trSig"); await r.clic("#trSig"); await r.ver("trofeo-premio", "#trSheet.on #trPon"); await r.clic("#trPon")
+    await r.js("()=>__tr.entra()"); await r.ver("trofeo-ganado", "#trSheet.on #trSig"); await r.clic("#trSig"); await r.ver("maestro-nuevo", "#trSheet.on .gmgr")
+    await r.clic("#trSheet [data-gr]"); await r.ver("maestro-ficha", "#gmSheet.on #gmLe"); await r.clic("#gmX"); await r.hasta("#trSheet.on .gmgr"); await r.clic("#trSig"); await r.ver("trofeo-premio", "#trSheet.on #trPon"); await r.clic("#trPon")
     if await r.js(abierta): r.anota("trofeo-cierra", ["la ceremonia no se cerró"])
     if (c := await r.js("()=>getComputedStyle(document.documentElement).getPropertyValue('--dk').trim()")) != "#b58863": r.anota("trofeo-tablero", ["el tablero ganado no se puso: " + c])
     await r.js("()=>__tr.entra()"); await r.espera(300)
@@ -632,6 +633,9 @@ async def t_trofeos(r):
     await r.entra("bEst"); await r.clic('#cmTab [data-v="tro"]')
     for n in range(1, 4): await r.ver(f"trofeos-vitrina-{n}", "#trTabs"); await r.clic('#cmSheet [data-pag="1"]')
     await r.clic("#cmSheet .trco"); await r.ver("trofeo-copa", "#trSheet.on #trX"); await r.clic("#trX")
+    await r.clic("#trAlb"); await r.ver("maestros-album", "#cmSheet .gmal"); await r.clic("#cmSheet .gmal [data-gr]:has(.gmno)"); await r.ver("maestro-por-ganar", "#gmSheet.on .gmfa"); await r.clic("#gmOk"); await r.hasta("#cmSheet .gmal"); await r.clic("#cmX"); await r.hasta("#trTabs")
+    # las 26 fichas caben y cada una lleva a una lección que existe
+    r.anota("maestros-lecciones", await r.js("()=>__gm.les()")); r.anota("maestros-caben", await r.js("async()=>{const m=[],g=localStorage['ajedrez-trofeos'],t=JSON.parse(g);for(const k of __gm.todos())t['gm-'+k]=1;localStorage.setItem('ajedrez-trofeos',JSON.stringify(t));for(const k of __gm.todos()){await __gm.abre(k);const e=document.querySelector('.gmsh'),b=e.getBoundingClientRect();if(e.scrollHeight>e.clientHeight+1||b.top<0||b.bottom>innerHeight+1)m.push('no cabe la ficha de '+k)}localStorage.setItem('ajedrez-trofeos',g);return m}")); await r.clic("#gmOk")
     await r.clic("#trTabs"); await r.ver("trofeos-tableros", '#cmSheet [data-tab="nogal"].on'); await r.clic("#cmX"); await r.hasta("#trTabs")
     await r.js("()=>__tr.vid('pensar')"); await r.ver("trofeo-videoclase", "#trSheet.on #trJuega"); await r.clic("#trX")
     # jugado de verdad hasta el final: el otro reto de la lección sube el trofeo de plata a oro

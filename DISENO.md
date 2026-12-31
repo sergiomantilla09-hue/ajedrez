@@ -915,6 +915,14 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - **Medalla de la semana** (lunes a domingo): bronce 100, plata 180, oro 260 (`RFM`). **Piezas de colores** con el total: 300, 800, 1500, 2500 y 4000 (`TRZ`), en Trofeos, Premios.
 - Se guarda en `ajedrez-refuerzo`: `i` (cada tema) y `h` (puntos por día y tema). El total siempre se calcula de `h`; así dos aparatos no cuentan doble. Lo revisa el tramo `refuerzo`.
 
+### 5.4u Maestros: historia y álbum (31-dic, v120)
+Pedido de Sergio: al tocar a un gran maestro, saber quién es y qué logró, «como ir desbloqueando», según el nivel.
+- **Todo dibujo de un maestro se toca** (`data-gr`): en el cuadro del nivel, en su trofeo, en la copa, en la videoclase del día y en el álbum. Abre `gmAbre(id)`: nombre, país y años, una frase, reseña corta, tres logros, «Qué aprender de él» y el botón «Su lección».
+- **Los datos se comprueban con una fuente** antes de escribirlos en `MGR`. Un maestro nuevo lleva su línea completa, su lección y su dibujo (5.4p). Se escribe con palabras sencillas.
+- **Se reparten por nivel** (`MNV[n].j`): el primero llega con el primer trofeo del nivel, el segundo con la mitad y el tercero con todos. Al terminar los once niveles están los 26. Lo ganado no se pierde (`gm-<id>` en `ajedrez-trofeos`, se comparte entre aparatos).
+- **Por ganar**: el nombre y los años siempre se leen; el retrato va en gris con candado y dice qué falta. La historia se abre al ganarlo.
+- Álbum: Trofeos, botón «Maestros». Un maestro nuevo tiene su ceremonia, después del trofeo; si llegan varios juntos, sale una sola.
+
 ### 5.5 Jugar con la voz
 - Español de Latinoamérica: "y cuatro" = e4, "be larga", "se" = c, "reina", "se la come",
   "me enroco", "de una", "hágale"…
@@ -1202,6 +1210,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v97): el plan de 11 escalones y el camino dibujado, con 11 mundos, laboratorio y 18 jugadores (5.4p).
 - 29-dic (v96): caricaturas propias de seis grandes jugadores en el camino de Estudiar, en lugar de las fotos (5.4p).
 - 30-dic (v111): la voz ya no se calla en los errores, y el error explica cuál era la buena y por qué (sección 3).
+- 31-dic (v120): historia de cada gran maestro al tocarlo y álbum de maestros que se gana nivel por nivel (5.4u).
 - 30-dic (v117): Refuerzo con calendario de 1, 3, 7 y 21 días, reto del domingo, puntos, medalla de la semana y piezas de premio (5.4t).
 - 31-dic (v119): caricaturas rehechas, adultas y detalladas, y ocho jugadores nuevos (5.4p). Cada trofeo con su miniatura de ajedrez y piezas torneadas; algunos y las copas, con un gran maestro (5.4s).
 - 30-dic (v118): icono propio para cada lección de El Ascenso, con piezas de ajedrez (5.4p).
