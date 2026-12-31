@@ -928,7 +928,9 @@ Pedido de Sergio: al tocar a un gran maestro, saber quién es y qué logró, «c
 - **Por ganar**: el nombre y los años siempre se leen; el retrato va en gris con candado y dice qué falta. La historia se abre al ganarlo.
 - **Su partida** (v121): una partida real de cada maestro, jugada en el tablero de la app, con texto en los momentos clave. Vive en `grandes/partidas.json`. Antes de agregar una: bajarla de una base de partidas, comprobar que cada jugada es legal y revisar los momentos con Stockfish. Cada texto dice solo lo que se ve en esa posición.
 - **Juega como él**: dos o tres momentos de esa partida donde hay que encontrar su jugada. Una jugada buena según Stockfish no cuenta como error («también es buena, pero Tal jugó otra»). Al segundo fallo se marca la pieza. No da medallas ni puntos: solo el visto en su ficha (`gmj-<id>`).
-- La flecha de volver lleva al álbum, con la ficha abierta.
+- **Paradas en El Ascenso** (31-dic, v128; Sergio: «quedó como medio perdido»): cada maestro es una parada del camino, justo después de la lección con la que se gana, con estrella en vez de número. Dice qué falta para que llegue, avisa «Nuevo: conoce su historia» y después invita a jugar como él. El camino es la entrada principal; el álbum es la colección.
+- «Su lección» solo aparece si la lección ya está a su alcance (su nivel o uno anterior). Si no, el botón principal es «Juega como él».
+- La flecha de volver lleva a donde se abrió, con la ficha encima: a su parada en El Ascenso o al álbum.
 - Álbum: Trofeos, botón «Maestros». Un maestro nuevo tiene su ceremonia, después del trofeo; si llegan varios juntos, sale una sola.
 
 ### 5.5 Jugar con la voz
@@ -1215,6 +1217,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 31-dic (v127): la ventana de la videoclase sale cada vez que se entra, mientras quede una sin ver (5.4r).
 - 31-dic (v125): "Cómo pensar" grabada de nuevo, con una sola voz y un guion más ameno (10:23). `estudio.py` revisa a más profundidad las jugadas dudosas y acepta `!?` para una apuesta tuya, que el guion tiene que avisar.
 - 31-dic (v123): videoclase "Piezas seguras" (13:11, 10 capítulos, 17 ejercicios), la segunda de El Ascenso y la primera grabada entera con una sola voz.
+- 31-dic (v128): los maestros son paradas de El Ascenso (5.4u).
 - 31-dic (v121): la partida real de cada maestro, jugada a jugada, y «Juega como él» (5.4u). La tira de jugadas sigue la jugada actual también en la línea guiada.
 - 31-dic (v120): historia de cada gran maestro al tocarlo y álbum de maestros que se gana nivel por nivel (5.4u).
 - 30-dic (v117): Refuerzo con calendario de 1, 3, 7 y 21 días, reto del domingo, puntos, medalla de la semana y piezas de premio (5.4t).
