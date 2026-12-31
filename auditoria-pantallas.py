@@ -604,7 +604,7 @@ async def t_trofeos(r):
     abierta = "()=>document.querySelector('#trSheet').classList.contains('on')"
     r.anota("iconos-de-lecciones", await r.js("()=>__cm.iconos()"))
     await r.js("()=>__tr.entra()"); await r.ver("trofeo-ganado", "#trSheet.on #trSig"); await r.clic("#trSig"); await r.ver("maestro-nuevo", "#trSheet.on .gmgr")
-    await r.clic("#trSheet [data-gr]"); await r.ver("maestro-ficha", "#gmSheet.on #gmLe"); await r.clic("#gmX"); await r.hasta("#trSheet.on .gmgr"); await r.clic("#trSig"); await r.ver("trofeo-premio", "#trSheet.on #trPon"); await r.clic("#trPon")
+    await r.clic("#trSheet [data-gr]"); await r.ver("maestro-ficha", "#gmSheet.on #gmJu"); await r.clic("#gmX"); await r.hasta("#trSheet.on .gmgr"); await r.clic("#trSig"); await r.ver("trofeo-premio", "#trSheet.on #trPon"); await r.clic("#trPon")
     if await r.js(abierta): r.anota("trofeo-cierra", ["la ceremonia no se cerró"])
     if (c := await r.js("()=>getComputedStyle(document.documentElement).getPropertyValue('--dk').trim()")) != "#b58863": r.anota("trofeo-tablero", ["el tablero ganado no se puso: " + c])
     await r.js("()=>__tr.entra()"); await r.espera(300)
@@ -612,7 +612,7 @@ async def t_trofeos(r):
     await r.entra("bEst"); await r.clic('#cmTab [data-v="tro"]')
     for n in range(1, 4): await r.ver(f"trofeos-vitrina-{n}", "#trTabs"); await r.clic('#cmSheet [data-pag="1"]')
     await r.clic("#cmSheet .trco"); await r.ver("trofeo-copa", "#trSheet.on #trX"); await r.clic("#trX")
-    await r.clic("#trAlb"); await r.ver("maestros-album", "#cmSheet .gmal"); await r.clic("#cmSheet .gmal [data-gr]:has(.gmno)"); await r.ver("maestro-por-ganar", "#gmSheet.on .gmfa"); await r.clic("#gmOk"); await r.hasta("#cmSheet .gmal"); await r.clic("#cmX"); await r.hasta("#trTabs")
+    await r.clic('#cmTab [data-v="alb"]'); await r.ver("maestros-album", "#cmSheet .gmal .gmcr"); await r.js("()=>document.querySelector('#cmSheet .gmcr.no')||document.querySelector('#cmSheet [data-pag=\"1\"]').click()"); await r.clic("#cmSheet .gmcr.no"); await r.ver("maestro-por-ganar", "#gmSheet.on .gmfa"); await r.clic("#gmOk"); await r.hasta("#cmSheet .gmal"); await r.clic('#cmTab [data-v="tro"]'); await r.hasta("#trTabs")
     # las 26 fichas caben y cada una lleva a una lección que existe
     r.anota("maestros-lecciones", await r.js("()=>__gm.les()")); r.anota("maestros-caben", await r.js("async()=>{const m=[],g=localStorage['ajedrez-trofeos'],t=JSON.parse(g);for(const k of __gm.todos())t['gm-'+k]=1;localStorage.setItem('ajedrez-trofeos',JSON.stringify(t));for(const k of __gm.todos()){await __gm.abre(k);const e=document.querySelector('.gmsh'),b=e.getBoundingClientRect();if(e.scrollHeight>e.clientHeight+1||b.top<0||b.bottom>innerHeight+1)m.push('no cabe la ficha de '+k)}localStorage.setItem('ajedrez-trofeos',g);return m}")); await r.clic("#gmOk")
     # la partida de cada maestro: las 26 se cargan enteras, terminan en la jugada que dicen y sus textos caben; «Juega como él» acepta la jugada real y vuelve al álbum
@@ -622,7 +622,11 @@ async def t_trofeos(r):
     if (e := await r.js("()=>__gm.st()"))["k"] != 20 or e["e"] != 1: r.anota("maestro-reto-jugada", [str(e)])
     for u in ("e7f5", "e3c2"): await r.clic("#gmSig"); await r.espera(400); await r.js("u=>__gm.prueba(u)", u); await r.espera(500)
     if (e := await r.js("()=>[__gm.st().fin,JSON.parse(localStorage['ajedrez-trofeos'])['gmj-polgar']]")) != [1, 1]: r.anota("maestro-reto-fin", [str(e)])
-    await r.clic("#bAtras"); await r.ver("maestro-vuelve", "#gmSheet.on #gmJu"); await r.clic("#gmX"); await r.hasta("#cmSheet .gmal"); await r.clic("#cmX"); await r.hasta("#trTabs")
+    await r.clic("#bAtras"); await r.ver("maestro-vuelve", "#gmSheet.on #gmJu"); await r.clic("#gmX")
+    # al volver queda en su página del Álbum; en el Álbum están los 26 y todo cabe
+    await r.ver("maestro-en-album", '#cmSheet .gmcr[data-gr="polgar"]'); await r.clic('#cmSheet .gmcr[data-gr="polgar"]'); await r.hasta("#gmSheet.on #gmJu"); await r.clic("#gmX")
+    r.anota("maestros-album-completo", await r.js("async()=>{const m=[],h=[],b=()=>document.querySelector('#cmSheet [data-pag=\"1\"]'),a=()=>document.querySelector('#cmSheet [data-pag=\"-1\"]');while(!a().disabled)a().click();for(let i=0;i<11;i++){h.push(...[...document.querySelectorAll('#cmSheet .gmcr')].map(e=>e.dataset.gr));for(const e of document.querySelectorAll('.v-alb,.gmal,.gmpg,.gmcr,.gmcr span,#cmTab button'))if(e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1)m.push('no cabe: '+e.textContent.slice(0,30));if(b().disabled)break;b().click()}const d=__gm.todos();if(h.join()!==d.join())m.push('en el álbum: '+h);return m}"))
+    await r.js("()=>{let e;while(!(e=document.querySelector('#cmSheet [data-pag=\"-1\"]')).disabled)e.click()}"); await r.clic('#cmSheet .gmcr[data-gr="polgar"]'); await r.clic("#gmPa"); await r.hasta("#gmRe"); await r.clic("#bAtras"); await r.hasta("#gmSheet.on"); await r.clic("#gmX"); await r.hasta("#cmSheet .gmal"); await r.clic('#cmTab [data-v="tro"]'); await r.hasta("#trTabs")
     await r.clic("#trTabs"); await r.ver("trofeos-tableros", '#cmSheet [data-tab="nogal"].on'); await r.clic("#cmX"); await r.hasta("#trTabs")
     await r.js("()=>__tr.vid('pensar')"); await r.ver("trofeo-videoclase", "#trSheet.on #trJuega"); await r.clic("#trX")
     # jugado de verdad hasta el final: el otro reto de la lección sube el trofeo de plata a oro
