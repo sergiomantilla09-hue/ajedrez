@@ -24,9 +24,9 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
 - Después de subir, **se comprueba en la dirección pública** que `version.txt` ya diga el
   número nuevo; recién ahí se avisa que está listo.
 
-### 0.1 La app vive en Cloudflare (desde el 31-dic-2026)
-Dirección pública: **https://ajedrez.sergiomantilla09.workers.dev/**. La vieja de GitHub Pages sigue publicada como respaldo y con un aviso
-para pasar el progreso. Detalles y vuelta atrás: `nube/MUDANZA.md`.
+### 0.1 Mudanza a Cloudflare (publicada el 31-dic-2026)
+La dirección es <https://ajedrez.sergiomantilla09.workers.dev/>. El plan, con la vuelta atrás, está en `nube/MUDANZA.md`. Unir a `main` publica allá y también en GitHub Pages.
+Estas reglas valen **desde ya**, para que el cambio no rompa nada:
 - **Un archivo puede pasar de 25 MiB solo si la app lo pide entero con `fetch`**: `nube/preparar.sh` lo parte y
   `nube/worker.js` lo une. Un audio o video que se reproduce directo no puede pasar de ese tope.
 - **Lo que solo sirve para construir la app no se publica**: una carpeta nueva de herramientas se agrega a la lista de
@@ -1282,6 +1282,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 31-dic: "Tu cuenta": se entra con Google y el avance queda asociado al correo; reemplaza el código entre aparatos (5b.4).
 - 30-dic (v115): "Tus aparatos": los avances del computador y el celular se juntan (5b.4).
 - **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v114).
+- **31-dic-2026** · La app queda publicada en Cloudflare y se enciende el aviso para pasar el progreso (v133).
 
 ## 9. Pendientes
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.
