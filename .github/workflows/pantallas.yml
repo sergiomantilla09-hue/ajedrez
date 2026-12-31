@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        tam: [iphone, se, mini, max, pc]
+        tam: [chrome, iphone, se, mini, max, pc]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
