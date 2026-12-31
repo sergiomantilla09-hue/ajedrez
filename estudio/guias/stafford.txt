@@ -1,0 +1,31 @@
+e4 > e5 | Ocupa tu parte del centro.
+e4 e5 Nf3 > Nf6 | En vez de defender, contraataca.
+e4 e5 Nf3 Nf6 Nxe5 > Nc6 | Te falta un peón. Olvídalo y desarrolla rápido.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 > dxc6 | Retoma abriendo líneas para tus piezas.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 > Bc5 | Saca una pieza hacia el punto débil de su rey.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Bg5 > Nxe4 | Parece que tu caballo está atado. ¿Seguro?
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Bg5 Nxe4 Bxd8 > Bxf2+ | Se llevó algo grande. Mira a su rey: jaque.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Bg5 Nxe4 Bxd8 Bxf2+ Ke2 > Bg4# | Casi no tiene casillas. Remata.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Bg5 Nxe4 dxe4 > Bxf2+ | Aleja a su rey de lo que está cuidando.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Bg5 Nxe4 dxe4 Bxf2+ Kxf2 > Qxd1 | Su rey ya no cuida a nadie. Cobra.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5 > Ne4 | Te echan. Salta hacia adelante.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5 Ne4 d3 > Bc5 | Atacan una pieza. No la muevas: crea una amenaza mayor.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5 Ne4 d3 Bc5 dxe4 > Bxf2+ | Jaque, aunque cueste una pieza.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5 Ne4 d3 Bc5 dxe4 Bxf2+ Ke2 > Bg4+ | Otro jaque para que suelte lo que cuida.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5 Ne4 d3 Bc5 dxe4 Bxf2+ Ke2 Bg4+ Kxf2 > Qxd1 | Ahora sí, cobra.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5 Ne4 d4 > Qh4 | Amenaza mate con la pieza más fuerte.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5 Ne4 d4 Qh4 g3 > Nxg3 | Ese peón que te ataca tiene un problema detrás.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5 Ne4 d4 Qh4 g3 Nxg3 fxg3 > Qe4+ | Hay un jaque que mira también a la esquina.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5 Ne4 d4 Qh4 g3 Nxg3 fxg3 Qe4+ Qe2 > Qxh1 | Cobra lo que quedó en la esquina.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Be2 > h5 | Se defiende con calma. Prepara una línea para tu torre.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Be2 h5 O-O > Ng4 | Se enrocó frente a tu torre. Acércate a su rey.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Be2 h5 O-O Ng4 h3 > Qd6 | Atacan una pieza. Déjala, y suma otro atacante.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Be2 h5 O-O Ng4 h3 Qd6 hxg4 > hxg4 | Tomó. Ahora se abre algo para ti.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Be2 h5 O-O Ng4 h3 Qd6 hxg4 hxg4 Re1 > Qh2+ | La puerta está abierta. Entra con jaque.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Be2 h5 O-O Ng4 h3 Qd6 hxg4 hxg4 Re1 Qh2+ Kf1 > Qh1# | Remata en la última fila.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 Nc3 > Bc5 | Saca una pieza hacia el punto débil de su rey.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 Nc3 Bc5 Bc4 > Ng4 | Súmale otro atacante a ese punto.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 Nc3 Bc5 Bc4 Ng4 O-O > Qh4 | Falta la pieza más fuerte en el ataque.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 Nc3 Bc5 Bc4 Ng4 O-O Qh4 h3 > Nxf2 | Atacan una pieza. Úsala antes de perderla.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 Nc3 Bc5 Bc4 Ng4 O-O Qh4 h3 Nxf2 Qe2 > Nxh3+ | Un jaque doble no se puede tapar.
+e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 Nc3 Bc5 Bc4 Ng4 O-O Qh4 h3 Nxf2 Qe2 Nxh3+ Kh2 > Ng5# | Su rey está sin aire. Destapa una línea.

@@ -1,0 +1,54 @@
+> e4 | Empieza por el centro y abre camino a tus piezas.
+e4 e5 > Nf3 | Saca una pieza que además moleste a su peón.
+e4 e5 Nf3 Nc6 > Bc4 | Desarrolla mirando el punto más débil de su rey.
+e4 e5 Nf3 Nc6 Bc4 Nd4 > Nxd4 | Te ofrece un peón, y es un anzuelo. Busca un cambio sano.
+e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4 > O-O | Estás bien. Antes de seguir, piensa en tu rey.
+e4 e5 Nf3 Nc6 Bc4 Nf6 > d3 | Está mirando un peón tuyo. Cuídalo sin complicarte.
+e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 > O-O | Todo está en su sitio menos tu rey.
+e4 e5 Nf3 f6 > Nxe5 | Ese peón parece defendido. Comprueba si de verdad lo está.
+e4 e5 Nf3 f6 Nxe5 fxe5 > Qh5+ | Su rey se quedó sin escudo. Primero, los jaques.
+e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+ g6 > Qxe5+ | Hay un jaque que ataca dos cosas a la vez.
+e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+ g6 Qxe5+ Qe7 > Qxh8 | Tu jaque dejó algo sin cuidar en la esquina.
+e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+ Ke7 > Qxe5+ | Su rey salió a caminar. No le des respiro.
+e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+ Ke7 Qxe5+ Kf7 > Bc4+ | Sigue con jaques, y si es con una pieza nueva, mejor.
+e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+ Ke7 Qxe5+ Kf7 Bc4+ d5 > Bxd5+ | Otro jaque, y de paso te llevas algo.
+e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+ Ke7 Qxe5+ Kf7 Bc4+ d5 Bxd5+ Kg6 > Qg3+ | Todavía queda un jaque. Búscalo desde lejos.
+e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+ Ke7 Qxe5+ Kf7 Bc4+ d5 Bxd5+ Kg6 Qg3+ Qg5 > Qxc7 | Se acabaron los jaques: ahora las capturas gratis.
+e4 e5 Nf3 f6 Nxe5 Qe7 > Nf3 | Te atacan una pieza. Ponla a salvo.
+e4 e5 Nf3 f6 Nxe5 Qe7 Nf3 Qxe4+ > Be2 | Tapa el jaque y desarrolla en la misma jugada.
+e4 e5 Nf3 d6 > Bc4 | Saca una pieza hacia donde su rey es más débil.
+e4 e5 Nf3 d6 Bc4 Bg4 > Nc3 | Está clavando a tu caballo. Tú sigue sacando piezas.
+e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 > Nxe5 | Mira todas las capturas, hasta la que parece una locura.
+e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1 > Bxf7+ | Regalaste mucho, pero su rey está encerrado. Jaque.
+e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1 Bxf7+ Ke7 > Nd5# | Una pieza más y se acaba. Busca el remate.
+e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 dxe5 > Qxg4 | No aceptó el regalo mayor. ¿Qué dejó sin defensa?
+e4 e5 Nf3 d6 Bc4 Bg4 Nc3 Nc6 > h3 | Aquí la captura famosa no funciona. Pregúntale algo al alfil.
+e4 e5 Nf3 d6 Bc4 Bg4 Nc3 Nc6 h3 Bh5 > Nxe5 | La posición cambió: vuelve a mirar aquella captura.
+e4 e5 Nf3 d6 Bc4 Bg4 Nc3 Nc6 h3 Bh5 Nxe5 Nxe5 > Qxh5 | Tomó tu regalo. ¿Qué quedó sin defensa?
+e4 e5 Nf3 d6 Bc4 Bg4 Nc3 Nc6 h3 Bh5 Nxe5 Nxe5 Qxh5 Nxc4 > Qb5+ | Te deben una pieza. Un jaque te ayuda a cobrarla.
+e4 e5 Nf3 d6 Bc4 Bg4 Nc3 Nc6 h3 Bh5 Nxe5 Nxe5 Qxh5 Nxc4 Qb5+ c6 > Qxc4 | Cobra lo que te deben.
+e4 e5 Nf3 d6 Bc4 Bg4 Nc3 Nc6 h3 Bxf3 > Qxf3 | Retoma y mejora una pieza al mismo tiempo.
+e4 e5 Nf3 Nf6 > Nxe5 | Tu peón está atacado, pero el suyo también.
+e4 e5 Nf3 Nf6 Nxe5 Nxe4 > Qe2 | Tomó con prisa. Ataca lo que quedó en el aire.
+e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Nf6 > Nc6+ | Mira la columna de su rey: hay algo escondido.
+e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Nf6 Nc6+ Be7 > Nxd8 | Tu jaque atacaba algo más. Cóbralo.
+e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 d5 > d3 | Defendió su pieza. ¿Puedes atacarla otra vez?
+e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 d5 d3 Qe7 > dxe4 | Dos piezas se miran. Haz la cuenta antes de cambiar.
+e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 d5 d3 Qe7 dxe4 Qxe5 > exd5 | Cuenta qué quedó atacado y quédate con lo mejor.
+e4 e5 Nf3 Nf6 Nxe5 d6 > Nf3 | Te echan de ahí. Retírate sin perder tiempo.
+e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 > d4 | Recuperó su peón. Pelea por el centro.
+e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 > Bd3 | Su caballo está adelantado. Desarrolla apuntándole.
+e4 e5 Nf3 Nc6 Bc4 Bc5 > c3 | No hay golpes a la vista. Prepara el centro con calma.
+e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 > d3 | Está mirando un peón tuyo. Sostenlo.
+e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 > O-O | Buen centro. Falta poner a alguien a salvo.
+e4 e5 Nf3 d5 > exd5 | Te ofrece un cambio en el centro. Mira las capturas.
+e4 e5 Nf3 d5 exd5 Qxd5 > Nc3 | Su dama salió temprano. Gana tiempo con ella.
+e4 e5 Nf3 d5 exd5 Qxd5 Nc3 Qa5 > d4 | La dama se fue a un lado. Reclama el centro.
+e4 e5 Nf3 d5 exd5 e4 > Qe2 | Te atacan una pieza, pero su peón tiene un problema con su rey.
+e4 e5 Nf3 d5 exd5 e4 Qe2 Nf6 > d3 | Ese peón sigue en apuros. Súmale otro atacante.
+e4 e5 Nf3 d5 exd5 e4 Qe2 Nf6 d3 Qxd5 > Nfd2 | Todos miran al mismo peón. Libera una línea contra él.
+e4 e5 Nf3 Qf6 > Nc3 | Su dama quita la mejor casilla a su caballo. Saca una pieza con intenciones.
+e4 e5 Nf3 Qf6 Nc3 d6 > d4 | Tienes más piezas fuera. Abre el juego.
+e4 e5 Nf3 Nc6 Bc4 Nf6 > Ng5 | Mira el punto débil junto a su rey. ¿Cuántas piezas pueden llegar?
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 > exd5 | Te cerró el paso. Mira las capturas.
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 > Bb5+ | Te atacan una pieza. Sálvala ganando un tiempo.

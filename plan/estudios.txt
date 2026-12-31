@@ -1,0 +1,135 @@
+# Los estudios: temas completos, en orden, uno por línea. Lo que está en peldanos.txt y no aparece aquí es ejercicio suelto (DISENO.md 5.4p).
+# El id no se cambia nunca. Las prácticas son ids de peldanos.txt; si se repite el tipo de reto dentro de un estudio, se juntan en uno solo.
+# Si la clase empieza por «Laboratorio», el escaque va morado, en un desvío, y no frena la subida.
+# escalón | id | título (21 letras como mucho) | clase | el plan que enseña | páginas del libro | prácticas | video y caminos (id en estudios.json, si es otro)
+1 | pensar | Cómo pensar | Método | Qué amenaza, jaques y capturas, candidatas, última mirada | 86 a 101 | primero-jaques que-amenaza candidatas control anticipar | pensar
+1 | seguras | Piezas seguras | Método | Revisar qué queda suelto y cerrar el mate sin ahogar | 62 y 68 | pieza-suelta ahogado | seguras
+1 | castiga | Castiga errores | Ataque | Dama temprana y clavada prematura |  | trampas-dama trampas-raras | castiga
+1 | alfil-ap | Apertura del Alfil | Apertura, blancas | Ac4, d3, avance f4 y presión sobre f7 |  |  | alfil-ap
+1 | analizar | Analiza tus partidas | Método | Encontrar la jugada donde cambió todo y su causa |  | revisa psico analiza-hondo | analizar
+1 | negras-e4 | Dos Caballos | Apertura, negras contra 1.e4 | Entregar un peón por desarrollo e iniciativa | 130 | dos-caballos trampas-cg5 | ulvestad
+1 | negras-d4 | Defensa Ortodoxa | Apertura, negras contra 1.d4 | Desarrollo sólido, tomar en c4 y romper con c5 | 132 | gd-idea trampas-gd | negras-d4
+1 | convertir | Con pieza de más | Técnica | Cambiar piezas, frenar el contrajuego y coronar | 113 | en-ventaja cambia-ganando contrajuego dos-peones | convertir
+1 | rey-peon | Rey y peón | Final | Rey delante, oposición y peón lejano | 109 a 112 | regla-cuadro oposicion rey-delante peon-torre peon-lejano rey-activo | rey-peon
+2 | italiana | Italiana | Apertura, blancas | c3 y d4, o d3 lenta con caballo a g3 y ataque | 130 | italiana-idea italiana-c3d3 italiana-d5 trampas-italiana d4-ruptura | higado
+2 | contra-caro | Contra la Caro-Kann | Apertura, blancas | Avance e5, espacio, y responder bien a c5 | 131 | caro-kann trampas-caro | contra-caro
+2 | abiertas-n | Contra la Francesa | Apertura, blancas | Avance e5, sostener d4 y atacar al rey | 131 | francesa trampas-francesa | abiertas-n
+2 | contra-londres | Contra el Londres | Apertura, negras contra 1.d4 | c5 y dama a b6 pronto, contra d4 y b2 |  |  | contra-londres
+2 | colle | Sistema Colle | Apertura, blancas | Alfiles en d3 y b2, caballo en e5, f4 y ataque al rey | 132 |  | colle
+2 | ataque-enroque | Ataque al enroque | Ataque | Golpe en h7, torre a h3 y columna h | 145 y 179 a 191 | regalo-griego h-abierta g7-ataque blackburne demolicion fianchetto falso-refugio | ataque-enroque
+2 | rey-centro-e | Rey en el centro | Ataque | Abrir la columna e y no dejarlo enrocar | 135 a 144 | rey-centro enroca-ya morphy-opera | rey-centro-e
+2 | columnas | Columnas y torres | Estrategia | Ocupar la abierta, doblar y entrar en séptima | 103 | columna-abierta septima torre-dos | columnas
+2 | reloj | Reloj y momentos | Método | Dónde gastar el tiempo y dónde no |  | cuanto-pienso errores-tiempo critica | reloj
+2 | torres-1 | Finales de torre 1 | Final | Lucena, Philidor y torre activa | 207 a 209 | lucena philidor activa-torre torre-corta | torres-1
+2 | stonewall | Ataque Stonewall | Laboratorio, blancas | Peones en d4 y f4, caballo en e5 y torre a h3 |  |  | stonewall
+2 | evans | Gambito Evans | Laboratorio, blancas | Un peón por tiempos, d4 y ataque a f7 |  | gambito-real | evans
+3 | londres | Sistema Londres | Apertura, blancas | Alfil a f4, caballo a e5 y avance h4 o e4 |  |  | londres
+3 | siciliana | Contra la Siciliana | Apertura, blancas | Centro con c3 y d4, torres en c y d |  | siciliana-abta trampas-sicil | siciliana
+3 | contra-escandinava | Contra Escandinava | Apertura, blancas | Ganar tiempos a la dama y ocupar el centro |  |  | contra-escandinava
+3 | petrov-e | Petrov y Philidor | Apertura, blancas | Más espacio y desarrollo más rápido | 130 | petrov trampas-petrov | stafford
+3 | tras-e4e5 | Tras 1.e4 e5 | Apertura, negras | Un plan contra Española, Escocesa y Cuatro Caballos | 130 |  | tras-e4e5
+3 | contra-gambitos | Contra los gambitos | Apertura, negras | Tomar, devolver a tiempo y contraatacar con d5 |  | contra-gambito trampas-rey | contra-gambitos
+3 | piezas-menores | Buenas y malas | Estrategia | Cambiar tu pieza mala y ocupar una casilla fuerte |  | alfil-malo casilla-fuerte caballo-alfil cambio-bueno coord | piezas-menores
+3 | planear | Hacer un plan | Estrategia | Leer los peones, elegir lado y mejorar la peor pieza |  | plan-3 evaluar | planear
+3 | calculo-1 | Cálculo 1 | Método | Tres candidatas y la mejor defensa del rival | 101 a 108 | arbol | calculo-1
+3 | peones-2 | Finales de peones 2 | Final | Triangular, carreras y frenar la coronación | 115 y 205 | triangula peones-calc finales-peon-2 dama-peon | peones-2
+3 | repertorio-prov | Repertorio inicial | Repertorio | Elegir qué juegas y por qué |  | repertorio-b | repertorio-prov
+3 | escocesa | Escocesa | Laboratorio, blancas | Abrir con d4, desarrollo rápido y presión en f7 |  | sorpresa | escocesa
+4 | caro-n | Defensa Caro-Kann | Apertura, negras contra 1.e4 | Alfil fuera y c5 en el Avance; b5 en el Cambio; frenar d5 en el Panov |  |  | caro-n
+4 | contra-pirc | Pirc y Alekhine | Apertura, blancas | Ocupar el centro y sostenerlo antes de atacar |  |  | contra-pirc
+4 | contra-c4 | Contra 1.c4 y 1.Cf3 | Apertura, negras | Tomar centro y no perder el hilo del desarrollo |  |  | contra-c4
+4 | carlsbad | Estructura Carlsbad | Estructura | Ataque de minoría o ruptura e4 |  | gd-carlsbad minoria | carlsbad
+4 | aislado | Peón aislado | Estructura | Atacar con él, o bloquearlo y cambiar piezas |  | peon-aislado bloqueo isla-peones | aislado
+4 | cadenas | Centro cerrado | Estructura | Atacar la base de la cadena y elegir lado | 124 | cadena cierre espacio tension ruptura | cadenas
+4 | enroques-op | Enroques opuestos | Ataque | Carrera de peones y sacrificio para abrir líneas | 163 a 170 |  | enroques-op
+4 | golpes-e6 | Golpes en e6 y f7 | Ataque | Sacar al rey y rematar con las piezas cerca | 171 y 192 a 198 | sac-f7 sac-e6 extraccion | golpes-e6
+4 | defender | Defensa activa | Defensa | Cambiar atacantes y contragolpear en el centro |  | defensa-activa defensa-fria ataque-defensa tablas-rapidas | defender
+4 | alfiles-f | Alfil y caballo | Final | Alfil malo, color opuesto y peón lejano | 211 a 214 | alfiles-iguales opuesto caballos-final | alfiles-f
+4 | torres-2 | Finales de torre 2 | Final | Cortar al rey y torre detrás del pasado |  | torre-peon torre-pasado philidor-2 lado-corto | torres-2
+4 | gambito-rey | Gambito de Rey | Laboratorio, blancas | Columna f, centro y ataque rápido |  |  | gambito-rey
+5 | gd-blancas | Gambito de Dama | Apertura, blancas | Presión sobre d5, columna c y ruptura e4 | 132 |  | gd-blancas
+5 | espanola-e | La Española | Apertura, blancas | c3 y d4; o Axc6, d4 y mayoría sana en el flanco de rey |  | espanola trampas-espanola | espanola-e
+5 | abierta-e | Siciliana abierta | Apertura, blancas | Desarrollo, avance f4 o g4 y golpe en d5 | 158 | najdorf-plan siciliana-sac | abierta-e
+5 | india-e | Contra India de Rey | Apertura, blancas | Expansión con c5 en el flanco de dama |  | india-rey | india-e
+5 | profilaxis-e | Profilaxis | Estrategia | Descubrir y frenar el plan del rival |  | profilaxis | profilaxis-e
+5 | dos-debil | Dos debilidades | Estrategia | Abrir otro frente cuando el primero aguanta |  | dos-debilidades | dos-debil
+5 | pasado-e | Peón pasado | Estructura | Crearlo, bloquearlo y empujarlo a tiempo |  | peon-pasado-2 flanco-dama | pasado-e
+5 | casillas-e | Casillas débiles | Estructura | Cambiar al defensor y ocuparlas |  | debil-color | casillas-e
+5 | pareja-e | Pareja de alfiles | Estrategia | Abrir la posición y limitar al caballo |  | pareja | pareja-e
+5 | sac-calidad-e | Dar la calidad | Ataque | Torre por bloqueo, diagonal o rey expuesto |  | sac-calidad sac-c3 sac-calidad-2 | sac-calidad-e
+5 | calculo-2 | Cálculo 2 | Método | Encontrar dos defensas del rival en cada rama | 101 a 108 | calculo-5 | calculo-2
+5 | torres-3 | Finales de torre 3 | Final | Peón en quinta y defensa lateral | 208 | torre-cortada vancura | torres-3
+5 | holandesa | Defensa Holandesa | Laboratorio, negras | Dominar e4, dama a h5 y ataque al rey |  |  | holandesa
+5 | siciliana-n | Defensa Siciliana | Laboratorio, negras | Columna c, avance b5 y ruptura d5 |  |  | siciliana-n
+6 | espanola-cerrada | Española cerrada | Apertura, blancas | Caballo hacia f5 o g4, ruptura d4 y ataque lento |  | repertorio-2 | espanola-cerrada
+6 | contra-dragon | Contra el Dragón | Apertura, blancas | Alfil a h6, columna h y sacrificio |  | sicil-dragon | contra-dragon
+6 | india-n | India de Rey | Apertura, negras | Cerrar el centro, f5 y avalancha de peones |  |  | india-n
+6 | nimzo-e | Nimzo-India | Apertura, negras | Desarrollo rápido, doblar en c si se da, ruptura c5 o d5 |  | nimzo | nimzo-e
+6 | colgantes-e | Peones colgantes | Estructura | Avance d5, o bloqueo y presión |  | peon-colgante | colgantes-e
+6 | apertura-final | De apertura a final | Estrategia | Elegir los cambios que llevan a un final mejor |  | simplificar | apertura-final
+6 | iniciativa-e | Iniciativa | Ataque | Dar material por tiempo y no soltar la presión |  | iniciativa sac-posicional dinamico | iniciativa-e
+6 | restringir-e | Quitar casillas | Estrategia | Restringir al rival antes de atacar |  | restriccion | restringir-e
+6 | defensa-2 | Defender lo peor | Defensa | Fortalezas, simplificar y complicar |  | defensa-peor fortaleza defensa-larga | defensa-2
+6 | calculo-3 | Cálculo 3 | Método | Encontrar la defensa escondida antes que el rival |  | defensa-inter | calculo-3
+6 | torres-4v3 | Cuatro contra tres | Final | Atacar y defender con torres en un flanco | 208 | torre-4v3 | torres-4v3
+6 | preparacion | Tu repertorio | Repertorio | Elegir tus armas con pruebas en la mano |  | repertorio-n anti-prep | preparacion
+6 | francesa-n | Defensa Francesa | Laboratorio, negras | Atacar d4 con c5 y f6 |  |  | francesa-n
+6 | trompowsky | Trompowsky | Laboratorio, blancas | Alfil a g5: cambiar en f6 o jugar e4 según responda |  |  | trompowsky
+7 | campeon | Capablanca | Partidas modelo | Plan simple, piezas activas y buen final | 36 a 39 | clasicos-1 | campeon
+7 | defensa-e4 | Contra 1.e4 a fondo | Repertorio | Un plan para cada línea que te jueguen |  |  | defensa-e4
+7 | defensa-d4 | Contra 1.d4 a fondo | Repertorio | Un plan para cada línea que te jueguen |  |  | defensa-d4
+7 | berlin | Berlín y Marshall | Apertura, los dos lados | Final sin damas, o peón a cambio de ataque |  |  | berlin
+7 | minoria-e | Minoría a fondo | Estructura | Crear la debilidad y saber ganarla |  | gd-minoria | minoria-e
+7 | centro-movil | Centro móvil | Estructura | Cuándo avanzar y cuándo esperar |  |  | centro-movil
+7 | maniobras-e | Maniobras largas | Estrategia | Mejorar piezas sin permitir rupturas |  | maniobra rey-camina | maniobras-e
+7 | ataque-largo-e | Ataque a largo plazo | Ataque | Sacrificar sin ver el final, con razones claras |  | ataque-largo sac-intuitivo | ataque-largo-e
+7 | desequilibrios-e | Desequilibrios | Estrategia | Material distinto: quién debe apurarse |  | desequilibrio | desequilibrios-e
+7 | calculo-4 | Cálculo 4 | Método | Ramas largas y elegir entre dos jugadas buenas |  | comparar calculo-7 | calculo-4
+7 | torres-exactas | Torres exactas | Final | Posiciones que se saben de memoria | 208 | torres-teor torres-activas | torres-exactas
+7 | damas-f | Finales de dama | Final | Damas con peones y jaque continuo | 116 | damas-final tecnica-damas | damas-f
+7 | cuatro-caballos | Cuatro Caballos | Laboratorio, blancas | Desarrollo parejo y ruptura d4 |  |  | cuatro-caballos
+7 | benko | Gambito Benko | Laboratorio, negras | Un peón por las columnas a y b |  |  | benko
+8 | karpov-e | Kárpov | Partidas modelo | Restringir y no dejar jugar | 45 a 48 |  | karpov-e
+8 | blancas-fondo | Blancas a fondo | Repertorio | Un plan contra cada defensa |  |  | blancas-fondo
+8 | estructuras | Cinco estructuras | Estructura | El plan de los dos bandos en cada una |  | estructura-10 | estructuras
+8 | estructuras-2 | Otras estructuras | Estructura | El plan de los dos bandos en cada una |  | transpone | estructuras-2
+8 | maroczy | Maróczy y Erizo | Estructura | Dominar d5, o esperar y romper |  | erizo | maroczy
+8 | dama-piezas | Dama por piezas | Ataque | Cuándo compensa y cómo seguir |  | sac-dama | dama-piezas
+8 | transformacion | Cambia tu ventaja | Estrategia | Cambiar una ventaja por otra que dure más |  | transformar cambio-ritmo | transformacion
+8 | ganar-iguales | Ganar lo igual | Estrategia | Presionar sin riesgo |  | presion dos-resultados | ganar-iguales
+8 | defensa-exacta | Defensa exacta | Defensa | Encontrar la única jugada que salva |  |  | defensa-exacta
+8 | calculo-5e | Cálculo 5 | Método | Ver la posición final sin mover piezas |  | profundo | calculo-5e
+8 | alfil-caballo-e | Alfil contra caballo | Final | Peones fijos y casillas de entrada | 211 | alfil-caballo | alfil-caballo-e
+8 | torre-menor | Torre y pieza menor | Final | Activar la torre y crear dos debilidades |  | finales-comp opuestos-2 | torre-menor
+8 | benoni | Benoni | Laboratorio, negras | Mayoría en el flanco de dama y columna e |  |  | benoni
+8 | jobava | Jobava | Laboratorio, blancas | Alfil a f4, caballo a c3, avance f3 y e4 |  |  | jobava
+9 | fischer-e | Fischer | Partidas modelo | Aperturas con plan y precisión | 41 a 48 |  | fischer-e
+9 | tal-e | Tal | Partidas modelo | Ataque, intuición y presión práctica |  |  | tal-e
+9 | blancas-nuevas | Blancas: ideas | Repertorio | Dos sorpresas sanas en tu repertorio |  |  | blancas-nuevas
+9 | negras-nuevas | Negras: ideas | Repertorio | Igualar y buscar la victoria |  |  | negras-nuevas
+9 | rival-e | Preparar un rival | Repertorio | Llevarlo a lo que menos le gusta |  | novedad | rival-e
+9 | complicar-e | Complicar para ganar | Estrategia | Contra quien solo quiere tablas |  | anti-tablas | complicar-e
+9 | ciegas-e | Cálculo a ciegas | Método | Partidas y ramas sin tablero |  | visualiza-3 | ciegas-e
+9 | finales-varias | Finales con piezas | Final | Pasar al final teórico correcto |  |  | finales-varias
+9 | damas-torres-e | Damas y torres | Final | Rey expuesto con piezas pesadas |  | damas-torres dama-torre | damas-torres-e
+9 | rutina-torneo | Rutina de torneo | Método | Energía y decisiones en la hora cuatro |  | torneo preparar resistencia | rutina-torneo
+9 | grunfeld | Defensa Grünfeld | Laboratorio, negras | Ceder el centro y atacarlo |  |  | grunfeld
+9 | ataque-india | Ataque India de Rey | Laboratorio, blancas | e5, h4 y caballo a g4 contra el enroque |  |  | ataque-india
+10 | kasparov-e | Kaspárov | Partidas modelo | Iniciativa preparada desde la apertura | 45 a 51 |  | kasparov-e
+10 | carlsen-e | Carlsen | Partidas modelo | Ganar finales que parecen tablas |  |  | carlsen-e
+10 | novedades-e | Novedades propias | Repertorio | Encontrarlas, comprobarlas y estrenarlas |  |  | novedades-e
+10 | intuicion-e | Decidir sin calcular | Método | Intuición puesta a prueba |  | intuicion | intuicion-e
+10 | torre-alfil-e | Torre y alfil | Final | Segunda fila y rincón seguro |  | torre-alfil torre-alfil-2 | torre-alfil-e
+10 | conversion-apuro | Ganar con apuro | Técnica | Ganar lo ganado con un minuto |  |  | conversion-apuro
+10 | estudios-e | Estudios artísticos | Método | Cálculo exacto y recursos raros |  | estudios | estudios-e
+10 | diez-tuyas | Diez partidas tuyas | Método | Comentarlas como un maestro |  | modelo-propio | diez-tuyas
+10 | catalana-e | La Catalana | Laboratorio, blancas | Gran diagonal y recuperar el peón de c4 |  | catalana trampas-gd2 | catalana-e
+10 | inglesa | Apertura Inglesa | Laboratorio, blancas | Control de d5 y avance b4 |  |  | inglesa
+11 | repertorio-blanco | Blancas completas | Repertorio | Ideas propias más allá de la jugada 15 |  |  | repertorio-blanco
+11 | repertorio-negro | Negras completas | Repertorio | Igualar en todo y ganar en lo tuyo |  |  | repertorio-negro
+11 | tu-campeon | Tu campeón | Partidas modelo | Estudiar completo al jugador que más se te parece |  |  | tu-campeon
+11 | conversion-perf | Conversión perfecta | Técnica | Ganar toda posición ganada |  | conversion | conversion-perf
+11 | finales-reloj | Finales con reloj | Final | Los finales del camino, a 30 segundos por jugada |  |  | finales-reloj
+11 | coronacion-e | Tu informe final | Método | Tu informe final: qué juegas, por qué y qué falta |  |  | coronacion-e
+11 | najdorf-e | Siciliana Najdorf | Laboratorio, negras | Avance e5 o e6 y contraataque en el flanco de dama |  |  | najdorf-e
+11 | eslava | Defensa Eslava | Laboratorio, negras | Tomar en c4 y sacar el alfil |  |  | eslava

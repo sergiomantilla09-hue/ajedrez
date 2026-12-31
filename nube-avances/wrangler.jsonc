@@ -1,0 +1,10 @@
+// El guardado que empareja los avances. Aparte de la app: publicarlo no muda nada. Publicar: npx wrangler@4 deploy -c nube-avances/wrangler.jsonc
+{
+  "name": "ajedrez-avances",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-28",
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": { "bindings": [{ "name": "AVANCES", "class_name": "Avances" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Avances"] }]
+}

@@ -1,0 +1,470 @@
+{
+"e36c9690a8f3": [
+"primero-jaques",
+null
+],
+"6f6f4cf968e6": [
+"oposicion",
+null
+],
+"a820d8c88d70": [
+"mate-coz",
+null
+],
+"6b0027bd4c9c": [
+"tres-peones",
+null
+],
+"4423d73c5d88": [
+"regalo-griego",
+null
+],
+"d9961a050a57": [
+"oposicion",
+null
+],
+"1a302f0518d7": [
+"philidor",
+null
+],
+"1c3abf6b29ec": [
+"peon-torre",
+null
+],
+"6976716b37cc": [
+"dama-peon",
+null
+],
+"6b73965ab849": [
+"lado-corto",
+null
+],
+"f89468d70984": [
+"torre-peon",
+null
+],
+"34c0f2885878": [
+"tablas-rapidas",
+null
+],
+"0a8b4138912a": [
+"alfiles-iguales",
+null
+],
+"7835be7833ca": [
+"vancura",
+null
+],
+"7faa630661ea": [
+"rey-activo",
+null
+],
+"0cd0314ab13f": [
+"zugzwang",
+null
+],
+"785667c069e9": [
+"torre-pasado",
+null
+],
+"00a28ad2eecf": [
+"torres-activas",
+null
+],
+"82adfe59719d": [
+"fortaleza",
+null
+],
+"21f3ee819215": [
+"tecnica-damas",
+null
+],
+"afc9c35cbb39": [
+"torres-teor",
+null
+],
+"fc39aac6c515": [
+"defensa-larga",
+null
+],
+"d6f8de9d9375": [
+"conversion",
+null
+],
+"dc03aa25a90f": [
+"trampas-dama",
+[
+"b8c6",
+"d7d6",
+"d8e7",
+"g8f6",
+"f8d6",
+"d8f6"
+]
+],
+"21b4ffb10858": [
+"trampas-francesa",
+[
+"e2b5",
+"c3a4",
+"e1f1"
+]
+],
+"3eb487e03fa0": [
+"trampas-espanola",
+[
+"a2a4",
+"c2c3",
+"b3d5",
+"e1g1"
+]
+],
+"776a98e66141": [
+"doble-caballo",
+null
+],
+"dd9f255aa55b": [
+"descubierto",
+null
+],
+"39d15d455bfb": [
+"regla-cuadro",
+null
+],
+"2994fba021f5": [
+"anastasia",
+null
+],
+"c2640e97efe0": [
+"regla-cuadro",
+null
+],
+"e91a5aa7c01d": [
+"lucena",
+null
+],
+"3f86a9b70a14": [
+"rey-delante",
+null
+],
+"c0632e7475ed": [
+"ahogado",
+null
+],
+"c581fccbc56d": [
+"dama-peon",
+null
+],
+"49cbb7e03c1c": [
+"lado-corto",
+null
+],
+"b0a100c303f7": [
+"torre-corta",
+null
+],
+"2ce57272b4cc": [
+"damas-final",
+null
+],
+"ad9939c6b7c6": [
+"alfiles-iguales",
+null
+],
+"7ca7603b0a0b": [
+"vancura",
+null
+],
+"5e3e95f288f3": [
+"torre-cortada",
+null
+],
+"c9abcc8c8ca8": [
+"zugzwang",
+null
+],
+"0dca073579b1": [
+"torre-pasado",
+null
+],
+"64692507bfe0": [
+"alfil-caballo",
+null
+],
+"4dab5bf7d86f": [
+"peones-calc",
+null
+],
+"b4305d11b3f0": [
+"torre-alfil-2",
+null
+],
+"35737389fb4e": [
+"torres-teor",
+null
+],
+"2aa0935d79b7": [
+"defensa-larga",
+null
+],
+"c185a0650ef2": [
+"conversion",
+null
+],
+"abf98064de24": [
+"trampas-raras",
+[
+"e5f3",
+"e5c4",
+"e5g4"
+]
+],
+"29879c362df6": [
+"trampas-caro",
+[
+"g3e2"
+]
+],
+"a87c47cad3e7": [
+"trampas-gd2",
+[
+"b5a4",
+"b5b4",
+"g8f6",
+"c8b7",
+"a7a6",
+"e7e6",
+"b8d7",
+"e7e5"
+]
+],
+"5a28499f12e4": [
+"clavada",
+null
+],
+"0ac7d7bae47c": [
+"desviacion",
+null
+],
+"d0a73ae9dd76": [
+"ensarte",
+null
+],
+"e65e9c363178": [
+"lucena",
+null
+],
+"77f59debcb70": [
+"regla-cuadro",
+null
+],
+"d112dc758a17": [
+"lucena",
+null
+],
+"f64926d79ff3": [
+"rey-delante",
+null
+],
+"ecf93f501db8": [
+"ahogado",
+null
+],
+"fe08561b2e94": [
+"activa-torre",
+null
+],
+"5c7fcc171d36": [
+"peon-lejano",
+null
+],
+"d81a093d26bd": [
+"torre-corta",
+null
+],
+"fce8be4d6f37": [
+"philidor-2",
+null
+],
+"df2c2a7cc1dd": [
+"opuesto",
+null
+],
+"ac7f6f6e881e": [
+"torre-4v3",
+null
+],
+"6fba597b34b0": [
+"caballos-final",
+null
+],
+"708fdacd586a": [
+"dos-peones",
+null
+],
+"52cb9ced925b": [
+"dama-torre",
+null
+],
+"b8258d9fd978": [
+"alfil-caballo",
+null
+],
+"e5f474dc8919": [
+"peones-calc",
+null
+],
+"6e583a36d5af": [
+"torre-alfil-2",
+null
+],
+"0e8e358a7b3e": [
+"torres-teor",
+null
+],
+"860b619510f0": [
+"damas-torres",
+null
+],
+"e311c22a2505": [
+"trampas-italiana",
+[
+"f3d4",
+"e1g1",
+"b1c3",
+"c2c3"
+]
+],
+"e70436449c1f": [
+"trampas-gd",
+[
+"d7f6",
+"e4f6",
+"g7g5"
+]
+],
+"530ee2e9cc4c": [
+"trampas-petrov",
+[
+"d2d4",
+"c2c3"
+]
+],
+"dc78c4e8679a": [
+"pasillo",
+null
+],
+"4a5453d0d372": [
+"atraccion",
+null
+],
+"c9a06cd433ed": [
+"defensor",
+null
+],
+"1ef7ffc601ce": [
+"philidor",
+null
+],
+"068f9b67fb78": [
+"oposicion",
+null
+],
+"099f86902566": [
+"philidor",
+null
+],
+"72a26f9e0ad3": [
+"peon-torre",
+null
+],
+"d1617f3b31de": [
+"dama-peon",
+null
+],
+"7dcd1186878c": [
+"activa-torre",
+null
+],
+"effddb47a455": [
+"peon-lejano",
+null
+],
+"eac0bb4e67f4": [
+"triangula",
+null
+],
+"b9a679b2b2d8": [
+"philidor-2",
+null
+],
+"1fd2a3f5ab1d": [
+"opuesto",
+null
+],
+"155159cb2d39": [
+"rey-activo",
+null
+],
+"5078bf092cb1": [
+"torre-alfil",
+null
+],
+"6840d83a3325": [
+"dos-peones",
+null
+],
+"3644f04e387f": [
+"dama-torre",
+null
+],
+"f43cd82a804d": [
+"fortaleza",
+null
+],
+"9ee0183048c5": [
+"opuestos-2",
+null
+],
+"1957b2a8918f": [
+"torres-teor",
+null
+],
+"77607844f229": [
+"finales-comp",
+null
+],
+"f89ce611e619": [
+"finales-peon-2",
+null
+],
+"6922adff5aaa": [
+"trampas-cg5",
+[
+"c6a5",
+"c6d4",
+"b7b5",
+"c6b4"
+]
+],
+"738bdc5c2eb0": [
+"trampas-sicil",
+[
+"f1d1",
+"c3b5",
+"g2g3",
+"e2d1",
+"c3d5",
+"g1h1",
+"e2d3",
+"e4e5"
+]
+],
+"8ce692b2abfc": [
+"trampas-rey",
+[
+"g5g4",
+"d7d5"
+]
+]
+}

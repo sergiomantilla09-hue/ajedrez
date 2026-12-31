@@ -1,0 +1,72 @@
+e4 > e5 | Ocupa tu parte del centro.
+e4 e5 Qh5 > Nc6 | Atacan un peón tuyo. Cuídalo sacando algo.
+e4 e5 Qh5 Nc6 Bc4 > g6 | Dos piezas miran el mismo punto. Primero tapa.
+e4 e5 Qh5 Nc6 Bc4 g6 Qf3 > Nf6 | Sigue mirando el mismo punto. Cierra el paso y desarrolla.
+e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6 Qb3 > Nd4 | La dama se fue de donde cuidaba algo. ¿Quién puede saltar encima?
+e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6 Qb3 Nd4 Bxf7+ > Ke7 | Jaque. No tomes todavía: hay algo mejor esperando.
+e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6 Qb3 Nd4 Bxf7+ Ke7 Qc4 > b5 | La dama corre. Persíguela con lo más barato que tengas.
+e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6 Qb3 Nd4 Bxf7+ Ke7 Qc4 b5 Qd3 > Kxf7 | Ya nadie cuida lo que se metió en tu casa.
+e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6 Qb3 Nd4 Qd3 > d5 | Su rey sigue en el centro. Abre líneas.
+e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6 Qb3 Nd4 Qd3 d5 Bb3 > dxe4 | Se apartó. Cobra lo que dejó y sigue molestando.
+e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6 Qb3 Nd4 Qd3 d5 Bb3 dxe4 Qg3 > Bd6 | Vas ganando. Sin apuro: saca otra pieza.
+e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6 g4 > Nd4 | Quiere echarte. Contesta con una amenaza más grande.
+e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6 g4 Nd4 Qd1 > d5 | Dejó dos cosas al aire. Un solo golpe toca las dos.
+e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6 d3 > Nd4 | Nadie cuida el centro de su lado. Salta.
+e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6 d3 Nd4 Qd1 > d5 | Tienes más piezas fuera: abre el centro.
+e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6 d3 Nd4 Qd1 d5 exd5 > b5 | Hay un alfil al que puedes ganarle un tiempo.
+e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6 d3 Nd4 Qd1 d5 exd5 b5 Bb3 > Nxb3 | Quédate con la pareja de alfiles.
+e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6 d3 Nd4 Qd1 d5 exd5 b5 Bb3 Nxb3 axb3 > Nxd5 | Recupera lo que prestaste.
+e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6 Ne2 > Bg7 | Se defendió bien. Prepara tu enroque.
+e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6 Ne2 Bg7 d3 > d6 | Sostén el centro y abre camino a otra pieza.
+e4 e5 Qh5 Nc6 Nf3 > Nf6 | ¿Todavía hay mate? Si no, desarrolla atacando.
+e4 e5 Qh5 Nc6 Nf3 Nf6 Qh4 > Be7 | Prepara el enroque y mira quién queda detrás.
+e4 e5 Qh5 Nc6 Nf3 Nf6 Qh4 Be7 Bc4 > d5 | Estás mejor desarrollado: rompe en el centro.
+e4 e5 Qh5 Nc6 Nf3 Nf6 Qh4 Be7 Bc4 d5 exd5 > Nxd5 | Recupera, y de paso descubre un ataque.
+e4 e5 Qh5 Nc6 Nf3 Nf6 Qh4 Be7 Bc4 d5 exd5 Nxd5 Qg3 > O-O | Tu rey sigue en el centro. Ponlo a salvo.
+e4 e5 Qh5 Nc6 Nf3 Nf6 Qxe5+ > Nxe5 | ¿Cuántos cuidaban ese peón? Cobra.
+e4 e5 Qh5 Nc6 Nf3 Nf6 Qxe5+ Nxe5 Nxe5 > d6 | Tienes ventaja enorme. Échalo y desarrolla.
+e4 e5 Qf3 > Nc6 | Salió la dama. Tú saca algo útil.
+e4 e5 Qf3 Nc6 Bc4 > Nf6 | Dos piezas miran el mismo punto. Tapa desarrollando.
+e4 e5 Qf3 Nc6 Bc4 Nf6 Nc3 > Nd4 | ¿Quién cuida el centro ahora? Gana un tiempo.
+e4 e5 Qf3 Nc6 Bc4 Nf6 Nc3 Nd4 Qd1 > Nxe4 | Aquí se puede prestar algo para recuperarlo enseguida.
+e4 e5 Qf3 Nc6 Bc4 Nf6 Nc3 Nd4 Qd1 Nxe4 Nxe4 > d5 | Dos piezas en fila. Busca el tenedor más barato.
+e4 e5 Qf3 Nc6 Bc4 Nf6 Nc3 Nd4 Qd1 Nxe4 Nxe4 d5 Bxd5 > Qxd5 | Recoge, y quédate mandando en el centro.
+e4 e5 Qf3 Nc6 Bc4 Nf6 Nc3 Nd4 Qg3 > Nxc2+ | La dama dejó de cuidar un punto junto a su rey.
+e4 e5 Qf3 Nc6 Bc4 Nf6 Nc3 Nd4 Qg3 Nxc2+ Kd1 > Nxa1 | Cobra lo grande que quedó en la esquina.
+e4 e5 d4 > exd4 | Te ofrecen un cambio en el centro. Acéptalo.
+e4 e5 d4 exd4 Qxd4 > Nc6 | La dama llegó sola. Sácale un tiempo.
+e4 e5 d4 exd4 Qxd4 Nc6 Qe3 > Nf6 | Se fue. Sigue sacando piezas hacia el centro.
+e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 e5 > Ng4 | Te atacan. No retrocedas: ataca tú dos cosas.
+e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 e5 Ng4 Qe2 > d6 | Rompe ese peón antes de que lo sostengan.
+e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 e5 Ng4 Qe2 d6 exd6+ > Be6 | Te dan jaque. Tápalo sacando una pieza.
+e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 e5 Ng4 Qe2 d6 exd6+ Be6 dxc7 > Qxc7 | Recupera, y mira cuántas piezas apuntan a su rey.
+e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 e5 Ng4 Qe4 > Ngxe5 | Cuenta: ¿cuántos atacan ese peón y cuántos lo cuidan?
+e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 e5 Ng4 Qe4 Ngxe5 Bb5 > Be7 | Tapa la columna y prepara el enroque.
+e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 > Bb4 | Desarrolla con molestia: hay algo que clavar.
+e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Bb4 Bd2 > O-O | Termina la primera tarea de toda apertura.
+e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Bb4 Bd2 O-O O-O-O > Re8 | Hay una columna que mira a su dama. Ocúpala.
+e4 e5 Nf3 > Nc6 | Atacan un peón tuyo. Cuídalo sacando algo.
+e4 e5 Nf3 Nc6 Bc4 > Bc5 | Desarrolla hacia el punto más débil de su enroque.
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O > Nf6 | Saca otra pieza y molesta su centro.
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 > d6 | Sostén el centro y abre camino a otra pieza.
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 > h6 | Te clavaron. Pregúntale qué piensa hacer.
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 h6 Bxf6 > Qxf6 | Recupera y quédate con la pareja de alfiles.
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 h6 Bh4 > g5 | No te has enrocado: esos peones pueden correr.
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 h6 Bh4 g5 Nxg5 > hxg5 | Entregó una pieza. No le tengas miedo.
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 h6 Bh4 g5 Nxg5 hxg5 Bxg5 > Rg8 | Se abrió una columna. ¿Quién la aprovecha?
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 h6 Bh4 g5 Nxg5 hxg5 Bxg5 Rg8 h4 > Rxg5 | Se sostiene con un peón. Quítale igual su atacante.
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 h6 Bh4 g5 Nxg5 hxg5 Bxg5 Rg8 h4 Rxg5 hxg5 > Bg4 | La dama está en tu camino. Molesta y desarrolla.
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 h6 Bh4 g5 Nxg5 hxg5 Bxg5 Rg8 h4 Rxg5 hxg5 Bg4 Qd2 > Nh5 | Busca el mejor puesto de ataque cerca de su rey.
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 h6 Bh4 g5 Bg3 > h5 | Su alfil tiene poco aire. Quítale más.
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 h6 Bh4 g5 Bg3 h5 Nxg5 > h4 | No te defiendas: sigue con tu idea.
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 h6 Bh4 g5 Bg3 h5 Nxg5 h4 Nxf7 > hxg3 | Ataca dos cosas grandes. Que elija: tú cobra y abre la columna.
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 h6 Bh4 g5 Bg3 h5 Nxg5 h4 Nxf7 hxg3 Nxd8 > Bg4 | Se llevó tu dama. Ahora molesta tú a la suya.
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 h6 Bh4 g5 Bg3 h5 Nxg5 h4 Nxf7 hxg3 Nxd8 Bg4 Qd2 > Nd4 | Falta una pieza en la fiesta. Llévala al centro.
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 h6 Bh4 g5 Bg3 h5 Nxg5 h4 Nxf7 hxg3 Nxd8 Bg4 Qd2 Nd4 Nc3 > Nf3+ | Hay un salto con jaque que rompe su techo.
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 h6 Bh4 g5 Bg3 h5 Nxg5 h4 Nxf7 hxg3 Nxd8 Bg4 Qd2 Nd4 Nc3 Nf3+ gxf3 > Bxf3 | Retoma, y mira la columna abierta.
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 h6 Bh4 g5 Bg3 h5 Nxg5 h4 Nxf7 hxg3 Nxd8 Bg4 Qd2 Nd4 Nc3 Nf3+ gxf3 Bxf3 hxg3 > Rh1# | Todo está listo. Termina.
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 h6 Bh4 g5 Bg3 h5 Nxg5 h4 Nxf7 hxg3 Nxd8 Bg4 Qd2 Nd4 h3 > Ne2+ | Jaque: que su dama tenga que entregarse.
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 h6 Bh4 g5 Bg3 h5 Nxg5 h4 Nxf7 hxg3 Nxd8 Bg4 Qd2 Nd4 h3 Ne2+ Kh1 > Rxh3+ | Su rey solo tiene un rincón. Rompe la puerta, cueste lo que cueste.
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 h6 Bh4 g5 Bg3 h5 Nxg5 h4 Nxf7 hxg3 Nxd8 Bg4 Qd2 Nd4 h3 Ne2+ Kh1 Rxh3+ gxh3 > Bf3# | Remata por la diagonal.
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 h6 Bh4 g5 Bg3 h5 Nxg5 h4 Nxf7 hxg3 Nxh8 > Qe7 | Guarda tu dama, pero con intención.
+e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 h6 Bh4 g5 Bg3 h5 Nxg5 h4 Nxf7 hxg3 Nxh8 Qe7 hxg3 > Qh7 | La columna está abierta. Trae a la más fuerte.

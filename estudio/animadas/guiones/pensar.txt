@@ -1,0 +1,178 @@
+id: pensar
+titulo: Cómo pensar
+lado: w
+intro: Cinco preguntas antes de cada jugada, probadas contra cada respuesta del rival.
+patron: Ahora te toca a ti
+cierre: Juégalo en tu tablero. El rival elige su respuesta y tú te haces las cinco preguntas.
+@base I: e4 e5 Nf3
+@base L: e4 e5 Nf3 d6 Bc4 Bg4 Nc3
+@base N: e4 e5 Nf3 d6 Bc4 Bg4 Nc3 Nc6
+@base P: e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2
+@base F: e4 e5 Nf3 f6 Nxe5
+@base A: e4 e5 Nf3 Nc6 Bc4
+
+# Las cinco preguntas
+= Tres jugadas, muchas respuestas |
+Hoy no vas a memorizar ninguna apertura. Vas a aprender algo mejor: a pensar frente al tablero.
+Peón e4, peón e5, y sacas el caballo a f3. | e4 e5 Nf3
+Tu caballo ya ataca el peón de e5. Y ahora el rival puede contestar muchas cosas. | | r:f3 e5 oro
+No hace falta memorizarlas. Antes de cada jugada te haces cinco preguntas, siempre en el mismo orden.
+Una: ¿qué amenaza su última jugada?
+Dos: ¿qué jaques, capturas y amenazas tengo yo?
+Tres: ¿cuáles son mis dos o tres mejores ideas?
+Cuatro: si juego esto, ¿qué me contesta?
+Y cinco: antes de soltar la pieza, ¿dejo algo regalado?
+Vamos a probarlas una por una, contra cada respuesta del rival.
+
+# Uno: ¿qué amenaza?
+= Si no preguntas | A
+El rival saca el caballo a c6, tú el alfil a c4, y de pronto salta: caballo d4. | Nd4
+Parece un descuido, porque dejó solo el peón de e5. Huele a queso, y todo queso tiene su trampa. | | l:e5 rojo
+Y si no preguntas nada, lo tomas. Caballo por e5. | Nxe5?
+Dama g5. Ahora ataca dos cosas a la vez: tu caballo y tu peón de g2. | Qg5! | r:g5 e5 rojo, g5 g2 rojo
+Sigues tomando: caballo por f7. | Nxf7?
+Dama por g2. La torre se mueve a f1, y dama por e4, jaque. | Qxg2 Rf1 Qxe4+
+Tapas con el alfil en e2. Y caballo f3. | Be2 Nf3#
+JAQUE MATE! El detalle es que te lo dieron a ti. | | gol
+= Si preguntas | A
+Volvamos. Caballo d4. Primera pregunta: ¿qué amenaza? | Nd4
+Quiere que tomes en e5 para sacar la dama. Entonces no tomas ahí: cambias el caballo. Caballo por d4. | Nxd4!
+Peón por d4, y te enrocas. | exd4 O-O
+Tu rey está seguro, tienes una pieza fuera y el rival ninguna. Una sola pregunta evitó el desastre.
+= Una amenaza sencilla | A
+Otras veces la amenaza es pequeña. Caballo f6: ¿qué amenaza? Tomar tu peón de e4. | Nf6 | r:f6 e4 rojo
+La respuesta también es sencilla. Peón d3, y todo queda defendido. | d3
+No busques más. Si la amenaza se para con una buena jugada, juégala.
+
+# Dos: primero los jaques
+= El peón que no defiende | F
+Segunda pregunta: jaques, capturas y amenazas. En ese orden, porque el jaque obliga.
+El rival defendió su peón con peón f6, y tú tomaste igual: caballo por e5. Míralo despacio.
+Si toma tu caballo, peón por e5, ¿tienes un jaque? Sí: dama h5. | fxe5? Qh5+! | r:h5 e8 oro
+Solo hay dos formas de contestar. Veamos las dos.
+= Si tapa con g6 | e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+
+Si tapa con peón g6, otro jaque: dama por e5. | g6 Qxe5+!
+Atacas al rey y a la torre a la vez. | | r:e5 e8 oro, e5 h8 oro
+Tapa con la dama en e7, y tomas la torre en h8. | Qe7 Qxh8
+= Si el rey camina | e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+
+Si el rey sale a e7, sigues con jaque: dama por e5. | Ke7 Qxe5+!
+Rey f7. ¿Hay otro jaque? Alfil c4. | Kf7 Bc4+!
+Tapa con peón d5, y alfil por d5, jaque. El rey se va a g6. | d5 Bxd5+ Kg6
+¿Queda otro jaque? Dama g3. Tapa con la dama en g5, y tú tomas en c7. | Qg3+! Qg5 Qxc7
+Cinco jaques seguidos, y no tuvo tiempo ni de pestañear. Tienes cuatro peones por la pieza y su rey está en medio del tablero.
+= Si no toma | F
+¿Y si es prudente y no toma tu caballo? Dama e7: ataca al caballo y al peón de e4. | Qe7
+Pregunta uno: qué amenaza. Tomar tu caballo, ahora sí. Lo retiras a f3. | Nf3
+Dama por e4, jaque. Tapas con el alfil en e2. | Qxe4+ Be2
+Quedaron iguales en peones, pero su dama está en medio del tablero y la vas a perseguir. Estás mejor.
+
+# Dos: después las capturas
+= Una captura que parece locura | L
+Mira ahora esta posición. El rival defendió con peón d6 y clavó tu caballo con el alfil en g4. | | r:g4 d1 rojo
+Si el caballo se mueve, toman la dama. Eso cree él, y se queda tan tranquilo. Juega peón g6. | g6??
+Capturas: ¿puedo tomar en e5? Es fácil saltársela, porque deja la dama. Tú mírala. | | r:f3 e5 oro
+Caballo por e5. Y él toma la dama: alfil por d1. | Nxe5!! Bxd1??
+Ahora busca jaques. Alfil por f7, jaque. El rey solo puede ir a e7. | Bxf7+! Ke7
+Y caballo d5. | Nd5#
+JAQUE MATE! | | gol
+= Si no toma la dama | L
+¿Y si no toma la dama? Peón g6, caballo por e5, y toma tu caballo con el peón. | g6?? Nxe5!! dxe5
+Entonces su alfil quedó sin defensa. Dama por g4. | Qxg4!
+Ganaste un peón y tienes más piezas en juego. La captura era buena en los dos casos. Por eso se mira todo.
+
+# Dos: y las amenazas
+= El jaque escondido | P
+Otra respuesta: caballo f6. Tú tomas en e5 y él, con prisa, toma en e4. Dama e2 amenaza su caballo. | | r:e2 e4 oro
+Él solo ve esa amenaza, se asusta, y retira el caballo a f6. | Nf6??
+Mira la columna: tu dama, tu caballo, y detrás su rey. | | r:e2 e8 oro
+Cualquier salto del caballo descubre un jaque. ¿A dónde salta? A donde más duela: caballo c6. | Nc6+!!
+Hay jaque, y a la vez atacas su dama. | | r:c6 d8 oro
+Tapa con el alfil en e7, y te llevas la dama en d8. | Be7 Nxd8
+= Si defiende el caballo | P
+Si defiende con peón d5, vuelves a preguntar. El caballo sigue sin salida: peón d3. | d5 d3!
+Dama e7, para atacar a tu caballo. Tú tomas en e4. | Qe7 dxe4
+Dama por e5, y peón por d5. Cuenta: tienes un peón de más. | Qxe5 exd5
+= La mejor respuesta | e4 e5 Nf3 Nf6 Nxe5
+Un buen rival no toma con prisa. Primero echa a tu caballo con peón d6, y tú vuelves a f3. | d6 Nf3
+Ahora sí, caballo por e4. Peón d4, peón d5, alfil d3. | Nxe4 d4 d5 Bd3
+La partida queda pareja. Las preguntas no hacen magia: evitan que regales, y te avisan cuando el regalo es para ti.
+
+# Tres: tus candidatas
+= Una posición tranquila | A
+¿Y si no hay ningún incendio que apagar? El rival juega alfil c5. | Bc5
+Entonces eliges entre dos o tres ideas, y las nombras antes de calcular. Aquí hay tres buenas.
+Peón c3, para preparar el centro. | | r:c2 c3 oro
+Peón d3, para dar salida a tu alfil. | | r:d2 d3 cian
+Y el enroque, para cuidar a tu rey. | | r:e1 g1 cian
+Las tres sirven. Escoge la que hace más cosas: peón c3 prepara peón d4. | c3!
+Caballo f6. ¿Qué amenaza? Tu peón de e4. Lo defiendes con d3, y sales bien de la apertura. | Nf6 d3
+Peón d6, y te enrocas. Sin prisa y sin regalar nada. | d6 O-O
+= Un jaque que no sirve | A
+Ojo: que un jaque se mire primero no quiere decir que se juegue. Alfil c5. | Bc5
+¿Y alfil por f7, jaque? El rey toma. | Bxf7+? Kxf7
+Caballo por e5, jaque, y el otro caballo toma. | Nxe5+ Nxe5
+Peón d4. El alfil toma, tu dama toma, y recuperas una pieza. Pero cuenta bien. | d4 Bxd4 Qxd4
+Entregaste dos piezas y un peón, y te dieron una pieza y dos peones. Mal negocio. Se mira, se descarta, y se pasa a la siguiente.
+
+# Cuatro: ¿y qué me contesta?
+= La misma idea, otra respuesta | N
+Esta pregunta salva muchas partidas. ¿Recuerdas la captura en e5 que daba mate?
+Aquí el rival no jugó peón g6. Sacó el caballo a c6, y todo cambia. | | r:c6 e5 rojo
+Si juegas en piloto automático, caballo por e5... | Nxe5?
+Él no toca tu dama. Toma con el caballo, y además defiende a su alfil. | Nxe5! | r:e5 g4 rojo
+Perdiste una pieza por un peón. La idea era la misma, pero la respuesta era otra.
+= Cambia una cosa | N
+Entonces prueba otra candidata: preguntarle al alfil con peón h3. | h3!
+Si el alfil retrocede a h5, ya nadie lo defiende. | Bh5? | l:h5 oro
+Vuelve a calcular. Caballo por e5. Si caballo por e5, tu dama toma en h5. | Nxe5! Nxe5 Qxh5
+Él toma tu alfil en c4. ¿Hay un jaque? Dama b5. | Nxc4 Qb5+!
+Tapa con peón c6, y tu dama recupera la pieza en c4. | c6 Qxc4
+Paras cuando ya no quedan jaques ni capturas, y cuentas. Tienes un peón de más.
+= La respuesta correcta | N
+Otra vez peón h3. Si el alfil, en vez de irse, toma tu caballo, tú tomas con la dama. | h3! Bxf3 Qxf3
+Tienes los dos alfiles y tu dama ya mira a f7. No ganaste nada todavía, pero estás más cómodo. | | r:f3 f7 oro, c4 f7 oro
+
+# Si atacan tu centro
+= Toma con la dama | I
+Queda una respuesta agresiva: peón d5. Pregunta uno: amenaza tomar en e4. | d5
+Pregunta dos: capturas. Peón por d5. | exd5!
+Si dama por d5, ¿qué amenaza tienes? Caballo c3: sacas una pieza y atacas a la dama. | Qxd5 Nc3!
+La dama se va a a5. Peón d4, y tú vas ganando la carrera por sacar las piezas. | Qa5 d4
+= Avanza el peón | I
+¿Y si en lugar de tomar avanza? Peón d5, peón por d5, y peón e4, contra tu caballo. | d5 exd5! e4
+No corras todavía. Mira amenazas: dama e2. El peón de e4 está clavado delante de su rey. | Qe2! | r:e2 e4 oro
+Caballo f6, para defenderlo. Y peón d3, lo atacas otra vez. | Nf6 d3!
+Dama por d5. Ahora el otro caballo: caballo d2. | Qxd5 Nfd2
+El peón de e4 va a caer. Atacas más veces de las que él defiende.
+= La dama sale temprano | I
+Y si defiende con la dama en f6, no amenaza nada. Juega tranquilo: caballo c3. | Qf6 Nc3!
+Tu próxima amenaza es caballo d5, contra la dama y contra c7. | | r:c3 d5 oro, d5 c7 oro
+Peón d6, para sostener el centro. Y peón d4, lo abres cuando tú tienes más piezas fuera. | d6 d4!
+
+# Cinco: la última mirada
+= Antes de soltar | A
+Ya elegiste tu jugada. Falta un segundo, el más barato de toda la partida: mira qué dejas solo.
+Alfil c5. Imagina que te gusta el salto del caballo a g5, contra f7. | Bc5 | r:f3 g5 oro
+La idea suena bien. Pero antes de soltar la pieza mira esa casilla. | | r:d8 g5 rojo
+La dama negra la ve. Si juegas caballo g5, dama por g5, y regalaste una pieza. | Ng5?? Qxg5
+Tres cosas para revisar: la casilla a donde llegas, lo que dejas atrás, y los jaques que le quedan a él.
+= Un salto que sí | A
+Ahora con caballo f6. El mismo salto: caballo g5. | Nf6 Ng5
+La dama ya no llega, porque su propio caballo le tapa el camino. La última mirada dice que sí. | | r:g5 f7 oro, c4 f7 oro
+Lo correcto para él es peón d5. Peón por d5, caballo a5, y la partida sigue abierta. | d5 exd5 Na5
+Una pieza de diferencia cambió la respuesta. Por eso se mira siempre, aunque la idea la conozcas.
+
+# Tu reloj
+= Dónde gastar el tiempo | I
+Dirás: con cinco preguntas se me acaba el tiempo. No, si sabes dónde gastarlo.
+Caballo c6, alfil c4, alfil c5. Jugadas normales: unos segundos cada una. | Nc6 Bc4 Bc5
+Párate cuando pase una de estas tres cosas: hay piezas que se pueden tomar, hay un jaque, o el rival hizo algo raro.
+En esos momentos gasta el tiempo que ahorraste. En los demás, mira la amenaza, mira tus piezas, y juega.
+Y si te queda poco, no dejes las dos que más salvan: la primera y la última. ¿Qué amenaza? ¿Qué dejo solo?
+= Repaso | I
+Repasemos. ¿Qué amenaza?
+¿Qué jaques, capturas y amenazas tengo?
+¿Cuáles son mis candidatas?
+¿Y qué me contesta?
+¿Dejo algo regalado?
+Hazlo en cada partida, aunque al principio vayas lento. Con la práctica se vuelve costumbre.
