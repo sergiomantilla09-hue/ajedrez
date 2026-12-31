@@ -52,10 +52,11 @@ Publicar una versión es:
   de más de 200 KB, y toda tanda de archivos que sume más de 1 MB, va a R2, el almacén de Cloudflare** (`ajedrez-materiales`).
 - **Cómo se guarda**: `sh nube/subir.sh voz/lecciones/tema-resumen.m4a` antes del commit. Lo sube, lo baja, comprueba que quedó idéntico,
   lo anota en `materiales.txt` (ese sí va a GitHub) y lo saca de git. La app lo pide con la misma ruta de siempre.
-- **Mientras el almacén no esté encendido, o si `subir.sh` no tiene acceso**, el archivo va a GitHub como antes, para no frenar la publicación, y se avisa.
+- **Si `subir.sh` no tiene acceso** (falta la llave en el entorno), el archivo va a GitHub como antes, para no frenar la publicación, y se avisa.
 - **El nombre lleva el resumen del contenido** y nunca se reusa: el teléfono lo guarda un año.
 - **Topes**: 10 GB gratis, unas 1.800 videoclases; las descargas no se cobran. `subir.sh` se detiene antes de pasarlos, porque desde ahí
-  se paga (cerca de 0,015 dólares al mes por GB) y eso lo decide Sergio. Cada archivo, hasta 25 MiB.
+  se paga (cerca de 0,015 dólares al mes por GB) y eso lo decide Sergio. **Al llegar a 7 GB se le avisa con urgencia** (lo pidió él):
+  `subir.sh` lo grita y quien esté subiendo se lo dice en el chat ese mismo momento. Por eso nada entra al almacén por otro camino. Cada archivo, hasta 25 MiB.
 - **Materiales de trabajo** (tomas de voz, borradores, originales): en los archivos del proyecto, no en GitHub ni en el almacén.
 - Lo pesado que ya estaba (Dora, su modelo y las tres primeras videoclases, unos 250 MB) sigue en GitHub. Sacarlo, o reescribir la historia
   para que pese menos, solo con permiso de Sergio.
