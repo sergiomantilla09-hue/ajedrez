@@ -1190,6 +1190,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v96): caricaturas propias de seis grandes jugadores en el camino de Estudiar, en lugar de las fotos (5.4p).
 - 30-dic (v111): la voz ya no se calla en los errores, y el error explica cuál era la buena y por qué (sección 3).
 - 30-dic (v117): Refuerzo con calendario de 1, 3, 7 y 21 días, reto del domingo, puntos, medalla de la semana y piezas de premio (5.4t).
+- 31-dic (v119): cada trofeo con su miniatura de ajedrez, y algunos y las copas con un gran maestro; aprobado por Sergio (5.4s).
 - 30-dic (v116): trofeo por lección, copa por nivel, ceremonia al ganar, vitrina y tableros de premio (5.4s).
 - 30-dic (v110): en la práctica por caminos, la tarjeta dice "Ejercicio 8 de 17", la raya de ese ejercicio parpadea y al subir medallas el título dice "Oro 1/6" (5.4p). Cada jugada del reto dice qué busca el plan y las otras jugadas buenas ya no cuentan como error (5.4p). Ventana "Videoclase del día" (5.4r). Las piezas "se toman" y reglas nuevas de guion y voz (5.4q).
 - 30-dic (v109): la ficha de cada lección aprovecha el espacio y dice con palabras el estado de cada práctica (5.4p).
