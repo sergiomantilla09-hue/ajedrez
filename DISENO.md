@@ -1207,6 +1207,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v97): el plan de 11 escalones y el camino dibujado, con 11 mundos, laboratorio y 18 jugadores (5.4p).
 - 29-dic (v96): caricaturas propias de seis grandes jugadores en el camino de Estudiar, en lugar de las fotos (5.4p).
 - 30-dic (v111): la voz ya no se calla en los errores, y el error explica cuál era la buena y por qué (sección 3).
+- 31-dic (v123): videoclase "Piezas seguras" (13:11, 10 capítulos, 17 ejercicios), la segunda de El Ascenso y la primera grabada entera con una sola voz.
 - 31-dic (v121): la partida real de cada maestro, jugada a jugada, y «Juega como él» (5.4u). La tira de jugadas sigue la jugada actual también en la línea guiada.
 - 31-dic (v120): historia de cada gran maestro al tocarlo y álbum de maestros que se gana nivel por nivel (5.4u).
 - 30-dic (v117): Refuerzo con calendario de 1, 3, 7 y 21 días, reto del domingo, puntos, medalla de la semana y piezas de premio (5.4t).
