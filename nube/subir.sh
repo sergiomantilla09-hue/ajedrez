@@ -26,3 +26,6 @@ for f in "$@"; do
   git rm -q --cached --ignore-unmatch "$f"; e=$(git rev-parse --git-path info/exclude); mkdir -p "$(dirname "$e")"; echo "/$f" >> "$e"
   echo "guardado: $f"
 done
+# Sergio pidió que se le avise con urgencia (31-dic-2026): todo lo que entra al almacén pasa por aquí
+usado=$(awk '{s+=$2} END{printf "%.0f", s}' materiales.txt)
+[ "$usado" -lt 7000000000 ] || echo "URGENTE: el almacén va en $((usado / 1000000)) MB de 10.000 gratis. Avísale YA a Sergio en el chat, antes de seguir." >&2
