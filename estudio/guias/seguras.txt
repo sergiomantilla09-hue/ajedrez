@@ -5,7 +5,7 @@ d4 d5 c4 dxc4 e3 b5 > a4 | Quiere quedarse el peón. Golpea lo que lo sostiene.
 d4 d5 c4 dxc4 e3 b5 a4 c6 > axb5 | Sostuvo la cadena con otro peón. Rompe un eslabón.
 d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 > Qf3 | Se abrió una línea larga. ¿Quién vive solo al fondo?
 d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3 Nc6 > Qxc6+ | Tapó con una pieza. ¿Alguien la cuida?
-d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3 Nc6 Qxc6+ Bd7 > Qa6 | Defendió ganando un tiempo. Lleva tu dama a lugar seguro.
+d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3 Nc6 Qxc6+ Bd7 > Qa6 | Defendió atacándote. Conserva lo ganado sin arriesgar nada.
 d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3 a6 > Qxa8 | No hizo nada por la pieza que atacabas.
 d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3 Qc7 > Qxa8 | Te deja algo grande. Tómalo, pero mira cómo salir.
 d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3 Qc7 Qxa8 Bb7 > Rxa7 | Quiere encerrarte. Busca qué tiene él sin defensa.
@@ -14,7 +14,7 @@ d4 d5 c4 dxc4 e3 b5 a4 a6 > axb5 | Ese defensor es de mentira. Compruébalo.
 d4 d5 c4 dxc4 e3 b5 a4 a6 axb5 axb5 > Rxa8 | Mira la columna que se acaba de abrir.
 d4 d5 c4 dxc4 e3 b5 a4 bxa4 > Qxa4+ | Recupera el material y, si se puede, con jaque.
 d4 d5 c4 dxc4 e3 b5 a4 bxa4 Qxa4+ Nd7 > Nf3 | Sin apuro: el peón no se escapa. Desarrolla.
-d4 d5 c4 dxc4 e3 b5 a4 bxa4 Qxa4+ Nd7 Nf3 Ngf6 > Bxc4 | Ahora sí, cobra el peón pendiente.
+d4 d5 c4 dxc4 e3 b5 a4 bxa4 Qxa4+ Nd7 Nf3 Nf6 > Bxc4 | Ahora sí, cobra el peón pendiente.
 d4 d5 c4 dxc4 e3 Nf6 > Bxc4 | No defendió su peón de más. Recupéralo.
 d4 d5 c4 dxc4 e3 Nf6 Bxc4 e6 > Nf3 | Sigue sacando piezas, primero las de tu rey.
 d4 d5 c4 dxc4 e3 Nf6 Bxc4 e6 Nf3 c5 > O-O | Todo está cuidado. Falta tu rey.
