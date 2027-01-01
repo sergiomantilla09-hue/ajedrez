@@ -20,7 +20,7 @@
       ? `<b>La app se mudó</b><p style="margin:6px 0 12px">1. Entra en «Tu cuenta» con tu correo y, por si acaso, guarda la copia.<br>2. Abre la app nueva y agrégala al inicio.<br>3. Ábrela desde su ícono y entra con el mismo correo.<br>No borres este ícono hasta ver tu progreso allá.</p><div class="row">${boton("mdGuardar", "Guardar copia")}${boton("mdAbrir", "Abrir la nueva")}${boton("mdNo", "Ahora no")}</div>`
       : enIphone && !instalada
         ? `<b>Primero, agrégala al inicio</b><p style="margin:6px 0 12px">Toca Compartir y luego «Agregar a pantalla de inicio». Ábrela desde el ícono y ahí traes tu progreso.</p><div class="row">${boton("mdNo", "Entendido")}</div>`
-        : `<b>¿Vienes de la app anterior?</b><p style="margin:6px 0 12px">Entra en «Tu cuenta» con el mismo correo, o elige aquí el archivo «Ajedrez-progreso» que guardaste allá.</p><div class="row">${boton("mdTraer", "Traer mi progreso")}${boton("mdCero", "Empezar sin él")}</div><input type="file" id="mdArchivo" hidden>`;
+        : `<b>¿Vienes de la app anterior?</b><p style="margin:6px 0 12px">Entra en «Tu cuenta» con el mismo correo, o elige aquí el archivo del progreso que guardaste allá.</p><div class="row">${boton("mdTraer", "Traer mi progreso")}${boton("mdCero", "Empezar sin él")}</div><input type="file" id="mdArchivo" hidden>`;
     document.body.appendChild(d);
     d.addEventListener("click", e => {
       const id = e.target.closest("button")?.id;

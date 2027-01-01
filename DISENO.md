@@ -1,4 +1,4 @@
-# Hoja de ruta de la app de ajedrez
+# Reto 2200: hoja de ruta
 
 Este documento es la referencia de cómo debe verse y comportarse la app.
 
@@ -11,6 +11,13 @@ Este documento es la referencia de cómo debe verse y comportarse la app.
 Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen qué mirar.
 
 ---
+
+## El nombre: «Reto 2200» (regla de Sergio, 1-ene-2027)
+- El juego se llama **Reto 2200**. Así sale en la pestaña, bajo el ícono del teléfono, en el inicio (sobre la lección), en la entrada con Google, en la página de
+  privacidad, en las partidas que se guardan (PGN) y en el archivo de la copia del progreso. «Ajedrez» a secas queda solo para hablar del juego de ajedrez.
+- **No cambian los nombres técnicos**: la dirección, el repositorio, `start_url`, el almacén, las claves `ajedrez-…` y la marca `app:"ajedrez-progreso"` de las copias.
+  Cambiarlos borraría el avance o dejaría sin servir las copias viejas.
+- «Reto» a secas sigue siendo la práctica de cada escaque; el nombre del juego se escribe siempre completo, con el número.
 
 ## 0. Publicar: que el cambio llegue al teléfono
 
@@ -257,7 +264,7 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 - **El caballo es tu avance**: 11 saltos legales, uno por nivel, y el último cae en la casilla del rey. La casilla en que estás va llena, las ganadas quedan
   encendidas, la siguiente con borde, y el arco se llena con lo que llevas del nivel. Las casillas salen de la cámara (`MESA` en index.html, con `puntos=`): si se
   cambia la cámara, se vuelven a sacar.
-- **Jerarquía**: arriba, la lección; en la tarjeta, el anillo con el porcentaje del nivel y sus partes (la que sigue, en blanco lleno); abajo, las ocho entradas,
+- **Jerarquía**: arriba, el nombre del juego en letra pequeña y la lección; en la tarjeta, el anillo con el porcentaje del nivel y sus partes (la que sigue, en blanco lleno); abajo, las ocho entradas,
   todas iguales, con ícono de línea de un solo color. Aquí no va un color por botón: esa regla (1.6) sigue en el resto de la app.
 - Nada de degradados decorativos, brillos que pasan, círculos en las esquinas ni piezas flotando.
 - Al abrir, el caballo salta, el anillo crece y el número corre, una vez. Con "reducir movimiento" aparece en su sitio.
@@ -1333,6 +1340,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 31-dic: "Tu cuenta": se entra con Google y el avance queda asociado al correo; reemplaza el código entre aparatos (5b.4).
 - 30-dic (v115): "Tus aparatos": los avances del computador y el celular se juntan (5b.4).
 - **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v114).
+- **1-ene-2027** · El juego pasa a llamarse «Reto 2200» (sección «El nombre», v142).
 - **1-ene-2027** · Lo nuevo llega en la primera entrada: los datos se piden con la versión (sección 0, v141).
 - **1-ene-2027** · Videoclase «Castiga los errores de apertura», con negras: 10 capítulos y 18 ejercicios (v140). Los domingos no hay videoclase nueva. En la lista de capítulos se lee el número del que se está viendo.
 - **31-dic-2026** · Toda la app con la estética de la mesa: logo e ícono 3D, trofeos 3D, cristal, madera y un solo acento (1.5, 1.6, 1.8, 1.12b, 5.4s, v139). El editor cabe completo en pantallas bajas.
