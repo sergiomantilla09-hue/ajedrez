@@ -18,6 +18,28 @@ def lee(f):
             if l[0] == "?": Q[-1]["te"] = Q[-1].get("te", []) + [l[1:].split("|")[0].strip()]
             Q[-1]["o"].append([x.strip() for x in l[1:].split("|", 1)])
     return P, Q
+def aire(i, D):
+    """Dónde respira la clase (DISENO 5.4w): [segundo, pausa que se agrega]. La voz va a su velocidad; la clase se detiene dentro del silencio real del audio, entre una frase y la siguiente."""
+    import numpy as np
+    f = glob.glob(os.path.join(RAIZ, "voz", "lecciones", i + "-??????????.m4a"))
+    if not f: return None # el audio ya solo está en Cloudflare: se conserva lo medido antes
+    a = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f[0], "-ac", "1", "-ar", "8000", "-f", "s16le", "-"], capture_output=True, check=True).stdout, "<i2") / 32768
+    db = 20 * np.log10(np.sqrt((a[:len(a) // 80 * 80].reshape(-1, 80) ** 2).mean(1)) + 1e-6); V = D["voz"]; M = [m[0] for s in D["seg"] for m in s["mov"]]; G = [s["t"] for s in D["seg"][1:]]; R = []
+    for v, w in zip(V, V[1:]):
+        x = v[2].rstrip()
+        if x[-1:] not in ".?!:": continue
+        c = (v[1] + w[0]) / 2; k0 = int((c - .35) * 100); q = db[k0:int((c + .5) * 100)] < -28; mejor = (0, 0); n = 0 # bajo el acorde de fondo no hay voz
+        for k, z in enumerate(q):
+            n = n + 1 if z else 0
+            if n > mejor[0]: mejor = (n, k + 1)
+        d = mejor[0] / 100; p = (k0 + mejor[1]) / 100 - min(.2, d * .6)
+        if d < .14 or any(p - .4 < m <= p + .05 for m in M): continue # sin silencio, o con una pieza en el aire
+        quiero = 2.2 if any(abs(g - c) < 1.2 for g in G) else 1.7 if x[-1] == "?" else 1.4 if any(v[0] - .1 <= m <= w[0] + .1 for m in M) else 1.0
+        if quiero - d < .25: continue
+        r = [round(p, 2), round(quiero - d, 2)]
+        if R and p - R[-1][0] < .6: R[-1] = max(R[-1], r, key=lambda x: x[1]) # dos frases cortas comparten el mismo silencio
+        else: R.append(r)
+    return R
 def antes_de(i, D):
     """Las jugadas que llevan a cada variante, del guion: así el hilo de jugadas empieza siempre en la primera."""
     B, H = {}, []
@@ -81,7 +103,7 @@ def main(i, ver):
         if c < antes + .01: mal.append(f"{q['n']} {q['m']}: la voz dice esta jugada en la misma frase que la anterior; hay que elegir otra")
         if ver: print(f"{q['n']} {q['m']}: … {V[w-2][2]} {V[w-1][2]} ‖ {V[w][2]} {V[w + 1][2] if w + 1 < len(V) else ''}")
         S.append({"t": round(c, 2), "u": u, "s": q["n"], "p": q["p"], "q": q["q"], "f": b.fen(), "te": [b.parse_san(a).uci() for a in q.get("te", [])], "o": [[b.parse_san(a).uci(), x] for a, x in q["o"]]})
-    F = os.path.join(RAIZ, "animadas", f"preguntas-{i}.json"); ya = {q["f"]: q["j"] for q in json.load(open(F))["q"]} if os.path.exists(F) else {}; falta = [(q["f"], q["u"]) for q in S if q["f"] not in ya] # solo se mira lo nuevo
+    F = os.path.join(RAIZ, "animadas", f"preguntas-{i}.json"); viejo = json.load(open(F)) if os.path.exists(F) else {}; ya = {q["f"]: q["j"] for q in viejo.get("q", [])}; falta = [(q["f"], q["u"]) for q in S if q["f"] not in ya] # solo se mira lo nuevo
     with ThreadPoolExecutor(os.cpu_count() or 2) as p:
         ya.update(zip([f for f, _ in falta], p.map(mira, falta)))
     with ThreadPoolExecutor(os.cpu_count() or 2) as p: ZZ = list(p.map(lozza, [(q["f"], [o[0] for o in q["o"]]) for q in S]))
@@ -93,9 +115,9 @@ def main(i, ver):
                 if ver: print(f"  {J[u][0]:7} -{J[u][1]:3} {J[u][3]:7} L-{Z[u]:3} | {x}")
     S.sort(key=lambda q: q["t"])
     if mal: print("\n".join(mal)); sys.exit(1)
-    X = antes_de(i, D); I = os.path.join(RAIZ, "animadas", "indice.json"); N = json.load(open(I))
+    X = antes_de(i, D); A = aire(i, D); A = viejo.get("aire", []) if A is None else A; I = os.path.join(RAIZ, "animadas", "indice.json"); N = json.load(open(I))
     for n in N:
         if n["id"] == i: n["pr"] = 1 # con esto la app la abre con preguntas; publicar.py lo quita al regrabar, hasta correr esto otra vez
     open(I, "w").write("[\n" + ",\n".join(json.dumps(n, ensure_ascii=False, separators=(",", ":")) for n in N) + "\n]\n")
-    json.dump({"pasos": P, "pre": X, "q": S}, open(F, "w"), ensure_ascii=False, separators=(",", ":")); print(len(S), "preguntas")
+    json.dump({"pasos": P, "pre": X, "aire": A, "q": S}, open(F, "w"), ensure_ascii=False, separators=(",", ":")); print(len(S), "preguntas,", len(A), "pausas para respirar,", round(sum(x[1] for x in A)), "s más")
 if __name__ == "__main__": main(sys.argv[1], "--ver" in sys.argv)
