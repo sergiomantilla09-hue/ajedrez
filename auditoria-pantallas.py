@@ -338,7 +338,7 @@ async def t_datos(r):
     for nombre, pgn, debe in (("normal", "1. e4 {[%clk 0:09:59]} e5 2. Nf3 $1 (2. f4 exf4) 2... Nc6 *", "e2e4 e7e5 g1f3 b8c6"), ("español", "1. e4 e5 2. Cf3 Cc6 3. Ab5", "e2e4 e7e5 g1f3 b8c6 f1b5"), ("tablas", "1. e4 e5 ½-½", "e2e4 e7e5"),
         ("varias", '1. e4 e5 1-0\n\n[Event "x"]\n\n1. d4 d5 0-1', "e2e4 e7e5"), ("corona", F % "7k/4P3/8/8/8/8/8/K7 w - - 0 1" + "1. e8N", "e7e8n"), ("al-paso", F % "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2" + "1. exd6 e.p.", "e5d6"), ("señas", "1. e4 e5 2. Ng1f3", "e2e4 e7e5 g1f3")):
         igual("pgn-" + nombre, await r.js("p=>{try{return __fin.lee(p).moves.join(' ')}catch(e){return e.message}}", pgn), debe)
-    igual("pgn-malo", await r.js("()=>{try{return __fin.lee('1. e4 e5 2. Ke3').moves.join(' ')}catch(e){return e.message}}"), "No entiendo la jugada «Ke3» (jugada 3)")
+    igual("pgn-malo", await r.js("()=>{try{return __fin.lee('1. e4 e5 2. Ke3').moves.join(' ')}catch(e){return e.message}}"), "No entiendo la jugada «Ke3» (jugada 2)")
 async def t_aparatos(r):
     """Entrando con el mismo correo, dos aparatos quedan con el mismo avance y ninguno pisa al otro (DISENO.md 5b.4). Google y la nube son de mentira; con NUBE_PRUEBA=http://127.0.0.1:8799 se usa el guardado de verdad (ver nube-avances/prueba.mjs)."""
     nube = {}; boletos = {}; real = os.environ.get("NUBE_PRUEBA"); corta = [False]; yo = f"yo-{time.time_ns()}@x.co"

@@ -1,4 +1,4 @@
-// Abrir la app sin internet, la jugada que se recuerda en «Tus errores» y el final de la partida comentada (DISENO 0, 5c.4 y 5.4p).
+// Abrir la app sin internet, toques muy rápidos, sin espacio, la jugada que se recuerda en «Tus errores» y el final de la partida comentada (DISENO 0, 5c.4 y 5.4p).
 // node pruebas/sin-internet.mjs [CARPETA]   (CHROME=ruta si no es google-chrome). Otra carpeta sirve para ver que la versión vieja falla.
 import http from 'node:http'; import fs from 'node:fs'; import { spawn } from 'node:child_process'; import { tmpdir } from 'node:os'; import { join, dirname, resolve, sep, extname } from 'node:path'; import { fileURLToPath } from 'node:url';
 const R = resolve(process.argv[2] || dirname(dirname(fileURLToPath(import.meta.url)))), esp = ms => new Promise(r => setTimeout(r, ms));
@@ -30,6 +30,21 @@ try {
     const r = await ev(`(async()=>{const s=CMD.all.find(x=>cmTipo(x)==="gu"),c=cmGet();delete c.p[s.id];cmPut(c);CM.run={s,k:"gu",todo:[0],de:1,n:0,e:0,vio:0,an:0};cmLanza(CM.run,"gu");S.rival="b";S.color="w";S.flip=false;busy=true;
       for(const u of"${jug}".split(" "))doMove(legal(pos).find(x=>uci(x)===u),false);CO.list=Array(${buenas}).fill({cls:"ok"});await new Promise(r=>setTimeout(r,2600));const p=cmGet().p[s.id],o=[!CM.run,!!(p&&p.ok)];CM.run=null;busy=false;return o})()`);
     ve(t, r[0] === cierra && r[1] === aprueba, `cerrada: ${r[0]}, aprobada: ${r[1]}`); }
+
+  // toques muy rápidos: lo que estaba pensando la partida o el ejercicio anterior no mueve en el nuevo (nPart y pzN)
+  const W = 'const W=ms=>new Promise(r=>setTimeout(r,ms)),mk=(id,pre,sol)=>({src:"x",id,start:START.split(" ").slice(0,3).join(" "),pre,sol,themes:[]});', limpio = 'CM.run=null;S.cad="no";S.level=2000;';
+  const t1 = await ev(`(async()=>{${W}${limpio}S.mode="free";S.rival="b";newGame();await W(600);doMove(legal(pos).find(x=>uci(x)==="e2e4"));let i=0;while(!busy&&i++<40)await W(50);const b=busy;S.rival="w";newGame();await W(5500);return[b,S.all.length,busy]})()`);
+  ve('partida nueva mientras piensa: la máquina sale una vez', t1[0] && t1[1] === 1 && !t1[2], JSON.stringify(t1));
+  const t2 = await ev(`(async()=>{${W}loadPuzzle(mk("A","e2e4",["e7e5"]));await W(300);loadPuzzle(mk("B","d2d4",["d7d5"]));await W(1600);return S.all.join(" ")})()`); ve('ejercicio nuevo enseguida: solo su jugada', t2 === 'd2d4', t2);
+  const t3 = await ev(`(async()=>{${W}loadPuzzle(mk("A","e2e4",["e7e5","g1f3","b8c6"]));await W(900);pzTry(legal(pos).find(x=>uci(x)==="e7e5"));await W(100);S.mode="free";S.rival="none";newGame();await W(1200);return S.all.join(" ")})()`); ve('salir tras acertar: nada se mueve en el otro tablero', t3 === '', t3);
+
+  // el número del título es el de «Ejercicio N de M»
+  const nums = await ev(`(async()=>{${W}const o=[];for(const k of["es","li","du","tr"]){const s=CMD.all.find(x=>cmTipo(x)===k);for(let i=0;i<3;i++){CM.run=null;cmReto(s.id);await W(1300);o.push([$("title").textContent.match(/\\d+\\/\\d+/)[0],($("panel").textContent.match(/Ejercicio (\\d+ de \\d+)/)||[])[1]])}}CM.run=null;return o})()`);
+  ve('el reto dice el mismo número arriba y abajo', nums.every(([a, b]) => b && a === b.replace(' de ', '/')), JSON.stringify(nums));
+
+  // sin espacio en el aparato: avisa, sigue con lo nuevo en memoria y lo guarda cuando se puede
+  const esp1 = await ev(`(()=>{const o=Storage.prototype.setItem;Storage.prototype.setItem=()=>{throw new Error("lleno")};const v=store.get("ajedrez-pz-rating",0);store.set("ajedrez-pz-rating",1333);const a=[!!$("sinEsp"),store.get("ajedrez-pz-rating",0)];Storage.prototype.setItem=o;$("sinEsp")&&$("sinEsp").click();a.push(localStorage.getItem("ajedrez-pz-rating"),!$("sinEsp"));store.set("ajedrez-pz-rating",v);return a})()`).catch(e => [String(e).slice(0, 80)]);
+  ve('sin espacio avisa, y guarda al volver a haber', esp1[0] === true && esp1[1] === 1333 && esp1[2] === '1333' && esp1[3], JSON.stringify(esp1));
 
   // en localhost la app no registra el trabajador (solo con https): se registra aquí
   await js('navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>1)');
