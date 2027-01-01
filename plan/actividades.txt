@@ -1,0 +1,77 @@
+# «Prueba del plan»: la última práctica de cada lección, con posiciones de su tema. La revisa y la arma plan/examen.py (DISENO.md 5.4p); luego se corre plan/construir.py
+# == id de la lección (el de estudios.txt), tres líneas «plan» y una o dos entre «desvio», «gana» y «salva»
+# plan | jugadas desde el comienzo, o F y la posición | avance de peón bueno ; malo ; malo | tu plan bueno ; malo ; malo | plan del rival bueno ; malo ; malo
+# desvio | nombre | tu color (w o b) | jugadas ya hechas            gana | posición            salva | posición
+
+== pensar
+plan | e4 e5 Nf3 Nc6 Nc3 Nf6 Bc4 Nxe4 Nxe4 | d5;b5;a5 | Recuperar la pieza con un ataque doble de peón;Enrocar cuanto antes y olvidar la pieza;Atacar e4 con la dama | Poner a salvo una de las dos piezas que atacas;Dar mate por la columna h;Encerrar el centro con d4
+plan | e4 e5 Bc4 Nc6 Qh5 | g6;h6;d6 | Parar el mate y ganar tiempo sobre la dama;Defender solo el peón de e5;Avanzar los peones del flanco de dama | Dar mate en f7 con la dama y el alfil;Ganar el caballo de c6;Cambiar damas en e5
+plan | e4 e5 Nf3 d6 d4 Bg4 | dxe5;b4;c4 | Abrir el centro y probar si esa clavada aguanta;Echar al alfil con g4 y h4 enseguida;Cerrar el centro con c4 y esperar | Tomar en f3 para aflojar tu apoyo a d4;Dar mate en h2;Enrocar largo en la próxima jugada
+gana | 3k4/2pr4/p1p3p1/6Pp/7P/P4P1R/1P6/4B1K1 w - - 0 1
+
+== seguras
+plan | d4 d5 c4 dxc4 e3 b5 a4 | b4;c6;g5 | Devolver el peón y no abrir la diagonal hacia a8;Sostener b5 a toda costa;Atacar al rey con g5 y h5 | Abrir el flanco y llevar la dama a f3;Encerrar el juego con f4;Dar mate en f7 con el alfil
+plan | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 d4 b5 Bb3 Nxd4 Nxd4 exd4 Qxd4 | c5;h6;b4 | Echar a la dama y encerrar el alfil de b3;Cambiar damas con Df6;Defender f7 y enrocar | Dar mate en f7 o tomar la torre desde d5;Ganar el peón de h7;Enrocar largo y avanzar los peones
+plan | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb6 | e5;h4;g4 | Avanzar en el centro y ganar tiempo sobre el caballo;Atacar con los peones del enroque;Cambiar el alfil de c4 por el caballo | Tomar en e4 o golpear el centro con d5;Coronar el peón de h;Enrocar largo enseguida
+gana | 8/6p1/6kp/8/8/3K4/8/4Q3 w - - 0 1
+
+== castiga
+plan | e4 e5 Nf3 f6 Bc4 d6 | d4;g4;b4 | Abrir el centro: f6 debilitó a su rey;Cambiar todas las piezas pronto;Cerrar el centro con d3 y c4 | Aguantar con los peones de d6 y f6;Dar mate en h2;Tomar el peón de e4 con el caballo
+plan | e4 e5 Qf3 Nf6 c3 Nc6 d3 | d5;g5;b6 | Tomar el centro mientras su dama estorba;Perseguir a la dama solo con peones;Cambiar damas en f6 | Traer el alfil a c4 y apuntar a f7;Ganar la torre de a8;Enrocar largo ahora mismo
+plan | e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6 Ne2 | d6;g5;b5 | Desarrollar con calma: ya ganaste tiempos;Atacar a la dama con g5 y h5;Entregar el caballo en e4 | Sacar el otro caballo a c3 y buscar d5;Doblar torres en la columna a;Tomar en g6 con la dama
+desvio | Contra la dama temprana | b | e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6
+
+== alfil-ap
+plan | e4 e5 Bc4 Bc5 Nc3 Nf6 d3 d6 | f4;g4;b4 | Avanzar f4 y abrir la columna f;Cambiar el alfil de c4 por el caballo;Ganar espacio con b4 y a4 | Enrocar y apoyar el centro con c6;Enrocar largo y avanzar h5;Dar mate en f2 en dos jugadas
+plan | e4 e5 Bc4 Nf6 d3 c6 Nf3 d5 Bb3 Bb4+ c3 Bd6 | d4;h4;g4 | Golpear su centro antes de que lo asegure;Atacar con g4 y h4 sin enrocar;Cambiar el alfil de b3 por un caballo | Sostener e5 y d5 y enrocar;Ganar el peón de h2;Encerrar el juego con f6 y g5
+plan | e4 e5 Bc4 Nf6 d3 d5 exd5 Nxd5 Nf3 Nc6 O-O Be7 Re1 f6 | d4;g4;b4 | Abrir el centro: su rey sigue sin enrocar;Cerrar el centro con c4;Cambiar las damas y las torres | Poner su rey a salvo y sostener e5;Atacarte ya con g5 y h5;Ganar la torre de e1
+desvio | Apertura del Alfil | w | e4 e5 Bc4 Nc6
+
+== analizar
+plan | e4 e5 Nf3 Nc6 Bc4 h6 | d4;h4;g4 | Abrir el centro: el rival gastó una jugada en h6;Contestar también con una jugada de borde;Atacar h6 con los peones | Evitar tu caballo en g5 y desarrollarse después;Dar mate en h2;Enrocar largo enseguida
+plan | d4 d5 a3 Nf6 h3 | c5;g5;h5 | Tomar el centro: el rival perdió dos jugadas;Copiar sus jugadas de borde;Atacar h3 con los peones | Ponerse al día con Cf3 y e3;Atacarte ya en f7;Ganar el peón de d5 con la torre
+plan | e4 g5 | d4;g4;e5 | Ocupar el centro: su flanco de rey quedó débil;Bloquear el peón de g con g4;Dar mate en dos con la dama | Sacar el alfil a g7 y presionar el centro;Coronar el peón de g;Encerrar el centro con e5
+gana | 6k1/3r3p/8/1p1p1N2/pBp5/P7/2P3PK/5R2 w - - 0 1
+
+== negras-e4
+plan | e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 | d5;h6;d6 | Cortar la diagonal hacia f7, aunque cueste un peón;Echar al caballo con h6;Defender f7 con la dama | Tomar en f7 y atacar la dama y la torre;Cambiar el caballo de g5 por el tuyo;Enrocar largo enseguida
+plan | e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 | h6;h5;a6 | Echar al caballo y ganar tiempos con e4;Recuperar el peón con la dama;Cambiar damas y defender | Desarrollarse y conservar el peón de más;Dar mate en f7;Atacar con h4 y g4
+plan | e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 e5 | d5;h6;a6 | Contestar en el centro y no mover el caballo atacado;Devolver el caballo a g8;Echar al alfil con los peones de a y b | Tomar tu caballo y abrir la columna e;Cambiar damas en d4 ahora;Encerrar tu alfil de c8
+desvio | Dos Caballos, ataque con Cg5 | b | e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5
+
+== negras-d4
+plan | d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 | b6;g5;e5 | Sacar el alfil por b7 y después romper con c5;Atacar con g5 y h5;Ganar el peón de d4 con la dama | Cambiar en d5 y presionar la columna c;Dar mate en h7 en dos jugadas;Encerrar el centro con f4 y e4
+plan | d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Qc2 Re8 Nf3 | c6;b5;h5 | Sostener d5 y llevar el caballo de d7 a f8;Ganar espacio con b5 y a5;Entregar d5 a cambio de la columna e | Enrocar y avanzar b4 y b5 contra c6;Coronar el peón de e;Ganar tu peón de h7 sin más
+plan | d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3 O-O Qc2 | c5;g5;b5 | Golpear d4 con c5 mientras desarrollas;Atacar con g5 y h5;Cambiar todas las piezas menores | Cambiar en d5 y completar su desarrollo;Dar mate en h7 ahora mismo;Ganar tu alfil de e7
+desvio | Defensa Ortodoxa con Ag5 | b | d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7
+
+== convertir
+plan | F 3r2k1/6b1/4p1P1/pp6/2p3P1/4R3/5PK1/8 b - - 0 1 | c3;e5;a4 | Empujar el peón pasado, que el alfil ya defiende;Defender e6 y esperar;Cambiar tu alfil por un peón | Tomar en e6 y atacar tus peones;Dar mate en la octava fila;Coronar su peón de f
+plan | F 1r3k2/8/B3p1pp/1p1P4/4P3/8/6PP/2R3K1 w - - 0 1 | d6;g4;h3 | Avanzar el peón pasado y meter la torre en séptima;Cambiar en e6 y quedarte sin peón pasado;Proteger primero el flanco de rey | Cambiar en d5 y avanzar su peón de b;Dar mate en la primera fila ahora;Ganar tu alfil con la torre
+plan | F 2kr3r/pp3ppp/2p5/8/3P4/2PB1N2/P4PPP/R4RK1 w - - 0 1 | c4;d5;g4 | Activar las torres y mantener firme el centro;Entregar d4 para abrir líneas;Atacar con los peones de tu enroque | Ocupar la columna e con las torres;Dar mate por la columna h;Ganar tu caballo de f3 con un peón
+gana | 1k6/2p2p2/p5p1/Pb4B1/1p2P2P/5PK1/1P6/2N5 w - - 0 1
+
+== italiana
+plan | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3 h6 Nbd2 Re8 | a4;g4;h4 | Ganar espacio y llevar el caballo de d2 a f1 y g3;Atacar ya con g4 y h4;Cambiar damas y torres en la columna e | Poner el alfil en e6 y buscar el avance d5;Ganar el peón de h3 sin más;Enrocar largo y avanzar g5
+plan | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 | cxd4;h3;a4 | Formar el centro ideal y ganar tiempo sobre el alfil;Recuperar el peón con la dama;Cambiar el alfil de c4 por el peón de f7 | Tomar en e4 o golpear con d5;Dar mate en f2 en dos jugadas;Encerrar tu alfil de c4
+plan | e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 | d4;h4;a3 | Abrir el centro: su rey está atrapado en medio;Devolver el caballo a f3 y esperar;Cambiar en d5 y jugar el final | Cubrir f7 y poner su rey a salvo;Atacarte con g5 y h5;Ganar el peón de c2 con la torre
+desvio | Italiana contra Dos Caballos | w | e4 e5 Nf3 Nc6 Bc4 Nf6
+
+== colle
+plan | d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nbd7 Bb2 b6 O-O Bb7 Ne5 Bd6 | f4;h4;g4 | Sostener el caballo de e5 y atacar al rey;Cambiar los dos caballos y buscar tablas;Retirar el caballo a f3 | Quitarte el caballo de e5;Atacarte con g5 y h5;Ganar el peón de a2
+plan | d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 Bb2 cxd4 exd4 Be7 O-O O-O | a3;g4;b4 | Guardar el alfil de d3 y preparar Ce5;Abrir el flanco de dama con b4;Atacar con g4 sin más piezas | Cambiar tu alfil de d3 con Cb4;Ganar el peón de h2;Dar mate por la columna c
+plan | d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Bd6 Bb2 O-O | a3;g4;e4 | Evitar Cb4 y seguir con Cbd2 y Ce5;Abrir el centro ahora mismo con e4;Cambiar el alfil de b2 | Molestar al alfil de d3 o avanzar e5;Enrocar largo y avanzar h5;Ganar tu torre de a1
+desvio | Sistema Colle con b3 | w | d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6
+
+== petrov-e
+plan | e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 | d3;b4;h4 | Defender e4 con calma y guardar el peón de más;Avanzar los peones de a y b;Sacar la dama para dar mate | Sacar el alfil a c5 y apuntar a f2;Recuperar el peón con la torre;Enrocar largo y avanzar los peones
+plan | e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6 O-O O-O | c4;g4;b4 | Atacar d5, que sostiene al caballo de e4;Atacar al caballo con g4;Cambiar damas y esperar | Reforzar el caballo de e4 y sacar el alfil;Dar mate en h2 en dos jugadas;Encerrar tu alfil de d3
+plan | e4 e5 Nf3 d6 d4 exd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 | f3;g4;b4 | Sostener e4, dama a d2 y enroque largo;Atacar el flanco de dama con b4;Cambiar el caballo de d4 en cuanto puedas | Enrocar y abrir el centro con d5;Dar mate en f2;Ganar el peón de b2 con la torre
+desvio | Contra la Petrov | w | e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4
+
+== rey-peon
+plan | F 7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1 | b6;c6;a6 | Entregar dos peones para que el tercero corone;Acercar el rey antes de mover los peones;Cambiar todos los peones y hacer tablas | Detener la ruptura con su propio peón de b;Coronar antes que tú;Ganar tus peones con la dama
+plan | F 8/8/8/p1k5/7P/8/P7/K7 w - - 0 1 | h5;a3;a4 | Correr con el peón: su rey no llega al cuadro;Acercar el rey al peón de a;Fijar antes el flanco de dama | Meter el rey en el cuadro de tu peón;Coronar el peón de a en tres jugadas;Cambiar todos los peones y ganar
+plan | F 8/p4p2/1p2k1p1/7p/2P1K2P/1P4P1/P7/8 w - - 0 1 | b4;g4;c5 | Ganar espacio con b4 y limitar sus peones;Cambiar todos los peones del flanco de rey;Entregar el peón de c | Jugar a5 y fijar tus peones;Coronar el peón de h;Atacar tu torre con el rey
+gana | 8/8/1p2p1K1/4P2p/P6P/6P1/2k5/8 w - - 0 1
+salva | 8/3k4/8/8/3K4/3P4/8/8 b - - 0 1
