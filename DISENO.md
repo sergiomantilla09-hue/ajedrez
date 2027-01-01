@@ -420,6 +420,13 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   luz cálida para columnas y zonas.
 - Las explicaciones de una partida se preparan en segundo plano.
 
+### 2.4a Nada de detalles que no le sirven a quien juega (regla de Sergio, 1-ene-2027)
+- **La pantalla y la voz no dicen de dónde salió el material ni cómo se hizo la app**: ni «Tu libro, página 62», ni el canal o el video que sirvió de guía, ni
+  «Ejercicios de Lichess», ni «verificadas con Stockfish», ni cuántas líneas tiene la base. Eso ya se da por hecho; las fuentes se anotan solo en `plan/`.
+- **La prueba para cada texto**: ¿le ayuda a decidir qué hacer, a entender la jugada o a saber cómo va? Si no, se quita. Vale para pantallas, videoclases y retos nuevos.
+- Sí se quedan: contra quién juega («contra Stockfish a toda fuerza»), su puntaje de Chess.com, los nombres de jugadores y partidas, y los avisos de privacidad.
+- Pendiente: los videos de aperturas todavía cierran con «Stockfish lo valora como igualdad», porque está en la voz grabada. Al regrabarlos, sin el nombre del motor.
+
 ### 2.4b Cada momento se explica una sola vez, sin repetir
 **Vale para todos los análisis**: el análisis guiado, "Explícamela" de cualquier jugada, y el
 análisis abierto desde cualquier menú (Jugar, Aperturas, Castígalos, Ejercicios, Corrige tus
@@ -847,7 +854,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   Mover una práctica de un estudio a otro no lo toca. La reserva de ejercicios (`ajedrez-camino-reserva`) no se copia.
 - Los ejercicios por tema vienen de Lichess; sin internet se avisa y **no cuenta como fallo**.
 - Si un estudio tiene animación propia, se busca con `window.LECCION.tiene(id)` y se abre con `LECCION.abrir(id, alCerrar)`.
-- El libro de Sergio solo se cita por su página. **No se copia su texto ni se sube el PDF**, y su usuario de Chess.com no se escribe aquí.
+- El libro de Sergio se anota por página solo en `plan/`; **en la app no se nombra** (2.4a). **No se copia su texto ni se sube el PDF**, y su usuario de Chess.com no se escribe aquí.
 
 ### 5.4q La videoclase de un estudio, en 2D (29-dic, v95)
 - Se llama **videoclase** (palabra de Sergio) en todos los botones y portadas, para que se sepa dónde hay una clase para aprender.
@@ -1349,6 +1356,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - **31-dic-2026** · El Álbum pasa a mosaico de 26 láminas con sobres que se abren; «Adivina» pasa a «Estudia su partida» (5.4u, v136).
 - **31-dic-2026** · El nombre de la cuenta y el menú + en la pantalla principal (1.8c, v135).
 - **31-dic-2026** · La app queda publicada en Cloudflare y se enciende el aviso para pasar el progreso (v133).
+- 1-ene-2027 (v143): fuera «Tu libro, página…» y los demás datos de origen; regla nueva (2.4a).
 
 ## 9. Pendientes
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.

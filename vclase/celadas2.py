@@ -56,7 +56,7 @@ for v in V:
                 cs.append(dict(m, at=pos[ep])); n_eng += 1
         var['c'] = cs
 # familia propia: todas las celadas, una por variante
-fam = dict(k="Celadas clásicas", t="Celadas clásicas", s="Trampas de apertura verificadas con Stockfish", tr="", ti={}, v=[])
+fam = dict(k="Celadas clásicas", t="Celadas clásicas", s="Trampas de apertura", tr="", ti={}, v=[])
 for ep, u, e, m in items:
     nn = m['n'].replace("Celada de la ", "").replace("Celada del ", "").replace("Celada de ", "").replace("Celada ", "")
     fam['v'].append(dict(n=nn[0].upper() + nn[1:], m=" ".join(u[:e - 1]), i={},

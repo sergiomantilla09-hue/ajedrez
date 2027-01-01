@@ -138,7 +138,7 @@ def voz(G,intentos=4):
         ult='; '.join(m);os.path.exists(base+'.wav') and os.replace(base+'.wav',f'{base}_descartada{i+1}.wav');os.path.exists(base+'.txt') and os.remove(base+'.txt');print(G['id'],'toma',i+1,'descartada:',ult[:300],flush=True)
     raise Mal('la voz no quedó bien: '+ult)
 def tiempos(G,seg):
-    q=lambda t:np.ceil(t*4-.02)/4;T=.35;D={k:G[k] for k in('id','titulo','lado','intro','pagina','apertura','aprende','patron','cierre') if k in G};D.update(audio=G['id']+'.m4a',mov=[],san=[],rayos=[],luz=[],fantasma=[],voz=[],paradas=[]);cor=[];ultk='';tm=0
+    q=lambda t:np.ceil(t*4-.02)/4;T=.35;D={k:G[k] for k in('id','titulo','lado','intro','apertura','aprende','patron','cierre') if k in G};D.update(audio=G['id']+'.m4a',mov=[],san=[],rayos=[],luz=[],fantasma=[],voz=[],paradas=[]);cor=[];ultk='';tm=0
     if G.get('fen'):D['fen']=G['fen']
     for E,(a,b) in zip(G['esc'],seg):
         L=b-a
