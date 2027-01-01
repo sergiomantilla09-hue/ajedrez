@@ -24,6 +24,43 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
 - Después de subir, **se comprueba en la dirección pública** que `version.txt` ya diga el
   número nuevo; recién ahí se avisa que está listo.
 
+### 0.1 La app vive en Cloudflare (desde el 31-dic-2026)
+**La dirección oficial es <https://ajedrez.sergiomantilla09.workers.dev/>.** Todo lo que se actualiza debe quedar ahí, se comprueba ahí
+y es la única que se le da a Sergio. La de GitHub Pages queda de respaldo hasta que Sergio confirme que pasó su progreso (mínimo hasta el
+30-ene-2027): no se anuncia ni se prueba en ella, y no se apaga sin su permiso. El plan y la vuelta atrás están en `nube/MUDANZA.md`.
+- **Un archivo puede pasar de 25 MiB solo si la app lo pide entero con `fetch`**: `nube/preparar.sh` lo parte y
+  `nube/worker.js` lo une. Un audio o video que se reproduce directo no puede pasar de ese tope.
+- **Lo que solo sirve para construir la app no se publica**: una carpeta nueva de herramientas se agrega a la lista de
+  `nube/preparar.sh`. En total caben 20.000 archivos.
+- **Rutas siempre relativas** (`voz/dora/…`), nunca con el dominio escrito: la app debe abrir igual en cualquier dirección.
+  Única excepción: `OFICIAL` en `animadas/motor.js`, para que la dirección vieja encuentre las videoclases nuevas.
+- **Un audio no cambia de contenido con el mismo nombre**: el nombre lleva el resumen del contenido, porque el teléfono
+  lo guarda y no lo vuelve a pedir. Si cambia la frase, cambia el nombre.
+- **Lo que guarda la app empieza por `ajedrez-`**. Con otro nombre no entra en la copia del progreso y se perdería al mudar.
+- **La dirección no se cambia sin pasar antes el progreso** (copia en la vieja, recuperar en la nueva) y la vieja no
+  redirige sola. El ícono viejo se borra solo después de ver el progreso en la nueva.
+- **Ninguna llave en el repositorio ni en el chat**: van en los secretos del entorno.
+
+Publicar una versión es:
+1. `./publicar.sh`, como siempre.
+2. Unir a `main`: Cloudflare publica solo. `nube/preparar.sh` se detiene si algo pasa de los límites, si la versión no
+   coincide o si quedó un archivo sin agregar a git.
+3. Comprobar `version.txt` en la dirección oficial. Si salió mal: `npx wrangler@4 rollback`.
+
+### 0.2 GitHub, solo lo mínimo; lo pesado va en Cloudflare (regla de Sergio, 31-dic-2026)
+- **A GitHub va solo el código**: programa, reglas, guiones, listas y dibujos livianos. **Todo audio, video, imagen o documento nuevo
+  de más de 200 KB, y toda tanda de archivos que sume más de 1 MB, va a R2, el almacén de Cloudflare** (`ajedrez-materiales`).
+- **Cómo se guarda**: `sh nube/subir.sh voz/lecciones/tema-resumen.m4a` antes del commit. Lo sube, lo baja, comprueba que quedó idéntico,
+  lo anota en `materiales.txt` (ese sí va a GitHub) y lo saca de git. La app lo pide con la misma ruta de siempre.
+- **Si `subir.sh` no tiene acceso** (falta la llave en el entorno), el archivo va a GitHub como antes, para no frenar la publicación, y se avisa.
+- **El nombre lleva el resumen del contenido** y nunca se reusa: el teléfono lo guarda un año.
+- **Topes**: 10 GB gratis, unas 1.800 videoclases; las descargas no se cobran. `subir.sh` se detiene antes de pasarlos, porque desde ahí
+  se paga (cerca de 0,015 dólares al mes por GB) y eso lo decide Sergio. **Al llegar a 7 GB se le avisa con urgencia** (lo pidió él):
+  `subir.sh` lo grita y quien esté subiendo se lo dice en el chat ese mismo momento. Por eso nada entra al almacén por otro camino. Cada archivo, hasta 25 MiB.
+- **Materiales de trabajo** (tomas de voz, borradores, originales): en los archivos del proyecto, no en GitHub ni en el almacén.
+- Lo pesado que ya estaba (Dora, su modelo y las tres primeras videoclases, unos 250 MB) sigue en GitHub. Sacarlo, o reescribir la historia
+  para que pese menos, solo con permiso de Sergio.
+
 ## 1. Pantallas: celular y computador
 
 ### 1.1 Nada se desliza y nada queda escondido
@@ -42,9 +79,9 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
   entra, la pantalla se reparte en pestañas o se pagina. Nunca se deja deslizando.
 - **Una hoja nunca desliza ni esconde nada, en ninguna medida** (salvo las lecciones de Estudiar), tampoco en Safari con sus barras. Listas largas:
   por páginas con `pgGrid()` (también las de los videos, con `vcLista()`, que abre en la página de lo que sigue).
-  Hojas con varios temas: en pestañas. Mi progreso tiene tres: Resumen, Aperturas y Repertorio.
+  Hojas con varios temas: en pestañas. Mi progreso tiene cuatro: Estudio, Errores, Aperturas y Repertorio.
 - Con la voz encendida, en el teléfono se guarda el selector de nivel para que todo quepa; al apagarla vuelve.
-- Medidas de prueba: iPhone **390×844** con sus bordes reales (47 px arriba, 34 abajo), 375×812,
+- Medidas de prueba: **390×674, el iPhone de Sergio dentro de Chrome** (así la usa a veces; desde la v137), iPhone **390×844** con sus bordes reales (47 px arriba, 34 abajo), 375×812,
   430×932, 375×667 y computador 1440×900, **siempre en claro y en oscuro**.
   `auditoria-pantallas.py` hace unas 130 revisiones en cada una; todas deben salir `OK`. Corre sola en
   GitHub con cada cambio (`.github/workflows/pantallas.yml`). Los detalles de diseño que ya se conocían
@@ -81,7 +118,11 @@ Nada de una columna de celular en el medio de la pantalla:
 ### 1.5 Estilo general
 - El tablero siempre se ve completo: tarjetas, barras de voz y explicaciones van debajo
   (celular) o al lado (computador), nunca encima.
-- Botones con color propio para cada acción.
+- **La mesa** (31-dic, v139, pedido de Sergio: "toda la aplicación con esos estilos, desde el logo en adelante"): toda la app tiene la luz del inicio (1.8d).
+  Detrás de cada pantalla va la misma mesa, desenfocada (`inicio/fondo-….webp`); encima, tarjetas y hojas de **cristal** con borde fino. Un solo acento, **ámbar**, para
+  lo activo y el avance; el botón principal es **claro** (oscuro en Día). El tablero lleva marco de madera y las piezas luz de madera torneada (`#gw`, `#gb`).
+  Todo sale de las variables de la capa "la mesa", al final de los estilos de index.html: `--acc`, `--sac`, `--pri`, `--spri`, `--hoja`, `--bor`, `--marco`, `--fondo`. Una
+  pantalla nueva las usa y no escribe colores propios. El verde, el amarillo y el rojo quedan solo para calificar jugadas.
 - Cada menú arranca limpio; para retomar está "Seguir donde iba". "Jugar" arranca con el
   usuario moviendo las dos piezas.
 - "Sorpresa" no repite una opción hasta haberlas mostrado todas.
@@ -97,12 +138,13 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 - **Íconos siempre de línea**, del mismo juego (los `<symbol id="i-…">` al comienzo de index.html).
   **Nunca emojis ni dibujos realistas** (cámara, lupa, disquete, carpeta, dado…) en botones,
   títulos, listas o avisos.
-- **Fondo suave del color de la acción, borde fino del mismo color, ícono en ese color.**
+- **Un solo color** (desde la v139): ícono y nombre en el color del texto sobre cristal. Solo lo que borra o rinde va en rojo. Las clases `k-…` de la tabla se
+  siguen poniendo, porque dicen qué hace el botón; el color que nombra la tabla es el de antes.
 - Solo hay tres formas:
   1. *Herramienta*: solo el ícono (fila debajo del tablero, flechas).
   2. *Acción*: ícono arriba y nombre abajo (Foto, Editar, Guardar, Pista, Solución…). Si va sola a
      lo ancho, ícono a la izquierda y nombre a la derecha.
-  3. *Principal*: verde lleno, para lo que sigue (Siguiente, Jugar desde aquí, Muéstramelo).
+  3. *Principal*: claro lleno (en Estudiar, ámbar), para lo que sigue (Siguiente, Jugar desde aquí, Muéstramelo).
 - **La misma acción tiene el mismo ícono y el mismo color en todas las pantallas:**
 
 | Acción | Ícono | Clase |
@@ -159,8 +201,7 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   salto, y al caer **el aplastón**: golpe grave que cae, crujido de la pieza y golpe de
   madera pesado; luego un brillo de campanitas con las chispas. Solo suenan después del primer
   toque en la pantalla (regla del iPhone), con el Sonido encendido y en el inicio.
-- El ícono de la app (icon-180/192/512.png) es el mismo caballo marfil sobre fondo verde con
-  casillas abajo.
+- El ícono de la app (icon-180/192/512.png) es el caballo 3D de la mesa (1.12b).
 - La mascota no copia a nadie (ni Duolingo ni otras): es una pieza de caballo con cara.
 
 ### 1.6b Botones "a punto" (30-dic, v114)
@@ -181,7 +222,10 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   todas de una vez.
 
 ### 1.8 Estilos de la app (botón "Estilo" en el inicio, y también en el menú +)
-- **Clásico**: el verde de siempre.
+- **Desde la v139 son las tres horas de la misma mesa: Tarde** (clásico; fondo #10150d, ámbar #ffbe6e), **Día** (suave; cristal claro, naranja quemado #c75a0c) y **Noche**
+  (noche; azul #080b18, ámbar claro #ffd08a). Por dentro conservan su nombre (`clasico`, `suave`, `noche`) para no perder lo elegido. El relieve y el morado de antes se retiraron:
+  lo que sigue sobre ellos, aquí y en 1.8b, es historia.
+- **Clásico** (antes): el verde de siempre.
 - En Suave las piezas llevan **contorno oscuro y nítido** (#24221f): el gris claro de antes se
   veía borroso sobre el tablero.
 - **Suave** (el del video de referencia, estilo "soft UI"): todo en un gris casi blanco
@@ -192,9 +236,28 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   videoclases y la mascota siguen el mismo estilo.
 - Los colores salen medidos del video de referencia (no inventados): fondo #d8d6d3, superficie
   #d3d1ce, texto #2f2e2c, sombras #b3afa9 y luces #f3f1ee.
-- **El botón para cambiarlo está en la pantalla principal**: interruptor pequeño arriba a la
-  derecha que dice "Estilo clásico" / "Estilo suave". También está en el menú +.
+- **El botón para cambiarlo está en la pantalla principal**, arriba a la derecha, junto al +. En el teléfono parado es solo
+  el círculo con el ojo; con más ancho dice "Estilo clásico" / "Estilo suave". También está en el menú +.
 - El estilo cambia **toda** la app, no solo el tablero, y se guarda.
+
+### 1.8c Tu cuenta y el menú + en el inicio (pedido de Sergio, 31-dic, v135)
+- **El nombre de la cuenta se ve en la pantalla principal**, junto al caballo: su inicial y lo que va antes de la @. Sin entrar dice
+  "Entrar". Tocarlo abre "Tu cuenta" y la equis vuelve al inicio. Lo pinta `nbNombre()`, que corre cada vez que cambia la sesión.
+- **El + del inicio abre el mismo menú del tablero** (no una copia). Desde ahí cada sección se abre igual que con su tarjeta, "Inicio" solo
+  lo cierra, y tocar fuera o Esc también.
+
+### 1.8d El inicio: la mesa de juego (31-dic, v138)
+- Pedido de Sergio: que no se vea «muy de IA» ni plástica. Mandó un video de referencia y aclaró que era un ejemplo: **la app es de ajedrez**, así que el fondo es
+  ajedrez, no un paisaje. Del video se toman las ideas: una sola nota protagonista, tarjetas de cristal sobre una escena, nada aparece de golpe y el avance se ve.
+- **La escena es propia**, hecha en 3D con `inicio/construir.py` (Blender): un tablero con los colores de la app y las piezas negras al fondo. Tres luces, una por
+  estilo: tarde (clásico), día (suave) y noche. Dos encuadres: teléfono y ancho (desde 700 px).
+- **El caballo es tu avance**: 11 saltos legales, uno por nivel, y el último cae en la casilla del rey. La casilla en que estás va llena, las ganadas quedan
+  encendidas, la siguiente con borde, y el arco se llena con lo que llevas del nivel. Las casillas salen de la cámara (`MESA` en index.html, con `puntos=`): si se
+  cambia la cámara, se vuelven a sacar.
+- **Jerarquía**: arriba, la lección; en la tarjeta, el anillo con el porcentaje del nivel y sus partes (la que sigue, en blanco lleno); abajo, las ocho entradas,
+  todas iguales, con ícono de línea de un solo color. Aquí no va un color por botón: esa regla (1.6) sigue en el resto de la app.
+- Nada de degradados decorativos, brillos que pasan, círculos en las esquinas ni piezas flotando.
+- Al abrir, el caballo salta, el anillo crece y el número corre, una vez. Con "reducir movimiento" aparece en su sitio.
 
 ### 1.10 Pantalla siempre encendida
 - Mientras la app está abierta, el teléfono **no apaga la pantalla** (Screen Wake Lock; en el iPhone
@@ -260,10 +323,9 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 - **Qué hace:** cierra lo que esté abierto (como si tocaras la equis) y va al inicio, sin perder la partida.
   Desde el inicio, regresa a donde ibas. Al tocarlo, el caballo da un saltico.
 - **Tamaño:** 46 px en el teléfono, 56 en el computador, 42 en las hojas y 38 en los videos. Nunca menos de 36.
-- **Cambia con el estilo** (variables `--cab-…`): *Clásico*, verde brillante con caballo marfil; *Suave*, morado
-  del acento, en relieve; *Noche*, oscuro con borde y brillo violeta y caballo lila. Un estilo nuevo define las suyas.
-- Es el mismo caballo Staunton de la mascota (`#i-cab`). En una pantalla nueva se pone con `${CAB}`; no se dibuja otro.
-- La auditoría falla si en alguna pantalla falta, queda tapado, se sale de su cuadro o no cambia con el estilo.
+- **Es el caballo 3D de la mesa** (v139): `mesa/logo.webp`, hecho con `mesa/trofeos.py`, igual en los tres estilos y en el ícono del teléfono. En una pantalla nueva se pone con
+  `${CAB}`; no se dibuja otro.
+- La auditoría falla si en alguna pantalla falta, queda tapado, o no tiene la imagen.
 
 ### 1.12c La equis: siempre al menú anterior (29-dic)
 - **Cerrar algo con la equis deja en la pantalla desde donde se abrió**, nunca en un tablero que no se estaba usando.
@@ -821,6 +883,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   `--entero`) y `probar-audio.py`. El motor es `animadas/motor.js`, a mano y sin librerías: no hay que juntar nada.
 - **Archivos**: `animadas/indice.json`, `animadas/<id>-<resumen>.json` y `voz/lecciones/<id>-<resumen>.m4a` (56 kbps, unos 0,4 MB por minuto). El
   resumen cambia con el contenido: nunca se reusa un nombre. La base del audio está en una sola constante, `VOZ_LECC`, siempre relativa.
+  El .m4a nuevo no va a GitHub: después de `publicar.py`, `sh nube/subir.sh voz/lecciones/<id>-<resumen>.m4a` (0.2).
 - **Voz**: Gemini, voz Puck; el plan gratis da unas 10 tomas al día por modelo y un estudio usa una por capítulo.
 - Guion, voz y dibujo propios: de los canales y del libro se toma el tema, no el material.
 - **Para otras partes de la app**: `LECCION.tiene(id)`, `lista()`, `vista(id)` y `abrir(id, alCerrar)`. Visto en `ajedrez-animadas`; por dónde iba, en
@@ -899,12 +962,14 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - Lo ganado y no celebrado sale **al abrir la app**, una sola vez, antes que la videoclase del día (`trEntra`).
 - **Premios que se usan**: nueve tableros de colores (`TRT`), por trofeos, oros, platinos o copas. El primero llega con el primer trofeo. Cambian `--lt` y `--dk`, así que
   valen en todos los tableros de la app (1.7) y en los tres estilos; la videoclase conserva los suyos. El original siempre se puede volver a poner.
-- **Vitrina**: Estudiar, pestaña Trofeos; una repisa por nivel. El trofeo también sale en la lista de El Ascenso y en la ficha de la lección.
-- **Miniatura propia** (31-dic, pedido de Sergio: "en cada uno haya como una miniatura bien interesante de ajedrez"): sobre la copa va un tablerito de 3x3 con la idea de su
-  lección, tabla `TRE` en index.html (piezas de la app, objetos y casillas encendidas), dibujado por `trEsc`. Ninguna se repite. Los colores del tablerito son del nivel (`TRB`).
-  Una lección nueva lleva su línea en `TRE`: sin reyes pegados ni dos alfiles iguales en el mismo color. Por debajo de 60 px (lista y ficha) queda solo la primera figura.
-- **Un gran maestro acompaña a algunos** (49 trofeos y las 11 copas, `TRGN`), de vez en cuando y donde tiene que ver con el tema: es el retrato de `grandes/`.
-- **Las piezas de los trofeos son Staunton torneadas** (`TRP`), con luz, sombra y collares, y la copa lleva asas, gallones y nudo: dibujo de verdad, no íconos planos. Por ganar, todo sale apagado.
+- **Vitrina en mosaico** (31-dic, v137, pedido de Sergio: que no haya que pasar páginas): Estudiar, pestaña Trofeos. Los 131 trofeos y las 11 copas en una sola
+  pantalla, seguidos por nivel; cada nivel tiene su color y empieza con su copa numerada. 11 por fila en el teléfono, 24 en horizontal y 18 en el computador: si se agregan
+  lecciones, revisar que sigan cabiendo. Los ganados brillan con el color de su medalla; los que van a medias llevan su barrita. No cabe el nombre: se ve al tocarlo. El trofeo también sale en la lista de El Ascenso y en la ficha de la lección.
+- **Trofeos de la mesa** (31-dic, v139): cada trofeo es una pieza 3D de bronce, plata, oro o platino, y la copa de nivel lleva su número (`mesa/`, 35 imágenes; se rehacen con
+  `mesa/trofeos.py`). Por ganar, la pieza sale oscura y se llena de metal desde abajo. La pieza es la primera figura de su miniatura.
+- **Miniatura propia** (pedido de Sergio: "en cada uno haya como una miniatura bien interesante de ajedrez"): al pie del trofeo grande va una plaquita de madera de 3x3 con la idea
+  de su lección (tabla `TRE`, dibujo `trEsc`), con los colores del nivel (`TRB`). Ninguna se repite. Una lección nueva lleva su línea en `TRE`. Por debajo de 90 px no sale.
+- **Un gran maestro acompaña a algunos** (49 trofeos y las 11 copas, `TRGN`): sale como botón debajo del trofeo y abre su ficha.
 - `ajedrez-trofeos` guarda lo ya celebrado y se junta entre aparatos (5b.4): **un trofeo nunca se pierde**. El tablero puesto (`ajedrez-tablero`) es gusto de cada aparato.
 - Un premio nuevo es una línea en `TRT`; sus ids no cambian. Lo revisa el tramo `trofeos`; las demás pruebas apagan la ceremonia de la entrada con `window.__sinTrofeos`.
 
@@ -929,8 +994,15 @@ Pedido de Sergio: al tocar a un gran maestro, saber quién es y qué logró, «c
 - **Por ganar**: el nombre y los años siempre se leen; el retrato va en gris con candado y dice qué falta. La historia se abre al ganarlo.
 - **Su partida** (v121): una partida real de cada maestro, jugada en el tablero de la app, con texto en los momentos clave. Vive en `grandes/partidas.json`. Antes de agregar una: bajarla de una base de partidas, comprobar que cada jugada es legal y revisar los momentos con Stockfish. Cada texto dice solo lo que se ve en esa posición.
 - **Juega como él**: dos o tres momentos de esa partida donde hay que encontrar su jugada. Una jugada buena según Stockfish no cuenta como error («también es buena, pero Tal jugó otra»). Al segundo fallo se marca la pieza. No da medallas ni puntos: solo el visto en su ficha (`gmj-<id>`).
-- La flecha de volver lleva al álbum, con la ficha abierta.
-- Álbum: Trofeos, botón «Maestros». Un maestro nuevo tiene su ceremonia, después del trofeo; si llegan varios juntos, sale una sola.
+- **Sección «Álbum»** (31-dic, v130; Sergio: «una sección que diga Álbum… y que según avanzo se vayan desbloqueando»): quinta pestaña de Estudiar. **Es un mosaico, como un álbum de láminas de fútbol** (31-dic, v136; Sergio: «chéverísimo que aparecieran todos ahí… laminitas que uno va abriendo»): las 26 a la vista en una sola pantalla, sin páginas, 5 por fila en el teléfono y 10 en horizontal y computador. Cada una lleva su número y el color de su nivel (`gmLam`). Estados: **por ganar** (gris, con lo que lleva de lo que pide, «1/5», y su barra), **sobre que espera el domingo** (apagado, con la fecha), **sobre por abrir** (se mueve y dice «Ábrelo»), **pegada** (a color, borde de lámina) y **dorada** (con brillo). El último casillero dice cuántas tiene y qué falta para el próximo sobre.
+- **El sobre se abre tocándolo** (v136): se rasga y sale la lámina, en la ceremonia del domingo o después desde el álbum. `gmv-<id>` guarda que ya se abrió. Con "reducir movimiento" sale sin animación. Un punto dorado en la pestaña avisa que hay un sobre por abrir. Los maestros no son paradas del camino ni están en Premios.
+- «Su lección» solo aparece si la lección ya está a su alcance (su nivel o uno anterior). 
+- La flecha de volver lleva al Álbum, con la ficha de ese maestro encima.
+- **Los domingos** (31-dic, v132, regla de Sergio): los trofeos ganan al maestro y queda en espera; cada domingo se desbloquea uno, en orden, con su ceremonia. El primero de todos llega enseguida. Mientras espera, su tarjeta dice «Ya te lo ganaste» y la fecha. `gmTurno` guarda `gme-<id>` (día en que lo ganó), `gm-<id>` (desbloqueado) y `gms-<domingo>` (el de esa semana).
+- **Maestro de la semana**: el que se desbloqueó el domingo; si no había nadie en espera, uno de los suyos que aún no sea dorado. Va arriba del Álbum con la cuenta regresiva hasta el domingo y el botón «Estudia su partida». Si se acaba la semana no se pierde nada: solo el sello de esa semana (`gmx-<id>`).
+- **Acompaña los análisis**: sale con su retrato mientras se analiza, en el resumen y en cada error propio, con lo que se aprende de él. Son enseñanzas y datos comprobados, nunca frases puestas en su boca. En pantallas bajas se quita para que todo quepa.
+- **Estudia su partida** (antes «Adivina la partida»; Sergio, 31-dic: «uno no adivina, uno está estudiando». Esa palabra no se usa en la app): hasta 20 jugadas de su partida real, desde su lado. 3 puntos si juega lo mismo, 2 si es otra buena según Stockfish, 1 al segundo intento y 0 si pide verla. Al terminarla, su lámina se vuelve dorada con el puntaje sobre 100 (`gmd-<id>`, se guarda el mejor). Las otras buenas vienen calculadas en `partidas.json` (`g`: primera jugada que se pregunta y la lista de cada una): una partida nueva las necesita.
+- **El domingo no hay videoclase** (regla de Sergio): la voz de ese día es para el Maestro.
 
 ### 5.5 Jugar con la voz
 - Español de Latinoamérica: "y cuatro" = e4, "be larga", "se" = c, "reina", "se la come",
@@ -978,12 +1050,15 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - **Sorpresa** saca primero (6 de cada 10 veces) una línea **vencida** para repasar, con el
   letrero "Repaso: …". Si no hay vencidas, prefiere tu repertorio.
 
-### 5c.2 Hoy (tarjeta en el inicio)
-- Plan de unos 15 minutos: **3 líneas para repasar, 1 video, 5 ejercicios, 1 partida guiada**
-  (cuenta a partir de 10 jugadas tuyas). Cada parte se toca y lleva a lo que toca.
-- El día cuenta para la **racha** con 3 de las 4 partes hechas. Se celebra al completar.
-- El inicio sigue cabiendo sin deslizar en todos los tamaños (en pantallas bajas se esconde la
-  mascota y las descripciones de las tarjetas).
+### 5c.2 Tu estudio (tarjeta en el inicio; reemplaza a "Hoy" desde la v137)
+- Regla de Sergio (31-dic): «que mi progreso esté asociado más bien con el estudio», con haber visto el video y hecho sus partes. El plan de antes
+  (repasar, video, ejercicios, guiada) ya no existe.
+- La tarjeta muestra **la lección en que va**, cuánto lleva de su nivel y sus partes: la videoclase y cada práctica (hasta cuatro a la vez, alrededor de la que
+  sigue). Verde con visto: hecha. Con borde: la que sigue. Cada una se toca y lleva a lo suyo.
+- **Qué cuenta** (`prPartes`): la videoclase, solo si ya existe y se vio hasta el final; cada práctica aprobada; y el examen de cada nivel. Lo que está en
+  preparación y el laboratorio no cuentan. Una práctica a medias suma a la barra, pero no a las partes hechas. Al publicar una videoclase nueva el total sube.
+- **La racha** suma el día en que se termina una parte: una videoclase, una práctica, un repaso o un refuerzo (`hoyMark("est")`). Los ejercicios sueltos no.
+- El inicio sigue cabiendo sin deslizar en todos los tamaños.
 
 ### 5c.3 Videos que preguntan
 - En cada "¿Y si…?" y cada celada, antes del castigo el video **se detiene**: "¿Cómo lo castigas?
@@ -999,12 +1074,12 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   "Practicar mis errores" en Mi progreso.
 
 ### 5c.5 Repertorio y Mi progreso
-- **Mi progreso** (botón en la tarjeta Hoy): nivel en ejercicios, aciertos de los últimos 30,
-  racha, líneas dominadas por apertura, cuántas por repasar, tus errores por tipo (material que
+- **Mi progreso** (botón en la tarjeta del estudio) abre en **Estudio** (v137): porcentaje y partes hechas, videoclases vistas, prácticas aprobadas, racha,
+  una barra por nivel y el botón para seguir. En **Errores**: nivel en ejercicios, aciertos de los últimos 30. En las demás: líneas dominadas por apertura, cuántas por repasar, tus errores por tipo (material que
   dejas, mejores que no ves, golpes que permites, temas de ejercicios donde más fallas) y el
   **repertorio**.
 - **Repertorio**: tocas una apertura: ♔ con blancas, ♚ con negras, otra vez para quitarla.
-  Sorpresa, el video de Hoy y los videos al azar la prefieren (y Sorpresa pone tu color).
+  Sorpresa y los videos al azar la prefieren (y Sorpresa pone tu color).
 
 ## 5b. Ejercicios
 
@@ -1041,22 +1116,30 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   después K 24. Nunca baja de 400. El cambio se ve al terminar: "¡Resuelto! (+28)".
 - La voz anuncia "Juegan blancas/negras" al empezar (sección 3).
 - **"Tu nivel"** (debajo del ejercicio) abre una hoja para fijar el nivel a mano (después
-  se mueve con K 24). Desde ahí también se llega a "Tus aparatos" (5b.4).
+  se mueve con K 24). Desde ahí también se llega a "Tu cuenta" (5b.4).
 - El progreso vive en el equipo. **Borrar el ícono de la pantalla de inicio borra todo en el
-  iPhone**: nunca pedir que se borre sin avisar que primero guarde la copia o empareje el aparato.
+  iPhone**: nunca pedir que se borre sin avisar que primero guarde la copia o entre con su correo.
 
-### 5b.4 Tus aparatos: un solo avance (30-dic, v115)
+### 5b.4 Tu cuenta: un solo avance en todos los aparatos (30-dic, v115; con correo desde el 31-dic)
 - Pedido de Sergio: lo que avanza en el computador y en el celular se complementa. **Nunca uno reemplaza al otro.**
-- Hoja "Tus aparatos" (menú, Mi progreso y Tu nivel): crear un código en un aparato, escribirlo en el otro, y la copia en un archivo.
+- Hoja "Tu cuenta" (menú, Mi progreso y Tu nivel): "Entrar con Google" asocia el avance al correo, y la copia en un archivo.
   La copia también **se junta**; ya no reemplaza.
 - `avances.js` une dos avances y no toca pantalla ni red. Con `base` (lo último en que coincidieron) suma los contadores y respeta lo
   borrado; sin ella, queda lo mejor de cada uno y no se borra nada. Una medalla nunca baja. Prueba: `node pruebas/avances.mjs`.
 - **Una clave nueva de `localStorage` que sea avance se agrega a la tabla `K` de `avances.js`** con su forma de unirse (y a `NBB` si suma o
   se puede borrar). Las que son gustos del aparato (estilo, voz, sonido, pantalla) o la partida abierta no se comparten.
 - `nube-avances/` es el guardado en Cloudflare, aparte de la app. Solo guarda el texto y su versión: si otro aparato escribió antes, la app
-  lee, une y vuelve a mandar. Conserva un día por separado de los últimos 14 con cambios. `NUBE` en index.html es su dirección; vacía, esa parte no se muestra.
+  lee, une y vuelve a mandar. Conserva por separado los últimos 7 días con cambios. `cuenta.js` tiene su dirección y el «ID de cliente» de Google; si falta uno, entrar no se muestra.
 - La app junta al abrir, al volver a ella, 4 segundos después de un avance y cada 2 minutos. Sin internet no molesta: lo hace al volver.
-- El código es una clave: no se escribe en el repositorio. Lo revisa el tramo `aparatos` de la auditoría.
+- **Escribir un correo nunca basta para ver un avance**: Google lo confirma y el guardado revisa la firma. La cuenta es la persona en Google, no el texto del correo.
+- Entrar: la app inventa un secreto y Google recibe solo su resumen; vuelve a `entrar.html`, que lleva la credencial al guardado, y la app recoge
+  la sesión con el secreto. Así sirve en la app del ícono del iPhone, que no comparte nada con Safari. Si la ventana no es del mismo navegador, muestra un
+  número que debe coincidir con el de la app: evita que un enlace ajeno abra tu cuenta en otro aparato. No quitar ese paso.
+- La sesión y el secreto nunca van en la copia (`BK_NO`), en el repositorio ni en una dirección. Salir, o una sesión vencida, no borra el avance del aparato.
+  Si el aparato ya tuvo otra cuenta, pregunta antes de juntar.
+- "Borrar mi cuenta" quita todo de internet y deja el avance en cada aparato. `privacidad.html` cuenta qué se guarda: **si cambia lo que se
+  guarda o quién lo recibe, se cambia ahí en el mismo PR**. Google la exige para dejar entrar.
+- Lo revisan el tramo `aparatos` y `nube-avances/prueba.mjs` (el guardado, con un Google de mentira).
 
 ---
 
@@ -1217,6 +1300,8 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 31-dic (v127): la ventana de la videoclase sale cada vez que se entra, mientras quede una sin ver (5.4r).
 - 31-dic (v125): "Cómo pensar" grabada de nuevo, con una sola voz y un guion más ameno (10:23). `estudio.py` revisa a más profundidad las jugadas dudosas y acepta `!?` para una apuesta tuya, que el guion tiene que avisar.
 - 31-dic (v123): videoclase "Piezas seguras" (13:11, 10 capítulos, 17 ejercicios), la segunda de El Ascenso y la primera grabada entera con una sola voz.
+- 31-dic (v132): un maestro cada domingo, maestro de la semana en los análisis, «Adivina la partida» y lámina dorada (5.4u).
+- 31-dic (v130): los maestros tienen su propia sección, Álbum, en Estudiar (5.4u).
 - 31-dic (v121): la partida real de cada maestro, jugada a jugada, y «Juega como él» (5.4u). La tira de jugadas sigue la jugada actual también en la línea guiada.
 - 31-dic (v120): historia de cada gran maestro al tocarlo y álbum de maestros que se gana nivel por nivel (5.4u).
 - 30-dic (v117): Refuerzo con calendario de 1, 3, 7 y 21 días, reto del domingo, puntos, medalla de la semana y piezas de premio (5.4t).
@@ -1242,8 +1327,15 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 29-dic (v90): Estudiar pasa a 35 estudios completos y los 40 temas sueltos van a Ejercicios (5.4p). Reto nuevo: todos los caminos de un estudio.
 - 29-dic (v89): el camino hacia 2200 (5.4p): 212 peldaños con retos, repasos, refuerzo y examen por tramo; 12 lecciones de trampas con las dos caras. Junta v83 a v88.
 - 29-dic (v87): sección "Estudiar" (5.4o): tres lecciones propias con 20 patrones y práctica en la que el rival elige al azar por dónde seguir. El inicio en horizontal y computador pasa a cuatro tarjetas por fila.
+- 31-dic: "Tu cuenta": se entra con Google y el avance queda asociado al correo; reemplaza el código entre aparatos (5b.4).
 - 30-dic (v115): "Tus aparatos": los avances del computador y el celular se juntan (5b.4).
 - **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v114).
+- **31-dic-2026** · Toda la app con la estética de la mesa: logo e ícono 3D, trofeos 3D, cristal, madera y un solo acento (1.5, 1.6, 1.8, 1.12b, 5.4s, v139). El editor cabe completo en pantallas bajas.
+- **31-dic-2026** · Inicio nuevo: la mesa de juego en 3D, con el caballo que avanza por niveles (1.8d, v138).
+- **31-dic-2026** · El progreso es el del estudio (5c.2, 5c.5) y los trofeos se ven todos en un mosaico (5.4s). v137.
+- **31-dic-2026** · El Álbum pasa a mosaico de 26 láminas con sobres que se abren; «Adivina» pasa a «Estudia su partida» (5.4u, v136).
+- **31-dic-2026** · El nombre de la cuenta y el menú + en la pantalla principal (1.8c, v135).
+- **31-dic-2026** · La app queda publicada en Cloudflare y se enciende el aviso para pasar el progreso (v133).
 
 ## 9. Pendientes
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.

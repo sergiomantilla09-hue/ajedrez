@@ -1,8 +1,10 @@
-// El guardado que empareja los avances. Aparte de la app: publicarlo no muda nada. Publicar: npx wrangler@4 deploy -c nube-avances/wrangler.jsonc
+// El guardado del avance de cada cuenta. Aparte de la app: publicarlo no muda nada. Publicar: npx wrangler@4 deploy -c nube-avances/wrangler.jsonc
 {
   "name": "ajedrez-avances",
   "main": "worker.js",
   "compatibility_date": "2026-12-28",
+  // el mismo «ID de cliente» de cuenta.js; no es una clave
+  "vars": { "GOOGLE_CLIENTE": "731273536024-23a5pjbn9k3dv146ljvj3mh65u3ujpsn.apps.googleusercontent.com" },
   "workers_dev": true,
   "preview_urls": false,
   "durable_objects": { "bindings": [{ "name": "AVANCES", "class_name": "Avances" }] },
