@@ -4416,8 +4416,8 @@ const explain=(k)=>{const A=S.ana,c=A.cls[k-1],P=anaPositions(A),p=P[k-1],w=p.w,
   if(c.c==="bue"&&c.bestSan)return`Sirve, aunque <b>${c.bestSan}</b> era un poco más precisa. Sigue: ${rs}.`;
   return`Buena jugada: ${quien} siguen ${ev(e1)}. La idea: ${rs}.`};
 const chips=(kind,label,cls,b0,list,P0)=>!list.length?"":`<div class="ln ${cls}"><span>${label}</span>${list.map((x,q)=>{const j=b0+q,w=x.p.w;return`<button data-br="${kind}" data-s="${q+1}" class="${br&&br.kind===kind&&br.step===q+1?"on":""}">${w?plyIdx(P0,j)+". ":q===0?plyIdx(P0,j)+"… ":""}${x.s}</button>`}).join("")}</div>`;
-const fetchGames=async user=>{const u=encodeURIComponent(user.trim().toLowerCase());const a=await (await fetchT(`https://api.chess.com/pub/player/${u}/games/archives`)).json();
-  if(!a.archives||!a.archives.length)throw new Error("No encontré partidas de ese usuario");let games=[];
+const fetchGames=async user=>{const u=encodeURIComponent(user.trim().toLowerCase());const nadie=t=>{throw Object.assign(new Error(t),{nadie:1})},R=await fetchT(`https://api.chess.com/pub/player/${u}/games/archives`);if(R.status===404)nadie("No existe ese usuario en chess.com. Revisa cómo lo escribiste");const a=await R.json();
+  if(R.ok&&(!a.archives||!a.archives.length))nadie("Ese usuario todavía no tiene partidas en chess.com");let games=[];
   for(const url of a.archives.slice(-2).reverse()){const j=await (await fetchT(url)).json();games=games.concat((j.games||[]).reverse());if(games.length>=15)break}return games.slice(0,15)};
 let chessList=null,pendingG=null;
 // partida a partir de un enlace de chess.com: se busca en los archivos públicos de los jugadores
@@ -4498,8 +4498,8 @@ function anaBind(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on("aPaste",async()=>{try{const t=await navigator.clipboard.readText();$("pgnIn").value=t;if(t.trim())goText(t)}catch(e){toast("Mantén presionado el cuadro y elige Pegar",2200)}});
   const d=$("dSeg");if(d)d.onclick=ev=>{const b=ev.target.closest("button");if(b){S.depth=+b.dataset.v;panel()}};
   const eg=$("eSeg");if(eg)eg.onclick=ev=>{const b=ev.target.closest("button");if(b){S.eng=b.dataset.v;panel()}};
-  on("cFind",async()=>{const u=$("cUser").value.trim();if(!u){toast("Escribe tu usuario");return}store.set("ajedrez-usuario",u);$("cFind").textContent="Buscando…";
-    try{chessList=await fetchGames(u)}catch(e){chessList=null;toast("No pude traer partidas de chess.com. Copia el PGN y pégalo.",2800)}panel()});
+  on("cFind",async()=>{const u=$("cUser").value.trim();if(!u){toast("Escribe tu usuario");return}$("cFind").textContent="Buscando…";
+    try{chessList=await fetchGames(u);store.set("ajedrez-usuario",u)}catch(e){chessList=null;toast(e.nadie?e.message:"No pude traer partidas de chess.com. Copia el PGN y pégalo.",2800);const c=$("cUser");if(c){$("cFind").textContent="Buscar";return}}panel()});
   const gl=$("gList");if(gl)gl.onclick=ev=>{const b=ev.target.closest("[data-gi]");if(!b)return;try{startAnalysis(parsePgn(chessList[+b.dataset.gi].pgn))}catch(e){toast(e.message,2600)}};
   on("aStop",()=>{anaRun=null;sfSend("stop");S.ana.state="input";drawAll()});
   const step=dk=>{if(br){const r=brPos(br);if(dk===1&&br.step>=r.list.length){brExit();goTo(S.moves.length+1);return}brSet(br.step+dk,dk===1);return}goTo(S.moves.length+dk)};
