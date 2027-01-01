@@ -96,7 +96,7 @@ button{transition:transform .12s ease,background-color .2s,color .2s,box-shadow 
 .dot{width:12px;height:12px;border-radius:50%;border:2px solid #161412;background:#fff}
 .dot.b{background:#2e2b28}
 </style>
-<script>const APPV="146";/* los datos y programas se piden con la versión: así nunca se mezcla una página nueva con datos viejos (DISENO 0) */const DV=u=>u+"?v="+APPV;try{const _e=JSON.parse(localStorage.getItem("ajedrez-estilo")||"\"clasico\"");if(_e==="suave")document.documentElement.classList.add("t-dia");if(_e==="noche")document.documentElement.classList.add("t-noche")}catch(e){}</script>
+<script>const APPV="147";/* los datos y programas se piden con la versión: así nunca se mezcla una página nueva con datos viejos (DISENO 0) */const DV=u=>u+"?v="+APPV;try{const _e=JSON.parse(localStorage.getItem("ajedrez-estilo")||"\"clasico\"");if(_e==="suave")document.documentElement.classList.add("t-dia");if(_e==="noche")document.documentElement.classList.add("t-noche")}catch(e){}</script>
 <header class="top"><button class="logo" type="button" data-cab aria-label="Ir al inicio"></button><button class="mbtn" id="bAtras" aria-label="Volver atrás"><svg class="i" aria-hidden="true"><use href="#i-atras"/></svg></button><h1 id="title">Reto 2200</h1><div class="pill" id="turn"><span class="dot" id="tdot"></span><span id="ttext" style="overflow:hidden;text-overflow:ellipsis">Juegan blancas</span></div><button class="mbtn" id="bMenu" aria-label="Menú"><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></button></header><div class="scrim" id="scrim"></div>
 
 <style>
@@ -1397,10 +1397,10 @@ select{background-color:var(--panel2)!important;color:var(--ink);box-shadow:inse
 <div class="home" id="home" aria-modal="true" role="dialog"><button class="logo hcab" type="button" data-cab aria-label="Volver a donde iba"></button><button class="hest" id="hEst" aria-label="Cambiar estilo" title="Cambiar estilo"><span class="hest-k"><svg class="i" aria-hidden="true"><use href="#i-ojo"/></svg></span><b id="hEstL">Estilo</b></button><button class="hcta" id="hCta" aria-label="Tu cuenta"><span class="hest-k" id="hCtaI"><svg class="i" aria-hidden="true"><use href="#i-aparatos"/></svg></span><b id="hCtaL">Tu cuenta</b></button><button class="hmas" id="hMenu" aria-label="Menú"><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></button><div class="mesa" aria-hidden="true"><svg class="cv" viewBox="0 0 390 904" preserveAspectRatio="xMidYMin slice"></svg><svg class="ca" viewBox="0 0 1760 990" preserveAspectRatio="xMidYMin slice"></svg></div>
 <div class="inm"><div class="inti" id="hTi"></div><div class="inc" id="hoy"></div>
   <div class="ing"><button data-go="bAna"><svg class="i" aria-hidden="true"><use href="#i-ana"/></svg><b>Analizar</b></button><button data-go="bReset"><svg class="i" aria-hidden="true"><use href="#i-peon"/></svg><b>Jugar</b></button><button data-go="bOp"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><b>Aperturas</b></button><button data-go="bEx"><svg class="i" aria-hidden="true"><use href="#i-puzzle"/></svg><b>Ejercicios</b></button><button data-go="cas"><svg class="i" aria-hidden="true"><use href="#i-diana"/></svg><b>Castígalos</b></button><button data-go="bEst"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><b>Estudiar</b></button><button data-go="bPlan"><svg class="i" aria-hidden="true"><use href="#i-voz"/></svg><b>Juego guiado</b></button><button id="hCont"><svg class="i" aria-hidden="true"><use href="#i-atras"/></svg><b>Donde iba</b></button></div><button id="hVoz" hidden style="display:none"><span id="hVozN">Voz</span></button></div></div>
-<script src="wintr.js?v=146"></script>
-<script src="avances.js?v=146"></script>
-<script src="cuenta.js?v=146"></script>
-<script src="rough.js?v=146"></script>
+<script src="wintr.js?v=147"></script>
+<script src="avances.js?v=147"></script>
+<script src="cuenta.js?v=147"></script>
+<script src="rough.js?v=147"></script>
 <script>
 {
 // ---------- motor ----------
@@ -5015,6 +5015,6 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
   async function aplicar(){try{const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith("voz-")).map(k=>caches.delete(k)))}catch(e){}location.replace(location.pathname+"?v="+Date.now())}
   addEventListener("load",()=>setTimeout(revisar,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)revisar()});setInterval(revisar,5*60*1000)})();
 </script>
-<script src="aviso-mudanza.js?v=146"></script>
+<script src="aviso-mudanza.js?v=147"></script>
 </body>
 </html>
