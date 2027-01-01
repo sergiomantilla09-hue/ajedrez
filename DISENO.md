@@ -148,7 +148,7 @@ Nada de una columna de celular en el medio de la pantalla:
   (celular) o al lado (computador), nunca encima.
 - **La mesa** (31-dic, v139, pedido de Sergio: "toda la aplicación con esos estilos, desde el logo en adelante"): toda la app tiene la luz del inicio (1.8d).
   Detrás de cada pantalla va la misma mesa, desenfocada (`inicio/fondo-….webp`); encima, tarjetas y hojas de **cristal** con borde fino. Un solo acento, **ámbar**, para
-  lo activo y el avance; el botón principal es **claro** (oscuro en Día). El tablero lleva marco de madera y las piezas luz de madera torneada (`#gw`, `#gb`).
+  lo que sigue, lo activo y el avance (quién lleva el relleno y quién no: 1.5b). El tablero lleva marco de madera y las piezas luz de madera torneada (`#gw`, `#gb`).
   Todo sale de las variables de la capa "la mesa", al final de los estilos de index.html: `--acc`, `--sac`, `--pri`, `--spri`, `--hoja`, `--bor`, `--marco`, `--fondo`. Una
   pantalla nueva las usa y no escribe colores propios. El verde, el amarillo y el rojo quedan solo para calificar jugadas.
 - Cada menú arranca limpio; para retomar está "Seguir donde iba". "Jugar" arranca con el
@@ -161,6 +161,39 @@ Nada de una columna de celular en el medio de la pantalla:
   practicas una línea (en Aperturas y en Castígalos), para sacar otra línea al azar en cualquier
   momento.
 
+### 1.5b Jerarquía: qué se ve primero (pedido de Sergio, 1-ene-2027, v151)
+Pedido suyo, con la captura de un reto donde «Hacer el reto» y «Volver al estudio» se veían iguales: "el botón que más llama la atención, leyes de los colores".
+Reemplaza lo anterior (principal claro, y ámbar solo en Estudiar).
+
+**Los botones, de más a menos fuerza:**
+
+| Papel | Cómo se ve | Cómo se hace |
+|---|---|---|
+| **Lo que sigue** (Hacer el reto, Siguiente, Analizar) | Relleno ámbar | `btn`, o `btn k … main` |
+| Otra opción útil (Ver la videoclase, Pista) | Cristal con borde fino | `btn k k-…` |
+| Salir o dejarlo (Volver, Más tarde, Cancelar) | Solo texto, sin caja | `btn k … calla` |
+| Borrar, rendirse o salir de la cuenta, en la pregunta que lo confirma | Relleno rojo | `preguntar({k:"borrar"})` |
+
+- **Una sola acción llena por pantalla.** Nunca dos. Si dudas cuál es, es la que hace avanzar a quien estudia.
+- **Ninguna, si la acción está en el tablero o es elegir entre iguales**: mientras se resuelve un ejercicio, «Siguiente» va en cristal y se llena al terminarlo; las
+  respuestas de una pregunta se ven todas iguales, para no dar pistas.
+- Si la principal está apagada, el relleno pasa a la que sí sirve (reto cerrado: la videoclase).
+- En la ficha de un reto, la principal va primero: arriba en el celular, a la izquierda y más ancha en el computador. La de salir va de última.
+
+**Cada color dice una sola cosa:**
+- **Ámbar lleno**: tócame, esto sigue. **Ámbar en borde con tinte** (`--eleg`, `--elegb`): lo elegido o dónde vas (pestaña, filtro, jugada actual, lección en curso). **Ámbar en
+  letra o barra**: avance y premios.
+- **Rojo**: borrar, rendirse o error. **Verde, amarillo y rojo** en las jugadas: solo su calificación. Oro, plata y bronce: solo medallas.
+- Todo lo demás, en el color del texto: fuerte (`--ink`) lo que se lee, suave (`--soft`) lo que acompaña.
+- El relleno de Día es `--pri` (#b8500a), un poco más oscuro que su ámbar, para que la letra blanca se lea bien.
+
+**Lo que no se toca no parece botón**: reglas, notas y datos van sin borde, y si son texto corrido, sin caja. Los estados («Aprobada») no llevan relleno.
+
+**El texto, en cuatro pasos**: título de la ventana; qué vas a hacer (18, negrita); cómo se hace (15); notas (13 a 13,5, suave). Lo que va junto se pega y entre grupos se
+deja más aire. Una ventana con poco texto no se estira: la ficha de un reto mide 700 como máximo.
+
+Lo revisa la auditoría en cada pantalla: falla si hay dos rellenos o si destaca un botón de salir o una pestaña.
+
 ### 1.6 Botones e íconos: un solo sistema
 Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del tablero.
 - **Íconos siempre de línea**, del mismo juego (los `<symbol id="i-…">` al comienzo de index.html).
@@ -172,7 +205,7 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   1. *Herramienta*: solo el ícono (fila debajo del tablero, flechas).
   2. *Acción*: ícono arriba y nombre abajo (Foto, Editar, Guardar, Pista, Solución…). Si va sola a
      lo ancho, ícono a la izquierda y nombre a la derecha.
-  3. *Principal*: claro lleno (en Estudiar, ámbar), para lo que sigue (Siguiente, Jugar desde aquí, Muéstramelo).
+  3. *Principal*: ámbar lleno, una por pantalla, para lo que sigue (1.5b).
 - **La misma acción tiene el mismo ícono y el mismo color en todas las pantallas:**
 
 | Acción | Ícono | Clase |
@@ -282,7 +315,7 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 - **El caballo es tu avance**: 11 saltos legales, uno por nivel, y el último cae en la casilla del rey. La casilla en que estás va llena, las ganadas quedan
   encendidas, la siguiente con borde, y el arco se llena con lo que llevas del nivel. Las casillas salen de la cámara (`MESA` en index.html, con `puntos=`): si se
   cambia la cámara, se vuelven a sacar.
-- **Jerarquía**: arriba, el nombre del juego en letra pequeña y la lección; en la tarjeta, el anillo con el porcentaje del nivel y sus partes (la que sigue, en blanco lleno); abajo, las ocho entradas,
+- **Jerarquía**: arriba, el nombre del juego en letra pequeña y la lección; en la tarjeta, el anillo con el porcentaje del nivel y sus partes (la que sigue, en ámbar lleno); abajo, las ocho entradas,
   todas iguales, con ícono de línea de un solo color. Aquí no va un color por botón: esa regla (1.6) sigue en el resto de la app.
 - Nada de degradados decorativos, brillos que pasan, círculos en las esquinas ni piezas flotando.
 - Al abrir, el caballo salta, el anillo crece y el número corre, una vez. Con "reducir movimiento" aparece en su sitio.
@@ -854,7 +887,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
     - **Rival que se desvía, 4 de 5**: la máquina del examen juega una jugada sana (pierde 1,1 como mucho) que no está en ninguna línea de la app
       (`cmDesvia`). Se aprueba si en la jugada 15 no estás peor por más de un peón (`cmDvPaso`, profundidad 18).
     - **Finales: ganar 4 de 5 y salvar 2 de 5** contra la máquina del nivel siguiente, con las reglas de los retos de finales.
-    - Sin pistas ni deshacer. Salir de una prueba empezada pregunta antes, porque cuenta como fallada.
+    - Sin pistas ni deshacer. Salir de una prueba empezada pregunta antes, también desde «El examen». Si cancela, sigue en la misma posición.
+    - En los duelos y en la prueba del plan, «Dejarlo» cuenta una sola vez hasta que empiece el intento siguiente.
     - Datos: `examen.json`, que arma `plan/examen.py`. Los planes están en `plan/planes.json` (se buscan con `plan/planes.py`) y las aperturas, en la tabla `AP`.
     - Los finales salen de partidas entre niveles (`node plan/finales.js`: `busca`, `mide`, `reparte`). Cada uno se juega 12 veces, a 1300, 1700 y 2200,
       y se reparten de fácil a difícil: del 92 % de aciertos en el nivel 1 al 33 % en el 11 al ganar, y del 88 % al 27 % al salvar.
@@ -978,7 +1012,7 @@ Pedido de Sergio: los videos "a veces van muy rápido", falta "una guía del ord
 - **El lugar de la correcta cambia al azar cada vez** y nunca se repite dos veces seguidas (Sergio: "siento que estás poniendo siempre la a").
 - **Franja del orden** sobre el tablero: las últimas jugadas del camino, numeradas, y la actual marcada. Cada pregunta enseña los **pasos** de la lección y en cuál va, con las palabras de su ficha cuando la tiene (5.4v).
 - **Ritmo** (paleta de la videoclase): «Normal» o «Con calma» (voz un poco más lenta y un respiro al final de cada variante). Las preguntas se pueden apagar ahí mismo.
-- Al final, cuántas acertó y «Repasar» solo las que falló.
+- Al final, cuántas acertó y «Repasar» solo las que falló. «Seguir» recupera las respuestas de esa vuelta. Empezar desde el principio limpia el resumen y conserva el nivel. Volver a un tramo conserva la vuelta.
 - **La pausa no mueve el audio** (5.4q): se detiene y sigue desde donde iba. Solo al volver a una posición por decisión de la persona cambia la hora.
 - **Hacerlas**: `estudio/preguntas/<id>.txt`, de 12 a 16 preguntas repartidas en toda la clase, de las jugadas que enseñan el plan → `python3 estudio/preguntas.py <id> --ver` (Stockfish mira todas
   las jugadas; se lee que cada comentario coincida) → queda `animadas/preguntas-<id>.json` y `"pr":1` en el índice. **Siempre después de `publicar.py`**: al regrabar cambian las horas y la
@@ -1107,7 +1141,7 @@ Pedido de Sergio: al tocar a un gran maestro, saber quién es y qué logró, «c
 - **Se abre** desde la hoja de la lección («Para recordar»; en el celular, el botón «Ficha» junto a la videoclase), al terminar la videoclase («Ver la ficha para recordar») y en
   Tu día («Tus fichas»). Las flechas pasan por las de las videoclases ya vistas o empezadas.
 - **«Ponte a prueba»** tapa los pasos: se dicen de memoria y se destapan, en orden o tocando uno. No da puntos ni medallas. **«Volver a oírlo»** abre la videoclase y ofrece seguir en ese tramo.
-- **Nunca sale durante un reto ni un examen**: sería una pista.
+- **Nunca sale durante un reto ni un examen**. En el examen no se abre; con un reto a medias, pregunta si lo dejas («¿Dejar el reto?») y lo cierra antes de enseñarla. Se comprueba al abrir y al terminar de cargar, incluso desde Refuerzo, «Tus fichas» y el final del video.
 - Datos en `fichas.json`; el formato está en `estudio/fichas.py`. Cada paso lleva una a tres palabras (las usa también el video) y un detalle de 62 letras como mucho. De dos a cinco pasos por lista.
 - **Toda videoclase nueva lleva su ficha** antes de publicarse: se escribe en `fichas.json` y se corre `python3 estudio/fichas.py` (falla si falta una, si el tramo ya no existe o si no cabe),
   también al volver a grabar una. Las pantallas las revisa el tramo `fichas` de la auditoría.
@@ -1238,6 +1272,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   La copia también **se junta**; ya no reemplaza.
 - `avances.js` une dos avances y no toca pantalla ni red. Con `base` (lo último en que coincidieron) suma los contadores y respeta lo
   borrado; sin ella, queda lo mejor de cada uno y no se borra nada. Una medalla nunca baja. Prueba: `node pruebas/avances.mjs`.
+- El intento de examen en curso queda solo en ese aparato (`ajedrez-examen-pendiente`). Si se interrumpe, al volver al examen se anota el fallo. Solo se comparte el resultado definitivo. Si otro aparato reinició por un cero provisional antiguo, se conserva el acierto que lo corrigió.
 - **Una clave nueva de `localStorage` que sea avance se agrega a la tabla `K` de `avances.js`** con su forma de unirse (y a `NBB` si suma o
   se puede borrar). Las que son gustos del aparato (estilo, voz, sonido, pantalla) o la partida abierta no se comparten.
 - `nube-avances/` es el guardado en Cloudflare, aparte de la app. Solo guarda el texto y su versión: si otro aparato escribió antes, la app
@@ -1274,6 +1309,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 ---
 
 ## 7. Errores aprendidos
+- Un cero provisional reiniciaba el examen en otro aparato. La hoja dejaba saltar pruebas o ver fichas y dos toques sumaban dos fallos. El resumen se perdía al cerrar la clase y se arrastraba al repetirla. Probar salida, doble toque, dos aparatos y dos vueltas con `node pruebas/examen-vuelta.mjs` y `node pruebas/avances.mjs`.
 - Había pantallas sin revisar: botones cortados al jugar contra la máquina y en el editor, "Solución"
   salida de su botón, listas que deslizaban en Analizar. La auditoría no contaba los bordes reales
   del iPhone, solo probaba en oscuro y no entraba a todas las ventanas → regla 1.1.
@@ -1464,9 +1500,13 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 1-ene-2027 (v147): «Para recordar», la ficha con los pasos de cada lección (5.4v).
 - 1-ene-2027 (v146): cuatro pruebas más en el examen de cada nivel (planes, rival que se desvía, finales por ganar y por salvar) y la «Prueba del plan» como última práctica de cada lección (5.4p).
 - 1-ene-2027 (v149): «Cómo pensar», «Piezas seguras» y «Castiga errores» con preguntas, franja del orden de las jugadas y ritmo con calma (5.4w).
+- 1-ene-2027 (v151): las preguntas de «Planes» del examen y de la prueba del plan, rehechas: cinco opciones de verdad medidas con Stockfish y Lozza, y la correcta nunca dos veces seguidas en el mismo lugar (5.4p).
 - 1-ene-2027 (v151): las preguntas de las videoclases, sin opciones absurdas: cada una cotejada con Stockfish y Lozza, y la correcta cambia de lugar al azar (5.4w).
 - 1-ene-2027 (v143): fuera «Tu libro, página…» y los demás datos de origen; regla nueva (2.4a).
 - 1-ene-2027: reparto de trabajo entre Claude y Codex, y regla de los tableros dibujados (0.3). Solo reglas, la app no cambia.
+- 1-ene-2027 · Examen entre aparatos, confirmación de salida, fichas bloqueadas, un fallo por intento y resumen por vuelta de videoclase.
+
+- 1-ene-2027 (v151): jerarquía de botones, colores y textos en toda la app (1.5b).
 
 ## 9. Pendientes
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.

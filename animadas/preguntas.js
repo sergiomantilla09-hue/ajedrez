@@ -26,10 +26,10 @@ export const ajustes = { lee: () => ({ calma: 1, preg: 1, ...lee('ajedrez-video-
 // C = lo que presta el motor: el, D, corre(t), quieto(t), dibujo {ens, sel, flechas}
 export function monta(C, Q) {
   const { el } = C, qa = el.querySelector('.ct-qa'), qb = el.querySelector('.ct-qb'), G = lee('ajedrez-video-preguntas', {}), mio = G[C.D.id] || {};
-  let q = null, i = -1, niv = mio.n || 0, bien = 0, limpia = true, fase = '', reloj = 0, buf = '', sel = '', fuera = new Set(), cola = null, R = {}, espera = 0;
+  let q = null, i = -1, niv = mio.n || 0, bien = 0, limpia = true, fase = '', reloj = 0, buf = '', sel = '', fuera = new Set(), cola = null, R = { ...mio.v?.r }, espera = 0;
   // al azar cada vez, y la del plan nunca dos veces seguidas en el mismo lugar
   let orden = [], lugar = -1; const baraja = () => { let k; do { orden = [...q.o]; for (let a = orden.length - 1; a > 0; a--) { const b = Math.floor(Math.random() * (a + 1)); [orden[a], orden[b]] = [orden[b], orden[a]]; } k = orden.findIndex(o => o[0] === q.u); } while (k === lugar); lugar = k; };
-  const guarda = () => { G[C.D.id] = { n: niv, r: { ...(mio.r || {}), ...R } }; pon('ajedrez-video-preguntas', G); };
+  const guarda = () => { G[C.D.id] = { n: niv, r: { ...G[C.D.id]?.r, ...R }, v: { t: Date.now(), r: R } }; pon('ajedrez-video-preguntas', G); };
   function cabeza() { const p = Q.pasos[q.p[0]] || [], k = +q.p[1] - 1, largo = p.join('').length > 34; qa.innerHTML = `<div class="ct-ps" aria-label="Orden del plan">${p.map((x, j) => `<i class="${j === k ? 'ya' : ''}">${j + 1}${largo && j !== k ? '' : ' ' + esc(x)}</i>`).join('<u>›</u>')}</div><div class="ct-ql"><p class="ct-qt">${esc(q.q)}</p>${fase === 'escribe' ? `<output class="ct-es" aria-live="polite">${buf || '…'}</output>` : ''}</div>`; }
   const bt = (a, t, f) => `<button class="ct-o${f ? ' f' : ''}" data-q="${a}">${t}</button>`;
   function pregunta(n) { i = n; q = Q.q[n]; baraja(); limpia = true; fuera = new Set(); buf = sel = ''; C.dib.ens = []; C.dib.flechas = []; C.dib.sel = null; el.classList.add('q'); fase = 'piensa'; cabeza();
@@ -42,10 +42,10 @@ export function monta(C, Q) {
   function dice(cl, t, x, bs) { qb.innerHTML = `<p class="ct-qm ${cl}" aria-live="polite"><b>${esc(t)}</b>${esc(x)}</p>${bs ? `<div class="ct-qf">${bs}</div>` : ''}`; }
   function juega(u) { const J = q.j[u], txt = (q.o.find(o => o[0] === u) || [])[1]; C.dib.sel = null;
     if (!J) return;
-    if (u === q.u) { fase = 'bien'; C.dib.flechas = [[u, 'oro']]; if (!(i in R)) R[i] = limpia ? 1 : 0; if (limpia && !cola) { if (++bien >= 2 && niv < 2) { niv++; bien = 0; } } guarda(); dice('si', limpia ? '¡Esa es!' : 'Ahora sí.', txt || ''); espera = setTimeout(sigue, 2100); return; }
+    if (u === q.u) { fase = 'bien'; C.dib.flechas = [[u, 'oro']]; if (cola || !(i in R)) R[i] = limpia ? 1 : 0; if (limpia && !cola) { if (++bien >= 2 && niv < 2) { niv++; bien = 0; } } guarda(); dice('si', limpia ? '¡Esa es!' : 'Ahora sí.', txt || ''); espera = setTimeout(sigue, 2100); return; }
     fuera.add(u);
     if (J[1] <= IGUAL) { const f = fase === 'elige' ? 0 : fase === 'toca' ? 1 : 2; fase = 'otra'; C.dib.flechas = [[u, 'cian']]; dice('otra', `${J[0]} también sirve.`, `${txt || 'No pierdes nada.'} El plan busca otra.`, bt('r' + f, 'Buscar la del plan', 1) + bt('ver', 'Mostrarla')); return; }
-    const f = fase === 'elige' ? 0 : fase === 'toca' ? 1 : 2; if (limpia && !(i in R)) { R[i] = 0; if (niv) niv--; } limpia = false; bien = 0; guarda(); fase = 'mal'; C.dib.ens = [[u, performance.now()]]; C.dib.flechas = []; if (J[2]) { C.dib.ens.push([J[2], performance.now() + 900]); C.dib.flechas = [[J[2], 'rojo', performance.now() + 900]]; }
+    const f = fase === 'elige' ? 0 : fase === 'toca' ? 1 : 2; if (limpia && (cola || !(i in R))) { R[i] = 0; if (niv) niv--; } limpia = false; bien = 0; guarda(); fase = 'mal'; C.dib.ens = [[u, performance.now()]]; C.dib.flechas = []; if (J[2]) { C.dib.ens.push([J[2], performance.now() + 900]); C.dib.flechas = [[J[2], 'rojo', performance.now() + 900]]; }
     dice('mal', /#/.test(J[3]) ? 'Cuidado: es mate.' : J[1] < 20 ? 'Hay algo mejor.' : 'Esa no.', txt || `Tu rival contesta ${J[3]}.`, bt('r' + f, 'Otra vez', 1) + bt('ver', 'Ver la respuesta')); }
   function sigue() { clearTimeout(espera); const t = q.t; if (cola) { const n = cola.shift(); if (n == null) { cola = null; cierra(); return C.fin(); } C.quieto(Q.q[n].t); return pregunta(n); } cierra(); C.corre(t); }
   function cierra() { clearInterval(reloj); clearTimeout(espera); q = null; fase = ''; el.classList.remove('q'); C.dib.ens = []; C.dib.flechas = []; C.dib.sel = null; }
@@ -55,11 +55,11 @@ export function monta(C, Q) {
       for (const u of L) { const s = nom(u), esPeon = !/^[RDTACO]/.test(s); if (u.slice(2, 4) !== a || s[0] === 'O') continue; if (esPeon ? !m[1] || m[1].toLowerCase() === u[0] && m[1] !== pz : s[0] === pz && u.startsWith((m[2] || '').toLowerCase())) de.push(u); } } }
     if (!de.length) { const s = qa.querySelector('.ct-es'); if (s) s.textContent = buf ? 'No va' : 'Cf3'; buf = ''; return; } juega(de.includes(q.u) ? q.u : de[0]); }
   el.addEventListener('click', e => { if (!q) return; const b = e.target.closest('[data-u],[data-tc],[data-q]'); if (!b) return; if (b.dataset.u) return juega(b.dataset.u); if (b.dataset.tc) return tecla(b.dataset.tc); const a = b.dataset.q; if (a === 'ya') responde(niv); else if (a === 'ver') { if (!(i in R)) R[i] = 0; bien = 0; guarda(); sigue(); } else if (a === 'ops') { bien = -1; responde(0); } else if (a[0] === 'r') responde(+a[1]); });
-  return { en: () => !!q, cierra, pregunta, cuantas: Q.q.length,
+  return { nueva() { cierra(); cola = null; bien = 0; R = {}; guarda(); }, en: () => !!q, cierra, pregunta, cuantas: Q.q.length,
     // ¿se acaba de pasar por una pregunta?
     cruza: (a, b) => Q.q.findIndex(x => x.t > a && x.t <= b),
     toca(c) { if (fase !== 'toca' || !c) return; const L = Object.keys(q.j); if (sel && L.includes(sel + c)) return juega(sel + c); const pro = L.find(u => u.startsWith(sel + c) && sel); if (pro) return juega(pro); const d = L.filter(u => u.startsWith(c)); sel = d.length ? c : ''; C.dib.sel = sel ? [sel, d.map(u => u.slice(2, 4))] : null; },
     tecla(e) { if (!q) return false; if (fase === 'escribe') { const k = e.key; if (k === 'Enter' && !e.target.closest?.('button')) tecla('Listo'); else if (k === 'Backspace') tecla('⌫'); else if (/^[a-h1-8RDTAC]$/.test(k)) tecla(k); else if (/^[rt]$/.test(k)) tecla(k.toUpperCase()); else if (/^o$/i.test(k)) tecla('O-O'); else return k !== 'Escape' && k !== 'Tab' && k !== 'Enter' && k !== ' '; return true; } return /^Arrow/.test(e.key) || e.key === ' ' && !e.target.closest?.('button'); },
     final() { const H = Object.keys(R), m = H.filter(k => !R[k]).map(Number); return { n: H.length, ok: H.length - m.length, mal: m }; },
-    repasa() { cola = this.final().mal; for (const k of cola) delete R[k]; const n = cola.shift(); C.quieto(Q.q[n].t); pregunta(n); } };
+    repasa() { cola = this.final().mal; const n = cola.shift(); C.quieto(Q.q[n].t); pregunta(n); } };
 }

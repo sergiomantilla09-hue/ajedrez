@@ -1,6 +1,6 @@
 # Recorre TODAS las pantallas y ventanas de la app y revisa las reglas de DISENO.md en cada una:
 #   desliza · cortado (botón por debajo del borde) · texto (que se sale de su botón o caja) · emoji (dibujo realista)
-#   · encima (botones montados) · chico (botón de menos de 30 px) · gigante (botón estirado) · lista vacía o sin espacio
+#   · compiten (dos botones principales a la vez) · encima (botones montados) · chico (botón de menos de 30 px) · gigante (botón estirado) · lista vacía o sin espacio
 # También falla si una pantalla no abre, si un botón del recorrido ya no está, no se ve o quedó tapado, si la página da
 # un error, o si la app tiene una ventana o una entrada de menú que este recorrido no visita.
 # Uso: python3 auditoria-pantallas.py [tamaño] [claro|oscuro] [tramo] [carpeta/de/capturas]
@@ -47,6 +47,11 @@ if(!(alto&&alto.matches('.surp'))){const c=alto?alto.querySelector('[data-cab]')
   if(!c||!vis(c)||r.width<36||r.height<36||r.top<0||r.left<0||r.right>W||r.bottom>H)out.push('falta el caballo');
   else{const q=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!q||!c.contains(q))out.push('el caballo está tapado por '+(q?n(q):'nada'));
     if(!getComputedStyle(c).backgroundImage.includes('logo'))out.push('el botón del logo no tiene el caballo')}}
+// jerarquía (DISENO.md 1.5b): una sola acción llena del color principal por pantalla, y las que sacan de la ventana no destacan
+{const d=document.createElement('i');raiz.appendChild(d);d.style.color='var(--pri)';const pri=getComputedStyle(d).color;d.remove();
+const ll=[...raiz.querySelectorAll('button')].filter(e=>{if(getComputedStyle(e).backgroundColor!==pri||!vis(e))return false;const r=e.getBoundingClientRect(),q=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.width>0&&q&&e.contains(q)});
+if(ll.length>1)out.push('compiten '+ll.length+' botones principales: '+ll.slice(0,3).map(n).join(', '));
+for(const e of ll)if(e.matches('.calla,.on,.cur'))out.push('destaca sin ser la acción que sigue '+n(e))}
 // en toda pantalla con tablero se puede volver atrás (DISENO.md 1.12c)
 if(!alto&&!document.body.classList.contains('menu')){const e=document.querySelector('#bAtras'),r=e.getBoundingClientRect(),q=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!vis(e)||r.width<36||r.top<0||r.right>W||!q||!e.contains(q))out.push('falta volver atrás')}
 // listas que se quedaron sin espacio o sin contenido: la ventana abre, pero no hay nada que tocar
