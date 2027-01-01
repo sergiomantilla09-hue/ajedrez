@@ -1580,7 +1580,7 @@ const svgOf=p=>{const u=p.toUpperCase(),w=isW(p),eye=u==="N"?`<circle cx="44" cy
   return`<svg viewBox="0 0 100 100" class="pz${w?"w":"b"}"><g style="fill:url(#${w?"gw":"gb"});stroke:var(--po)" stroke-width="3.4" stroke-linejoin="round">${ART[u]}</g><path d="${DET[u]}" fill="none" style="stroke:var(--${w?"pdw":"pdb"})" stroke-width="3" stroke-linecap="round"/>${eye}</svg>`};
 // ---------- estado ----------
 const $=id=>document.getElementById(id);
-const BK_NO=["ajedrez-cache","ajedrez-analisis","ajedrez-pz-reserva","ajedrez-camino-reserva","ajedrez-nube","ajedrez-nube-base","ajedrez-nube-de","ajedrez-boleto"]; // lo que se vuelve a bajar o a calcular: no va en las copias ni importa si no cabe
+const BK_NO=["ajedrez-examen-pendiente","ajedrez-cache","ajedrez-analisis","ajedrez-pz-reserva","ajedrez-camino-reserva","ajedrez-nube","ajedrez-nube-base","ajedrez-nube-de","ajedrez-boleto"]; // lo que se vuelve a bajar o a calcular: no va en las copias ni importa si no cabe
 // sin espacio en el aparato: se sueltan las reservas que se vuelven a bajar y, si ni así cabe, lo nuevo queda en memoria, se avisa y se reintenta con cada guardado (regla 5b.4b)
 const store={falta:{},dicho:0,get(k,d){try{const v=store.falta[k]??localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},lock:false,
   pon(k,t){for(const x of[null,"ajedrez-cache","ajedrez-pz-reserva","ajedrez-camino-reserva"])try{if(x)localStorage.removeItem(x);localStorage.setItem(k,t);delete store.falta[k];return true}catch(e){}return false},
@@ -2508,7 +2508,8 @@ function fiPinta(){const L=fiDe(FI.id),c=L[FI.i],s=$("fiSheet").querySelector(".
   ${L.length>1?seg("fiSeg",L.map((x,i)=>[i,esc(x.n)]),FI.i):""}
   <div class="ficu">${fiTab(c)}<p class="fiq">${esc(c.q)}</p><ol class="fips n${c.p.length}">${c.p.map(([b,t],i)=>{const no=FI.tapa&&!FI.ve.has(i);return`<li${FI.tapa&&!no?' class="sale"':""}><i>${i+1}</i>${no?`<button data-fv="${i}" aria-label="Destapar el paso ${i+1}"></button>`:`<span><b>${esc(b)}</b><small>${esc(t)}</small></span>`}</li>`}).join("")}</ol>${c.x?`<p class="fix">${tap?"Dilos en voz alta o piénsalos, y destapa para comprobar.":esc(c.x)}</p>`:""}</div>
   <div class="trbt"><button class="btn trsi" id="fiPr">${tap?`${IC.ojo}Destapar el ${f+1}`:`${IC.hint}${FI.tapa?"Otra vez":"Ponte a prueba"}`}</button><button class="btn k k-explica" id="fiVe">${FI.tapa?`${IC.list}Ver los pasos`:`${IC.play}Volver a oírlo`}</button></div>`}
-async function fiAbre(id,i=0){try{await Promise.all([cmData(),fiData(),lecData()])}catch(e){return toast("No pude cargar las fichas. Revisa la conexión.",2200)}if(!fiDe(id).length)return;Object.assign(FI,{id,i,tapa:false});FI.ve.clear();fiPinta();const sh=$("fiSheet");sh.classList.add("on");snd("move");
+const fiBloqueada=()=>!!(CM.run&&!CM.run.hecho&&!CM.run.fin),fiNo=()=>toast("La ficha se abre al terminar: ahora sería una pista.",1900);
+async function fiAbre(id,i=0){if(fiBloqueada())return fiNo();try{await Promise.all([cmData(),fiData(),lecData()])}catch(e){return toast("No pude cargar las fichas. Revisa la conexión.",2200)}if(fiBloqueada()||!fiDe(id).length)return;Object.assign(FI,{id,i,tapa:false});FI.ve.clear();fiPinta();const sh=$("fiSheet");sh.classList.add("on");snd("move");
   sh.onclick=ev=>{const q=z=>ev.target.closest(z),va=o=>{Object.assign(FI,o);FI.ve.clear();fiPinta()};if(ev.target===sh||q("#fiX"))return hojaX("fiSheet");
     const g=q("#fiSeg [data-v]"),m=q("[data-fm]"),d=q("[data-fv]");if(g)return va({i:+g.dataset.v,tapa:false});if(m){const M=fiMias();return va({id:M[M.indexOf(FI.id)+ +m.dataset.fm]||FI.id,i:0,tapa:false})}
     if(d){FI.ve.add(+d.dataset.fv);snd("move");return fiPinta()}
@@ -2818,8 +2819,12 @@ const CMEP={pn:[5,4],dv:[5,4],fn:[5,4],tb:[5,2]},CMEN={pz:"Ejercicios mezclados"
 const cmExM=(k,X)=>k==="g"?X.g:CMEP[k],cmExN=(E,k)=>(E[k]||[]).filter(x=>x).length,cmExPasa=(E,k,X)=>k==="pz"?!!E.pz:cmExN(E,k)>=cmExM(k,X)[1],cmExSig=(E,X)=>["pz",...CMEO].find(k=>!cmExPasa(E,k,X));
 const cmExRoto=(E,X)=>CMEO.find(k=>cmExN(E,k)+cmExM(k,X)[0]-(E[k]||[]).length<cmExM(k,X)[1]),cmExRaya=(r,k)=>{const L=(cmGet().e[r.s.t]||{})[r.et]||r.hecho||[];return k<r.i||k===r.i&&r.hecho?L[k]?"ok":"no":""};
 const cmExFalla=(E,k,X)=>[`${CMEN[k]}: lograste ${cmExN(E,k)} y hacían falta ${cmExM(k,X)[1]} de ${cmExM(k,X)[0]}. Refuerza y vuelve a empezarlo: saldrán otras posiciones.`];
-function cmExLimpia(s){const c=cmGet(),E=c.e[s.t],X=CMX[s.t-1],k=E&&!E.ok&&!(CM.run&&CM.run.ex)&&cmExRoto(E,X);if(!k)return;const x=cmExFalla(E,k,X)[0];c.e[s.t]={n:(E.n||0)+1,u:E.u||[]};cmPut(c);return x}
-async function cmReto(id,sube){const s=cmDe(id);if(cmFinal(s))cmExLimpia(s);const c=cmGet(),k=cmTipo(s),p0=c.p[id],med=!!(sube||p0&&p0.ok&&(p0.r>=3||p0.due>Date.now())),rep=!!(p0&&p0.ok&&!med);if(T.on)tourStop();stopDemo();br=null;
+// El intento abierto es de este aparato. Solo el resultado entra en el avance compartido.
+const cmExPend=(t,p)=>{const k="ajedrez-examen-pendiente",a=store.get(k,{}),v=a[t];if(p)a[t]=p;else if(v)delete a[t];if(p||v)store.set(k,a);return v};
+function cmExLimpia(s){if(CM.run&&CM.run.ex)return;const c=cmGet(),E=c.e[s.t],X=CMX[s.t-1],p=cmExPend(s.t);
+  if(p&&E&&!E.ok&&p.n===(E.n||0)&&p.i===(E[p.et]||[]).length){(E[p.et]||=[]).push(0);cmPut(c)}
+  const k=E&&!E.ok&&cmExRoto(E,X);if(!k)return;const x=cmExFalla(E,k,X)[0];c.e[s.t]={n:(E.n||0)+1,u:E.u||[]};cmPut(c);return x}
+async function cmReto(id,sube){if(CM.run&&CM.run.et&&!CM.run.hecho&&!CM.run.fin)return cmExDeja(CM.run);const s=cmDe(id);if(cmFinal(s))cmExLimpia(s);const c=cmGet(),k=cmTipo(s),p0=c.p[id],med=!!(sube||p0&&p0.ok&&(p0.r>=3||p0.due>Date.now())),rep=!!(p0&&p0.ok&&!med);if(T.on)tourStop();stopDemo();br=null;
   if(k==="ex"){const E=c.e[s.t]||{};if(!E.pz){CM.run={s,k:"pz",ex:1,n:0,ok:0,de:20,min:15};return cmPz()}return cmExJuega(s)}
   // qué ejercicios tocan: los que no tienen medalla; por la medalla, los que no están en oro; en el repaso, una muestra. Con todo en oro y pasados 3 días, el examen del platino (racha)
   const N=cmNum(s),T0=[...Array(N).keys()],al=L=>L.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),fal=sube?cmBajos(s,p0):cmFaltan(s,p0),min=Math.min(N,k==="es"||k==="pz"?3:1),racha=!sube&&(med||rep)&&cmPlEs(s,p0)==="lista";
@@ -2864,7 +2869,7 @@ const cmMeta=r=>r.q?[r.q[2],r.gana]:r.l[r.todo[0]]||["",0];
 function cmDueloPaso(){const r=CM.run;if(r&&r.k==="dv")return cmDvPaso(r);if(!r||r.k!=="du"||r.mira||r.kFin||finGame())return;const mias=Math.floor(S.all.length/2),yoT=(pos.w?"w":"b")===r.yo;if(!yoT)return;const[f,g]=cmMeta(r);
   if(g){const u=r.yo==="w",q=x=>u?x:x.toLowerCase(),e=x=>u?x.toLowerCase():x;if(!f.split(" ")[0].includes(q("Q"))&&pos.b.includes(q("Q"))&&!pos.b.includes(e("Q"))&&!pos.b.includes(e("R")))cmDueloFin(true)}
   else if(mias>=25&&mias%5===0){r.mira=1;const k=keyOf(pos);sfRun(toFen(pos),"go depth 16",1,9000).then(z=>{r.mira=0;if(CM.run!==r||keyOf(pos)!==k)return;const l=z&&z.lines[0];if(l&&l.mate==null&&l.cp>-120)cmDueloFin(true)})}}
-function cmDueloFin(ok){const r=CM.run,g=cmMeta(r)[1],el=r.pa?"Tu rival":"Stockfish";if(r.ex)return cmExFin(ok,ok?g?"Final ganado.":"Tablas salvadas.":g?"Se te escapó la victoria.":"No se salvó.");if(!ok){r.e++;if(r.e>2||r.rep||r.racha||r.ref&&r.e>1)return cmCierra(false,r.racha&&!r.rep?"El platino se escapó.":"Se escapó.",r.k==="dv"?"No llegaste bien a la jugada 15. Mira la idea y vuelve a intentarlo.":g?el+" se salvó. Mira la idea y vuelve a intentarlo.":el+" te ganó. Mira la defensa y vuelve a intentarlo.",1800)}
+function cmDueloFin(ok){const r=CM.run;if(!r||r.kFin==="espera")return;const g=cmMeta(r)[1],el=r.pa?"Tu rival":"Stockfish";if(r.ex)return cmExFin(ok,ok?g?"Final ganado.":"Tablas salvadas.":g?"Se te escapó la victoria.":"No se salvó.");if(!ok){r.e++;if(r.e>2||r.rep||r.racha||r.ref&&r.e>1)return cmCierra(false,r.racha&&!r.rep?"El platino se escapó.":"Se escapó.",r.k==="dv"?"No llegaste bien a la jugada 15. Mira la idea y vuelve a intentarlo.":g?el+" se salvó. Mira la idea y vuelve a intentarlo.":el+" te ganó. Mira la defensa y vuelve a intentarlo.",1800)}
   const t=ok?cmPaso():`Un intento perdido. Todavía puedes sacar ${r.ref?"5 puntos":MDN[3-r.e]}`;if(!t)return;if(ok)celebrate();toast(t,1800);r.kFin="espera";setTimeout(()=>{if(CM.run===r)r.pa?cmPrueba():cmDuelo()},1700)}
 // -- partidas del examen: cuentan desde que empiezan; dejarla a medias es perderla
 const cmExLv=t=>(CMX[t]||{lv:2500}).lv; // en los finales juega la máquina del nivel siguiente
@@ -2880,12 +2885,12 @@ const exBaraja=L=>L.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]
 function cmExToma(L,t,u){const v=x=>u.indexOf(x[1]),N=L.filter(x=>x[0]<=t),n=N.filter(x=>v(x)<0),m=Math.max(0,...n.map(x=>x[0]));return n.length?exBaraja(n.filter(x=>x[0]===m))[0]:N.sort((a,b)=>v(a)-v(b))[0]}
 async function cmExJuega(s){const X=CMX[s.t-1],et=cmExSig(cmGet().e[s.t]||{},X);let D;if(!et)return openCam(s.id);
   if(et!=="g")try{D=await exData()}catch(e){toast("No pude traer esta prueba. Revisa la conexión.",2200);return openCam(s.id)}
-  const c=cmGet(),E=c.e[s.t]||(c.e[s.t]={}),g=E[et]||(E[et]=[]),i=g.length,q=D&&cmExToma(D[et],s.t,E.u||[]);g.push(0);if(q)E.u=(E.u||[]).filter(x=>x!==q[1]).concat(q[1]);cmPut(c);
+  const c=cmGet(),E=c.e[s.t]||(c.e[s.t]={}),g=E[et]||(E[et]=[]),i=g.length,q=D&&cmExToma(D[et],s.t,E.u||[]);cmExPend(s.t,{et,i,n:E.n||0});if(q)E.u=(E.u||[]).filter(x=>x!==q[1]).concat(q[1]);cmPut(c);
   const r=CM.run={s,k:{pn:"pn",dv:"dv",fn:"du",tb:"du",g:"gm"}[et],et,ex:1,i,n:i,de:cmExM(et,X)[0],q};
   if(et==="g"){cmTablero(START,i%2?"b":"w",nivOf(X.lv).e,"15+10");return toast(`Partida ${i+1}: 15 minutos más 10 segundos por jugada`,2400)}
   cmPon(r,q,et,et==="dv"?X.lv:cmExLv(s.t))}
 // anota el resultado de la posición o partida y dice cómo va el examen: [bien, título, detalle, se cierra la prueba]
-function cmExPone(ok){const r=CM.run,c=cmGet(),t=r.s.t,X=CMX[t-1],E=c.e[t]||(c.e[t]={}),k=r.et,g=E[k]||(E[k]=[]);g[r.i]=ok?1:0;for(let j=0;j<r.i;j++)g[j]=g[j]||0;r.hecho=g.slice();
+function cmExPone(ok){const r=CM.run,c=cmGet(),t=r.s.t,X=CMX[t-1],E=c.e[t]||(c.e[t]={}),k=r.et,g=E[k]||(E[k]=[]);cmExPend(t);g[r.i]=ok||g[r.i]===1?1:0;for(let j=0;j<r.i;j++)g[j]=g[j]||0;r.hecho=g.slice();
   const[de,min]=cmExM(k,X),w=cmExN(E,k),quedan=de-g.length,mal=cmExRoto(E,X),sig=cmExSig(E,X);
   if(mal){c.e[t]={n:(E.n||0)+1,u:E.u||[]};cmPut(c);return[false,"Examen no aprobado.",cmExFalla(E,mal,X)[0],1]}
   if(!sig){E.ok=1;E.t=Date.now();cmPut(c);return[true,t===CMD.length?"¡Coronaste!":"¡Nivel superado!",t===CMD.length?"Terminaste el camino.":"El siguiente nivel queda abierto del todo.",1]}
@@ -2900,7 +2905,7 @@ function cmDesvia(r){const yo=nPart;r.dvio=1;busy=true;busyAt=Date.now();turnoTx
     if(!m)return auto();if(u[4])m.p=u[4].toUpperCase();r.dvn=Math.floor(S.all.length/2)+1;doMove(m)})}
 function cmDvPaso(r,otra){if(r.kFin||r.mira&&!otra||finGame()||S.all.length<30)return;r.mira=1;drawAll();const w=pos.w;
   sfRun(toFen(pos),"go depth 18",1,12000).then(z=>{if(CM.run!==r||r.kFin)return;const l=z&&z.lines[0];
-    if(!l){if(!otra)return cmDvPaso(r,1);if(r.pa){toast("No se pudo medir. Juégala otra vez.",2200);return cmPrueba()}const c=cmGet(),g=(c.e[r.s.t]||{}).dv;if(g)g.length=r.i;cmPut(c);CM.run=null;return openCam(r.s.id,{ok:0,t:"No se pudo medir.",x:"Stockfish no respondió. Esta apertura no cuenta: la repites."})}
+    if(!l){if(!otra)return cmDvPaso(r,1);if(r.pa){toast("No se pudo medir. Juégala otra vez.",2200);return cmPrueba()}cmExPend(r.s.t);CM.run=null;return openCam(r.s.id,{ok:0,t:"No se pudo medir.",x:"Stockfish no respondió. Esta apertura no cuenta: la repites."})}
     const v=(l.mate!=null?l.mate>0?9999:-9999:l.cp)*(w===(r.yo==="w")?1:-1),tx=Math.abs(v)>900?v>0?"Llegaste ganando.":"Llegaste perdido.":Math.abs(v)<30?"Llegaste igualado.":`Llegaste ${v>0?"mejor":"peor"} por ${(Math.abs(v)/100).toFixed(1).replace(".",",")}.`;r.kFin="mide";cmDvFin(v>=-100,tx)})}
 // planes: tres preguntas por posición, y solo cuenta si las tres están bien. La respuesta se ve al final
 function cmPlanPanel(){const r=CM.run,q=r.q,N=["¿Cuál es tu plan?","¿Qué busca tu rival?","¿Qué peón avanzas?"],yo=r.yo==="w"?"blancas":"negras";
@@ -2934,7 +2939,7 @@ function cmPanel(){const r=CM.run,du=r.k==="du",dv=r.k==="dv",g=du&&cmMeta(r)[1]
   return`<div class="coach c-ok"><b>${esc(t)}</b> ${x}</div>${rjOn()?rjHtml():""}<div class="fila">${bt("cmRinde","bandera",du||dv?"Dejarlo":"Rendirse","borrar")}${bt("cmLec","plan",r.ex?"El examen":"El reto","plan")}</div>`}
 // dejar a medias algo del examen pregunta antes, porque cuenta como fallado
 async function cmExDeja(r){if(!await preguntar({t:"¿Dejar esta prueba?",txt:"Ya empezó: si la dejas, cuenta como fallada.",ok:"Dejarla",ic:"bandera",k:"borrar"})||CM.run!==r)return false;cmExFin(false);return true}
-const cmBind=()=>{const e=$("cmRinde"),l=$("cmLec");cmPlanBind();if(e)e.onclick=()=>{const r=CM.run;if(!r)return;if(r.et&&r.k!=="gm")return cmExDeja(r);r.k==="du"||r.k==="dv"?cmDueloFin(false):rendirse()};if(l)l.onclick=()=>{const r=CM.run;if(r&&r.ref)return rfAbre();CM.tope=r&&r.k!=="es"?r.s.id:null;openCam(r&&r.s.id)}};
+const cmBind=()=>{const e=$("cmRinde"),l=$("cmLec");cmPlanBind();if(e)e.onclick=()=>{const r=CM.run;if(!r||r.kFin)return;if(r.et&&r.k!=="gm")return cmExDeja(r);r.k==="du"||r.k==="dv"?cmDueloFin(false):rendirse()};if(l)l.onclick=()=>{const r=CM.run;if(r&&r.et&&!r.hecho&&!r.fin)return cmExDeja(r);if(r&&r.ref)return rfAbre();CM.tope=r&&r.k!=="es"?r.s.id:null;openCam(r&&r.s.id)}};
 $("bEst").onclick=()=>{DE.cmSheet=null;openCam(null,null,"est")};window.__fi={abre:fiAbre,data:fiData};window.__cm={iconos:async()=>{const D=await cmData(),o=[],I=D.E.map(e=>e.id);D.forEach(t=>{const v={};t.E.forEach(e=>{const k=CMI[e.id],[P,m]=cmIp(e);if(!k)o.push("sin icono propio: "+e.id);if(v[k])o.push(`nivel ${t.n}: ${v[k]} y ${e.id} llevan el mismo icono`);v[k]=e.id;if(!/^[pnbrqk]{1,2}$/i.test(P)||m&&!CMY[m])o.push("mal escrito: "+e.id)})});return o.concat(Object.keys(CMI).filter(k=>!I.includes(k)).map(k=>"sobra "+k))},f:{cmGet,cmPut,cmAbiertos,cmEstado,cmTramoOk,cmDom,cmSuma},data:cmData,open:openCam,camino:cmCaminoFin,reto:cmReto,run:()=>CM.run,es:(id,j)=>{CM.run.todo=[j].concat(CM.run.todo.filter(x=>x!==j));CM.run.j=j;CM.run.e=0;CM.run.pasa=0;CM.run.arma=true;return estPlay(id,j)},suelta:()=>{CM.run=null},md:id=>cmMd(cmDe(id)),pzErr:n=>{S.pz.failed=n>0;CM.run.e=n},vio:cmVio,flojo:rfCand,lineas:id=>cmLineas(cmDe(id)).map(o=>o.n+" / "+o.v+" / "+o.m.length),tipo:id=>cmTipo(cmDe(id)),exFin:cmExFin,duFin:cmDueloFin,exData,exToma:cmExToma,fin:cmFin,pzFin:cmPzFin,cierra:cmCierra,sig:()=>uci(bookMove()||{f:0,t:0}),coach:()=>CO,dice:async(f,u)=>{const P=fromFen(f),m=legal(P).find(x=>uci(x)===u);S.mode="guia";S.rival="none";await coachMove(P,m);return CO.last}};
 // ---- trofeos y premios (DISENO 5.4s): cada lección tiene el suyo. Se llena con sus ejercicios, sale en bronce al aprobar todas sus prácticas y sube con la medalla más baja, hasta platino.
 // No cambia cómo se ganan las medallas: todo se calcula de ellas. "ajedrez-trofeos" solo recuerda lo ya celebrado: {lección: trofeo*1000 + % hacia el siguiente, copa-N: trofeo, tab-X: 1}; por eso un trofeo nunca se pierde. También las medallas de la semana (sem-fecha del lunes) y las piezas (pie-X)
@@ -3258,7 +3263,7 @@ function rfFilas(){const P=CM.rf,f=(at,s,t,p,ic="restart",k="")=>`<button class=
   P.V.forEach(s=>L.push(f(`data-cm="${s.id}"`,s.ti,s.e?"Toca repasar esta práctica":"Toca repasar este tema","+10")));P.L.forEach(x=>L.push(f(`data-rf="${x.id}"`,x.s.ti,`${x.why} · vuelta ${x.b+1} de 4`,"+10")));
   if(P.dom&&P.nd<10)L.push(f('data-rf="dom"',"Reto del domingo",`Tus temas más flojos · ${P.nd} de 10`,"+"+10*(10-P.nd),"estrella"));
   P.ya.forEach(id=>{const s=cmDe(id);if(s)L.push(f(`data-cm="${id}"`,s.ti,"Hecho hoy","+"+P.st.h[P.hoy+"|"+id],"check"," ok"))});return L}
-const rfAbre=()=>openCam(null,null,"est").then(()=>{CM.tab="ref";cmPinta()});
+const rfAbre=()=>CM.run&&CM.run.ex&&fiBloqueada()?Promise.resolve():openCam(null,null,"est").then(()=>{CM.tab="ref";cmPinta()});
 // un refuerzo es corto: 3 ejercicios o caminos, o 1 final, línea, cara o partida. Sin errores 10 puntos, con uno 5, con más o viendo la respuesta 0 y vuelve a empezar
 function rfGo(id){if(T.on)tourStop();stopDemo();br=null;const base={ref:1,rep:0,med:0,racha:0,an:0,n:0,e:0,vio:0,tot:0,pt:0,dia:rfDia()};
   if(id==="dom"){const h=rfGet().h,to=[...Array(10).keys()].filter(i=>h[base.dia+"|dom"+i]==null),ths=rfTemas();if(!to.length||!ths.length)return;const R=CM.run={...base,s:ths[0],ths,dom:1,k:"pz",todo:to,de:10};return cmLanza(R,"pz")}
