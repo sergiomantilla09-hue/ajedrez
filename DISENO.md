@@ -428,6 +428,13 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 - Sí se quedan: contra quién juega («contra Stockfish a toda fuerza»), su puntaje de Chess.com, los nombres de jugadores y partidas, y los avisos de privacidad.
 - Pendiente: los videos de aperturas todavía cierran con «Stockfish lo valora como igualdad», porque está en la voz grabada. Al regrabarlos, sin el nombre del motor.
 
+### 2.4c Nombres y mensajes claros (1-ene-2027, v150)
+- **Los nombres de las aperturas salen en español**: la base viene en inglés y pasan por `famEs` (familia) y `varEs` (variante). Los apellidos no se tocan.
+  Lo que lleva un nombre de la base siempre pasa por una de las dos.
+- **Un consejo escrito para el otro bando lo dice** («Consejo para las blancas»): `guiDe`, con las listas `GUIW` y `GUIB`.
+- **Un mensaje de error dice qué hacer**, y cuenta las jugadas como la planilla. No se nombra un color de botón: cambia con cada estilo.
+- Se dice «nivel», no «escalón».
+
 ### 2.4b Cada momento se explica una sola vez, sin repetir
 **Vale para todos los análisis**: el análisis guiado, "Explícamela" de cualquier jugada, y el
 análisis abierto desde cualquier menú (Jugar, Aperturas, Castígalos, Ejercicios, Corrige tus
@@ -847,7 +854,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   - **La ficha muestra un solo total** ("7 de 26 hechos", una casilla por ejercicio pintada con su medalla), nunca "x de 26" por cada medalla: Sergio
     entendió que había que sacar 26 de cada una (v105). **"Subir N a oro"** repite solo los de plata y bronce, también sin haber terminado el reto.
   - **En qué ejercicio vas** (REGLA de Sergio, v110, para los retos de todos los niveles, también los que vengan; `cmBarra`): la tarjeta dice "Ejercicio 8 de 17" (antes "Tu turno") y qué medalla tiene; su raya en la barra
-    es más alta, con borde, y parpadea. El título lleva otra cuenta, la de la tanda: "Reto 1/17", o "Oro 1/6" si solo repites los que faltan.
+    es más alta, con borde, y parpadea. **El número del título es el mismo** («Reto 3/17» arriba y «Ejercicio 3 de 17» abajo): los dos salen de `cmBarra`. Antes contaba la tanda y confundía.
   - **Qué busca el plan, siempre a la vista** (REGLA de Sergio, 30-dic, para los retos de todos los niveles, también los que vengan): en cada jugada tuya,
     la tarjeta orienta "por dónde van los tiros" sin nombrar la jugada, la casilla ni la pieza que la resuelve ("Su caballo está adelantado. Desarrolla
     apuntándole."). Es parte del enunciado: no es pista ni baja la medalla. En los caminos sale de `estudio/guias/<id>.txt` y **ninguna lección se
@@ -1190,6 +1197,10 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - El progreso vive en el equipo. **Borrar el ícono de la pantalla de inicio borra todo en el
   iPhone**: nunca pedir que se borre sin avisar que primero guarde la copia o entre con su correo.
 
+### 5b.4b Sin espacio en el aparato (1-ene-2027, v150)
+- Si algo no cabe, se sueltan las reservas que se vuelven a bajar (`ajedrez-cache`, `ajedrez-pz-reserva`, `ajedrez-camino-reserva`). Si ni así cabe, lo nuevo
+  queda en memoria, sale «Tu avance no se está guardando» y se reintenta con cada guardado o al tocar el aviso. Todo lo que se guarda pasa por `store.set`.
+
 ### 5b.4 Tu cuenta: un solo avance en todos los aparatos (30-dic, v115; con correo desde el 31-dic)
 - Pedido de Sergio: lo que avanza en el computador y en el celular se complementa. **Nunca uno reemplaza al otro.**
 - Hoja "Tu cuenta" (menú, Mi progreso y Tu nivel): "Entrar con Google" asocia el avance al correo, y la copia en un archivo.
@@ -1225,7 +1236,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 5. Subir la versión del service worker (`sw.js`) para que el teléfono tome lo nuevo.
 6. `auditoria-horizontal.py` (844×390 y 667×375) de todas las secciones y de un video: todo `OK`
    (regla 1.9).
-6a. `node pruebas/sin-internet.mjs`: abre y vuelve a abrir sin internet (regla 0), la jugada de «Tus errores» y el final de la partida comentada.
+6a. `node pruebas/sin-internet.mjs`: abre y vuelve a abrir sin internet (regla 0), la jugada de «Tus errores», el final de la partida comentada, los toques muy rápidos, el número de los retos y el aviso sin espacio.
 6b. Si se tocaron los videos: `prueba-video-quieto.py` en las cuatro medidas (regla 5.4f).
 7. Anotar el cambio en el "Registro de cambios".
 
@@ -1239,6 +1250,8 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - El nivel de ejercicios volvió a 1200 (lo más probable: por borrar el ícono para ver el nuevo)
   → copia del progreso y nivel ajustable (5b.3).
 - Gráfica estirada en computador y partidas cortas → regla 1.4.
+- **Una jugada aparecía en otro tablero** si se tocaba muy rápido: la respuesta del rival llegaba tarde, a la partida nueva. Todo lo que espera (motor, `setTimeout`)
+  guarda `nPart` al empezar y solo mueve si no cambió; los ejercicios que se bajan usan `pzN` (v150).
 - Pantalla "tildada": la voz natural esperaba sin límite y el cálculo de brillantes congelaba
   casi 1 s → sección 4.
 - La voz natural no arrancaba: su proceso buscaba el archivo en la carpeta equivocada → los
@@ -1413,6 +1426,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - **31-dic-2026** · El Álbum pasa a mosaico de 26 láminas con sobres que se abren; «Adivina» pasa a «Estudia su partida» (5.4u, v136).
 - **31-dic-2026** · El nombre de la cuenta y el menú + en la pantalla principal (1.8c, v135).
 - **31-dic-2026** · La app queda publicada en Cloudflare y se enciende el aviso para pasar el progreso (v133).
+- 1-ene-2027 (v150): un solo número en los retos (5.4p), toques rápidos sin jugadas ajenas (7), aviso si no hay espacio (5b.4b) y nombres y mensajes claros en Aperturas, Ejercicios y Analizar (2.4c).
 - 1-ene-2027 (v148): la app vuelve a abrir sin internet (0); «Tus errores» recuerda la jugada correcta (5c.4) y la partida comentada se cierra aunque acabe pronto (5.4p).
 - 1-ene-2027 (v147): «Para recordar», la ficha con los pasos de cada lección (5.4v).
 - 1-ene-2027 (v146): cuatro pruebas más en el examen de cada nivel (planes, rival que se desvía, finales por ganar y por salvar) y la «Prueba del plan» como última práctica de cada lección (5.4p).
