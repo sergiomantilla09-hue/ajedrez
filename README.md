@@ -1,4 +1,4 @@
-# Ajedrez
+# Reto 2200
 
 App web de ajedrez para estudiar: tablero, planilla de notación, aperturas con rival automático, líneas propias, ejercicios de mate en 1 y análisis de partidas con Stockfish.
 

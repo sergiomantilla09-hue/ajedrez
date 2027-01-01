@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Ajedrez</title>
-<meta name="claude:search" content="Aplicación de ajedrez para el celular y el computador con tablero verde y crema. Incluye juego libre o contra Stockfish, práctica de aperturas con rival automático, líneas propias, ejercicios de mate en una y análisis de partidas de chess.com con calificación de cada jugada, explicaciones y ramas de análisis.">
+<title>Reto 2200</title>
+<meta name="claude:search" content="Reto 2200: aplicación de ajedrez para el celular y el computador con tablero verde y crema. Incluye juego libre o contra Stockfish, práctica de aperturas con rival automático, líneas propias, ejercicios de mate en una y análisis de partidas de chess.com con calificación de cada jugada, explicaciones y ramas de análisis.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Ajedrez">
+<meta name="apple-mobile-web-app-title" content="Reto 2200">
 <meta name="theme-color" content="#10150d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -96,8 +96,8 @@ button{transition:transform .12s ease,background-color .2s,color .2s,box-shadow 
 .dot{width:12px;height:12px;border-radius:50%;border:2px solid #161412;background:#fff}
 .dot.b{background:#2e2b28}
 </style>
-<script>const APPV="141";/* los datos y programas se piden con la versión: así nunca se mezcla una página nueva con datos viejos (DISENO 0) */const DV=u=>u+"?v="+APPV;try{const _e=JSON.parse(localStorage.getItem("ajedrez-estilo")||"\"clasico\"");if(_e==="suave")document.documentElement.classList.add("t-dia");if(_e==="noche")document.documentElement.classList.add("t-noche")}catch(e){}</script>
-<header class="top"><button class="logo" type="button" data-cab aria-label="Ir al inicio"></button><button class="mbtn" id="bAtras" aria-label="Volver atrás"><svg class="i" aria-hidden="true"><use href="#i-atras"/></svg></button><h1 id="title">Ajedrez</h1><div class="pill" id="turn"><span class="dot" id="tdot"></span><span id="ttext" style="overflow:hidden;text-overflow:ellipsis">Juegan blancas</span></div><button class="mbtn" id="bMenu" aria-label="Menú"><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></button></header><div class="scrim" id="scrim"></div>
+<script>const APPV="142";/* los datos y programas se piden con la versión: así nunca se mezcla una página nueva con datos viejos (DISENO 0) */const DV=u=>u+"?v="+APPV;try{const _e=JSON.parse(localStorage.getItem("ajedrez-estilo")||"\"clasico\"");if(_e==="suave")document.documentElement.classList.add("t-dia");if(_e==="noche")document.documentElement.classList.add("t-noche")}catch(e){}</script>
+<header class="top"><button class="logo" type="button" data-cab aria-label="Ir al inicio"></button><button class="mbtn" id="bAtras" aria-label="Volver atrás"><svg class="i" aria-hidden="true"><use href="#i-atras"/></svg></button><h1 id="title">Reto 2200</h1><div class="pill" id="turn"><span class="dot" id="tdot"></span><span id="ttext" style="overflow:hidden;text-overflow:ellipsis">Juegan blancas</span></div><button class="mbtn" id="bMenu" aria-label="Menú"><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></button></header><div class="scrim" id="scrim"></div>
 
 <style>
 .stage{display:flex;gap:8px;justify-content:center;align-items:stretch}
@@ -627,7 +627,7 @@ html.t-noche .home{--luz:#ffd08a;--vid:rgba(14,19,42,.52);--vid2:rgba(255,255,25
 .mesa svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.mesa .ca{display:none}
 .mho{fill:var(--luz);fill-opacity:.5}.mya{fill:var(--luz);fill-opacity:.78}.msi{fill:var(--luz);fill-opacity:.2;stroke:var(--luz);stroke-width:2;stroke-linejoin:round}.mpu{fill:#fff;stroke:rgba(20,24,14,.55);stroke-width:1;opacity:.9}.mar{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.1 6;opacity:.95}.mav{fill:none;stroke:var(--luz);stroke-width:4;stroke-linecap:round}.ca .mar{stroke-width:4;stroke-dasharray:.1 10}.ca .mav{stroke-width:6}.mso{fill:#000;opacity:.38}
 .inm{position:absolute;inset:0 0 auto;height:100vh;height:100dvh;display:grid;align-content:end;gap:10px;padding:0 14px calc(env(safe-area-inset-bottom) + 12px)}
-.inti{position:absolute;left:18px;right:18px;top:calc(env(safe-area-inset-top) + 68px);display:grid;gap:2px;text-shadow:0 1px 14px rgba(0,0,0,.4);pointer-events:none}.inti b{font-size:29px;line-height:1.05;font-weight:800;letter-spacing:-.035em}.inti b.lar{font-size:23px}.inti span{font-size:14.5px;font-weight:600;color:var(--tx)}html.t-dia .inti{text-shadow:none}
+.inti{position:absolute;left:18px;right:18px;top:calc(env(safe-area-inset-top) + 68px);display:grid;gap:2px;text-shadow:0 1px 14px rgba(0,0,0,.4);pointer-events:none}.inti b{font-size:29px;line-height:1.05;font-weight:800;letter-spacing:-.035em}.inti b.lar{font-size:23px}.inti span{font-size:14.5px;font-weight:600;color:var(--tx)}.inti small{font-size:14.5px;font-weight:800;color:var(--luz)}html.t-dia .inti{text-shadow:none}
 .inc,.ing button,#home :is(.hest,.hcta,.hmas){background:var(--vid);color:var(--tx);box-shadow:inset 0 0 0 1px var(--bor),inset 0 1px 0 rgba(255,255,255,.28),0 10px 30px rgba(0,0,0,.24);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
 #home .hest-k{background:var(--vid2);color:var(--tx);box-shadow:none}
 .inc{border-radius:24px;padding:12px;display:grid;gap:10px}.inr{display:flex;align-items:center;gap:13px}.inr>div{flex:1;min-width:0;display:grid;gap:1px}.inr>div b{font-size:17px;font-weight:800;letter-spacing:-.02em}.inr>div span{font-size:13.5px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.inr>div b,.inr>div span{line-height:1.25}
@@ -636,8 +636,8 @@ html.t-noche .home{--luz:#ffd08a;--vid:rgba(14,19,42,.52);--vid2:rgba(255,255,25
 .inp{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:7px}.inp button{min-width:0;min-height:56px;padding:6px 4px;border-radius:15px;display:grid;align-content:center;justify-items:center;gap:2px;background:var(--vid2);color:var(--tx)}.inp b{display:grid;place-items:center;height:19px;font-size:15.5px;font-weight:800;line-height:1}.inp b .i{width:17px;height:17px}.inp small{font-size:11.5px;line-height:1.12;font-weight:600;text-align:center;color:var(--tx2);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.inp .ok b{color:var(--luz)}.inp .va{background:#fff;color:#171c12}.inp .va small{color:#4a5142}html.t-dia .inp .va{background:#1d2818;color:#fff}html.t-dia .inp .va small{color:#d5dccd}
 .ing{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.ing button{min-width:0;min-height:68px;padding:8px 2px 7px;border-radius:19px;display:grid;align-content:center;justify-items:center;gap:6px;--hv:#fff}.ing .i{width:23px;height:23px;stroke-width:1.9}.ing b{font-size:12px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
 @media (min-width:700px){.mesa{top:0;background-image:url(inicio/tarde-ancho.webp)}html.t-dia .mesa{background-image:url(inicio/dia-ancho.webp)}html.t-noche .mesa{background-image:url(inicio/noche-ancho.webp)}.mesa .cv{display:none}.mesa .ca{display:block}}
-@media (min-width:900px) and (min-height:561px){.inm{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;width:min(1120px,100%);margin:0 auto;padding-bottom:36px}.inti{position:fixed;left:30px;top:108px;max-width:30vw}.inti b{font-size:50px}.inti span{font-size:19px}.inc{padding:18px;gap:16px;border-radius:30px}.inr>.ina{width:92px;height:92px;font-size:35px}.inr{gap:20px}.inr>div b{font-size:22px}.inr>div span{font-size:16px}.inr #hProg{min-height:44px;font-size:15px;padding:0 18px}.inp button{min-height:72px}.inp small{font-size:13px}.ing{gap:12px}.ing button{border-radius:26px}.ing .i{width:29px;height:29px}.ing b{font-size:15px}}
-@media (orientation:landscape) and (max-height:560px){.mesa{left:-24%}.inm{left:auto;right:0;width:min(470px,55vw);padding:0 max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) 0;gap:7px}.inti{position:fixed;left:max(14px,env(safe-area-inset-left));right:auto;top:56px;max-width:190px}.inti b{font-size:24px}.inti span{font-size:13px}.inc{padding:9px;gap:7px;border-radius:20px}.inr>.ina{width:54px;height:54px;font-size:20px}.inp button{min-height:48px}.ing{gap:6px}.ing button{min-height:56px;border-radius:16px;gap:4px}}
+@media (min-width:900px) and (min-height:561px){.inm{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;width:min(1120px,100%);margin:0 auto;padding-bottom:36px}.inti{position:fixed;left:30px;top:108px;max-width:30vw}.inti b{font-size:50px}.inti :is(span,small){font-size:19px}.inc{padding:18px;gap:16px;border-radius:30px}.inr>.ina{width:92px;height:92px;font-size:35px}.inr{gap:20px}.inr>div b{font-size:22px}.inr>div span{font-size:16px}.inr #hProg{min-height:44px;font-size:15px;padding:0 18px}.inp button{min-height:72px}.inp small{font-size:13px}.ing{gap:12px}.ing button{border-radius:26px}.ing .i{width:29px;height:29px}.ing b{font-size:15px}}
+@media (orientation:landscape) and (max-height:560px){.mesa{left:-24%}.inm{left:auto;right:0;width:min(470px,55vw);padding:0 max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) 0;gap:7px}.inti{position:fixed;left:max(14px,env(safe-area-inset-left));right:auto;top:56px;max-width:190px}.inti b{font-size:24px}.inti :is(span,small){font-size:13px}.inc{padding:9px;gap:7px;border-radius:20px}.inr>.ina{width:54px;height:54px;font-size:20px}.inp button{min-height:48px}.ing{gap:6px}.ing button{min-height:56px;border-radius:16px;gap:4px}}
 @media (max-height:640px) and (orientation:portrait){.inti b{font-size:24px}.ing button{min-height:60px}}
 @media (prefers-reduced-motion:reduce){.mesa{animation:none}}
 .sheet{position:fixed;inset:0;background:rgba(8,10,8,.55);display:none;z-index:50;align-items:flex-end;justify-content:center}
@@ -1383,10 +1383,10 @@ select{background-color:var(--panel2)!important;color:var(--ink);box-shadow:inse
 <div class="home" id="home" aria-modal="true" role="dialog"><button class="logo hcab" type="button" data-cab aria-label="Volver a donde iba"></button><button class="hest" id="hEst" aria-label="Cambiar estilo" title="Cambiar estilo"><span class="hest-k"><svg class="i" aria-hidden="true"><use href="#i-ojo"/></svg></span><b id="hEstL">Estilo</b></button><button class="hcta" id="hCta" aria-label="Tu cuenta"><span class="hest-k" id="hCtaI"><svg class="i" aria-hidden="true"><use href="#i-aparatos"/></svg></span><b id="hCtaL">Tu cuenta</b></button><button class="hmas" id="hMenu" aria-label="Menú"><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></button><div class="mesa" aria-hidden="true"><svg class="cv" viewBox="0 0 390 904" preserveAspectRatio="xMidYMin slice"></svg><svg class="ca" viewBox="0 0 1760 990" preserveAspectRatio="xMidYMin slice"></svg></div>
 <div class="inm"><div class="inti" id="hTi"></div><div class="inc" id="hoy"></div>
   <div class="ing"><button data-go="bAna"><svg class="i" aria-hidden="true"><use href="#i-ana"/></svg><b>Analizar</b></button><button data-go="bReset"><svg class="i" aria-hidden="true"><use href="#i-peon"/></svg><b>Jugar</b></button><button data-go="bOp"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><b>Aperturas</b></button><button data-go="bEx"><svg class="i" aria-hidden="true"><use href="#i-puzzle"/></svg><b>Ejercicios</b></button><button data-go="cas"><svg class="i" aria-hidden="true"><use href="#i-diana"/></svg><b>Castígalos</b></button><button data-go="bEst"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><b>Estudiar</b></button><button data-go="bPlan"><svg class="i" aria-hidden="true"><use href="#i-voz"/></svg><b>Juego guiado</b></button><button id="hCont"><svg class="i" aria-hidden="true"><use href="#i-atras"/></svg><b>Donde iba</b></button></div><button id="hVoz" hidden style="display:none"><span id="hVozN">Voz</span></button></div></div>
-<script src="wintr.js?v=141"></script>
-<script src="avances.js?v=141"></script>
-<script src="cuenta.js?v=141"></script>
-<script src="rough.js?v=141"></script>
+<script src="wintr.js?v=142"></script>
+<script src="avances.js?v=142"></script>
+<script src="cuenta.js?v=142"></script>
+<script src="rough.js?v=142"></script>
 <script>
 {
 // ---------- motor ----------
@@ -1445,7 +1445,7 @@ const finTablero=(start,ucis)=>{let P=fromFen(start),quietas=0;const n=new Map()
   if(!legal(P).length)return inCheck(P)?{t:"mate",g:P.w?"b":"w"}:{t:"ahogado",g:null};
   return!puedeMate(P.b,true)&&!puedeMate(P.b,false)?{t:"material",g:null}:v>=3?{t:"repeticion",g:null}:quietas>=100?{t:"cincuenta",g:null}:null};
 // PGN estándar (en inglés, como lo leen chess.com y Lichess)
-const pgnDe=({start,moves,H,res})=>{const P0=fromFen(start),T={Event:"Partida en la app de ajedrez",Site:"?",Date:"????.??.??",Round:"-",White:"Blancas",Black:"Negras",...H,Result:res};if(start!==START){T.SetUp="1";T.FEN=toFen(P0)}
+const pgnDe=({start,moves,H,res})=>{const P0=fromFen(start),T={Event:"Partida en Reto 2200",Site:"?",Date:"????.??.??",Round:"-",White:"Blancas",Black:"Negras",...H,Result:res};if(start!==START){T.SetUp="1";T.FEN=toFen(P0)}
   let P=P0,n=1,t=[];moves.forEach((u,i)=>{const L=legal(P),m=L.find(x=>uci(x)===u.slice(0,4));if(!m)return;if(u[4])m.p=u[4];const s=san(P,m,L).replace(/[CATDR]/g,x=>({C:"N",A:"B",T:"R",D:"Q",R:"K"}[x]));
     if(P.w)t.push(n+".");else if(!i)t.push(n+"...");t.push(s);if(!P.w)n++;P=play(P,m)});t.push(res);
   let l="",out=[];for(const w of t){if(l&&l.length+w.length+1>80){out.push(l);l=w}else l+=(l?" ":"")+w}out.push(l);
@@ -1822,7 +1822,7 @@ const pgnAqui=()=>{const F=finGame(),yo=(store.get("ajedrez-usuario","")||"").tr
   if(S.rival!=="none"){H.White=S.rival==="w"?"Máquina":yo;H.Black=S.rival==="b"?"Máquina":yo}if(S.rj)H.TimeControl=S.rj.b/1000+"+"+S.rj.i/1000;if(F)H.Termination=F.t.startsWith("tiempo")?"time forfeit":"normal";
   return pgnDe({start:S.start,moves:S.all,H,res:F?F.res:"*"})};
 async function pgnCopia(){try{await navigator.clipboard.writeText(pgnAqui());snd("ok");toast("PGN copiado. Pégalo donde quieras",1800)}catch(e){toast("No se pudo copiar. Usa Guardar PGN",2200)}}
-async function pgnArchivo(){const d=new Date(),n=`ajedrez-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.pgn`,f=new File([pgnAqui()],n,{type:"application/x-chess-pgn"});
+async function pgnArchivo(){const d=new Date(),n=`reto-2200-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.pgn`,f=new File([pgnAqui()],n,{type:"application/x-chess-pgn"});
   // en el teléfono se abre la hoja de compartir (Archivos, WhatsApp, correo…); en el computador se descarga
   if(matchMedia("(pointer:coarse)").matches&&navigator.canShare)for(const g of[f,new File([f],n.replace(".pgn",".txt"),{type:"text/plain"})])if(navigator.canShare({files:[g]}))try{await navigator.share({files:[g]});return}catch(e){if(e.name==="AbortError")return;break}
   const a=document.createElement("a"),u=URL.createObjectURL(f);a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("Archivo PGN guardado",1600)}
@@ -4466,7 +4466,7 @@ const pzCfg=()=>"";
 // Tu nivel: se puede fijar a mano, y guardar o recuperar una copia de todo el progreso (el iPhone borra lo guardado si se quita el ícono)
 const BK_NO=["ajedrez-cache","ajedrez-analisis","ajedrez-pz-reserva","ajedrez-camino-reserva","ajedrez-nube","ajedrez-nube-base","ajedrez-nube-de","ajedrez-boleto"];
 const bkMake=()=>{const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("ajedrez-")&&!BK_NO.includes(k))d[k]=localStorage.getItem(k)}return{app:"ajedrez-progreso",fecha:new Date().toISOString(),nivel:pzR(),datos:d}};
-async function bkSave(){const n="Ajedrez-progreso-"+new Date().toLocaleDateString("en-CA")+".txt",f=new File([JSON.stringify(bkMake())],n,{type:"text/plain"});
+async function bkSave(){const n="Reto-2200-progreso-"+new Date().toLocaleDateString("en-CA")+".txt",f=new File([JSON.stringify(bkMake())],n,{type:"text/plain"});
   try{if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});toast("Copia lista",1800);return}}catch(e){if(e&&e.name==="AbortError")return}
   const u=URL.createObjectURL(f),a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),20000);toast("Copia descargada",1800)}
 async function bkLoad(f){let j;try{j=JSON.parse(await f.text());if(j.app!=="ajedrez-progreso"||!j.datos)throw 0;for(const k in j.datos)JSON.parse(j.datos[k])}catch(e){toast("Ese archivo no es una copia de tu progreso",2400);return}
@@ -4831,7 +4831,7 @@ function hoyPaint(){const e=$("hoy");if(!e)return;const r=racha(),ra=r.n?`${IC.r
   if(!CMD||!LAS){Promise.all([cmData(),lecData().catch(()=>LAS=[])]).then(hoyPaint).catch(()=>{});if(!CMD){e.innerHTML=`<div class="inr"><div class="ina"></div><div><b>Tu estudio</b><span>Cargando…</span></div><button id="hProg">Mi progreso</button></div><div class="inp" style="--n:1"><button data-hoy="0"><b>…</b><small>Abrir Estudiar</small></button></div>`;return}}
   const c=cmGet(),L=prLec(c),T=prTodo(c),P=L?prPartes(L,c):[],i=Math.max(0,P.findIndex(p=>p.h<1)),d=Math.max(0,Math.min(i-1,P.length-4)),nt=t=>t.n===L.t,nv=L&&Math.floor(prNivel(CMD.find(nt),c).pc);
   const pc=L?nv:100,lv=L?CMD.find(nt):CMD[CMD.length-1],C=2*Math.PI*27,ti=$("hTi");
-  ti.innerHTML=`<b${L&&L.ti.length>17?' class="lar"':""}>${L?esc(L.ti):"¡Jaque mate!"}</b><span>${ra}${T.pc} % del camino</span>`;
+  ti.innerHTML=`<small>Reto 2200</small><b${L&&L.ti.length>17?' class="lar"':""}>${L?esc(L.ti):"¡Jaque mate!"}</b><span>${ra}${T.pc} % del camino</span>`;
   e.innerHTML=`<div class="inr"><div class="ina" role="img" aria-label="${pc} por ciento del nivel"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="27" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pc/100)}"/></svg><i id="inN">${pc}</i></div><div><b>Nivel ${lv.n} de 11</b><span>${esc(lv.nombre)}</span></div><button id="hProg">Mi progreso</button></div>
   <div class="inp" style="--n:${Math.max(1,Math.min(4,P.length))}">${P.slice(d,d+4).map((p,j)=>{const ok=p.h===1,ti=p.v?"Videoclase":p.s.ti;return`<button data-hoy="${d+j}" data-e="${L.id}" class="${ok?"ok":d+j===i?"va":""}" aria-label="${esc(ti)}: ${ok?"hecho":p.v?"sin ver":`${p.k} de ${p.n}`}"><b>${ok?IC.check:p.v?IC.play:p.k+"/"+p.n}</b><small>${esc(ti)}</small></button>`}).join("")||`<button data-hoy="0"><b>${IC.estrella}</b><small>Abrir Estudiar</small></button>`}</div>`;mesaVa(T,pc)}
 // el camino es una ruta de caballo: 11 saltos legales, uno por nivel, y el último cae en la casilla del rey. MESA: cada casilla sobre la imagen
@@ -4926,6 +4926,6 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
   async function aplicar(){try{const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith("voz-")).map(k=>caches.delete(k)))}catch(e){}location.replace(location.pathname+"?v="+Date.now())}
   addEventListener("load",()=>setTimeout(revisar,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)revisar()});setInterval(revisar,5*60*1000)})();
 </script>
-<script src="aviso-mudanza.js?v=141"></script>
+<script src="aviso-mudanza.js?v=142"></script>
 </body>
 </html>

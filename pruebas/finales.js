@@ -66,7 +66,7 @@ const quieta = async u => { const n = (await S("all")).length; await juega(u); a
     for (const x of ['[White "Blancas"]', '[Result "0-1"]', '[Termination "normal"]', "1. f3 e5 2. g4 Qh4# 0-1"]) assert.ok(t.includes(x), x + "\n" + t); assert.ok(!t.includes("FEN")); assert.deepEqual(await js(t => window.__fin.lee(t).moves, t), ["f2f3", "e7e5", "g2g4", "d8h4"]) });
   await prueba("PGN desde una posición: FEN, mueven negras, coronación y enroque", async () => { const f = "r3k3/8/8/8/8/8/p7/4K2R b Kq", m = ["a2a1n", "e1g1", "e8c8"]; const t = await js(([f, m]) => window.__fin.pgn({ start: f, moves: m, H: { White: 'A "B"' }, res: "*" }), [f, m]);
     assert.ok(t.includes('[SetUp "1"]') && t.includes(`[FEN "${f} - 0 1"]`), t); assert.ok(t.includes("1... a1=N 2. O-O O-O-O *"), t); assert.ok(t.includes('[White "A B"]')); const l = await js(t => window.__fin.lee(t), t); assert.deepEqual([l.start, l.moves], [f, m]) });
-  await prueba("PGN: guardar archivo", async () => { await pg.click("#finPgn"); const [d] = await Promise.all([pg.waitForEvent("download"), pg.click("#parArc")]); assert.match(d.suggestedFilename(), /^ajedrez-\d{4}-\d\d-\d\d\.pgn$/); assert.ok(fs.readFileSync(await d.path(), "utf8").includes("Qh4# 0-1")) });
+  await prueba("PGN: guardar archivo", async () => { await pg.click("#finPgn"); const [d] = await Promise.all([pg.waitForEvent("download"), pg.click("#parArc")]); assert.match(d.suggestedFilename(), /^reto-2200-\d{4}-\d\d-\d\d\.pgn$/); assert.ok(fs.readFileSync(await d.path(), "utf8").includes("Qh4# 0-1")) });
   await prueba("PGN sin terminar lleva *", async () => { await abre(INI); await juega("e2e4"); assert.ok((await js(() => window.__fin.aqui())).trim().endsWith("1. e4 *")) });
 
   console.log("— Reloj");
