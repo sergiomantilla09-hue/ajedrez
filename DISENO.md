@@ -938,6 +938,11 @@ Pedido de Sergio: los videos "a veces van muy rápido", falta "una guía del ord
 - **Tres niveles por lección**: elegir entre cinco jugadas, tocarla en el tablero y escribirla (R D T A C). Dos aciertos seguidos a la primera suben; un fallo baja uno. Sin castigo.
 - **Las cinco opciones son legales** y cada una tiene su comentario, que dice lo que de verdad pasa. Una jugada que pierde 5 puntos o menos de 100 «también sirve» y no cuenta como error. Si
   falla, el tablero muestra la mejor respuesta del rival y se vuelve a intentar; «Ver la respuesta» siempre está.
+- **Ninguna opción absurda** (REGLA de Sergio, 1-ene: "hay opciones loquísimas... coteja con Stockfish y el otro motor"). Vale para toda pregunta con opciones de la app. Una opción equivocada
+  pierde como mucho 15 puntos de 100 más que la segunda mejor jugada, o está entre las ocho mejores. Solo una por pregunta puede perder más: la **tentación**, el error que la gente sí comete
+  (marcada con `?` en vez de `-`). Nunca regalar la dama o una pieza porque sí. Lozza da la segunda opinión; si no coincide con la respuesta, decide Stockfish a 18 de profundidad.
+  `estudio/preguntas.py` lo comprueba y se detiene si algo no cumple.
+- **El lugar de la correcta cambia al azar cada vez** y nunca se repite dos veces seguidas (Sergio: "siento que estás poniendo siempre la a").
 - **Franja del orden** sobre el tablero: las últimas jugadas del camino, numeradas, y la actual marcada. Cada pregunta enseña los **pasos** de la lección y en cuál va, con las palabras de su ficha cuando la tiene (5.4v).
 - **Ritmo** (paleta de la videoclase): «Normal» o «Con calma» (voz un poco más lenta y un respiro al final de cada variante). Las preguntas se pueden apagar ahí mismo.
 - Al final, cuántas acertó y «Repasar» solo las que falló.
@@ -1417,6 +1422,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 1-ene-2027 (v147): «Para recordar», la ficha con los pasos de cada lección (5.4v).
 - 1-ene-2027 (v146): cuatro pruebas más en el examen de cada nivel (planes, rival que se desvía, finales por ganar y por salvar) y la «Prueba del plan» como última práctica de cada lección (5.4p).
 - 1-ene-2027 (v149): «Cómo pensar», «Piezas seguras» y «Castiga errores» con preguntas, franja del orden de las jugadas y ritmo con calma (5.4w).
+- 1-ene-2027 (v151): las preguntas de las videoclases, sin opciones absurdas: cada una cotejada con Stockfish y Lozza, y la correcta cambia de lugar al azar (5.4w).
 - 1-ene-2027 (v143): fuera «Tu libro, página…» y los demás datos de origen; regla nueva (2.4a).
 
 ## 9. Pendientes
