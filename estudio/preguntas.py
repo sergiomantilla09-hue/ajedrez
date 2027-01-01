@@ -1,6 +1,6 @@
-# Preguntas dentro de la videoclase (DISENO 5.4v), sin tocar la voz: la clase se detiene justo antes de la frase que dice la jugada.
+# Preguntas dentro de la videoclase (DISENO 5.4w), sin tocar la voz: la clase se detiene justo antes de la frase que dice la jugada.
 # Uso: python estudio/preguntas.py <id> -> animadas/preguntas-<id>.json   (--ver: lo que dice Stockfish de cada opción)
-# Textos: preguntas/<id>.txt. Stockfish mira TODAS las jugadas posibles: así la clase puede contestar a cualquiera que se toque o se escriba.
+# Se corre después de publicar.py. Textos: preguntas/<id>.txt («= variante | jugada | paso | pregunta | n»: con n, se detiene n frases antes, si la voz ya da pistas). Stockfish mira TODAS las jugadas posibles: así la clase puede contestar a cualquiera que se toque o se escriba.
 #  j = {jugada: [nombre, puntos de 100 que pierde frente a la mejor, mejor respuesta del rival, su nombre]}
 import glob, json, math, os, sys, chess, chess.engine
 from concurrent.futures import ThreadPoolExecutor
@@ -13,7 +13,7 @@ def lee(f):
         l = l.strip()
         if not l or l[0] == "#": continue
         if l.startswith("pasos "): k, *p = [x.strip() for x in l[6:].split("|")]; P[k] = p
-        elif l[0] == "=": n, m, p, t = [x.strip() for x in l[1:].split("|")]; Q.append({"n": n, "m": m, "p": p, "q": t, "o": []})
+        elif l[0] == "=": n, m, p, t, *x = [x.strip() for x in l[1:].split("|")]; Q.append({"x": int(x[0]) if x else 0, "n": n, "m": m, "p": p, "q": t, "o": []})
         else: Q[-1]["o"].append([x.strip() for x in l[1:].split("|", 1)])
     return P, Q
 def antes_de(i, D):
@@ -21,8 +21,8 @@ def antes_de(i, D):
     B, H = {}, []
     for l in open(os.path.join(AQUI, "animadas", "guiones", i + ".txt"), encoding="utf8"):
         l = l.strip()
-        if l.startswith("@base "): k, m = l[6:].split(":"); B[k.strip()] = m.split()
-        elif l.startswith("= "): x = (l[2:].split("|") + [""])[1].strip(); H.append(B.get(x) or x.split())
+        if l.startswith("@base "): k, m = l[6:].split(":", 1); B[k.strip()] = [] if m.strip().startswith("fen:") else m.split()
+        elif l.startswith("= "): x = (l[2:].split("|") + [""])[1].strip(); H.append(B[x] if x in B else [] if x.startswith("fen:") else x.split())
     R = []; assert len(H) == len(D["seg"]), "el guion y la videoclase no tienen las mismas variantes"
     for s, m in zip(D["seg"], H):
         b = chess.Board(); L = []
@@ -52,8 +52,9 @@ def main(i, ver):
             except ValueError as x: mal.append(f"{q['n']}: {x}"); ok = False
         if not ok: continue
         if len({b.parse_san(o[0]) for o in q["o"]}) != 5: mal.append(f"{q['n']}: deben ser cinco opciones distintas")
-        antes = s["mov"][k - 1][0] if k else s["t"]; c = max(v[0] for v in D["voz"] if v[0] <= t) - .04
-        if c < antes + .02: mal.append(f"{q['n']} {q['m']}: la voz dice esta jugada en la misma frase que la anterior; hay que elegir otra")
+        antes = s["mov"][k - 1][0] if k else s["t"]; V = D["voz"]; w = max(i for i, v in enumerate(V) if v[0] <= t) - q["x"]; c = V[w][0] - .04
+        if c < antes + .01: mal.append(f"{q['n']} {q['m']}: la voz dice esta jugada en la misma frase que la anterior; hay que elegir otra")
+        if ver: print(f"{q['n']} {q['m']}: … {V[w-2][2]} {V[w-1][2]} ‖ {V[w][2]} {V[w + 1][2] if w + 1 < len(V) else ''}")
         S.append({"t": round(c, 2), "u": u, "s": q["n"], "p": q["p"], "q": q["q"], "f": b.fen(), "o": [[b.parse_san(a).uci(), x] for a, x in q["o"]]})
     F = os.path.join(RAIZ, "animadas", f"preguntas-{i}.json"); ya = {q["f"]: q["j"] for q in json.load(open(F))["q"]} if os.path.exists(F) else {}; falta = [(q["f"], q["u"]) for q in S if q["f"] not in ya] # solo se mira lo nuevo
     with ThreadPoolExecutor(os.cpu_count() or 2) as p:
@@ -66,5 +67,9 @@ def main(i, ver):
                 if ver: print(f"  {J[u][0]:7} -{J[u][1]:3} {J[u][3]:7} | {x}")
     S.sort(key=lambda q: q["t"])
     if mal: print("\n".join(mal)); sys.exit(1)
-    json.dump({"pasos": P, "pre": antes_de(i, D), "q": S}, open(F, "w"), ensure_ascii=False, separators=(",", ":")); print(len(S), "preguntas")
+    X = antes_de(i, D); I = os.path.join(RAIZ, "animadas", "indice.json"); N = json.load(open(I))
+    for n in N:
+        if n["id"] == i: n["pr"] = 1 # con esto la app la abre con preguntas; publicar.py lo quita al regrabar, hasta correr esto otra vez
+    open(I, "w").write("[\n" + ",\n".join(json.dumps(n, ensure_ascii=False, separators=(",", ":")) for n in N) + "\n]\n")
+    json.dump({"pasos": P, "pre": X, "q": S}, open(F, "w"), ensure_ascii=False, separators=(",", ":")); print(len(S), "preguntas")
 if __name__ == "__main__": main(sys.argv[1], "--ver" in sys.argv)

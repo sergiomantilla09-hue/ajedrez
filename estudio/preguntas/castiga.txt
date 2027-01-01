@@ -1,4 +1,4 @@
-# Preguntas de la videoclase (DISENO 5.4v). Las arma estudio/preguntas.py: la clase se detiene justo antes de la frase que dice la jugada.
+# Preguntas de la videoclase (DISENO 5.4w). Las arma estudio/preguntas.py: la clase se detiene justo antes de la frase que dice la jugada.
 # pasos X | el orden del plan, en una o dos palabras cada paso
 # = variante | jugada | paso (X1, X2…) | pregunta
 # - jugada | qué pasa si la eliges (la primera es la del plan). Cinco en total, todas posibles y con sentido

@@ -64,7 +64,7 @@ const PZ = {
 export async function abrir(caja, D, op) {
   const ic = n => { const z = PZ[n]; return z ? `<svg class="pz" viewBox="${z[0]}" aria-hidden="true"><g transform="${z[2]}"><g class="p">${op.piezas.arte[z[1]]}</g><path class="d" d="${op.piezas.detalle[z[1]]}"/></g>${z[3]}</svg>` : `<svg viewBox="0 0 24 24"${n === 'pausa' || n === 'play' ? ' class="lleno"' : ''} aria-hidden="true">${IC[n]}</svg>`; };
   const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  // con preguntas (DISENO 5.4v): op.preg trae los datos y op.mod el módulo; sin ellos la videoclase es la de siempre
+  // con preguntas (DISENO 5.4w): op.preg trae los datos y op.mod el módulo; sin ellos la videoclase es la de siempre
   const PM = op.preg && op.mod, AJ = PM ? PM.ajustes.lee() : { calma: 0, preg: 0 }, dib = { ens: [], flechas: [], sel: null }; let PQ = null, vel = AJ.calma ? .86 : 1;
   const el = document.createElement('div'); el.className = 'ct' + (PM ? ' preg' : '');
   el.innerHTML = `<style>${CSS}${BOTONES}${PM ? PM.CSS : ''}</style><canvas aria-label="Tablero"></canvas><div class="ct-f"></div><div class="ct-j"><div class="ct-jt"></div>${(D.seg || []).length > 1 ? `<button data-a="salta" aria-label="Saltar a la siguiente variante" title="Saltar a la siguiente variante">Saltar<span>&nbsp;variante</span>${ic('salta')}</button>` : ''}</div>${PM ? '<div class="ct-h" aria-hidden="true"></div><div class="ct-qa"></div><div class="ct-qb"></div>' : ''}<div class="ct-c" aria-live="off"></div>
