@@ -1,0 +1,102 @@
+# Preguntas de la videoclase (DISENO 5.4v). Formato: estudio/preguntas/castiga.txt
+# A, sin nombrar la jugada para no regalarla; B, los nombres de «Si se complica» en fichas.json
+pasos A | Desarrolla | Avanza | Ataca
+pasos B | Entran en f2 | Rompen con d5 | Te clavan
+
+= Peón f5 | Qh5+ | A3 | Abrió líneas junto a su rey. ¿Por dónde entras?
+- Qh5+ | Jaque, y en la jugada siguiente cobras en e5.
+- dxe4 | Recuperas el peón, pero caballo f6 le cierra el paso a tu dama.
+- Nc3 | Desarrollas, pero con caballo f6 se acaba el jaque.
+- Bxg8 | Cambias tu mejor alfil y dejas pasar el golpe.
+- Nh3 | Sacas una pieza, pero él se cubre con caballo f6.
+
+= El caballo que salta sin mirar | Qxg4 | B1 | El caballo ataca f2. ¿Qué haces?
+- Qxg4 | Nadie lo cuidaba: una pieza de más.
+- Qf3 | Cuidas f2, pero el caballo se podía tomar gratis.
+- Nh3 | Cuidas f2, y el caballo se va sin castigo.
+- Be3 | Tapas la diagonal y dejas escapar el regalo.
+- Bxf7+ | Ganas un peón, pero entregas el alfil. Había un caballo entero.
+
+= La posición del plan | f4 | A2 | Ya desarrollaste. ¿Cuál es el avance del plan?
+- f4 | Atacas e5 y empiezas a abrir la columna f.
+- Nf3 | Buena jugada, pero le tapa el paso a tu peón f.
+- Na4 | Buena: vas por su alfil de c5. El avance queda para después.
+- h3 | Buena y prudente: ya nada salta a g4.
+- Bg5 | Buena: clavas al caballo. Es otro camino.
+
+= Si además se lanza | d4 | B1 | Alfil y caballo miran f2. ¿Cómo lo paras?
+- d4 | Le cierras la diagonal al alfil y ganas el centro.
+- Qd2 | Cuida f2, pero la diagonal sigue abierta.
+- h3 | Echas al caballo, pero entra en f2 y ataca dos piezas.
+- Qf3 | Cuida f2, pero él se enroca tranquilo.
+- Bg3 | Cuida f2, pero mueves otra vez el mismo alfil.
+
+= Caballo g4 | f5 | B1 | Quiere entrar en f2. ¿Te defiendes o sigues?
+- f5 | Sigues: abres el camino de tu dama hacia h5.
+- Nh3 | Cuida f2, pero dama h4 es jaque.
+- Qf3 | Parece que cuida f2, pero el alfil de c5 apoya la entrada.
+- fxe5 | Tomas el peón, pero le das tiempo de sacar el caballo a c6.
+- d4 | Quieres cerrar la diagonal, pero el alfil toma tu peón.
+
+= Si entra | Qh5 | B1 | Ataca tu dama y tu torre. ¿Adónde va la dama?
+- Qh5 | A su rey: amenazas mate en f7.
+- Qf3 | La salvas, pero cae la torre y tu ataque llega tarde.
+- Qe2 | La salvas, pero cae la torre y no amenazas nada grande.
+- Bxf7+ | El rey toma, y pierdes la pieza que apuntaba a f7.
+- Nf3 | Desarrollas, y te toman la dama.
+
+= La pieza que cuidaba | Bxf6 | A3 | La dama se fue a d7. ¿Qué dejó de cuidar?
+- Bxf6 | El caballo de f6. Tomas y le rompes el enroque.
+- Qd2 | Vas hacia h6, pero el caballo se retira a e8.
+- Rf1 | Ayudas al ataque, pero el caballo se retira a e8.
+- a3 | Tranquila: le das tiempo de retirar el caballo.
+- Nh4 | Saltas hacia su rey, pero él rompe con peón d5.
+
+= Alfil g4 | Na4 | B3 | Te clavan el caballo. ¿Qué pieza estorba de verdad? | 1
+- Na4 | El alfil de c5: sin él, ya puedes enrocarte.
+- h3 | Buena: le preguntas al alfil, y él cambia en f3.
+- Bb5 | Buena: ahora tú clavas su caballo de c6.
+- f5 | Ganas espacio, pero caballo d4 ataca a tu caballo clavado.
+- Qe2 | Sigues clavado, y caballo d4 ataca también a la dama.
+
+= Cambia el plan | Nf3 | B2 | Rompió el centro. ¿Cuál es tu nuevo blanco?
+- Nf3 | El peón de e5. Lo atacas y desarrollas.
+- f4 | El plan de antes ya no sirve: el caballo toma en f4.
+- Qf3 | Buena: miras d5 y f7, aunque él se cubre con caballo f6.
+- Qe2 | Buena: también mira e5, aunque la dama sale temprano.
+- Bxd5 | Cambias tu alfil, y su dama queda fuerte en el centro.
+
+= Si no cuenta | Nxe5 | B2 | Cuenta en e5: ¿quién ataca y quién defiende?
+- Nxe5 | Dos atacan y uno defiende: un peón limpio.
+- Rxe5 | El peón correcto con la pieza equivocada: das torre por caballo.
+- h3 | Buena y prudente, pero había un peón gratis.
+- Nbd2 | Desarrollas, y dejas el peón en e5.
+- Bxd5 | Cambias tu alfil, y su dama queda fuerte en el centro.
+
+= Si te clava | h3 | B3 | Te clavan el caballo. ¿Qué le dices al alfil?
+- h3 | Le preguntas: o cambia, o se va.
+- Nxe5 | Tu caballo está clavado: cae tu dama.
+- Nc3 | Buena: desarrollas y atacas el caballo de d5.
+- Nbd2 | Buena: apoyas al caballo clavado.
+- Qe2 | Te mueves, pero la clavada sigue en la misma diagonal.
+
+= Si toma en e4 | Ng5 | A3 | Tu caballo está atacado. ¿Adónde salta?
+- Ng5 | Junto con el alfil, otra vez contra f7.
+- Nxe5 | Dama a5 es jaque, y cae tu caballo.
+- dxe4 | Recuperas el peón, pero se cambian las damas y se enfría todo.
+- Bxf7+ | Un jaque que cuesta el alfil, y tu caballo sigue atacado.
+- O-O | Te enrocas, y te toman el caballo.
+
+= Si toma en e4 | Nxf7 | A3 | No vio tu amenaza. ¿Cómo la cobras?
+- Nxf7 | Tenedor: dama y torre a la vez.
+- Bxf7+ | Jaque y un peón, pero el tenedor era mucho mejor.
+- Nxe4 | Recuperas el peón y dejas pasar el golpe.
+- dxe4 | Recuperas el peón, pero él se enroca y cuida f7.
+- O-O | Te enrocas, él también, y adiós al golpe.
+
+= Persigue al alfil | Nge2 | A1 | Va por tu alfil. ¿Qué haces?
+- Nge2 | Desarrollas sin taparle el paso al peón f.
+- Bb3 | Buena: si te lo cambia, abre una columna para tu torre.
+- a3 | Buena: le preparas una casilla a tu alfil.
+- Nf3 | Buena, pero le tapa el paso a tu peón f.
+- f4 | Un poco pronto: primero te quita el alfil.
