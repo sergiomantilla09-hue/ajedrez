@@ -1,0 +1,67 @@
+> e4 | Ocupa tu parte del centro.
+e4 e5 > Bc4 | Saca una pieza que apunte al punto que solo cuida el rey.
+e4 e5 Bc4 f5 > d3 | Se abrió antes de tiempo. Sostén el centro con calma.
+e4 e5 Bc4 f5 d3 fxe4 > Qh5+ | Abrió líneas junto a su rey. Entra con jaque.
+e4 e5 Bc4 f5 d3 fxe4 Qh5+ g6 > Qxe5+ | Tapó, pero dejó algo suelto. Cobra con jaque.
+e4 e5 Bc4 f5 d3 fxe4 Qh5+ g6 Qxe5+ Qe7 > Qxh8 | Tu dama mira dos cosas. Él solo cuidó una.
+e4 e5 Bc4 Nf6 > d3 | Atacan tu centro. Sostenlo con algo barato.
+e4 e5 Bc4 Nf6 d3 Bc5 > Nc3 | Desarrolla sin taparle el paso al peón que va a avanzar.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 Ng4 > Qxg4 | Atacó con prisa. Mira si alguien cuida lo que saltó.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 d6 > f4 | Todo listo: es la hora del avance que abre líneas.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 d6 f4 exf4 > Bxf4 | Aceptó. Recupera lo tuyo y abre otra diagonal.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 d6 f4 exf4 Bxf4 Ng4 > d4 | Dos piezas miran el mismo punto. Tápale la vista a la más lejana.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 d6 f4 exf4 Bxf4 Ng4 d4 Bb6 > Nf3 | Tienes el centro. Saca una pieza y que todo quede cuidado.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 d6 f4 Bxg1 > Rxg1 | Cambió su mejor pieza. Recupera y quédate con la pareja.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 d6 f4 Ng4 > f5 | Te amenazan. No defiendas: abre camino a tu pieza más fuerte.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 d6 f4 Ng4 f5 Nf2 > Qh5 | Entró a cobrar. Tú apunta a su rey.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 d6 f4 Ng4 f5 Nf2 Qh5 g6 > Qh6 | Tapó el mate. Instálate bien cerca de su rey.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 d6 f4 Ng4 f5 Nf2 Qh5 g6 Qh6 Nxh1 > Bg5 | Se fue lejos a cobrar. Suma otra pieza, con amenaza a la dama.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 d6 f4 Ng4 f5 Nf2 Qh5 g6 Qh6 Nxh1 Bg5 f6 > fxg6 | No te apartes. Abre más líneas con lo que ya avanzaste.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 d6 f4 Ng4 f5 Nf2 Qh5 g6 Qh6 Nxh1 Bg5 f6 fxg6 fxg5 > g7 | Te tomó una pieza. Tu peón más adelantado vale más.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 d6 f4 Ng4 f5 Nf2 Qh5 O-O > Bg5 | El rey se escondió ahí mismo. Suma otra pieza, con amenaza a la dama.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 d6 f4 Ng4 f5 h5 > Nh3 | Tapó a tu dama. Cuida el punto que te ataca.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 O-O > f4 | Su rey ya eligió lado. Abre líneas hacia allá.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 O-O f4 d6 > Nf3 | El avance ya se hizo. Ahora sí, desarrolla por ese lado.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 O-O f4 d6 Nf3 a6 > f5 | Perdió un tiempo. Gana espacio y encierra a una pieza suya.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 O-O f4 d6 Nf3 a6 f5 Nc6 > Bg5 | Quedó libre una buena casilla. Clava al que cuida a su rey.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 O-O f4 d6 Nf3 Nc6 > f5 | Gana espacio y encierra a una pieza suya.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 O-O f4 d6 Nf3 Nc6 f5 Ne7 > Bg5 | Retiró una pieza del centro. Clava al que cuida a su rey.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 O-O f4 d6 Nf3 Nc6 f5 Ne7 Bg5 Qd7 > Bxf6 | Dejó solo al que estaba clavado. Rompe su techo.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 O-O f4 d6 Nf3 Nc6 f5 Ne7 Bg5 Qd7 Bxf6 gxf6 > Qd2 | Su rey quedó sin paredes. Acerca a la más fuerte.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 O-O f4 d6 Nf3 Ng4 > Qe2 | Salta cerca de tu rey. Cuida ese punto y desarrolla.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 O-O f4 d6 Nf3 Ng4 Qe2 Bf2+ > Kf1 | Jaque sin refuerzos. Apártate con calma y mira quién queda atrapado.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 d6 f4 Nc6 > Nf3 | Desarrolla y cuida tu centro.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 d6 f4 Nc6 Nf3 Bg4 > Na4 | Te clavan. Pregúntale a otra pieza: la que no te deja enrocar.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 d6 f4 Nc6 Nf3 Bg4 Na4 O-O > Nxc5 | Haz el cambio que te deja la pareja.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 d6 f4 Nc6 Nf3 Bg4 Na4 O-O Nxc5 dxc5 > O-O | Ya nadie te impide guardar al rey.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 d6 f4 Nc6 Nf3 a6 > Nd5 | Le guardó un escondite a su pieza. Mejora la tuya hacia el centro.
+e4 e5 Bc4 Nf6 d3 Bc5 Nc3 d6 f4 Nc6 Nf3 a6 Nd5 Nxd5 > Bxd5 | Recupera y deja tu pieza más cerca del punto débil.
+e4 e5 Bc4 Nf6 d3 d5 > exd5 | Rompe en el centro. Acepta el cambio.
+e4 e5 Bc4 Nf6 d3 d5 exd5 Nxd5 > Nf3 | El blanco cambió: mira el peón que quedó en su centro.
+e4 e5 Bc4 Nf6 d3 d5 exd5 Nxd5 Nf3 Nc6 > O-O | Antes de atacar, guarda al rey.
+e4 e5 Bc4 Nf6 d3 d5 exd5 Nxd5 Nf3 Nc6 O-O Be7 > Re1 | Suma un atacante más en la columna abierta.
+e4 e5 Bc4 Nf6 d3 d5 exd5 Nxd5 Nf3 Nc6 O-O Be7 Re1 O-O > Nxe5 | Cuenta atacantes y defensores en el centro.
+e4 e5 Bc4 Nf6 d3 d5 exd5 Nxd5 Nf3 Nc6 O-O Be7 Re1 O-O Nxe5 Nxe5 > Rxe5 | Recupera y mira qué más queda atacado.
+e4 e5 Bc4 Nf6 d3 d5 exd5 Nxd5 Nf3 Nc6 O-O Be7 Re1 Bg4 > h3 | Te clavan. Pregúntale a esa pieza qué va a hacer.
+e4 e5 Bc4 Nf6 d3 d5 exd5 Nxd5 Nf3 Nc6 O-O Be7 Re1 Bg4 h3 Bh5 > g4 | Insiste con la clavada. Échala del todo.
+e4 e5 Bc4 Nf6 d3 d5 exd5 Nxd5 Nf3 Nc6 O-O Be7 Re1 Bg4 h3 Bh5 g4 Bg6 > Nxe5 | Ya no hay clavada. Vuelve a contar en el centro.
+e4 e5 Bc4 Nf6 d3 d5 exd5 Nxd5 Nf3 Nc6 O-O Be7 Re1 Bg4 h3 Bh5 g4 Bg6 Nxe5 Nxe5 > Rxe5 | Recupera y quédate con lo ganado.
+e4 e5 Bc4 Nf6 d3 c6 > Nf3 | Prepara su centro. Ataca el suyo mientras desarrollas.
+e4 e5 Bc4 Nf6 d3 c6 Nf3 d5 > Bb3 | Te echan. Da un paso atrás sin perder la diagonal.
+e4 e5 Bc4 Nf6 d3 c6 Nf3 d5 Bb3 dxe4 > Ng5 | Tomó y descuidó otra cosa. Suma un atacante sobre el punto débil.
+e4 e5 Bc4 Nf6 d3 c6 Nf3 d5 Bb3 dxe4 Ng5 Bd6 > Nxf7 | No vio la amenaza. Golpea dos cosas a la vez.
+e4 e5 Bc4 Nf6 d3 c6 Nf3 d5 Bb3 dxe4 Ng5 Be6 > Bxe6 | Tapó bien. Cambia y déjale peones débiles.
+e4 e5 Bc4 Nf6 d3 c6 Nf3 d5 Bb3 dxe4 Ng5 Be6 Bxe6 fxe6 > Nxe4 | Recupera lo que te debe.
+e4 e5 Bc4 Nf6 d3 c6 Nf3 d5 Bb3 Bd6 > exd5 | Se defendió bien. Abre el centro con un cambio.
+e4 e5 Bc4 Nf6 d3 c6 Nf3 d5 Bb3 Bd6 exd5 cxd5 > Bg5 | Clava al que sostiene su centro.
+e4 e5 Bc4 Nc6 > d3 | El orden no importa. Sostén tu centro.
+e4 e5 Bc4 Nc6 d3 Nf6 > Nc3 | Desarrolla sin taparle el paso al peón que va a avanzar.
+e4 e5 Bc4 Nc6 d3 Nf6 Nc3 Na5 > Nge2 | Va por tu pieza. Déjalo, y desarrolla sin tapar a tu peón.
+e4 e5 Bc4 Nc6 d3 Nf6 Nc3 Na5 Nge2 Nxc4 > dxc4 | Recupera. Él gastó muchas jugadas en ese cambio.
+e4 e5 Bc4 Nc6 d3 Nf6 Nc3 Na5 Nge2 Nxc4 dxc4 Be7 > O-O | Antes del avance, guarda al rey.
+e4 e5 Bc4 Nc6 d3 Nf6 Nc3 Bb4 > Ne2 | Te clavan. Sostén con una pieza que no tape a tu peón.
+e4 e5 Bc4 Nc6 d3 Nf6 Nc3 Bb4 Ne2 d6 > O-O | Guarda al rey. Lo demás puede esperar.
+e4 e5 Bc4 Nf6 d3 Be7 > f4 | Juega tranquilo. Haz tú el avance que abre líneas.
+e4 e5 Bc4 Nf6 d3 Be7 f4 exf4 > Bxf4 | Recupera y abre otra diagonal.
+e4 e5 Bc4 Nf6 d3 Be7 f4 exf4 Bxf4 O-O > Nc3 | Desarrolla hacia el centro.
+e4 e5 Bc4 Nf6 d3 Be7 f4 exf4 Bxf4 O-O Nc3 d6 > Nf3 | Una pieza más y podrás guardar al rey.
