@@ -103,7 +103,8 @@ json.dump({i: [PN(x, k) if k == "pn" else DV(x, k) if k == "dv" else [k, x["id"]
 PL = [x for x in PL if isinstance(x["n"], int)]; DS = [x for x in DS if isinstance(x["n"], int)]
 SAL = {"pn": [PN(x, x["n"]) for x in PL], "dv": [DV(x, x["n"]) for x in DS],
        "fn": [[n, "g" + H(f), f] for n, f in FN["g"]], "tb": [[n, "s" + H(f), f] for n, f in FN["s"]]}
+# planes y aperturas: si faltan del nivel, la app completa con los de niveles anteriores (cmExToma)
 for k, m in (("pn", 5), ("dv", 5), ("fn", 5), ("tb", 5)):
-    for n in range(1, 12): c = sum(x[0] == n if k != "dv" else x[0] <= n for x in SAL[k]); assert c >= m, f"nivel {n}: solo {c} de {k}"
+    for n in range(1, 12): c = sum(x[0] == n if k in ("fn", "tb") else x[0] <= n for x in SAL[k]); assert c >= m, f"nivel {n}: solo {c} de {k}"
 json.dump(SAL, open(os.path.join(RAIZ, "examen.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
 print({k: len(v) for k, v in SAL.items()})

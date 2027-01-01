@@ -880,7 +880,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
       pro cuando se ponen más de 4 opciones"). Vale también para las videoclases (5.4w):
       - Son **cinco opciones**, y cada una es una jugada de verdad con la que la sigue («Alfil a g5, luego Ae7»), nunca una frase inventada.
       - La correcta es la mejor de las cinco para Stockfish **y** para Lozza. Cada equivocada pierde al menos 4 puntos de 100 más que la correcta (no se castiga una
-        buena) y como mucho 15 más que la segunda mejor jugada de la posición (nada disparatado), y tiene que llamar la atención a primera vista.
+        buena) y como mucho 15 más que la segunda mejor jugada de la posición, y nunca más de 22 (nada disparatado; al volver a medir se admite 1 punto menos y 3 más, porque los motores bailan), y tiene que llamar la atención a primera vista.
       - Si una posición no da cinco opciones así, **se cambia la posición; no se rellena**.
       - El orden cambia cada vez y la correcta **nunca sale dos veces seguidas en el mismo lugar** (`exOrden`).
       - Lo vigilan `plan/examen.py --comprobar` (`revisa` en `plan/planes.py`, con los dos motores) y la auditoría de pantallas (tramo del examen).
