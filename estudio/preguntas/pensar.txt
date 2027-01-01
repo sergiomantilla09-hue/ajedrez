@@ -12,7 +12,7 @@ pasos A | Amenaza | Jaques y capturas | Ideas | Respuesta | Última mirada
 - d3 | Una sola jugada defiende y abre a tu alfil.
 - Nc3 | Lo cuida sacando una pieza.
 - Ng5 | No lo cuida: cambias amenaza por amenaza contra f7.
-- Nxe5 | Recuperas un peón, pero pierdes el caballo.
+- d4 | Abres el centro: él toma en d4 y el juego se complica.
 - h3 | Una jugada de espera: él toma en e4.
 
 = El peón que no defiende | Qh5 | A2 | Te tomó el caballo. ¿Tienes algún jaque?
@@ -24,21 +24,21 @@ pasos A | Amenaza | Jaques y capturas | Ideas | Respuesta | Última mirada
 
 = Si tapa con g6 | Qxe5 | A2 | Tapó con el peón. ¿Cuál es el siguiente jaque?
 - Qxe5+ | Atacas al rey y a la torre de h8 a la vez.
-- Qxg6+ | También es jaque, pero el peón de h7 toma tu dama.
-- Qe2 | Te retiras con una pieza de menos.
+- Qd1 | Vuelves a casa con una pieza de menos.
+- Qe2 | Atacas el peón de e5 sin jaque, y él lo cuida.
 - Qf3 | Te retiras con una pieza de menos.
-- Bc4 | Él toma tu dama con el peón.
+- Qg4 | Sales del ataque, y su caballo te vuelve a molestar.
 
 = Si el rey camina | Bc4 | A2 | Su rey está en f7. ¿Hay otro jaque?
 - Bc4+ | Otro jaque, y entra una pieza más al ataque.
 - Qh5+ | También es jaque, pero él lo tapa atacando a tu dama.
 - Qd5+ | También es jaque. El alfil ayudaría más.
-- Qf5+ | También es jaque, pero el caballo lo tapa y él se ordena.
+- Nc3 | Sacas una pieza, pero le das tiempo de respirar.
 - d4 | Abres líneas, pero le das tiempo de sacar piezas.
 
 = Una captura que parece locura | Nxe5 | A2 | Tu caballo está clavado contra la dama. ¿Hay una captura? | 4
 - Nxe5 | Dejas la dama, y si la toma es mate.
-- Bxf7+ | Un jaque, pero el rey toma y no sigue nada.
+? Bxf7+ | Un jaque, pero el rey toma y no sigue nada.
 - h3 | Le preguntas al alfil. Sirve, pero había algo mejor.
 - d3 | Defiendes el centro. Tranquila, pero había algo mejor.
 - O-O | Cuidas a tu rey. Tranquila, pero había algo mejor.
@@ -47,14 +47,14 @@ pasos A | Amenaza | Jaques y capturas | Ideas | Respuesta | Última mirada
 - Nd5# | Jaque mate con dos caballos y un alfil.
 - Nxd1 | Recuperas el alfil, pero dejas ir el mate.
 - Kxd1 | Recuperas el alfil, pero dejas ir el mate.
-- Nc6+ | Otro jaque, pero el peón toma tu caballo.
-- Nxg6+ | Otro jaque, pero el peón toma tu caballo.
+- Bb3 | Guardas el alfil y dejas ir el mate.
+- d3 | Abres a tu otro alfil, pero dejas ir el mate.
 
 = El jaque escondido | Nc6 | A2 | Tu dama mira a su rey detrás del caballo. ¿Adónde saltas? | 2
 - Nc6+ | Jaque a la descubierta, y además atacas la dama.
-- Nxf7+ | También es jaque, pero su rey toma el caballo.
+- Ng4+ | También es jaque, pero no atacas a la dama.
 - Ng6+ | También es jaque, y atacas solo la torre.
-- Nc4+ | También es jaque, pero no atacas nada.
+- d4 | Cuidas el caballo y dejas pasar el jaque.
 - Nc3 | Sacas una pieza y dejas pasar el jaque.
 
 = Si defiende el caballo | d3 | A2 | Su caballo de e4 no tiene salida. ¿Cómo lo atacas?
@@ -62,19 +62,19 @@ pasos A | Amenaza | Jaques y capturas | Ideas | Respuesta | Última mirada
 - Nf3 | Te retiras a salvo, pero él también respira.
 - d4 | Cuidas tu caballo, pero él cuida el suyo.
 - Nc3 | Atacas el caballo, y él simplemente lo cambia.
-- f3 | Lo atacas con el peón, pero abres un jaque en h4.
+? f3 | Lo atacas con el peón, pero abres un jaque en h4.
 
 = Una posición tranquila | c3 | A3 | No amenaza nada. Di tu candidata.
 - c3 | Prepara peón d4, para mandar en el centro.
 - d3 | Das salida a tu alfil de c1.
 - O-O | Cuidas a tu rey.
 - Nc3 | Sacas otra pieza.
-- Nxe5 | Regalas el caballo por un peón.
+- h3 | Cuidas la casilla g4 antes de seguir.
 
 = Cambia una cosa | h3 | A3 | La captura en e5 no sirve aquí. ¿Qué otra candidata hay?
 - h3 | Le preguntas al alfil qué piensa hacer.
-- Nxe5 | Él toma con el caballo y defiende a su alfil.
-- Bxf7+ | El rey toma, y te quedas con una pieza de menos.
+? Nxe5 | Él toma con el caballo y defiende a su alfil.
+- Bb5 | Clavas el caballo de c6.
 - d3 | Cuidas el centro. Sirve, pero el alfil sigue cómodo.
 - O-O | Cuidas a tu rey. Sirve, pero el alfil sigue cómodo.
 
@@ -83,18 +83,18 @@ pasos A | Amenaza | Jaques y capturas | Ideas | Respuesta | Última mirada
 - Qe2 | Atacas el caballo, pero él lo defiende o lo salva.
 - b3 | Atacas el caballo, pero él puede retirarse.
 - d3 | Atacas el caballo, pero él puede retirarse.
-- Qxf7+ | Un jaque, pero el rey toma tu dama.
+- d4 | Abres el centro, pero él se queda con la pieza.
 
 = Toma con la dama | Nc3 | A3 | Su dama está en d5. ¿Cómo sacas una pieza atacando?
 - Nc3 | Desarrollas y ella tiene que irse.
 - d4 | Abres el centro, pero ella sigue cómoda.
 - Be2 | Preparas el enroque, pero ella sigue cómoda.
-- Nxe5 | Regalas el caballo: su dama lo toma.
-- Bc4 | La atacas, pero ella toma tu alfil.
+- Qe2 | Presionas el peón de e5, pero él lo cuida.
+- h3 | Cuidas la casilla g4, pero ella sigue cómoda.
 
 = Avanza el peón | Qe2 | A2 | Su peón ataca tu caballo. ¿Tienes que moverlo?
 - Qe2 | No: el peón queda clavado delante de su rey.
 - Nd4 | Va al centro, y su dama ataca el peón de d5.
 - Ne5 | Salta adelante, y su dama ataca el peón de d5.
 - Ng1 | Vuelves a casa y pierdes tiempo.
-- Nh4 | Queda en el borde, y su dama lo toma.
+- Bb5+ | Un jaque, pero tu caballo sigue atacado.

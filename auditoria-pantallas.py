@@ -1,6 +1,6 @@
 # Recorre TODAS las pantallas y ventanas de la app y revisa las reglas de DISENO.md en cada una:
 #   desliza · cortado (botón por debajo del borde) · texto (que se sale de su botón o caja) · emoji (dibujo realista)
-#   · encima (botones montados) · chico (botón de menos de 30 px) · gigante (botón estirado) · lista vacía o sin espacio
+#   · compiten (dos botones principales a la vez) · encima (botones montados) · chico (botón de menos de 30 px) · gigante (botón estirado) · lista vacía o sin espacio
 # También falla si una pantalla no abre, si un botón del recorrido ya no está, no se ve o quedó tapado, si la página da
 # un error, o si la app tiene una ventana o una entrada de menú que este recorrido no visita.
 # Uso: python3 auditoria-pantallas.py [tamaño] [claro|oscuro] [tramo] [carpeta/de/capturas]
@@ -47,6 +47,11 @@ if(!(alto&&alto.matches('.surp'))){const c=alto?alto.querySelector('[data-cab]')
   if(!c||!vis(c)||r.width<36||r.height<36||r.top<0||r.left<0||r.right>W||r.bottom>H)out.push('falta el caballo');
   else{const q=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!q||!c.contains(q))out.push('el caballo está tapado por '+(q?n(q):'nada'));
     if(!getComputedStyle(c).backgroundImage.includes('logo'))out.push('el botón del logo no tiene el caballo')}}
+// jerarquía (DISENO.md 1.5b): una sola acción llena del color principal por pantalla, y las que sacan de la ventana no destacan
+{const d=document.createElement('i');raiz.appendChild(d);d.style.color='var(--pri)';const pri=getComputedStyle(d).color;d.remove();
+const ll=[...raiz.querySelectorAll('button')].filter(e=>{if(getComputedStyle(e).backgroundColor!==pri||!vis(e))return false;const r=e.getBoundingClientRect(),q=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.width>0&&q&&e.contains(q)});
+if(ll.length>1)out.push('compiten '+ll.length+' botones principales: '+ll.slice(0,3).map(n).join(', '));
+for(const e of ll)if(e.matches('.calla,.on,.cur'))out.push('destaca sin ser la acción que sigue '+n(e))}
 // en toda pantalla con tablero se puede volver atrás (DISENO.md 1.12c)
 if(!alto&&!document.body.classList.contains('menu')){const e=document.querySelector('#bAtras'),r=e.getBoundingClientRect(),q=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!vis(e)||r.width<36||r.top<0||r.right>W||!q||!e.contains(q))out.push('falta volver atrás')}
 // listas que se quedaron sin espacio o sin contenido: la ventana abre, pero no hay nada que tocar
@@ -338,7 +343,7 @@ async def t_datos(r):
     for nombre, pgn, debe in (("normal", "1. e4 {[%clk 0:09:59]} e5 2. Nf3 $1 (2. f4 exf4) 2... Nc6 *", "e2e4 e7e5 g1f3 b8c6"), ("español", "1. e4 e5 2. Cf3 Cc6 3. Ab5", "e2e4 e7e5 g1f3 b8c6 f1b5"), ("tablas", "1. e4 e5 ½-½", "e2e4 e7e5"),
         ("varias", '1. e4 e5 1-0\n\n[Event "x"]\n\n1. d4 d5 0-1', "e2e4 e7e5"), ("corona", F % "7k/4P3/8/8/8/8/8/K7 w - - 0 1" + "1. e8N", "e7e8n"), ("al-paso", F % "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2" + "1. exd6 e.p.", "e5d6"), ("señas", "1. e4 e5 2. Ng1f3", "e2e4 e7e5 g1f3")):
         igual("pgn-" + nombre, await r.js("p=>{try{return __fin.lee(p).moves.join(' ')}catch(e){return e.message}}", pgn), debe)
-    igual("pgn-malo", await r.js("()=>{try{return __fin.lee('1. e4 e5 2. Ke3').moves.join(' ')}catch(e){return e.message}}"), "No entiendo la jugada «Ke3» (jugada 3)")
+    igual("pgn-malo", await r.js("()=>{try{return __fin.lee('1. e4 e5 2. Ke3').moves.join(' ')}catch(e){return e.message}}"), "No entiendo la jugada «Ke3» (jugada 2)")
 async def t_aparatos(r):
     """Entrando con el mismo correo, dos aparatos quedan con el mismo avance y ninguno pisa al otro (DISENO.md 5b.4). Google y la nube son de mentira; con NUBE_PRUEBA=http://127.0.0.1:8799 se usa el guardado de verdad (ver nube-avances/prueba.mjs)."""
     nube = {}; boletos = {}; real = os.environ.get("NUBE_PRUEBA"); corta = [False]; yo = f"yo-{time.time_ns()}@x.co"
@@ -582,20 +587,25 @@ async def t_camino(r):
         if mal: r.anota(nombre, [mal])
     await r.js("()=>document.querySelector('#cmSheet').classList.remove('on')")
     for i, nombre, debe in (("trampas-dama", "reto-trampa", "#pzHint"), ("lucena", "reto-final", "#cmRinde"), ("italiana-idea", "reto-linea", ".opb"), ("cuanto-pienso", "reto-guiada", "#cmLec"), ("e-ulvestad", "reto-caminos", "#cmLec"), ("e-colle", "reto-caminos-largo", "#cmLec"), ("examen-1", "examen-partida", "#cmRinde"), ("clavada", "reto-sin-internet", "#cmSheet .coach")):
+        if i == "clavada":  # la partida del examen quedó a medias: abrir otro reto pregunta primero, y dejarla cuenta como fallada (DISENO.md 5.4p)
+            await r.js("i=>{__cm.reto(i)}", i); await r.ver("examen-dejar-por-otro-reto", "#prSheet.on #prSi"); await r.clic("#prSi"); await r.hasta("#cmSheet.on #cmVuelve", 9000); await r.js("()=>document.querySelector('#cmSheet').classList.remove('on')")
         await r.js("i=>{__cm.reto(i)}", i); await r.ver(nombre, debe, 15000, 2600)
 async def t_examen(r):
     # el examen de un nivel (DISENO.md 5.4p): planes, rival que se desvía, finales y partidas, de principio a fin
     abre = {"v": 2, "p": {i: {"ok": 1, "r": 2, "f": 0, "t": 1, "due": 9e12} for i in "e-pensar primero-jaques que-amenaza candidatas e-seguras pieza-suelta ahogado e-castiga trampas-dama trampas-raras revisa e-ulvestad dos-caballos trampas-cg5 gd-idea trampas-gd en-ventaja dos-peones regla-cuadro oposicion rey-delante peon-torre peon-lejano rey-activo doble-caballo clavada descubierto pasillo mate-coz desviacion ensarte".split()}, "r": 1210, "e": {"1": {"pz": 1}}}
     await r.abre({**RAPIDO, "ajedrez-camino": abre}); await r.entra("bEst"); await r.js("()=>__cm.open('examen-1')"); await r.ver("examen-abierto", "#cmReto:not([disabled])")
     E = "()=>__cm.f.cmGet().e[1]"; pulsa = "()=>{document.querySelector('#cmReto').click()}"
+    donde = []  # en qué lugar sale la correcta en cada pregunta: cinco opciones y nunca dos veces seguidas en el mismo (DISENO.md 5.4p)
     async def plan(bien):
         for k in range(3):
-            await r.hasta(f"[data-exop]"); await r.js("b=>document.querySelector(b?'[data-exop=\"0\"]':'[data-exop=\"1\"]').click()", bien); await r.espera(120)
+            await r.hasta("[data-exop]"); o = await r.js("()=>[...document.querySelectorAll('[data-exop]')].map(b=>+b.dataset.exop)"); donde.append(o.index(0))
+            if sorted(o) != [0, 1, 2, 3, 4] or donde[-2:-1] == donde[-1:]: r.anota("examen-plan-opciones", [f"opciones {o}, la correcta ha salido en {donde}"])
+            await r.js("b=>document.querySelector(b?'[data-exop=\"0\"]':'[data-exop=\"1\"]').click()", bien); await r.espera(120)
         await r.hasta("#exSig")
     await r.js(pulsa); await r.ver("examen-plan", "[data-exop]"); await r.casilla("e2", "e4")
     if await r.js("()=>!document.querySelector('[data-exop]')"): r.anota("examen-plan-tablero", ["el tablero se mueve mientras se contesta"])
     await plan(True); await r.ver("examen-plan-bien", "#exSig"); await r.clic("#exSig"); await plan(False); await r.ver("examen-plan-mal", "#exSig"); await r.clic("#exSig")
-    await r.hasta("[data-exop]"); await r.clic("[data-exop]"); await r.hasta("[data-exop]"); await r.clic("[data-exop]"); await r.ver("examen-plan-avance", ".exop.tres")
+    await r.hasta("[data-exop]"); await r.clic("[data-exop]"); await r.hasta("[data-exop]"); await r.clic("[data-exop]"); await r.ver("examen-plan-respuesta", "[data-exop]")
     await r.clic("#bAtras"); await r.ver("examen-pregunta-plan", "#prSheet.on #prSi"); await r.clic("#prNo"); await r.js("()=>__cm.exFin(true)"); await r.espera(3000); await r.js("()=>document.querySelector('#trSheet').classList.remove('on')"); await r.ver("examen-sigue", "#cmSheet.on #cmReto")
     await r.js(pulsa)
     for _ in range(2): await plan(True); await r.clic("#exSig"); await r.espera(500)
@@ -702,14 +712,10 @@ if(!d||d.closest('button,select,[role=button]')!==e)return[];const i=(window.__b
     await r.abre(RAPIDO); dedo = await r.ctx.new_cdp_session(r.pg); await todos("a-punto-inicio"); await r.entra("bAna"); await r.ver("a-punto-analizar", "#pgnIn"); await todos("a-punto-analizar")
     await r.js("()=>{LECCION.abrir('colle')}"); await r.hasta("#l3 [data-a=ver]:not([disabled])", 40000); await todos("a-punto-videoclase")
 async def t_fichas(r):
-    """Para recordar (DISENO.md 5.4v): toda videoclase tiene ficha, todas caben, se tapan y destapan, y «Volver a oírlo» abre ese tramo."""
+    """Para recordar (DISENO.md 5.4v): toda videoclase tiene ficha, todas caben, con los pasos siempre a la vista y sin preguntas en el título, y «Volver a oírlo» abre ese tramo."""
     await r.abre({**RAPIDO, "ajedrez-animadas": {"pensar": 2, "seguras": 2}}); await r.entra("bEst"); await r.js("()=>__cm.open('seguras')"); await r.ver("ficha-leccion", "#cmSheet.on #cmFi"); await r.clic("#cmFi"); await r.ver("ficha", "#fiSheet.on .fips li")
-    await r.clic("#fiPr"); await r.ver("ficha-tapada", "#fiSheet [data-fv]"); m = []
-    if await r.js("()=>document.querySelectorAll('.fips span').length"): m.append("a prueba, los pasos siguen a la vista")
-    await r.clic('[data-fv="2"]')
-    for _ in range(3): await r.clic("#fiPr")
-    await r.ver("ficha-destapada", "#fiSheet .fips li:last-child span")
-    if await r.js("()=>document.querySelectorAll('#fiSheet [data-fv]').length"): m.append("quedó un paso tapado")
+    m = await r.js("async()=>Object.entries(await __fi.data()).flatMap(([k,v])=>v.filter(c=>/[¿?]/.test(c.q)).map(c=>k+': el título pregunta: '+c.q))")
+    if await r.js("()=>[...document.querySelectorAll('.fips li')].some(x=>!x.querySelector('b').textContent||!x.querySelector('small').textContent)"): m.append("un paso no se ve")
     await r.clic('[data-fm="-1"]')
     if "Cómo pensar" not in await r.js("()=>document.querySelector('.fiti').innerText"): m.append("la flecha no llevó a la lección anterior")
     await r.clic("#fiVe"); await r.hasta("#l3 [data-a=sigue]:not([hidden])", 40000); await r.clic("#l3 [data-a=x]"); await r.hasta("#fiSheet.on .fips"); await r.clic("#fiX"); await r.hasta("#cmSheet.on #cmFi")
@@ -718,7 +724,7 @@ async def t_fichas(r):
     await r.js("()=>__cm.open()"); await r.clic('#cmTab [data-v="dia"]'); await r.ver("ficha-tu-dia", '[data-dia="fi"]'); await r.clic('[data-dia="fi"]'); await r.hasta("#fiSheet.on")
     m += await r.js("async()=>{const D=await __fi.data();return(await LECCION.lista()).filter(x=>!D[x.id]).map(x=>x.id+': videoclase sin ficha')}"); r.anota("fichas-pasos", m)
     for k, n in await r.js("async()=>{const D=await __fi.data(),L=await LECCION.lista();for(const k in D)if(!L.some(x=>x.id===k))L.push({id:k});return Object.entries(D).map(([k,v])=>[k,v.length])}"):
-        for i in range(n): await r.js("([k,i])=>__fi.abre(k,i)", [k, i]); await r.ver(f"ficha-{k}-{i + 1}", "#fiSheet.on #fiPr")
+        for i in range(n): await r.js("([k,i])=>__fi.abre(k,i)", [k, i]); await r.ver(f"ficha-{k}-{i + 1}", "#fiSheet.on #fiVe")
 async def t_trofeos(r):
     """Trofeos y premios (DISENO.md 5.4s): la ceremonia sale sola una vez, trae su premio, la vitrina cabe y el tablero ganado se queda puesto."""
     ya = time.time() * 1000; hecho = lambda g: {"ok": 1, "r": 0, "f": 0, "t": ya, "due": ya + 2 * DIA, "g": g, "m": min(g)}
