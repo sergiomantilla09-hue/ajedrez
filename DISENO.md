@@ -1330,6 +1330,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 31-dic: "Tu cuenta": se entra con Google y el avance queda asociado al correo; reemplaza el código entre aparatos (5b.4).
 - 30-dic (v115): "Tus aparatos": los avances del computador y el celular se juntan (5b.4).
 - **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v114).
+- **1-ene-2027** · Videoclase «Castiga los errores de apertura», con negras: 10 capítulos y 18 ejercicios (v140). Los domingos no hay videoclase nueva. En la lista de capítulos se lee el número del que se está viendo.
 - **31-dic-2026** · Toda la app con la estética de la mesa: logo e ícono 3D, trofeos 3D, cristal, madera y un solo acento (1.5, 1.6, 1.8, 1.12b, 5.4s, v139). El editor cabe completo en pantallas bajas.
 - **31-dic-2026** · Inicio nuevo: la mesa de juego en 3D, con el caballo que avanza por niveles (1.8d, v138).
 - **31-dic-2026** · El progreso es el del estudio (5c.2, 5c.5) y los trofeos se ven todos en un mosaico (5.4s). v137.
