@@ -31,6 +31,7 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
 - **Los datos y los programas se piden siempre con la versión** (`DV("archivo.json")`, `src="x.js?v=N"`; `publicar.sh` la sube). El 1-ene-2027 a Sergio no le
   salió «Castiga errores» aunque estaba publicada: la página nueva se abría con la lista de videoclases guardada de la versión anterior, y como la página ya
   decía 140 tampoco avisaba. Un archivo nuevo de datos se pide con `DV`. Lo comprueba `pruebas/actualiza.py`.
+- **Solo un número cuenta como versión nueva**, y sin internet lo que no está guardado falla (`sw.js`): solo las páginas caen en `index.html`. Lo comprueba `pruebas/sin-internet.mjs`.
 - Después de subir, **se comprueba en la dirección pública** que `version.txt` ya diga el
   número nuevo; recién ahí se avisa que está listo.
 
@@ -839,7 +840,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   - **Oro**: sin un error. **Plata**: un error. **Bronce**: dos. **Sin medalla**: tres o más, o si vio la respuesta; ese ejercicio vuelve a salir al
     final. Cuenta cada jugada equivocada y cada pista (una vez por jugada). Las jugadas que "también son buenas" no cuentan como error.
   - Un ejercicio es: un camino del estudio, un ejercicio del tema, una cara de la trampa, una línea o un final (cada intento perdido es un error).
-    La partida comentada es uno solo: cuentan los errores que marca el entrenador.
+    La partida comentada es uno solo: cuentan los errores que marca el entrenador. Si se gana antes de las 20 jugadas
+    sin pasar el límite, se aprueba; unas tablas antes de 10 jugadas la cierran sin aprobar.
   - **El reto se aprueba cuando todos tienen medalla, y vale lo que el más flojo.** Una medalla ganada nunca baja, tampoco al fallar un repaso, y las
     de antes de la v103 se respetan (`cmG` las traduce).
   - **La ficha muestra un solo total** ("7 de 26 hechos", una casilla por ejercicio pintada con su medalla), nunca "x de 26" por cada medalla: Sergio
@@ -1118,7 +1120,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 
 ### 5c.4 Tus errores como ejercicios
 - Las jugadas malas de tus partidas analizadas (y las preguntas de video que fallaste) se vuelven
-  ejercicios: "De tu partida contra Pedro: jugaste Cc3". No cambian tu nivel.
+  ejercicios: "De tu partida contra Pedro: jugaste Cc3". No cambian tu nivel. La jugada sale de la partida analizada, no de la que está en pantalla.
 - Se repasan con las mismas cajas (aciertas: se alejan; fallas: vuelven mañana).
 - Salen mezclados con los ejercicios normales (3 de cada 10 si hay pendientes) y con el botón
   "Practicar mis errores" en Mi progreso.
@@ -1205,6 +1207,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 5. Subir la versión del service worker (`sw.js`) para que el teléfono tome lo nuevo.
 6. `auditoria-horizontal.py` (844×390 y 667×375) de todas las secciones y de un video: todo `OK`
    (regla 1.9).
+6a. `node pruebas/sin-internet.mjs`: abre y vuelve a abrir sin internet (regla 0), la jugada de «Tus errores» y el final de la partida comentada.
 6b. Si se tocaron los videos: `prueba-video-quieto.py` en las cuatro medidas (regla 5.4f).
 7. Anotar el cambio en el "Registro de cambios".
 
@@ -1263,6 +1266,8 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   miraba si uno ya estaba en otra parte. Ahora comprueba que siga siendo su línea, y la flecha de volver está siempre (1.12c).
 
 ---
+- **Sin internet la app abría y a los segundos se borraba sola.** A `version.txt` el service worker contestaba con la página de inicio, la app la
+  tomaba por una versión nueva, borraba lo guardado y se recargaba sin red. Una página de wifi habría hecho lo mismo. Ahora solo vale un número (regla 0).
 
 ## 8. Registro de cambios
 - **17-dic-2026** · Toda jugada mencionada se juega; computador aprovecha el espacio.
@@ -1390,6 +1395,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - **31-dic-2026** · El Álbum pasa a mosaico de 26 láminas con sobres que se abren; «Adivina» pasa a «Estudia su partida» (5.4u, v136).
 - **31-dic-2026** · El nombre de la cuenta y el menú + en la pantalla principal (1.8c, v135).
 - **31-dic-2026** · La app queda publicada en Cloudflare y se enciende el aviso para pasar el progreso (v133).
+- 1-ene-2027 (v148): la app vuelve a abrir sin internet (0); «Tus errores» recuerda la jugada correcta (5c.4) y la partida comentada se cierra aunque acabe pronto (5.4p).
 - 1-ene-2027 (v147): «Para recordar», la ficha con los pasos de cada lección (5.4v).
 - 1-ene-2027 (v146): cuatro pruebas más en el examen de cada nivel (planes, rival que se desvía, finales por ganar y por salvar) y la «Prueba del plan» como última práctica de cada lección (5.4p).
 - 1-ene-2027 (v143): fuera «Tu libro, página…» y los demás datos de origen; regla nueva (2.4a).
