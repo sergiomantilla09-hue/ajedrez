@@ -532,9 +532,11 @@ async def t_progreso(r):
 async def t_hoy(r):
     """El progreso es el del estudio (DISENO.md 5c.2): cada parte de la lección lleva a lo suyo, y ver el video o aprobar una práctica suma."""
     ya = time.time() * 1000; hecho = lambda n: {"ok": 1, "r": 0, "f": 0, "t": ya, "due": ya + 2 * DIA, "g": [3] * n, "m": 3}
-    lee = "()=>({n:document.querySelector('.hoyh b').textContent,ok:document.querySelectorAll('#hoy .ok').length,va:document.querySelector('#hoy .va')&&document.querySelector('#hoy .va').dataset.hoy,b:document.querySelectorAll('#hoy [data-hoy]').length})"
+    lee = "()=>({n:document.querySelector('#hTi b').textContent,ok:document.querySelectorAll('#hoy .ok').length,va:document.querySelector('#hoy .va')&&document.querySelector('#hoy .va').dataset.hoy,b:document.querySelectorAll('#hoy [data-hoy]').length})"
     await r.abre({**avance(), **RAPIDO}); await r.hasta("#hoy .va"); await r.ver("estudio-inicio", "#hoy .va")
     if (x := await r.js(lee)) != {"n": "Cómo pensar", "ok": 0, "va": "0", "b": 4}: r.anota("estudio-inicio-partes", [str(x)])
+    # la ruta del caballo: 11 casillas hasta el rey, cada salto es legal, y el caballo se ve sin tarjetas encima (DISENO.md 1.8d)
+    r.anota("inicio-ruta", await r.js("()=>{const m=[],e=[...document.querySelectorAll('.mesa svg')].find(x=>x.getClientRects().length),n=e.querySelectorAll('polygon,.mpu').length,i=e.querySelector('image').getBoundingClientRect(),c=document.querySelector('#hoy').getBoundingClientRect();if(n!==11)m.push('casillas: '+n);if(i.bottom>c.top+14&&i.right>c.left&&i.left<c.right)m.push('la tarjeta tapa al caballo '+Math.round(i.bottom)+'>'+Math.round(c.top));if(!/inicio.(tarde|dia|noche)/.test(getComputedStyle(document.querySelector('.mesa')).backgroundImage))m.push('falta la mesa');return m}"))
     for k in "123": await r.clic(f'#home [data-hoy="{k}"]'); await r.ver("estudio-parte-" + k, "#cmSheet.on #cmX"); await r.clic("#cmSheet [data-cab]"); await r.hasta("#home.on .hcab")
     await r.clic("#hProg"); await r.clic("#prSig"); await r.ver("estudio-seguir", "#l3 [data-a=ver]:not([disabled])", 40000); await r.clic("#l3 [data-cab]"); await r.hasta("#home.on .hcab")
     # con el video visto y una práctica aprobada, cuentan dos partes; al pasar una parte, el día suma a la racha una sola vez
