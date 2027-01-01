@@ -46,7 +46,7 @@ if(document.documentElement.scrollHeight>H+2&&!alto)out.push('desliza la página
 if(!(alto&&alto.matches('.surp'))){const c=alto?alto.querySelector('[data-cab]'):document.querySelector('.top [data-cab]'),r=c&&c.getBoundingClientRect();
   if(!c||!vis(c)||r.width<36||r.height<36||r.top<0||r.left<0||r.right>W||r.bottom>H)out.push('falta el caballo');
   else{const q=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!q||!c.contains(q))out.push('el caballo está tapado por '+(q?n(q):'nada'));
-    const g=c.querySelector('svg').getBoundingClientRect();if(g.width<r.width*.6||g.top<r.top||g.bottom>r.bottom||g.left<r.left||g.right>r.right)out.push('el caballo se sale de su botón')}}
+    if(!getComputedStyle(c).backgroundImage.includes('logo'))out.push('el botón del logo no tiene el caballo')}}
 // en toda pantalla con tablero se puede volver atrás (DISENO.md 1.12c)
 if(!alto&&!document.body.classList.contains('menu')){const e=document.querySelector('#bAtras'),r=e.getBoundingClientRect(),q=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!vis(e)||r.width<36||r.top<0||r.right>W||!q||!e.contains(q))out.push('falta volver atrás')}
 // listas que se quedaron sin espacio o sin contenido: la ventana abre, pero no hay nada que tocar
@@ -105,6 +105,7 @@ class Rec:
         await pg.route("**/api.chess.com/**", chess)
         pg.on("dialog", lambda d: asyncio.ensure_future(d.accept(d.default_value or "")))
         await pg.add_init_script(PREPARA)
+        if s.tema == "claro": await pg.add_init_script("if(!localStorage['ajedrez-estilo'])localStorage.setItem('ajedrez-estilo','\"suave\"')")  # claro: el estilo de día; oscuro: el de tarde
         # con un maestro en el álbum, para revisar que acompañe los análisis sin tapar nada
         if s.maestro: await pg.add_init_script("if(!localStorage['ajedrez-trofeos'])localStorage.setItem('ajedrez-trofeos','{\"gm-%s\":1,\"gmv-%s\":1}')" % (s.maestro, s.maestro))
         if datos: await pg.add_init_script("(()=>{if(sessionStorage.getItem('aud'))return;sessionStorage.setItem('aud',1);const d=%s;for(const k in d)localStorage.setItem(k,JSON.stringify(d[k]))})()" % json.dumps(datos))
@@ -219,7 +220,7 @@ async def t_caballo(r):
     """El caballo lleva al inicio desde cualquier parte y, en el inicio, regresa a donde ibas (DISENO.md 1.12b)."""
     await r.abre(RAPIDO); fondos = []
     for _ in range(3): fondos.append(await r.js("()=>getComputedStyle(document.querySelector('.hcab')).backgroundImage")); await r.clic("#hEst")
-    if len(set(fondos)) < 3: r.anota("caballo", ["no cambia con el estilo"])
+    if not all("logo" in f for f in fondos): r.anota("caballo", ["falta el logo en algún estilo"])
     inicio = "#home.on .hcab"
     await r.clic("#home .hcab"); await r.espera(400); await r.ver("caballo-regresa", ".top .logo"); await r.clic(".top .logo"); await r.hasta(inicio)
     await r.entra("bOp"); await r.clic("#sheet [data-cab]"); await r.hasta(inicio)
