@@ -587,6 +587,8 @@ async def t_camino(r):
         if mal: r.anota(nombre, [mal])
     await r.js("()=>document.querySelector('#cmSheet').classList.remove('on')")
     for i, nombre, debe in (("trampas-dama", "reto-trampa", "#pzHint"), ("lucena", "reto-final", "#cmRinde"), ("italiana-idea", "reto-linea", ".opb"), ("cuanto-pienso", "reto-guiada", "#cmLec"), ("e-ulvestad", "reto-caminos", "#cmLec"), ("e-colle", "reto-caminos-largo", "#cmLec"), ("examen-1", "examen-partida", "#cmRinde"), ("clavada", "reto-sin-internet", "#cmSheet .coach")):
+        if i == "clavada":  # la partida del examen quedó a medias: abrir otro reto pregunta primero, y dejarla cuenta como fallada (DISENO.md 5.4p)
+            await r.js("i=>{__cm.reto(i)}", i); await r.ver("examen-dejar-por-otro-reto", "#prSheet.on #prSi"); await r.clic("#prSi"); await r.hasta("#cmSheet.on #cmVuelve", 9000); await r.js("()=>document.querySelector('#cmSheet').classList.remove('on')")
         await r.js("i=>{__cm.reto(i)}", i); await r.ver(nombre, debe, 15000, 2600)
 async def t_examen(r):
     # el examen de un nivel (DISENO.md 5.4p): planes, rival que se desvía, finales y partidas, de principio a fin
