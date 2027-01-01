@@ -1011,7 +1011,10 @@ Pedido de Sergio: los videos "a veces van muy rápido", falta "una guía del ord
   `estudio/preguntas.py` lo comprueba y se detiene si algo no cumple.
 - **El lugar de la correcta cambia al azar cada vez** y nunca se repite dos veces seguidas (Sergio: "siento que estás poniendo siempre la a").
 - **Franja del orden** sobre el tablero: las últimas jugadas del camino, numeradas, y la actual marcada. Cada pregunta enseña los **pasos** de la lección y en cuál va, con las palabras de su ficha cuando la tiene (5.4v).
-- **Ritmo** (paleta de la videoclase): «Normal» o «Con calma» (voz un poco más lenta y un respiro al final de cada variante). Las preguntas se pueden apagar ahí mismo.
+- **La voz va a su velocidad normal y la calma viene del silencio** (REGLA de Sergio, 1-ene: más lenta "termina sonando muy robótico... la voz puede ir normal, pero respirando"). Nunca se estira ni se
+  cambia `playbackRate`. Entre una frase y otra la clase respira: cerca de 1 s, 1,4 s después de una jugada, 1,7 s después de una pregunta y 2,2 s al cambiar de variante. `estudio/preguntas.py` busca el
+  silencio real en el audio y guarda los momentos (`aire`); no se graba nada de nuevo. Nunca se detiene con una pieza en movimiento.
+- **Ritmo** (paleta de la videoclase): «Con pausas» (así empieza) o «Seguido». Las preguntas se pueden apagar ahí mismo.
 - Al final, cuántas acertó y «Repasar» solo las que falló. «Seguir» recupera las respuestas de esa vuelta. Empezar desde el principio limpia el resumen y conserva el nivel. Volver a un tramo conserva la vuelta.
 - **La pausa no mueve el audio** (5.4q): se detiene y sigue desde donde iba. Solo al volver a una posición por decisión de la persona cambia la hora.
 - **Hacerlas**: `estudio/preguntas/<id>.txt`, de 12 a 16 preguntas repartidas en toda la clase, de las jugadas que enseñan el plan → `python3 estudio/preguntas.py <id> --ver` (Stockfish mira todas
@@ -1140,7 +1143,7 @@ Pedido de Sergio: al tocar a un gran maestro, saber quién es y qué logró, «c
   listas cortas y numeradas, con las palabras de la clase, una posición del video con flechas y una nota.
 - **Se abre** desde la hoja de la lección («Para recordar»; en el celular, el botón «Ficha» junto a la videoclase), al terminar la videoclase («Ver la ficha para recordar») y en
   Tu día («Tus fichas»). Las flechas pasan por las de las videoclases ya vistas o empezadas.
-- **«Ponte a prueba»** tapa los pasos: se dicen de memoria y se destapan, en orden o tocando uno. No da puntos ni medallas. **«Volver a oírlo»** abre la videoclase y ofrece seguir en ese tramo.
+- **La información está siempre a la vista** (REGLA de Sergio, 1-ene: "destapar, tapar y abrir otra vez no sirve de nada... la idea es que esté la información"). No hay modo de prueba, y el título afirma, no pregunta («Te atacan una pieza: las cuatro curas»). Su único botón, en cristal (1.5b): **«Volver a oírlo»** abre la videoclase y ofrece seguir en ese tramo.
 - **Nunca sale durante un reto ni un examen**. En el examen no se abre; con un reto a medias, pregunta si lo dejas («¿Dejar el reto?») y lo cierra antes de enseñarla. Se comprueba al abrir y al terminar de cargar, incluso desde Refuerzo, «Tus fichas» y el final del video.
 - Datos en `fichas.json`; el formato está en `estudio/fichas.py`. Cada paso lleva una a tres palabras (las usa también el video) y un detalle de 62 letras como mucho. De dos a cinco pasos por lista.
 - **Toda videoclase nueva lleva su ficha** antes de publicarse: se escribe en `fichas.json` y se corre `python3 estudio/fichas.py` (falla si falta una, si el tramo ya no existe o si no cabe),
@@ -1502,11 +1505,12 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 1-ene-2027 (v149): «Cómo pensar», «Piezas seguras» y «Castiga errores» con preguntas, franja del orden de las jugadas y ritmo con calma (5.4w).
 - 1-ene-2027 (v151): las preguntas de «Planes» del examen y de la prueba del plan, rehechas: cinco opciones de verdad medidas con Stockfish y Lozza, y la correcta nunca dos veces seguidas en el mismo lugar (5.4p).
 - 1-ene-2027 (v151): las preguntas de las videoclases, sin opciones absurdas: cada una cotejada con Stockfish y Lozza, y la correcta cambia de lugar al azar (5.4w).
+- 1-ene-2027 (v151): en las videoclases la voz vuelve a su velocidad normal y la clase respira entre frases; «Ritmo» dice «Con pausas» o «Seguido» (5.4w).
 - 1-ene-2027 (v143): fuera «Tu libro, página…» y los demás datos de origen; regla nueva (2.4a).
 - 1-ene-2027: reparto de trabajo entre Claude y Codex, y regla de los tableros dibujados (0.3). Solo reglas, la app no cambia.
-- 1-ene-2027 · Examen entre aparatos, confirmación de salida, fichas bloqueadas, un fallo por intento y resumen por vuelta de videoclase.
-
+- 1-ene-2027 (v151): examen entre aparatos, confirmación de salida, fichas bloqueadas, un fallo por intento y resumen por vuelta de videoclase.
 - 1-ene-2027 (v151): jerarquía de botones, colores y textos en toda la app (1.5b).
+- 1-ene-2027 (v151): la ficha «Para recordar» solo muestra los pasos, sin «Ponte a prueba» y con títulos que afirman (5.4v).
 
 ## 9. Pendientes
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.
