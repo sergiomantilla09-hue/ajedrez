@@ -841,20 +841,29 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
     escalón siguiente, pero no el que viene después, sin aprobarlo.
   - **Pruebas del examen** (pedidas por Sergio, 1-ene-2027: "hagamos esto"; `CMEP`, `cmExJuega`, `cmExPone`). Van en orden y por partes, en varios
     días; cada una se cierra en cuanto alcanza, y si ya no alcanza se cae el examen entero y se vuelve a empezar **con otras posiciones** (`E.u`):
-    - **Planes, 4 de 5**: posición nueva; tu plan, el del rival y el avance de peón. Solo cuenta si las tres están bien. Stockfish se ve al final.
+    - **Planes, 4 de 5**: posición nueva y tres preguntas: qué quiere hacer tu rival (lo que jugaría si le tocara), cuál es tu mejor plan y qué te responde. Solo cuenta si las tres
+      están bien. Stockfish se ve al final.
+    - **Preguntas con opciones** (Sergio, 1-ene-2027: "hay opciones loquísimas… coteja con Stockfish, él es quien orienta, él y el otro motor"; "siempre es más
+      pro cuando se ponen más de 4 opciones"). Vale también para las videoclases (5.4w):
+      - Son **cinco opciones**, y cada una es una jugada de verdad con la que la sigue («Alfil a g5, luego Ae7»), nunca una frase inventada.
+      - La correcta es la mejor de las cinco para Stockfish **y** para Lozza. Cada equivocada pierde al menos 4 puntos de 100 más que la correcta (no se castiga una
+        buena) y como mucho 15 más que la segunda mejor jugada de la posición (nada disparatado), y tiene que llamar la atención a primera vista.
+      - Si una posición no da cinco opciones así, **se cambia la posición; no se rellena**.
+      - El orden cambia cada vez y la correcta **nunca sale dos veces seguidas en el mismo lugar** (`exOrden`).
+      - Lo vigilan `plan/examen.py --comprobar` (`revisa` en `plan/planes.py`, con los dos motores) y la auditoría de pantallas (tramo del examen).
     - **Rival que se desvía, 4 de 5**: la máquina del examen juega una jugada sana (pierde 1,1 como mucho) que no está en ninguna línea de la app
       (`cmDesvia`). Se aprueba si en la jugada 15 no estás peor por más de un peón (`cmDvPaso`, profundidad 18).
     - **Finales: ganar 4 de 5 y salvar 2 de 5** contra la máquina del nivel siguiente, con las reglas de los retos de finales.
     - Sin pistas ni deshacer. Salir de una prueba empezada pregunta antes, porque cuenta como fallada.
-    - Datos: `examen.json`, que arma `plan/examen.py`. Los planes se escriben en `plan/examen.txt` y las aperturas, en la tabla `AP`. Con
-      `--comprobar`, Stockfish exige que el avance bueno pierda 0,35 como mucho y cada uno de los malos, al menos 0,36 más.
+    - Datos: `examen.json`, que arma `plan/examen.py`. Los planes están en `plan/planes.json` (se buscan con `plan/planes.py`) y las aperturas, en la tabla `AP`.
     - Los finales salen de partidas entre niveles (`node plan/finales.js`: `busca`, `mide`, `reparte`). Cada uno se juega 12 veces, a 1300, 1700 y 2200,
       y se reparten de fácil a difícil: del 92 % de aciertos en el nivel 1 al 33 % en el 11 al ganar, y del 88 % al 27 % al salvar.
   - **Prueba del plan, última práctica de cada lección** (elegida por Sergio, 1-ene-2027: "Actividad 5 y también examen"; tipo `pa`, `cmPrueba`):
     lo mismo del examen, en corto y **con posiciones del tema de esa lección**: tres planes y una o dos pruebas para jugar. Cada prueba es un ejercicio con su
     medalla: en los planes, cada respuesta equivocada es un error; en las que se juegan, cada intento perdido. El rival es la máquina del examen de ese nivel.
-    - **Toda lección nueva la lleva.** Antes de publicar su videoclase se agrega su bloque a `plan/actividades.txt`: `== id`, tres líneas `plan |` y una o
-      dos entre `desvio |` (aperturas), `gana |` y `salva |` (lo demás), según su tema. Después, en orden: `python3 plan/examen.py --comprobar` y
+    - **Toda lección nueva la lleva.** Antes de publicar su videoclase: (1) sus aperturas van en `BASE` de `plan/planes.py` y se buscan tres posiciones
+      (`python3 plan/planes.py <id> salida.jsonl 600`), que se leen y se copian a `plan/planes.json`; (2) se agrega su bloque a `plan/actividades.txt`: `== id` y una o
+      dos líneas entre `desvio |` (aperturas), `gana |` y `salva |` (lo demás), según su tema; (3) en orden, `python3 plan/examen.py --comprobar` y
       `python3 plan/construir.py`. Ninguna posición se repite con el examen ni con otra lección; el programa se detiene si pasa.
     - En teléfonos bajos, la ficha quita el cuadro del artista desde cuatro o cinco prácticas para que todas quepan (`.cmfe.n4` a `.n7`).
     - Aparece en cuanto la lección tiene otra práctica. Ya están las nueve del nivel 1, Italiana, Colle y Petrov y Philidor.

@@ -588,14 +588,17 @@ async def t_examen(r):
     abre = {"v": 2, "p": {i: {"ok": 1, "r": 2, "f": 0, "t": 1, "due": 9e12} for i in "e-pensar primero-jaques que-amenaza candidatas e-seguras pieza-suelta ahogado e-castiga trampas-dama trampas-raras revisa e-ulvestad dos-caballos trampas-cg5 gd-idea trampas-gd en-ventaja dos-peones regla-cuadro oposicion rey-delante peon-torre peon-lejano rey-activo doble-caballo clavada descubierto pasillo mate-coz desviacion ensarte".split()}, "r": 1210, "e": {"1": {"pz": 1}}}
     await r.abre({**RAPIDO, "ajedrez-camino": abre}); await r.entra("bEst"); await r.js("()=>__cm.open('examen-1')"); await r.ver("examen-abierto", "#cmReto:not([disabled])")
     E = "()=>__cm.f.cmGet().e[1]"; pulsa = "()=>{document.querySelector('#cmReto').click()}"
+    donde = []  # en qué lugar sale la correcta en cada pregunta: cinco opciones y nunca dos veces seguidas en el mismo (DISENO.md 5.4p)
     async def plan(bien):
         for k in range(3):
-            await r.hasta(f"[data-exop]"); await r.js("b=>document.querySelector(b?'[data-exop=\"0\"]':'[data-exop=\"1\"]').click()", bien); await r.espera(120)
+            await r.hasta("[data-exop]"); o = await r.js("()=>[...document.querySelectorAll('[data-exop]')].map(b=>+b.dataset.exop)"); donde.append(o.index(0))
+            if sorted(o) != [0, 1, 2, 3, 4] or donde[-2:-1] == donde[-1:]: r.anota("examen-plan-opciones", [f"opciones {o}, la correcta ha salido en {donde}"])
+            await r.js("b=>document.querySelector(b?'[data-exop=\"0\"]':'[data-exop=\"1\"]').click()", bien); await r.espera(120)
         await r.hasta("#exSig")
     await r.js(pulsa); await r.ver("examen-plan", "[data-exop]"); await r.casilla("e2", "e4")
     if await r.js("()=>!document.querySelector('[data-exop]')"): r.anota("examen-plan-tablero", ["el tablero se mueve mientras se contesta"])
     await plan(True); await r.ver("examen-plan-bien", "#exSig"); await r.clic("#exSig"); await plan(False); await r.ver("examen-plan-mal", "#exSig"); await r.clic("#exSig")
-    await r.hasta("[data-exop]"); await r.clic("[data-exop]"); await r.hasta("[data-exop]"); await r.clic("[data-exop]"); await r.ver("examen-plan-avance", ".exop.tres")
+    await r.hasta("[data-exop]"); await r.clic("[data-exop]"); await r.hasta("[data-exop]"); await r.clic("[data-exop]"); await r.ver("examen-plan-respuesta", "[data-exop]")
     await r.clic("#bAtras"); await r.ver("examen-pregunta-plan", "#prSheet.on #prSi"); await r.clic("#prNo"); await r.js("()=>__cm.exFin(true)"); await r.espera(3000); await r.js("()=>document.querySelector('#trSheet').classList.remove('on')"); await r.ver("examen-sigue", "#cmSheet.on #cmReto")
     await r.js(pulsa)
     for _ in range(2): await plan(True); await r.clic("#exSig"); await r.espera(500)
