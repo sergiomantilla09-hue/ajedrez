@@ -1269,6 +1269,8 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - Gráfica estirada en computador y partidas cortas → regla 1.4.
 - **Una jugada aparecía en otro tablero** si se tocaba muy rápido: la respuesta del rival llegaba tarde, a la partida nueva. Todo lo que espera (motor, `setTimeout`)
   guarda `nPart` al empezar y solo mueve si no cambió; los ejercicios que se bajan usan `pzN` (v150).
+  Lo mismo al pintar un instante después de abrir (`requestAnimationFrame`): la hoja puede ser ya otra, así que se comprueba
+  que la lista siga ahí («Mi progreso», v150).
 - Pantalla "tildada": la voz natural esperaba sin límite y el cálculo de brillantes congelaba
   casi 1 s → sección 4.
 - La voz natural no arrancaba: su proceso buscaba el archivo en la carpeta equivocada → los

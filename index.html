@@ -4987,7 +4987,7 @@ async function progOpen(){try{await Promise.all([cmData(),lecData().catch(()=>LA
   ${due?`<button class="btn" id="prRep">${IC.play}Repasar ahora (${due})</button>`:""}</div>
   <div class="prb" data-p="rep"><p class="prp">Toca una apertura: <i class="cdot w"></i>la juegas con blancas, <i class="cdot b"></i>con negras, otra vez para quitarla. Sorpresa y los videos la prefieren.</p>
   <div class="prrep"></div></div></div>`;
-  const rpPinta=()=>{const r=repGet();pgGrid(sh.querySelector(".prrep"),repFams().map(n=>`<button data-rep="${esc(n)}" class="${r[n]?"on":""}">${r[n]?`<i class="cdot ${r[n]}"></i>`:""}<span class="elip">${esc(n)}</span></button>`),"rep",2)};PG.rep=0;requestAnimationFrame(rpPinta);
+  const rpPinta=()=>{const r=repGet(),el=sh.querySelector(".prrep");if(el)pgGrid(el,repFams().map(n=>`<button data-rep="${esc(n)}" class="${r[n]?"on":""}">${r[n]?`<i class="cdot ${r[n]}"></i>`:""}<span class="elip">${esc(n)}</span></button>`),"rep",2)};PG.rep=0;requestAnimationFrame(rpPinta);
   sh.querySelector("#prTab").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;snd("tap");sh.querySelectorAll("#prTab button").forEach(x=>x.classList.toggle("on",x===b));sh.querySelectorAll(".prb").forEach(x=>x.classList.toggle("on",x.dataset.p===b.dataset.v))};
   sh.classList.add("on");snd("tap");
   sh.querySelector("#prX").onclick=()=>sh.classList.remove("on");sh.onclick=e=>{if(e.target===sh)sh.classList.remove("on");const b=e.target.closest("[data-rep]");
