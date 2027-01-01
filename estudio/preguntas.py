@@ -1,8 +1,8 @@
 # Preguntas dentro de la videoclase (DISENO 5.4w), sin tocar la voz: la clase se detiene justo antes de la frase que dice la jugada.
 # Uso: python estudio/preguntas.py <id> -> animadas/preguntas-<id>.json   (--ver: lo que dice Stockfish de cada opción)
-# Se corre después de publicar.py. Textos: preguntas/<id>.txt («= variante | jugada | paso | pregunta | n»: con n, se detiene n frases antes, si la voz ya da pistas). Stockfish mira TODAS las jugadas posibles: así la clase puede contestar a cualquiera que se toque o se escriba.
+# Se corre después de publicar.py. Textos: preguntas/<id>.txt («= variante | jugada | paso | pregunta | n»: con n, se detiene n frases antes, si la voz ya da pistas). «?» en vez de «-» marca la tentación: el error que la gente sí comete. Stockfish mira TODAS las jugadas posibles: así la clase puede contestar a cualquiera que se toque o se escriba.
 #  j = {jugada: [nombre, puntos de 100 que pierde frente a la mejor, mejor respuesta del rival, su nombre]}
-import glob, json, math, os, sys, chess, chess.engine
+import glob, json, math, os, re, subprocess, sys, chess, chess.engine
 from concurrent.futures import ThreadPoolExecutor
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(AQUI); HONDO = 14; IGUAL = 5
 ESP = str.maketrans("KQRBN", "RDTAC"); esp = lambda s: s if s[0] == "O" else s.translate(ESP)
@@ -14,7 +14,9 @@ def lee(f):
         if not l or l[0] == "#": continue
         if l.startswith("pasos "): k, *p = [x.strip() for x in l[6:].split("|")]; P[k] = p
         elif l[0] == "=": n, m, p, t, *x = [x.strip() for x in l[1:].split("|")]; Q.append({"x": int(x[0]) if x else 0, "n": n, "m": m, "p": p, "q": t, "o": []})
-        else: Q[-1]["o"].append([x.strip() for x in l[1:].split("|", 1)])
+        else:
+            if l[0] == "?": Q[-1]["te"] = Q[-1].get("te", []) + [l[1:].split("|")[0].strip()]
+            Q[-1]["o"].append([x.strip() for x in l[1:].split("|", 1)])
     return P, Q
 def antes_de(i, D):
     """Las jugadas que llevan a cada variante, del guion: así el hilo de jugadas empieza siempre en la primera."""
@@ -35,6 +37,29 @@ def mira(x):
     for m, (v, pv) in V.items():
         s = b.san(m); b.push(m); J[m.uci()] = [esp(s), round(gana(top) - gana(v)), pv[1].uci() if len(pv) > 1 else "", esp(b.san(pv[1])) if len(pv) > 1 else ""]; b.pop()
     return J
+def lozza(x):
+    """Segunda opinión: cuántos puntos de 100 pierde cada opción frente a la mejor de las cinco, según Lozza."""
+    f, L = x; b = chess.Board(f); V = {}
+    def vale(b): # para quien mueve
+        if b.is_game_over(): return 0 if b.is_checkmate() else 50
+        if b.legal_moves.count() == 1: b.push(next(iter(b.legal_moves))); v = 100 - vale(b); b.pop(); return v # Lozza no da nota si solo hay una jugada
+        r = subprocess.run(["node", os.path.join(RAIZ, "lozza.js"), "ucinewgame", "position fen " + b.fen(), "go depth 13"], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60).stdout
+        k, v = (re.findall(r"score (cp|mate) (-?\d+)", r) or [("cp", re.findall(r"bound (-?\d+)", r)[-1])])[-1]; v = int(v); return gana((1 if v >= 0 else -1) * (10000 - abs(v)) if k == "mate" else v)
+    for u in L: b.push_uci(u); V[u] = 100 - vale(b); b.pop()
+    return {u: round(max(V.values()) - v) for u, v in V.items()}
+def raras(f, J, plan, tenta, opciones, Z):
+    """Ninguna opción absurda (DISENO 5.4w): cerca de la segunda mejor o entre las ocho mejores; una sola «tentación» (línea con ?) puede perder más."""
+    O = sorted(J, key=lambda u: J[u][1]); otra = min(J[u][1] for u in J if u != plan); M = []
+    if len(tenta) > 1: M.append("una sola tentación por pregunta")
+    for u in opciones:
+        if u == plan: continue
+        if u not in tenta and J[u][1] > otra + 15 and O.index(u) >= 8: M.append(f"{J[u][0]} es una opción rara: pierde {J[u][1]} y es la número {O.index(u) + 1} de {len(O)}")
+        if u not in tenta and Z[u] > J[u][1] + 40: M.append(f"a Lozza {J[u][0]} le parece mucho peor: pierde {Z[u]}, y {J[u][1]} según Stockfish")
+    if Z[plan] > 8: # los dos motores no coinciden: decide Stockfish, mirando mucho más lejos
+        b = chess.Board(f); y = b.turn; e = chess.engine.SimpleEngine.popen_uci(["node", os.path.join(RAIZ, "stockfish-19-lite-single.js")], timeout=60); v = [e.analyse(b, chess.engine.Limit(depth=18), root_moves=m)["score"].pov(y).score(mate_score=10000) for m in (None, [chess.Move.from_uci(plan)])]; e.quit(); d = round(gana(v[0]) - gana(v[1]))
+        if d > IGUAL: M.append(f"ni a Lozza ni a Stockfish les convence la del plan, {J[plan][0]}: pierde {Z[plan]} y {d}")
+        else: print(f"  nota: Lozza prefiere otra en vez de {J[plan][0]} (-{Z[plan]}); Stockfish, a 18 de profundidad, la da por buena (-{d})")
+    return M
 def main(i, ver):
     P, Q = lee(os.path.join(AQUI, "preguntas", i + ".txt")); f = [x for x in glob.glob(os.path.join(RAIZ, "animadas", i + "-*.json"))]; D = json.load(open(f[0])); mal = []; S = []
     for q in Q:
@@ -55,16 +80,17 @@ def main(i, ver):
         antes = s["mov"][k - 1][0] if k else s["t"]; V = D["voz"]; w = max(i for i, v in enumerate(V) if v[0] <= t) - q["x"]; c = V[w][0] - .04
         if c < antes + .01: mal.append(f"{q['n']} {q['m']}: la voz dice esta jugada en la misma frase que la anterior; hay que elegir otra")
         if ver: print(f"{q['n']} {q['m']}: … {V[w-2][2]} {V[w-1][2]} ‖ {V[w][2]} {V[w + 1][2] if w + 1 < len(V) else ''}")
-        S.append({"t": round(c, 2), "u": u, "s": q["n"], "p": q["p"], "q": q["q"], "f": b.fen(), "o": [[b.parse_san(a).uci(), x] for a, x in q["o"]]})
+        S.append({"t": round(c, 2), "u": u, "s": q["n"], "p": q["p"], "q": q["q"], "f": b.fen(), "te": [b.parse_san(a).uci() for a in q.get("te", [])], "o": [[b.parse_san(a).uci(), x] for a, x in q["o"]]})
     F = os.path.join(RAIZ, "animadas", f"preguntas-{i}.json"); ya = {q["f"]: q["j"] for q in json.load(open(F))["q"]} if os.path.exists(F) else {}; falta = [(q["f"], q["u"]) for q in S if q["f"] not in ya] # solo se mira lo nuevo
     with ThreadPoolExecutor(os.cpu_count() or 2) as p:
         ya.update(zip([f for f, _ in falta], p.map(mira, falta)))
-    for q in S:
-            q["j"] = J = ya[q["f"]]; f0 = q["f"]; base = J[q["u"]][1]
+    with ThreadPoolExecutor(os.cpu_count() or 2) as p: ZZ = list(p.map(lozza, [(q["f"], [o[0] for o in q["o"]]) for q in S]))
+    for q, Z in zip(S, ZZ):
+            mal += [f"{q['s']}: {m}" for m in raras(q["f"], ya[q["f"]], q["u"], q.pop("te"), [o[0] for o in q["o"]], Z)]; q["j"] = J = ya[q["f"]]; f0 = q["f"]; base = J[q["u"]][1]
             if base > IGUAL: mal.append(f"{q['s']}: la jugada del plan {J[q['u']][0]} pierde {base}")
             if ver: print(f"\n{q['t']:7.2f} {q['s']} · {f0}\n  mejores: " + ", ".join(f"{v[0]} {v[1]}" for v in sorted(J.values(), key=lambda v: v[1])[:5]))
             for u, x in q["o"]:
-                if ver: print(f"  {J[u][0]:7} -{J[u][1]:3} {J[u][3]:7} | {x}")
+                if ver: print(f"  {J[u][0]:7} -{J[u][1]:3} {J[u][3]:7} L-{Z[u]:3} | {x}")
     S.sort(key=lambda q: q["t"])
     if mal: print("\n".join(mal)); sys.exit(1)
     X = antes_de(i, D); I = os.path.join(RAIZ, "animadas", "indice.json"); N = json.load(open(I))
