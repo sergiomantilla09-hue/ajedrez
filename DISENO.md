@@ -85,8 +85,8 @@ Codex está para lo que hace mejor o más rápido, o para no gastar cupo de Clau
 
 - **Lo corto lo hace quien ya está en eso**: si explicar el encargo cuesta más que hacerlo, no se pasa.
 - **Nadie repite el trabajo del otro.** Un encargo lleva qué se quiere, qué archivos toca y cómo se comprueba. Si Codex falla dos veces en lo mismo, lo toma Claude.
-- **Cupo de Codex**: se mira antes y después de cada encargo. Al llegar al 80 % de la semana se le avisa a Sergio. No se compran créditos. Cada imagen de más se pregunta.
-- **La tabla se corrige con lo que se mida.** Hasta hoy solo se ha probado con una imagen (3 minutos, 2 % del cupo de 5 horas); lo demás es el reparto de partida.
+- **A Sergio se le muestran resultados, no gastos** (regla suya, 1-ene-2027). El cupo lo vigila Claude sin contárselo; solo se le avisa si se acaba y frena el trabajo. No se compran créditos.
+- **La tabla se corrige con lo que se mida.** Hasta hoy solo se ha probado con una imagen; lo demás es el reparto de partida.
 - **Tableros en dibujos**: h1 es blanca y hay 8 por 8 casillas. Se cuentan las columnas y se mira la esquina ampliada antes de mostrar la imagen. Si la posición importa, va el tablero real, no el dibujado.
 
 ## 1. Pantallas: celular y computador
