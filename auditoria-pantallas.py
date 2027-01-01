@@ -12,7 +12,7 @@ import asyncio, base64, contextlib, hashlib, re, subprocess, time, sys, os, json
 from playwright.async_api import async_playwright
 AQUI = os.path.dirname(os.path.abspath(__file__))
 # (ancho, alto, borde de arriba, borde de abajo): la app instalada usa toda la pantalla y respeta esos bordes
-TAM = {"iphone": (390, 844, 47, 34), "se": (375, 667, 20, 0), "mini": (375, 812, 50, 34), "max": (430, 932, 59, 34), "pc": (1440, 900, 0, 0)}
+TAM = {"chrome": (390, 674, 0, 0), "iphone": (390, 844, 47, 34), "se": (375, 667, 20, 0), "mini": (375, 812, 50, 34), "max": (430, 932, 59, 34), "pc": (1440, 900, 0, 0)}
 FUENTE = os.environ.get("MANROPE")  # .woff2 de Manrope si no hay internet (sin ella los anchos no son los reales)
 PGN = '[White "Sergio"]\n[Black "Rival con nombre largo"]\n[WhiteElo "1180"]\n[BlackElo "1204"]\n[Result "0-1"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 4. Nxe5 Qg5 5. Nxf7 Qxg2 6. Rf1 Qxe4+ 7. Be2 Nf3# 0-1'
 REVISA = r"""()=>{
@@ -193,8 +193,8 @@ async def t_jugar(r):
     await r.clic("#hMenu"); await r.clic(".tabs #bInicio"); await r.espera(400); await r.hasta("#home.on #hMenu", tocar=True)
     await r.clic("#hMenu"); await r.clic(".tabs #bOp"); await r.hasta("#sheet.on"); await r.clic("#sheet .shh .close"); await r.hasta("#home.on #hMenu", tocar=True)
     for e in ("suave", "noche"): await r.clic("#hEst"); await r.ver("inicio-estilo-" + e, "#home.on.home")
-    await r.clic("#hEst"); await r.clic("#hProg"); await r.ver("progreso-vacio", "#prSheet .prk")
-    for v in ("ape", "rep"): await r.clic(f'#prTab [data-v="{v}"]'); await r.ver("progreso-vacio-" + v, f'#prSheet .prb.on[data-p="{v}"]')
+    await r.clic("#hEst"); await r.clic("#hProg"); await r.ver("progreso-vacio", "#prSheet .prni")
+    for v in ("res", "ape", "rep"): await r.clic(f'#prTab [data-v="{v}"]'); await r.ver("progreso-vacio-" + v, f'#prSheet .prb.on[data-p="{v}"]')
     await r.clic("#prX")
     await r.entra("bReset"); await r.ver("jugar", "#rivSeg")
     if await r.hay("#bMenu"): await r.clic("#bMenu"); await r.ver("menu", ".tabs .mb"); await r.fuera_del_menu()
@@ -246,8 +246,8 @@ async def t_equis(r):
     # un video vuelve a la ventana donde se tocó, y esa ventana todavía sabe volver al inicio
     for go, b, hoja, x in (("cas", "#bCasVid", "#casSheet", "#casClose"), ("cas", "#bCelVid", "#casSheet", "#casClose"), ("bOp", "#bVcR", "#sheet", "#shClose")):
         await r.entra(go); await r.clic(b); await r.hasta("#vc.on", 15000); await r.clic("#vcX"); await queda("video-" + b[1:], hoja + ".on " + x, "#vc.on"); await r.clic(x); await queda("video-inicio-" + b[1:], inicio)
-    await r.clic('#home [data-hoy="vid"]'); await r.hasta("#vc.on", 15000); await r.clic("#vcX"); await queda("hoy-video", inicio)
-    await r.clic("#hProg"); await r.clic("#prMom"); await r.hasta("#vc.on", 15000); await r.clic("#vcX"); await queda("momentos", "#prSheet.on #prX"); await r.clic("#prX"); await queda("progreso", inicio, ".sheet.on")
+    await r.clic('#home [data-hoy="0"]'); await r.hasta("#l3 [data-a=ver]:not([disabled])", 40000); await r.clic("#l3 [data-a=x]"); await queda("hoy-video", "#cmSheet.on #cmVerE", "#l3"); await r.clic("#cmX"); await r.clic("#cmX") if await r.hay("#cmSheet.on #cmX") else None; await queda("hoy-video-inicio", inicio, ".sheet.on")
+    await r.clic("#hProg"); await r.clic('#prTab [data-v="res"]'); await r.clic("#prMom"); await r.hasta("#vc.on", 15000); await r.clic("#vcX"); await queda("momentos", "#prSheet.on #prX"); await r.clic("#prX"); await queda("progreso", inicio, ".sheet.on")
     # Estudiar: por donde se bajó se sube, también después de un video
     await r.entra("bEst"); await r.hasta("#cmSheet .cmesc"); await r.clic('[data-niv="2"]'); await r.js("()=>document.querySelector('.cmesc [data-es=colle]').click()"); await r.hasta("#cmVerE")
     await r.clic("#cmVerE"); await r.hasta("#l3 [data-a=ver]:not([disabled])", 40000); await r.clic("#l3 [data-a=x]"); await queda("videoclase", "#cmSheet.on #cmVerE", "#l3")
@@ -308,7 +308,7 @@ async def t_esc(r):
     await va("en-el-inicio", inicio)
     await r.clic("#hMenu"); await va("menu-del-inicio", (inicio, "body.menu"))
     await r.clic("#hMenu"); await r.clic("#home .hcab"); await r.espera(400); await r.hasta("#bMenu,#rivSeg"); r.anota("caballo-con-menu", ["quedó abierto el menú"] if await r.js("()=>document.body.classList.contains('menu')") else []); await r.clic(".top .logo"); await r.hasta(inicio)
-    await r.clic("#hProg"); await r.clic("#prMom"); await r.hasta("#vc.on", 15000); await va("video", ("#prSheet.on #prX", "#vc.on"), inicio)
+    await r.clic("#hProg"); await r.clic('#prTab [data-v="res"]'); await r.clic("#prMom"); await r.hasta("#vc.on", 15000); await va("video", ("#prSheet.on #prX", "#vc.on"), inicio)
     await r.entra("bEst"); await r.hasta("#cmSheet .cmesc"); await r.clic('[data-niv="2"]'); await r.js("()=>document.querySelector('.cmesc [data-es=colle]').click()"); await r.clic("#cmVerE")
     await r.hasta("#l3 [data-a=ver]:not([disabled])", 40000); await r.clic("#l3 [data-a=lista]"); await va("videoclase", ("#l3 [data-a=ver]", "#l3 .ct-m.on"), ("#cmVerE", "#l3"), "#cmSheet .cmesc", inicio)
     await r.entra("bOp"); await r.clic('#opG [data-g="e5"]'); await r.clic("#list button.op[data-id]"); await r.clic("#oStudy"); await r.hasta("#stTabs", 15000); await va("linea-guiada", "#oStudy", "#sheet.on #opG", inicio)
@@ -381,7 +381,7 @@ async def t_aparatos(r):
     b = Rec(r.nav, r.puerto, r.tam, r.tema, r.tramo, r.cap)
     try:
         await aparato(b, {"ajedrez-camino": cam([1, 2], "philidor", 2), "ajedrez-animadas": {"seguras": 2}, "ajedrez-guardadas": G(2)})
-        await r.clic("#hProg"); await r.ver("aparatos-progreso", "#prApa"); await r.clic("#prApa"); await r.ver("aparatos", "#nbSheet #nbG[href]"); await vuelve(r, yo, True); await r.hasta("#nbYa", 9000); await r.pg.wait_for_function("()=>__nb.cfg().h"); await r.ver("aparatos-dentro", "#nbYa")
+        await r.clic("#hProg"); await r.clic('#prTab [data-v="res"]'); await r.ver("aparatos-progreso", "#prApa"); await r.clic("#prApa"); await r.ver("aparatos", "#nbSheet #nbG[href]"); await vuelve(r, yo, True); await r.hasta("#nbYa", 9000); await r.pg.wait_for_function("()=>__nb.cfg().h"); await r.ver("aparatos-dentro", "#nbYa")
         await r.clic("#nbNo"); await r.ver("aparatos-salir", "#prSheet #prSi"); await r.clic("#prNo")
         await b.entra("bReset"); await b.ir("bApa"); await b.hasta("#nbG[href]"); await b.js("()=>document.querySelector('#nbG').addEventListener('click',e=>e.preventDefault())"); await b.clic("#nbG"); await b.ver("aparatos-esperando", "#nbVu"); await b.clic("#nbVu"); await b.hasta("#nbG[href]")
         await vuelve(b, yo, False); await b.hasta("#nbYa", 9000); await b.pg.wait_for_function("()=>__nb.cfg().h"); await r.clic("#nbYa"); await r.espera(700)
@@ -397,7 +397,7 @@ async def t_aparatos(r):
         await r.clic("#nbX"); await r.hasta("#prSheet.on #prX"); await r.clic("#prX"); await r.hasta("#home.on [data-go]"); igual("nombre-en-el-inicio", await r.js("()=>document.querySelector('#hCtaL').textContent"), yo.split("@")[0]); await b.clic("#nbX"); await b.hasta("#rivSeg")
         # una copia en un archivo se junta, no reemplaza
         copia = json.dumps({"app": "ajedrez-progreso", "fecha": "2026-12-20T10:00:00Z", "nivel": 1200, "datos": {"ajedrez-camino": json.dumps(cam([1, 3], "torre-7", 1))}})
-        await r.clic("#hProg"); await r.clic("#prApa"); await r.pg.set_input_files("#bkF", {"name": "copia.txt", "mimeType": "text/plain", "buffer": copia.encode()}); await r.clic("#prSi"); await r.espera(2500); await r.hasta("#home.on [data-go]", 15000)
+        await r.clic("#hProg"); await r.clic('#prTab [data-v="res"]'); await r.clic("#prApa"); await r.pg.set_input_files("#bkF", {"name": "copia.txt", "mimeType": "text/plain", "buffer": copia.encode()}); await r.clic("#prSi"); await r.espera(2500); await r.hasta("#home.on [data-go]", 15000)
         q = await r.js(lee); igual("copia", [q["g"], q["p"], q["z"]], [[3, 3], ["e-colle", "lucena", "philidor", "torre-7"], 8])
         await r.js(MIRA); await r.entra("bReset"); await r.ir("bApa");  # juntar la copia recarga la página: se vuelve a anotar lo que se toca
         await r.ver("aparatos-menu", "#nbSheet #nbYa")
@@ -518,7 +518,7 @@ async def t_video_apertura(r):
     await r.ver("video-nota", "#vcCard.on .vcnum", asienta=100); await r.clic("#vcX")
 async def t_progreso(r):
     await r.abre({**avance(), **RAPIDO, "ajedrez-racha": {"n": 0, "last": ""}}); await r.ver("inicio-con-avance", "#hoy [data-hoy]")
-    await r.clic("#hProg"); await r.ver("progreso", "#prMom")
+    await r.clic("#hProg"); await r.ver("progreso", "#prSheet .prni"); await r.clic('#prTab [data-v="res"]'); await r.ver("progreso-errores", "#prMom")
     await r.clic('#prTab [data-v="ape"]'); await r.ver("progreso-aperturas", "#prRep"); await r.clic('#prTab [data-v="rep"]'); await r.ver("progreso-repertorio", "#prSheet .prrep [data-rep]")
     await r.clic("#prSheet [data-pg='1']"); await r.clic(".prrep [data-rep]"); await r.ver("progreso-repertorio-2", ".prrep .on .cdot"); await r.clic('#prTab [data-v="res"]')
     await r.clic("#prMom")
@@ -526,15 +526,25 @@ async def t_progreso(r):
     await r.ver("video-momentos", "#vc.on #vcCap", 15000); await r.ver("video-ahora-tu", "#vcB.play", 30000); await r.clic("#vcX"); await r.clic("#prSheet #prX")
     for boton, nombre, debe in (("prErr", "progreso-mis-errores", "#pzHint"), ("prRep", "progreso-repasar", ".opb")):
         await r.a_inicio(); await r.clic("#hProg")
-        if boton == "prRep": await r.clic('#prTab [data-v="ape"]')
+        await r.clic('#prTab [data-v="%s"]' % ("ape" if boton == "prRep" else "res"))
         await r.clic("#" + boton)
         if not await r.ver(nombre, debe): await r.clic("#hCont"); await r.ver(nombre + "-detras", debe)
 async def t_hoy(r):
-    # las cuatro tarjetas de Hoy llevan a algún lado
-    await r.abre({**avance(), **RAPIDO}); await r.clic('#home [data-hoy="rep"]'); await r.ver("hoy-repasar", ".opb")
-    for k, debe in (("vid", "#vc.on"), ("ej", "#pzHint"), ("gui", "#guNew")):
-        await r.a_inicio(); await r.clic(f'#home [data-hoy="{k}"]'); await r.ver("hoy-" + k, debe, 15000)
-        if k == "vid": await r.clic("#vcX"); await r.hasta("#home.on .hcab")
+    """El progreso es el del estudio (DISENO.md 5c.2): cada parte de la lección lleva a lo suyo, y ver el video o aprobar una práctica suma."""
+    ya = time.time() * 1000; hecho = lambda n: {"ok": 1, "r": 0, "f": 0, "t": ya, "due": ya + 2 * DIA, "g": [3] * n, "m": 3}
+    lee = "()=>({n:document.querySelector('.hoyh b').textContent,ok:document.querySelectorAll('#hoy .ok').length,va:document.querySelector('#hoy .va')&&document.querySelector('#hoy .va').dataset.hoy,b:document.querySelectorAll('#hoy [data-hoy]').length})"
+    await r.abre({**avance(), **RAPIDO}); await r.hasta("#hoy .va"); await r.ver("estudio-inicio", "#hoy .va")
+    if (x := await r.js(lee)) != {"n": "Cómo pensar", "ok": 0, "va": "0", "b": 4}: r.anota("estudio-inicio-partes", [str(x)])
+    for k in "123": await r.clic(f'#home [data-hoy="{k}"]'); await r.ver("estudio-parte-" + k, "#cmSheet.on #cmX"); await r.clic("#cmSheet [data-cab]"); await r.hasta("#home.on .hcab")
+    await r.clic("#hProg"); await r.clic("#prSig"); await r.ver("estudio-seguir", "#l3 [data-a=ver]:not([disabled])", 40000); await r.clic("#l3 [data-cab]"); await r.hasta("#home.on .hcab")
+    # con el video visto y una práctica aprobada, cuentan dos partes; al pasar una parte, el día suma a la racha una sola vez
+    antes = await r.js("()=>{const p=__pr.todo();return[p.ok,p.n]}")
+    await r.js("p=>{localStorage.setItem('ajedrez-animadas',JSON.stringify({pensar:2}));localStorage.setItem('ajedrez-camino',JSON.stringify({v:2,a:1,p}));__pr.pinta()}", {"primero-jaques": hecho(6)})
+    luego = await r.js("()=>{const p=__pr.todo();return[p.ok,p.n]}")
+    if luego != [antes[0] + 2, antes[1]]: r.anota("estudio-suma", [f"{antes} pasó a {luego}"])
+    if (await r.js(lee))["ok"] != 2: r.anota("estudio-inicio-hechas", [str(await r.js(lee))])
+    n = await r.js("()=>{localStorage.removeItem('ajedrez-racha');localStorage.removeItem('ajedrez-hoy');const n=()=>(JSON.parse(localStorage['ajedrez-racha']||'{}').n||0),a=[];__pr.marca('ej');a.push(n());__pr.marca('est');a.push(n());__pr.marca('est');a.push(n());return a}")
+    if n != [0, 1, 1]: r.anota("estudio-racha", [str(n)])
 async def t_ejercicios(r):
     await r.abre({"ajedrez-pz-rating": 1200}); await r.entra("bEx"); await r.ver("ejercicios-temas", "#ejNivel"); await r.clic("#ejNivel"); await r.ver("ejercicio", "#pzHint", 15000, 1800)
     await r.clic("#pzLvB"); await r.ver("nivel", "#pzSheet #lvAp"); await r.clic("#lvAp"); await r.ver("nivel-aparatos", "#nbSheet #bkS")
@@ -651,7 +661,9 @@ async def t_trofeos(r):
     await r.js("()=>__tr.entra()"); await r.espera(300)
     if await r.js(abierta): r.anota("trofeo-otra-vez", ["la ceremonia salió dos veces por lo mismo"])
     await r.entra("bEst"); await r.clic('#cmTab [data-v="tro"]')
-    for n in range(1, 4): await r.ver(f"trofeos-vitrina-{n}", "#trTabs"); await r.clic('#cmSheet [data-pag="1"]')
+    await r.ver("trofeos-mosaico", "#cmSheet .trmo .on")
+    r.anota("trofeos-todos", await r.js("()=>{const m=[],g=document.querySelector('.trmo'),b=[...g.children];if(b.length!==142)m.push('hay '+b.length+' de 142');if(g.scrollHeight>g.clientHeight+1)m.push('no caben');if(!g.querySelector('.on'))m.push('no se ven los ganados');return m}"))
+    await r.clic('#cmSheet .trmo [data-tr="seguras"]'); await r.ver("trofeo-por-ganar", "#trSheet.on #trX"); await r.clic("#trX")
     await r.clic("#cmSheet .trco"); await r.ver("trofeo-copa", "#trSheet.on #trX"); await r.clic("#trX")
     await r.clic('#cmTab [data-v="alb"]'); await r.ver("maestros-album", "#cmSheet .gmmo .gms.on"); await r.clic("#cmSheet .gms.no"); await r.ver("maestro-por-ganar", "#gmSheet.on .gmfa"); await r.clic("#gmOk"); await r.hasta("#cmSheet .gmmo");
     # los cinco estados a la vez: puesta, dorada, sobre por abrir, sobre que espera el domingo y por ganar. El sobre se abre desde el álbum y queda pegado

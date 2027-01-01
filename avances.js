@@ -40,7 +40,7 @@
 
   const K = {
     "camino": 0, "estudio": mapa(conj), "vc-vistos": mapa(conj), "animadas": mapa(max), "videofecha": mapa(max), "trofeos": mapa(max), "refuerzo": refuerzo, "video": mapa(max), "videodia": fijo,
-    "hoy": dia(["rep", "vid", "ej", "gui"]), "racha": racha, "repaso": mapa(repaso), "repertorio": mapa(fijo),
+    "hoy": dia(["rep", "vid", "ej", "gui", "est"]), "racha": racha, "repaso": mapa(repaso), "repertorio": mapa(fijo),
     "err-srs": mapa(caja), "mis-errores": lista(e => e.id, () => 0, 120), "momentos": lista(e => e.k, e => num(e.due), 60, caja),
     "progreso": lista(e => e.id, e => num(e.date), 60, (b, x, y) => num(x.date) >= num(y.date) ? x : y), "recientes": lista(e => e.start + "|" + arr(e.moves).join(" "), e => num(e.when), 8, (b, x, y) => num(x.when) >= num(y.when) ? x : y),
     "pz-hist": lista(e => e.t ? "t" + e.t : txt(e), e => num(e.t), 300), "pz-ok": conj, "pz-visto": visto, "pz-fijo": (b, x, y) => !!(x || y), "pz-rating": 0,

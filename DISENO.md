@@ -79,9 +79,9 @@ Publicar una versión es:
   entra, la pantalla se reparte en pestañas o se pagina. Nunca se deja deslizando.
 - **Una hoja nunca desliza ni esconde nada, en ninguna medida** (salvo las lecciones de Estudiar), tampoco en Safari con sus barras. Listas largas:
   por páginas con `pgGrid()` (también las de los videos, con `vcLista()`, que abre en la página de lo que sigue).
-  Hojas con varios temas: en pestañas. Mi progreso tiene tres: Resumen, Aperturas y Repertorio.
+  Hojas con varios temas: en pestañas. Mi progreso tiene cuatro: Estudio, Errores, Aperturas y Repertorio.
 - Con la voz encendida, en el teléfono se guarda el selector de nivel para que todo quepa; al apagarla vuelve.
-- Medidas de prueba: iPhone **390×844** con sus bordes reales (47 px arriba, 34 abajo), 375×812,
+- Medidas de prueba: **390×674, el iPhone de Sergio dentro de Chrome** (así la usa a veces; desde la v137), iPhone **390×844** con sus bordes reales (47 px arriba, 34 abajo), 375×812,
   430×932, 375×667 y computador 1440×900, **siempre en claro y en oscuro**.
   `auditoria-pantallas.py` hace unas 130 revisiones en cada una; todas deben salir `OK`. Corre sola en
   GitHub con cada cambio (`.github/workflows/pantallas.yml`). Los detalles de diseño que ya se conocían
@@ -941,7 +941,9 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - Lo ganado y no celebrado sale **al abrir la app**, una sola vez, antes que la videoclase del día (`trEntra`).
 - **Premios que se usan**: nueve tableros de colores (`TRT`), por trofeos, oros, platinos o copas. El primero llega con el primer trofeo. Cambian `--lt` y `--dk`, así que
   valen en todos los tableros de la app (1.7) y en los tres estilos; la videoclase conserva los suyos. El original siempre se puede volver a poner.
-- **Vitrina**: Estudiar, pestaña Trofeos; una repisa por nivel. El trofeo también sale en la lista de El Ascenso y en la ficha de la lección.
+- **Vitrina en mosaico** (31-dic, v137, pedido de Sergio: que no haya que pasar páginas): Estudiar, pestaña Trofeos. Los 131 trofeos y las 11 copas en una sola
+  pantalla, seguidos por nivel; cada nivel tiene su color y empieza con su copa numerada. 11 por fila en el teléfono, 24 en horizontal y 18 en el computador: si se agregan
+  lecciones, revisar que sigan cabiendo. Los ganados brillan con el color de su medalla; los que van a medias llevan su barrita. No cabe el nombre: se ve al tocarlo. El trofeo también sale en la lista de El Ascenso y en la ficha de la lección.
 - **Miniatura propia** (31-dic, pedido de Sergio: "en cada uno haya como una miniatura bien interesante de ajedrez"): sobre la copa va un tablerito de 3x3 con la idea de su
   lección, tabla `TRE` en index.html (piezas de la app, objetos y casillas encendidas), dibujado por `trEsc`. Ninguna se repite. Los colores del tablerito son del nivel (`TRB`).
   Una lección nueva lleva su línea en `TRE`: sin reyes pegados ni dos alfiles iguales en el mismo color. Por debajo de 60 px (lista y ficha) queda solo la primera figura.
@@ -1027,12 +1029,15 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - **Sorpresa** saca primero (6 de cada 10 veces) una línea **vencida** para repasar, con el
   letrero "Repaso: …". Si no hay vencidas, prefiere tu repertorio.
 
-### 5c.2 Hoy (tarjeta en el inicio)
-- Plan de unos 15 minutos: **3 líneas para repasar, 1 video, 5 ejercicios, 1 partida guiada**
-  (cuenta a partir de 10 jugadas tuyas). Cada parte se toca y lleva a lo que toca.
-- El día cuenta para la **racha** con 3 de las 4 partes hechas. Se celebra al completar.
-- El inicio sigue cabiendo sin deslizar en todos los tamaños (en pantallas bajas se esconde la
-  mascota y las descripciones de las tarjetas).
+### 5c.2 Tu estudio (tarjeta en el inicio; reemplaza a "Hoy" desde la v137)
+- Regla de Sergio (31-dic): «que mi progreso esté asociado más bien con el estudio», con haber visto el video y hecho sus partes. El plan de antes
+  (repasar, video, ejercicios, guiada) ya no existe.
+- La tarjeta muestra **la lección en que va**, cuánto lleva de su nivel y sus partes: la videoclase y cada práctica (hasta cuatro a la vez, alrededor de la que
+  sigue). Verde con visto: hecha. Con borde: la que sigue. Cada una se toca y lleva a lo suyo.
+- **Qué cuenta** (`prPartes`): la videoclase, solo si ya existe y se vio hasta el final; cada práctica aprobada; y el examen de cada nivel. Lo que está en
+  preparación y el laboratorio no cuentan. Una práctica a medias suma a la barra, pero no a las partes hechas. Al publicar una videoclase nueva el total sube.
+- **La racha** suma el día en que se termina una parte: una videoclase, una práctica, un repaso o un refuerzo (`hoyMark("est")`). Los ejercicios sueltos no.
+- El inicio sigue cabiendo sin deslizar en todos los tamaños.
 
 ### 5c.3 Videos que preguntan
 - En cada "¿Y si…?" y cada celada, antes del castigo el video **se detiene**: "¿Cómo lo castigas?
@@ -1048,12 +1053,12 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   "Practicar mis errores" en Mi progreso.
 
 ### 5c.5 Repertorio y Mi progreso
-- **Mi progreso** (botón en la tarjeta Hoy): nivel en ejercicios, aciertos de los últimos 30,
-  racha, líneas dominadas por apertura, cuántas por repasar, tus errores por tipo (material que
+- **Mi progreso** (botón en la tarjeta del estudio) abre en **Estudio** (v137): porcentaje y partes hechas, videoclases vistas, prácticas aprobadas, racha,
+  una barra por nivel y el botón para seguir. En **Errores**: nivel en ejercicios, aciertos de los últimos 30. En las demás: líneas dominadas por apertura, cuántas por repasar, tus errores por tipo (material que
   dejas, mejores que no ves, golpes que permites, temas de ejercicios donde más fallas) y el
   **repertorio**.
 - **Repertorio**: tocas una apertura: ♔ con blancas, ♚ con negras, otra vez para quitarla.
-  Sorpresa, el video de Hoy y los videos al azar la prefieren (y Sorpresa pone tu color).
+  Sorpresa y los videos al azar la prefieren (y Sorpresa pone tu color).
 
 ## 5b. Ejercicios
 
@@ -1304,6 +1309,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 31-dic: "Tu cuenta": se entra con Google y el avance queda asociado al correo; reemplaza el código entre aparatos (5b.4).
 - 30-dic (v115): "Tus aparatos": los avances del computador y el celular se juntan (5b.4).
 - **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v114).
+- **31-dic-2026** · El progreso es el del estudio (5c.2, 5c.5) y los trofeos se ven todos en un mosaico (5.4s). v137.
 - **31-dic-2026** · El Álbum pasa a mosaico de 26 láminas con sobres que se abren; «Adivina» pasa a «Estudia su partida» (5.4u, v136).
 - **31-dic-2026** · El nombre de la cuenta y el menú + en la pantalla principal (1.8c, v135).
 - **31-dic-2026** · La app queda publicada en Cloudflare y se enciende el aviso para pasar el progreso (v133).
