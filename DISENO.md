@@ -968,7 +968,10 @@ Pedido de Sergio: los videos "a veces van muy rápido", falta "una guía del ord
   `estudio/preguntas.py` lo comprueba y se detiene si algo no cumple.
 - **El lugar de la correcta cambia al azar cada vez** y nunca se repite dos veces seguidas (Sergio: "siento que estás poniendo siempre la a").
 - **Franja del orden** sobre el tablero: las últimas jugadas del camino, numeradas, y la actual marcada. Cada pregunta enseña los **pasos** de la lección y en cuál va, con las palabras de su ficha cuando la tiene (5.4v).
-- **Ritmo** (paleta de la videoclase): «Normal» o «Con calma» (voz un poco más lenta y un respiro al final de cada variante). Las preguntas se pueden apagar ahí mismo.
+- **La voz va a su velocidad normal y la calma viene del silencio** (REGLA de Sergio, 1-ene: más lenta "termina sonando muy robótico... la voz puede ir normal, pero respirando"). Nunca se estira ni se
+  cambia `playbackRate`. Entre una frase y otra la clase respira: cerca de 1 s, 1,4 s después de una jugada, 1,7 s después de una pregunta y 2,2 s al cambiar de variante. `estudio/preguntas.py` busca el
+  silencio real en el audio y guarda los momentos (`aire`); no se graba nada de nuevo. Nunca se detiene con una pieza en movimiento.
+- **Ritmo** (paleta de la videoclase): «Con pausas» (así empieza) o «Seguido». Las preguntas se pueden apagar ahí mismo.
 - Al final, cuántas acertó y «Repasar» solo las que falló.
 - **La pausa no mueve el audio** (5.4q): se detiene y sigue desde donde iba. Solo al volver a una posición por decisión de la persona cambia la hora.
 - **Hacerlas**: `estudio/preguntas/<id>.txt`, de 12 a 16 preguntas repartidas en toda la clase, de las jugadas que enseñan el plan → `python3 estudio/preguntas.py <id> --ver` (Stockfish mira todas
@@ -1456,6 +1459,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 1-ene-2027 (v146): cuatro pruebas más en el examen de cada nivel (planes, rival que se desvía, finales por ganar y por salvar) y la «Prueba del plan» como última práctica de cada lección (5.4p).
 - 1-ene-2027 (v149): «Cómo pensar», «Piezas seguras» y «Castiga errores» con preguntas, franja del orden de las jugadas y ritmo con calma (5.4w).
 - 1-ene-2027 (v151): las preguntas de las videoclases, sin opciones absurdas: cada una cotejada con Stockfish y Lozza, y la correcta cambia de lugar al azar (5.4w).
+- 1-ene-2027 (v151): en las videoclases la voz vuelve a su velocidad normal y la clase respira entre frases; «Ritmo» dice «Con pausas» o «Seguido» (5.4w).
 - 1-ene-2027 (v143): fuera «Tu libro, página…» y los demás datos de origen; regla nueva (2.4a).
 - 1-ene-2027: reparto de trabajo entre Claude y Codex, y regla de los tableros dibujados (0.3). Solo reglas, la app no cambia.
 
