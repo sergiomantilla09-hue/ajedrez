@@ -130,7 +130,7 @@ LECCIONES = [
     i={1: 'sostienes e4', 3: 'el avance del plan', 5: 'retomas y abres al alfil', 7: 'desarrollas', 9: 'listo para enrocarte'},
     fin='Contra una defensa tranquila, el plan sale solo.'),
   ]),
- dict(id="ulvestad", t="El golpe b5", s="Variante Ulvestad, la que en YouTube llaman «Ataque Carlsen»", c="b", nivel="Para sorprender",
+ dict(id="ulvestad", t="El golpe b5", s="Variante Ulvestad, también llamada «Ataque Carlsen»", c="b", nivel="Para sorprender",
   gancho="Mira esto: rey blanco sin defensas y mate en camino. Todo empieza con un peón que casi nadie espera.",
   porque="Las blancas atacan f7 con dos piezas. En vez de defenderte, atacas tú: el peón de b5 molesta al alfil y abre líneas para tus piezas.",
   tr="e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5",

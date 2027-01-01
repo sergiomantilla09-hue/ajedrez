@@ -115,7 +115,7 @@ for fam,L in sorted(fams.items(),key=lambda x:-len(x[1])):
   if not V:
     full,sc=ext(trunk,20);V.append(dict(n="Línea principal",m=" ".join(full[len(trunk):]),i={},fin=fin_auto(sc),ar=[],db=len(trunk)))
   t=fam_es(fam)
-  VIDS.append(dict(k="eco:"+fam,t=t,s=f"{len(L)} líneas en la base de aperturas",tr=" ".join(trunk),ti={},v=V))
+  VIDS.append(dict(k="eco:"+fam,t=t,s="",tr=" ".join(trunk),ti={},v=V))
   print("eco",fam,len(V),flush=True)
 E.quit()
 json.dump(VIDS,open('vc2.json','w'),ensure_ascii=False,separators=(",",":"))
