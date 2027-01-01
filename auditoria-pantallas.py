@@ -707,14 +707,10 @@ if(!d||d.closest('button,select,[role=button]')!==e)return[];const i=(window.__b
     await r.abre(RAPIDO); dedo = await r.ctx.new_cdp_session(r.pg); await todos("a-punto-inicio"); await r.entra("bAna"); await r.ver("a-punto-analizar", "#pgnIn"); await todos("a-punto-analizar")
     await r.js("()=>{LECCION.abrir('colle')}"); await r.hasta("#l3 [data-a=ver]:not([disabled])", 40000); await todos("a-punto-videoclase")
 async def t_fichas(r):
-    """Para recordar (DISENO.md 5.4v): toda videoclase tiene ficha, todas caben, se tapan y destapan, y «Volver a oírlo» abre ese tramo."""
+    """Para recordar (DISENO.md 5.4v): toda videoclase tiene ficha, todas caben, con los pasos siempre a la vista y sin preguntas en el título, y «Volver a oírlo» abre ese tramo."""
     await r.abre({**RAPIDO, "ajedrez-animadas": {"pensar": 2, "seguras": 2}}); await r.entra("bEst"); await r.js("()=>__cm.open('seguras')"); await r.ver("ficha-leccion", "#cmSheet.on #cmFi"); await r.clic("#cmFi"); await r.ver("ficha", "#fiSheet.on .fips li")
-    await r.clic("#fiPr"); await r.ver("ficha-tapada", "#fiSheet [data-fv]"); m = []
-    if await r.js("()=>document.querySelectorAll('.fips span').length"): m.append("a prueba, los pasos siguen a la vista")
-    await r.clic('[data-fv="2"]')
-    for _ in range(3): await r.clic("#fiPr")
-    await r.ver("ficha-destapada", "#fiSheet .fips li:last-child span")
-    if await r.js("()=>document.querySelectorAll('#fiSheet [data-fv]').length"): m.append("quedó un paso tapado")
+    m = await r.js("async()=>Object.entries(await __fi.data()).flatMap(([k,v])=>v.filter(c=>/[¿?]/.test(c.q)).map(c=>k+': el título pregunta: '+c.q))")
+    if await r.js("()=>[...document.querySelectorAll('.fips li')].some(x=>!x.querySelector('b').textContent||!x.querySelector('small').textContent)"): m.append("un paso no se ve")
     await r.clic('[data-fm="-1"]')
     if "Cómo pensar" not in await r.js("()=>document.querySelector('.fiti').innerText"): m.append("la flecha no llevó a la lección anterior")
     await r.clic("#fiVe"); await r.hasta("#l3 [data-a=sigue]:not([hidden])", 40000); await r.clic("#l3 [data-a=x]"); await r.hasta("#fiSheet.on .fips"); await r.clic("#fiX"); await r.hasta("#cmSheet.on #cmFi")
@@ -723,7 +719,7 @@ async def t_fichas(r):
     await r.js("()=>__cm.open()"); await r.clic('#cmTab [data-v="dia"]'); await r.ver("ficha-tu-dia", '[data-dia="fi"]'); await r.clic('[data-dia="fi"]'); await r.hasta("#fiSheet.on")
     m += await r.js("async()=>{const D=await __fi.data();return(await LECCION.lista()).filter(x=>!D[x.id]).map(x=>x.id+': videoclase sin ficha')}"); r.anota("fichas-pasos", m)
     for k, n in await r.js("async()=>{const D=await __fi.data(),L=await LECCION.lista();for(const k in D)if(!L.some(x=>x.id===k))L.push({id:k});return Object.entries(D).map(([k,v])=>[k,v.length])}"):
-        for i in range(n): await r.js("([k,i])=>__fi.abre(k,i)", [k, i]); await r.ver(f"ficha-{k}-{i + 1}", "#fiSheet.on #fiPr")
+        for i in range(n): await r.js("([k,i])=>__fi.abre(k,i)", [k, i]); await r.ver(f"ficha-{k}-{i + 1}", "#fiSheet.on #fiVe")
 async def t_trofeos(r):
     """Trofeos y premios (DISENO.md 5.4s): la ceremonia sale sola una vez, trae su premio, la vitrina cabe y el tablero ganado se queda puesto."""
     ya = time.time() * 1000; hecho = lambda g: {"ok": 1, "r": 0, "f": 0, "t": ya, "due": ya + 2 * DIA, "g": g, "m": min(g)}

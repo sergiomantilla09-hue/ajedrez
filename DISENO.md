@@ -1134,7 +1134,7 @@ Pedido de Sergio: al tocar a un gran maestro, saber quién es y qué logró, «c
   listas cortas y numeradas, con las palabras de la clase, una posición del video con flechas y una nota.
 - **Se abre** desde la hoja de la lección («Para recordar»; en el celular, el botón «Ficha» junto a la videoclase), al terminar la videoclase («Ver la ficha para recordar») y en
   Tu día («Tus fichas»). Las flechas pasan por las de las videoclases ya vistas o empezadas.
-- **«Ponte a prueba»** tapa los pasos: se dicen de memoria y se destapan, en orden o tocando uno. No da puntos ni medallas. **«Volver a oírlo»** abre la videoclase y ofrece seguir en ese tramo.
+- **La información está siempre a la vista** (REGLA de Sergio, 1-ene: "destapar, tapar y abrir otra vez no sirve de nada... la idea es que esté la información"). No hay modo de prueba, y el título afirma, no pregunta («Te atacan una pieza: las cuatro curas»). Su único botón, en cristal (1.5b): **«Volver a oírlo»** abre la videoclase y ofrece seguir en ese tramo.
 - **Nunca sale durante un reto ni un examen**. En el examen no se abre; con un reto a medias, pregunta si lo dejas («¿Dejar el reto?») y lo cierra antes de enseñarla. Se comprueba al abrir y al terminar de cargar, incluso desde Refuerzo, «Tus fichas» y el final del video.
 - Datos en `fichas.json`; el formato está en `estudio/fichas.py`. Cada paso lleva una a tres palabras (las usa también el video) y un detalle de 62 letras como mucho. De dos a cinco pasos por lista.
 - **Toda videoclase nueva lleva su ficha** antes de publicarse: se escribe en `fichas.json` y se corre `python3 estudio/fichas.py` (falla si falta una, si el tramo ya no existe o si no cabe),
@@ -1500,6 +1500,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 1-ene-2027: reparto de trabajo entre Claude y Codex, y regla de los tableros dibujados (0.3). Solo reglas, la app no cambia.
 - 1-ene-2027 (v151): examen entre aparatos, confirmación de salida, fichas bloqueadas, un fallo por intento y resumen por vuelta de videoclase.
 - 1-ene-2027 (v151): jerarquía de botones, colores y textos en toda la app (1.5b).
+- 1-ene-2027 (v151): la ficha «Para recordar» solo muestra los pasos, sin «Ponte a prueba» y con títulos que afirman (5.4v).
 
 ## 9. Pendientes
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.
