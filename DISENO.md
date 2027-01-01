@@ -1043,6 +1043,17 @@ Pedido de Sergio: al tocar a un gran maestro, saber quién es y qué logró, «c
 - **Estudia su partida** (antes «Adivina la partida»; Sergio, 31-dic: «uno no adivina, uno está estudiando». Esa palabra no se usa en la app): hasta 20 jugadas de su partida real, desde su lado. 3 puntos si juega lo mismo, 2 si es otra buena según Stockfish, 1 al segundo intento y 0 si pide verla. Al terminarla, su lámina se vuelve dorada con el puntaje sobre 100 (`gmd-<id>`, se guarda el mejor). Las otras buenas vienen calculadas en `partidas.json` (`g`: primera jugada que se pregunta y la lista de cada una): una partida nueva las necesita.
 - **El domingo no hay videoclase** (regla de Sergio): la voz de ese día es para el Maestro.
 
+### 5.4v Para recordar: la ficha de cada lección (1-ene-2027)
+- Pedido de Sergio: las videoclases enseñan pasos («cuando te atacan algo hay cuatro curas») y después se olvidan. Cada lección con videoclase tiene su **ficha**: de una a tres
+  listas cortas y numeradas, con las palabras de la clase, una posición del video con flechas y una nota.
+- **Se abre** desde la hoja de la lección («Para recordar»; en el celular, el botón «Ficha» junto a la videoclase), al terminar la videoclase («Ver la ficha para recordar») y en
+  Tu día («Tus fichas»). Las flechas pasan por las de las videoclases ya vistas o empezadas.
+- **«Ponte a prueba»** tapa los pasos: se dicen de memoria y se destapan, en orden o tocando uno. No da puntos ni medallas. **«Volver a oírlo»** abre la videoclase y ofrece seguir en ese tramo.
+- **Nunca sale durante un reto ni un examen**: sería una pista.
+- Datos en `fichas.json`; el formato está en `estudio/fichas.py`. Cada paso lleva una a tres palabras (las usa también el video) y un detalle de 62 letras como mucho. De dos a cinco pasos por lista.
+- **Toda videoclase nueva lleva su ficha** antes de publicarse: se escribe en `fichas.json` y se corre `python3 estudio/fichas.py` (falla si falta una, si el tramo ya no existe o si no cabe),
+  también al volver a grabar una. Las pantallas las revisa el tramo `fichas` de la auditoría.
+
 ### 5.5 Jugar con la voz
 - Español de Latinoamérica: "y cuatro" = e4, "be larga", "se" = c, "reina", "se la come",
   "me enroco", "de una", "hágale"…
@@ -1379,6 +1390,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - **31-dic-2026** · El Álbum pasa a mosaico de 26 láminas con sobres que se abren; «Adivina» pasa a «Estudia su partida» (5.4u, v136).
 - **31-dic-2026** · El nombre de la cuenta y el menú + en la pantalla principal (1.8c, v135).
 - **31-dic-2026** · La app queda publicada en Cloudflare y se enciende el aviso para pasar el progreso (v133).
+- 1-ene-2027: «Para recordar», la ficha con los pasos de cada lección (5.4v).
 - 1-ene-2027 (v146): cuatro pruebas más en el examen de cada nivel (planes, rival que se desvía, finales por ganar y por salvar) y la «Prueba del plan» como última práctica de cada lección (5.4p).
 - 1-ene-2027 (v143): fuera «Tu libro, página…» y los demás datos de origen; regla nueva (2.4a).
 
