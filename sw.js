@@ -35,6 +35,6 @@ self.addEventListener("fetch", e => {
   }
   e.respondWith(caches.match(req).then(c => {
     const red = fetch(req).then(r => guardar(req, r)).catch(() => null);
-    return c || red.then(r => r || caches.match("./index.html"));
+    return c || red.then(r => r || Response.error()); // sin red, lo que no está guardado falla: dar la página en su lugar hacía creer que version.txt había cambiado
   }));
 });
