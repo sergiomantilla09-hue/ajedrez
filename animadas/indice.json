@@ -1,6 +1,6 @@
 [
 {"id":"colle","n":"Sistema Colle","f":"2026-12-29","s":753,"o":"","p":null,"q":"","h":"b2b1586c8e","e":1},
-{"id":"pensar","n":"Cómo pensar","f":"2026-12-30","s":623,"o":"","p":null,"q":"","h":"898a0f2368","e":1},
-{"id":"seguras","n":"Piezas seguras","f":"2026-12-31","s":791,"o":"","p":null,"q":"","h":"d514f963b4","e":1},
-{"id":"castiga","n":"Castiga errores","f":"2027-01-01","s":726,"o":"","p":null,"q":"","h":"c16edcd9d1","e":1}
+{"id":"pensar","n":"Cómo pensar","f":"2026-12-30","s":623,"o":"","p":null,"q":"","h":"898a0f2368","e":1,"pr":1},
+{"id":"seguras","n":"Piezas seguras","f":"2026-12-31","s":791,"o":"","p":null,"q":"","h":"d514f963b4","e":1,"pr":1},
+{"id":"castiga","n":"Castiga errores","f":"2027-01-01","s":726,"o":"","p":null,"q":"","h":"c16edcd9d1","e":1,"pr":1}
 ]
