@@ -831,6 +831,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
     - **Toda lección nueva la lleva.** Antes de publicar su videoclase se agrega su bloque a `plan/actividades.txt`: `== id`, tres líneas `plan |` y una o
       dos entre `desvio |` (aperturas), `gana |` y `salva |` (lo demás), según su tema. Después, en orden: `python3 plan/examen.py --comprobar` y
       `python3 plan/construir.py`. Ninguna posición se repite con el examen ni con otra lección; el programa se detiene si pasa.
+    - En teléfonos bajos, la ficha quita el cuadro del artista desde cuatro o cinco prácticas para que todas quepan (`.cmfe.n4` a `.n7`).
     - Aparece en cuanto la lección tiene otra práctica. Ya están las nueve del nivel 1, Italiana, Colle y Petrov y Philidor.
     - Quien ya había aprobado la lección antes de que existiera la prueba la conserva aprobada: queda abierta (`lib`), sin frenar ni bajar el trofeo.
 - **Medallas, ejercicio por ejercicio** (lógica aprobada por Sergio, v103; reemplaza los puntos de la v102): bronce (peón), plata (caballo), oro

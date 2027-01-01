@@ -287,7 +287,7 @@ async def t_atras(r):
     # un reto: a su ficha, al estudio, a El Ascenso y al inicio
     await r.js("()=>{__cm.reto('e-colle')}"); await r.hasta("#cmLec", 15000); await r.ver("atras-reto", "#bAtras"); await va("reto", "#cmSheet.on #cmReto", "#cmX", "#cmX", "#cmX")
     await r.js("()=>{__cm.reto('lucena')}"); await r.clic("#home .hcab"); await r.espera(500); await r.hasta("#cmLec", 15000); await va("reto-final", "#cmSheet.on #cmVuelve")
-    await r.js("()=>document.querySelector('#cmSheet').classList.remove('on')"); await r.js("()=>{const c=__cm.f.cmGet();c.e[1]={pz:1,pn:[1,1,1,1]};__cm.f.cmPut(c);__cm.reto('examen-1')}"); await r.hasta("#cmRinde", 15000); await va("examen-pregunta", "#prSheet.on #prSi"); await r.clic("#prNo"); await r.hasta("#cmRinde")
+    await r.js("()=>document.querySelector('#cmSheet').classList.remove('on')"); await r.js("()=>{const c=__cm.f.cmGet();c.e[1]={pz:1,pn:[1,1,1,1]};__cm.f.cmPut(c);return __cm.reto('examen-1')}"); await r.hasta("#cmRinde", 15000); await va("examen-pregunta", "#prSheet.on #prSi"); await r.clic("#prNo"); await r.hasta("#cmRinde")
     await va("examen", "#prSheet.on #prSi"); await r.clic("#prSi"); await r.hasta("#cmSheet.on #cmVuelve"); await r.js("()=>document.querySelector('#cmSheet').classList.remove('on')")
     # la tarjeta de una línea no se queda sobre un reto (30-dic)
     await r.js("()=>{__cm.suelta();document.querySelector('#bCas').click()}"); await r.clic('[data-cas="0"]'); await r.clic("#oDemo"); await r.hasta("#lpw.on", 90000)
