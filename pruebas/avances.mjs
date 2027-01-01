@@ -25,3 +25,12 @@ T("examen: manda el que va más adelante y no se olvida lo que ya salió", () =>
   assert.deepEqual(u.pn, [1, 1]); assert.deepEqual([...u.u].sort(), ["a", "b", "c"]); });
 T("la prueba del plan que llegó después no se pierde al juntar", () => { const u = par(null, cam({ "pa-pensar": { r: 0, f: 0, lib: 1 } }, { q5: 1 }), cam({})).camino; assert.equal(u.q5, 1); assert.equal(u.p["pa-pensar"].lib, 1); });
 T("las preguntas de las videoclases se juntan: lo acertado en un aparato vale en los dos", () => { const v = x => ({ "video-preguntas": x }), u = par(null, v({ castiga: { n: 1, r: { 0: 1, 1: 0 } } }), v({ castiga: { n: 0, r: { 1: 1, 2: 0 } }, pensar: { n: 2, r: {} } }))["video-preguntas"]; assert.deepEqual(u, { castiga: { n: 1, r: { 0: 1, 1: 1, 2: 0 } }, pensar: { n: 2, r: {} } }); });
+T("al repetir la videoclase no vuelven las respuestas de la vuelta anterior", () => {
+  const v = (t, r) => ({ "video-preguntas": { pensar: { n: 1, r: { 0: 1 }, v: { t, r } } } });
+  assert.deepEqual(par(null, v(1, { 0: 1 }), v(2, {}))["video-preguntas"].pensar.v.r, {});
+});
+T("examen: el acierto sobrevive al reinicio causado por un cero provisional antiguo", () => {
+  const e = x => cam({}, { e: { 1: x } });
+  assert.deepEqual(par(e({ pn: [0, 0] }), e({ pn: [0, 1] }), e({ n: 1, u: [] })).camino.e[1].pn, [0, 1]);
+  assert.equal(par(e({ pn: [0, 0] }), e({ pn: [0, 0], u: ["a"] }), e({ n: 1 })).camino.e[1].n, 1);
+});

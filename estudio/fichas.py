@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Revisa fichas.json, «Para recordar» de cada lección (DISENO.md 5.4v), y lo deja escrito en limpio. Uso: python3 estudio/fichas.py   (pip install chess)
-Cada ficha: n pestaña (16 letras) · q pregunta · p pasos [una a tres palabras, detalle] · x nota · f posición (o j: jugadas, que aquí se vuelven f)
+Cada ficha: n pestaña (16 letras) · q título, que afirma y no pregunta · p pasos [una a tres palabras, detalle] · x nota · f posición (o j: jugadas, que aquí se vuelven f)
 · l "b" si se mira desde las negras · a flechas «c4f7 oro» (oro, cian, rojo) · v nombre del camino de la videoclase donde se explica."""
 import json, os, sys, chess
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(A)
@@ -25,7 +25,8 @@ for k, L in D.items():
         if not 2 <= len(c["p"]) <= 5: mal.append(y + "van de dos a cinco pasos")
         for s, t in c["p"]:
             if len(s) > 17 or len(t) > 62: mal.append(y + f"paso muy largo: {s} ({len(s)}, {len(t)})")
-        if len(c["q"]) > 70 or len(c["x"]) > 72: mal.append(y + "pregunta o nota muy larga")
+        if len(c["q"]) > 70 or len(c["x"]) > 72: mal.append(y + "título o nota muy larga")
+        if "?" in c["q"]: mal.append(y + "el título pregunta: la ficha da la información")
         for a in c["a"]:
             m, col = a.split()
             if col not in ("oro", "cian", "rojo"): mal.append(y + "color " + col)

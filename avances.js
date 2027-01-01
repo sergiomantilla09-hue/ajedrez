@@ -27,7 +27,11 @@
     const W = cual(), o = { ...W }; o.f = max(0, x.f, y.f); if (g) o.g = g; if (x.v || y.v) o.v = lar(x.v, y.v, (p, q) => max(0, p, q));
     if (x.m || y.m) o.m = max(0, x.m, y.m); if (x.pl || y.pl) o.pl = max(0, x.pl, y.pl); return o; };
   // un examen: vale entero el del aparato que va más adelante (pruebas: pn planes, dv rival que se desvía, fn y tb finales, g partidas); u, lo que ya salió, se junta
-  const examen = (b, x, y) => { const p = e => num(e.n) * 1000 + num(e.pz) * 100 + ["pn", "dv", "fn", "tb", "g"].reduce((a, k) => a + arr(e[k]).length, 0), W = !!x.ok !== !!y.ok ? x.ok ? x : y : p(x) > p(y) ? x : p(y) > p(x) ? y : fijo(b, x, y);
+  const examen = (b, x, y) => {
+    // Antes, otro aparato podía reiniciar al leer el último cero, que era provisional.
+    const corregido = (a, z) => b && num(a.n) === num(b.n) && num(z.n) === num(b.n) + 1 && !z.pz &&
+      ["pn", "dv", "fn", "tb", "g"].some(k => { const i = arr(b[k]).length - 1; return i >= 0 && b[k][i] === 0 && arr(a[k])[i] === 1; });
+    const p = e => num(e.n) * 1000 + num(e.pz) * 100 + ["pn", "dv", "fn", "tb", "g"].reduce((a, k) => a + arr(e[k]).length, 0), W = !!x.ok !== !!y.ok ? x.ok ? x : y : corregido(x, y) ? x : corregido(y, x) ? y : p(x) > p(y) ? x : p(y) > p(x) ? y : fijo(b, x, y);
     if (!x.u && !y.u) return W; const O = W === x ? y : x; return { ...W, u: [...arr(O.u).filter(k => !arr(W.u).includes(k)), ...arr(W.u)] }; };
   const camino = v2 => (b, x, y) => { const N = c => c === undefined ? undefined : { ...c, p: obj(c.p), e: c.v ? obj(c.e) : v2(c.e), n: obj(c.n) }; b = N(b); x = N(x); y = N(y); const B = b || {}, de = (k, f) => tres(B[k], x[k], y[k], f), o = { v: 2 };
     o.p = mapa(reto)(b && B.p, x.p, y.p); o.e = mapa(examen)(b && B.e, x.e, y.e); o.n = mapa(mapa(suma))(b && B.n, x.n, y.n);
@@ -41,7 +45,7 @@
   const visto = (b, x, y) => Object.fromEntries(Object.entries(mapa(max)(undefined, x, y)).sort((p, q) => q[1] - p[1] || (p[0] < q[0] ? -1 : 1)).slice(0, 3000));
 
   const K = {
-    "camino": 0, "estudio": mapa(conj), "vc-vistos": mapa(conj), "animadas": mapa(max), "videofecha": mapa(max), "trofeos": mapa(max), "refuerzo": refuerzo, "video": mapa(max), "video-preguntas": mapa((b, x, y) => ({ n: max(0, x.n, y.n), r: mapa(max)(undefined, x.r, y.r) })), "videodia": fijo,
+    "camino": 0, "estudio": mapa(conj), "vc-vistos": mapa(conj), "animadas": mapa(max), "videofecha": mapa(max), "trofeos": mapa(max), "refuerzo": refuerzo, "video": mapa(max), "video-preguntas": mapa((b, x, y) => ({ n: max(0, x.n, y.n), r: mapa(max)(undefined, x.r, y.r), ...(x.v || y.v ? { v: num(x.v?.t) === num(y.v?.t) ? fijo(b, x.v, y.v) : num(x.v?.t) > num(y.v?.t) ? x.v : y.v } : {}) })), "videodia": fijo,
     "hoy": dia(["rep", "vid", "ej", "gui", "est"]), "racha": racha, "repaso": mapa(repaso), "repertorio": mapa(fijo),
     "err-srs": mapa(caja), "mis-errores": lista(e => e.id, () => 0, 120), "momentos": lista(e => e.k, e => num(e.due), 60, caja),
     "progreso": lista(e => e.id, e => num(e.date), 60, (b, x, y) => num(x.date) >= num(y.date) ? x : y), "recientes": lista(e => e.start + "|" + arr(e.moves).join(" "), e => num(e.when), 8, (b, x, y) => num(x.when) >= num(y.when) ? x : y),
