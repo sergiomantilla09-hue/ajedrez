@@ -239,6 +239,19 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 - **El + del inicio abre el mismo menú del tablero** (no una copia). Desde ahí cada sección se abre igual que con su tarjeta, "Inicio" solo
   lo cierra, y tocar fuera o Esc también.
 
+### 1.8d El inicio: la mesa de juego (31-dic, v138)
+- Pedido de Sergio: que no se vea «muy de IA» ni plástica. Mandó un video de referencia y aclaró que era un ejemplo: **la app es de ajedrez**, así que el fondo es
+  ajedrez, no un paisaje. Del video se toman las ideas: una sola nota protagonista, tarjetas de cristal sobre una escena, nada aparece de golpe y el avance se ve.
+- **La escena es propia**, hecha en 3D con `inicio/construir.py` (Blender): un tablero con los colores de la app y las piezas negras al fondo. Tres luces, una por
+  estilo: tarde (clásico), día (suave) y noche. Dos encuadres: teléfono y ancho (desde 700 px).
+- **El caballo es tu avance**: 11 saltos legales, uno por nivel, y el último cae en la casilla del rey. La casilla en que estás va llena, las ganadas quedan
+  encendidas, la siguiente con borde, y el arco se llena con lo que llevas del nivel. Las casillas salen de la cámara (`MESA` en index.html, con `puntos=`): si se
+  cambia la cámara, se vuelven a sacar.
+- **Jerarquía**: arriba, la lección; en la tarjeta, el anillo con el porcentaje del nivel y sus partes (la que sigue, en blanco lleno); abajo, las ocho entradas,
+  todas iguales, con ícono de línea de un solo color. Aquí no va un color por botón: esa regla (1.6) sigue en el resto de la app.
+- Nada de degradados decorativos, brillos que pasan, círculos en las esquinas ni piezas flotando.
+- Al abrir, el caballo salta, el anillo crece y el número corre, una vez. Con "reducir movimiento" aparece en su sitio.
+
 ### 1.10 Pantalla siempre encendida
 - Mientras la app está abierta, el teléfono **no apaga la pantalla** (Screen Wake Lock; en el iPhone
   funciona en la app instalada desde iOS 18.4). Se vuelve a pedir al regresar a la app y con cada
@@ -1309,6 +1322,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 31-dic: "Tu cuenta": se entra con Google y el avance queda asociado al correo; reemplaza el código entre aparatos (5b.4).
 - 30-dic (v115): "Tus aparatos": los avances del computador y el celular se juntan (5b.4).
 - **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v114).
+- **31-dic-2026** · Inicio nuevo: la mesa de juego en 3D, con el caballo que avanza por niveles (1.8d, v138).
 - **31-dic-2026** · El progreso es el del estudio (5c.2, 5c.5) y los trofeos se ven todos en un mosaico (5.4s). v137.
 - **31-dic-2026** · El Álbum pasa a mosaico de 26 láminas con sobres que se abren; «Adivina» pasa a «Estudia su partida» (5.4u, v136).
 - **31-dic-2026** · El nombre de la cuenta y el menú + en la pantalla principal (1.8c, v135).
