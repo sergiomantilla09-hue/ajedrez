@@ -654,7 +654,7 @@ if(!d||d.closest('button,select,[role=button]')!==e)return[];const i=(window.__b
 async def t_trofeos(r):
     """Trofeos y premios (DISENO.md 5.4s): la ceremonia sale sola una vez, trae su premio, la vitrina cabe y el tablero ganado se queda puesto."""
     ya = time.time() * 1000; hecho = lambda g: {"ok": 1, "r": 0, "f": 0, "t": ya, "due": ya + 2 * DIA, "g": g, "m": min(g)}
-    await r.abre({**RAPIDO, "ajedrez-camino": {"v": 2, "a": 1, "p": {"trampas-dama": hecho([3, 2]), "trampas-raras": hecho([2, 3])}}})
+    await r.abre({**RAPIDO, "ajedrez-camino": {"v": 2, "a": 1, "p": {"trampas-dama": hecho([3, 2]), "trampas-raras": hecho([2, 3]), "e-castiga": {**hecho([3] * 18), "v": {str(k): 1 for k in range(18)}}}}})
     abierta = "()=>document.querySelector('#trSheet').classList.contains('on')"
     r.anota("iconos-de-lecciones", await r.js("()=>__cm.iconos()"))
     await r.js("()=>__tr.entra()"); await r.ver("trofeo-ganado", "#trSheet.on #trSig"); await r.clic("#trSig"); await r.ver("maestro-sobre", "#trSheet.on #gmRo"); await r.clic("#gmRo"); await r.ver("maestro-nuevo", "#trSheet.on #gmHs")
