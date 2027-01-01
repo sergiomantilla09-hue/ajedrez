@@ -96,7 +96,7 @@ button{transition:transform .12s ease,background-color .2s,color .2s,box-shadow 
 .dot{width:12px;height:12px;border-radius:50%;border:2px solid #161412;background:#fff}
 .dot.b{background:#2e2b28}
 </style>
-<script>const APPV="146";/* los datos y programas se piden con la versión: así nunca se mezcla una página nueva con datos viejos (DISENO 0) */const DV=u=>u+"?v="+APPV;try{const _e=JSON.parse(localStorage.getItem("ajedrez-estilo")||"\"clasico\"");if(_e==="suave")document.documentElement.classList.add("t-dia");if(_e==="noche")document.documentElement.classList.add("t-noche")}catch(e){}</script>
+<script>const APPV="148";/* los datos y programas se piden con la versión: así nunca se mezcla una página nueva con datos viejos (DISENO 0) */const DV=u=>u+"?v="+APPV;try{const _e=JSON.parse(localStorage.getItem("ajedrez-estilo")||"\"clasico\"");if(_e==="suave")document.documentElement.classList.add("t-dia");if(_e==="noche")document.documentElement.classList.add("t-noche")}catch(e){}</script>
 <header class="top"><button class="logo" type="button" data-cab aria-label="Ir al inicio"></button><button class="mbtn" id="bAtras" aria-label="Volver atrás"><svg class="i" aria-hidden="true"><use href="#i-atras"/></svg></button><h1 id="title">Reto 2200</h1><div class="pill" id="turn"><span class="dot" id="tdot"></span><span id="ttext" style="overflow:hidden;text-overflow:ellipsis">Juegan blancas</span></div><button class="mbtn" id="bMenu" aria-label="Menú"><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></button></header><div class="scrim" id="scrim"></div>
 
 <style>
@@ -1384,10 +1384,10 @@ select{background-color:var(--panel2)!important;color:var(--ink);box-shadow:inse
 <div class="home" id="home" aria-modal="true" role="dialog"><button class="logo hcab" type="button" data-cab aria-label="Volver a donde iba"></button><button class="hest" id="hEst" aria-label="Cambiar estilo" title="Cambiar estilo"><span class="hest-k"><svg class="i" aria-hidden="true"><use href="#i-ojo"/></svg></span><b id="hEstL">Estilo</b></button><button class="hcta" id="hCta" aria-label="Tu cuenta"><span class="hest-k" id="hCtaI"><svg class="i" aria-hidden="true"><use href="#i-aparatos"/></svg></span><b id="hCtaL">Tu cuenta</b></button><button class="hmas" id="hMenu" aria-label="Menú"><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></button><div class="mesa" aria-hidden="true"><svg class="cv" viewBox="0 0 390 904" preserveAspectRatio="xMidYMin slice"></svg><svg class="ca" viewBox="0 0 1760 990" preserveAspectRatio="xMidYMin slice"></svg></div>
 <div class="inm"><div class="inti" id="hTi"></div><div class="inc" id="hoy"></div>
   <div class="ing"><button data-go="bAna"><svg class="i" aria-hidden="true"><use href="#i-ana"/></svg><b>Analizar</b></button><button data-go="bReset"><svg class="i" aria-hidden="true"><use href="#i-peon"/></svg><b>Jugar</b></button><button data-go="bOp"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><b>Aperturas</b></button><button data-go="bEx"><svg class="i" aria-hidden="true"><use href="#i-puzzle"/></svg><b>Ejercicios</b></button><button data-go="cas"><svg class="i" aria-hidden="true"><use href="#i-diana"/></svg><b>Castígalos</b></button><button data-go="bEst"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><b>Estudiar</b></button><button data-go="bPlan"><svg class="i" aria-hidden="true"><use href="#i-voz"/></svg><b>Juego guiado</b></button><button id="hCont"><svg class="i" aria-hidden="true"><use href="#i-atras"/></svg><b>Donde iba</b></button></div><button id="hVoz" hidden style="display:none"><span id="hVozN">Voz</span></button></div></div>
-<script src="wintr.js?v=146"></script>
-<script src="avances.js?v=146"></script>
-<script src="cuenta.js?v=146"></script>
-<script src="rough.js?v=146"></script>
+<script src="wintr.js?v=148"></script>
+<script src="avances.js?v=148"></script>
+<script src="cuenta.js?v=148"></script>
+<script src="rough.js?v=148"></script>
 <script>
 {
 // ---------- motor ----------
@@ -2880,10 +2880,12 @@ function cmCamina(){const r=CM.run;r.j=r.todo[0];r.e=r.vio=0;r.pasa=0;r.arma=tru
 const cmMal=()=>{if(CM&&CM.run&&CM.run.k==="es")cmErr()};
 function cmCaminoFin(){const r=CM.run;if(!r||r.k!=="es"||r.pasa)return;r.pasa=1;const t=cmPaso();if(!t)return;toast(t,1900);setTimeout(()=>{if(CM.run===r)cmCamina()},3400)}
 // -- partida comentada: cuenta lo que dijo el entrenador de cada jugada
-function cmCoach(F){const r=CM.run;if(!r||r.k!=="gu")return;const X=CMX[r.s.t-1],k=x=>CO.list.filter(y=>y.cls===x).length,g=k("grave"),e=k("err"),n=CO.list.length;
+function cmCoach(F,dicho){const r=CM.run;if(!r||r.k!=="gu")return;const X=CMX[r.s.t-1],k=x=>CO.list.filter(y=>y.cls===x).length,g=k("grave"),e=k("err"),n=CO.list.length;
   if(g>X.gr||e+g>(r.rep||r.racha?0:r.ref?1:2))return cmCierra(false,r.racha&&!r.rep?"El platino se escapó.":"Todavía no.",`${g} ${g===1?"error grave":"errores graves"} y ${e} ${e===1?"error":"errores"} en ${n} jugadas.`,2600);
   if(F&&F.g===S.rival)return cmCierra(false,"Todavía no.","Perdiste la partida antes de llegar a 20 jugadas buenas.",1800);
-  if(n>=20||F&&n>=10)cmPaso()}
+  // ganar pronto también vale; unas tablas antes de 10 jugadas no. dicho: ya se comentó la última jugada
+  if(F&&!F.g&&n<10&&(dicho||S.all.length<20))return cmCierra(false,"Todavía no.","La partida terminó en tablas demasiado pronto.",1800);
+  if(n>=20||F&&(F.g||n>=10))cmPaso()}
 function cmPanel(){const r=CM.run,du=r.k==="du",dv=r.k==="dv",g=du&&cmMeta(r)[1];if(r.k==="pn")return cmPlanPanel();
   const t=du?g?"Gana este final":"Salva las tablas":dv?r.q[2]:"Examen del nivel "+r.s.t,x=du?r.ex||r.pa?`Juega la máquina de ${r.ex?cmExLv(r.s.t):CMX[r.s.t-1].lv}.`:"Juega Stockfish a toda fuerza.":dv?r.mira?"Jugada 15. Stockfish mide la posición…":(r.dvn?`Tu rival se salió de la línea en la jugada ${r.dvn}. `:"")+"Llega a la jugada 15 sin estar peor por más de un peón.":"Sin pistas. Dejarla es perderla.";
   return`<div class="coach c-ok"><b>${esc(t)}</b> ${x}</div>${rjOn()?rjHtml():""}<div class="fila">${bt("cmRinde","bandera",du||dv?"Dejarlo":"Rendirse","borrar")}${bt("cmLec","plan",r.ex?"El examen":"El reto","plan")}</div>`}
@@ -3315,7 +3317,7 @@ async function coachMove(P0,m){const tok=++CO.tok,F0=finGame(),me=P0.w,P1=play(P
     parts.push(ev)}
   if(!parts.length)parts.push(cls==="best"||cls==="ok"?"Jugada sólida: mantiene tu posición en orden.":"");
   const san0=hist.length?hist[hist.length-1].san:"",t=parts.join(" ");CO.last={cls,lab,san:san0,t};CO.list.push(CO.last);
-  if(CM.run)cmCoach(finGame());drawAll();anuncia(lab+". "+t)}
+  if(CM.run)cmCoach(finGame(),true);drawAll();anuncia(lab+". "+t)}
 function guiaPanel(){const c=CO.last,started=hist.length>0;
   const card=c?`<div class="coach c-${c.cls}">${c.cls==="wait"?`<span class="cdot"></span>${c.t}`:`<b>${c.lab}${c.san?" · "+esc(c.san):""}</b> ${esc(c.t)}`}</div>`:`<div class="coach c-ok"><b>Juega tú</b> Comento cada jugada tuya, buena o mala, sin adelantarte la siguiente.</div>`;
   if(CM.run)return`${card}<div class="fila">${bt("cmLec","plan","El reto","plan")}</div>`;
@@ -4284,7 +4286,7 @@ const recordGame=A=>{if(!A.id)A.id="g"+Date.now();const P=anaPositions(A),w=A.me
   A.cls.forEach((c,i)=>{if(P[i].w!==w)return;sum.n++;sum.cnt[c.c]=(sum.cnt[c.c]||0)+1;const ph=phaseOf(P[i],i);sum.ph[ph][0]++;if(["err","grave","miss"].includes(c.c))sum.ph[ph][1]++;
     if(c.bm&&!["mejor","gran","bri"].includes(c.c))sum.miss++;if(c.rm&&c.c==="grave")sum.allow++;
     if(["err","grave","miss"].includes(c.c)){const r=lineMoves(P[i+1],c.rpv,6);if(material(r.end,w)-material(P[i],w)<=-200)sum.hang++}
-    if(["err","grave","miss"].includes(c.c)||(c.c==="imp"&&c.l>=7))if(c.best)sum.pz.push({id:A.id+"-"+i,fen:toFen(P[i]),best:c.best,bW:c.bW,played:sans[i]?sans[i].s:"",line:c.bpv.slice(0,6),vs:w?sum.black:sum.white})});
+    if(["err","grave","miss"].includes(c.c)||(c.c==="imp"&&c.l>=7))if(c.best){const u=A.moves[i],L=legal(P[i]),m=L.find(x=>uci(x)===u.slice(0,4));if(m&&u[4])m.p=u[4].toUpperCase();sum.pz.push({id:A.id+"-"+i,fen:toFen(P[i]),best:c.best,bW:c.bW,played:m?san(P[i],m,L):"",line:c.bpv.slice(0,6),vs:w?sum.black:sum.white})}});
   if(pr.length===progress().length&&sum.n>=15&&!(parseInt(A.H.TimeControl)<600))cmSuma("j");pr.push(sum);store.set("ajedrez-progreso",pr.slice(-60));store.set("ajedrez-analisis",A);
   const k=A.start+"|"+A.moves.join(" "),rc=store.get("ajedrez-recientes",[]).filter(x=>x.start+"|"+x.moves.join(" ")!==k);rc.push({...A,showRev:false,when:Date.now()});store.set("ajedrez-recientes",rc.slice(-8))};
 const startAnalysis=(g,depth=ANADEPTH)=>{DE.ana=null;DE.rev=()=>$("bAna").click();stopDemo();snd("whoosh");anaRun=null;br=null;S.mode="ana";S.rec=false;S.rival="none";S.ana={H:g.H||{},start:g.start,moves:g.moves,state:"run",prog:0,cls:[],evals:[],me:g.me||null};
@@ -4975,7 +4977,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 (()=>{let avisado=false;
   async function revisar(){if(document.getElementById("l3"))return;// una videoclase abierta no se corta para actualizar
     try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
-    if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}
+    if(/^\d+$/.test(v)&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}
       const b=document.createElement("button");b.className="updbar";b.innerHTML="<b>Hay una versión nueva</b> Toca para actualizar";b.onclick=()=>aplicar();document.body.appendChild(b);
       // si estás en la pantalla de inicio, se aplica sola
       let tries=0;try{tries=+sessionStorage.getItem("upd-"+v)||0}catch(e){}
@@ -4983,6 +4985,6 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
   async function aplicar(){try{const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith("voz-")).map(k=>caches.delete(k)))}catch(e){}location.replace(location.pathname+"?v="+Date.now())}
   addEventListener("load",()=>setTimeout(revisar,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)revisar()});setInterval(revisar,5*60*1000)})();
 </script>
-<script src="aviso-mudanza.js?v=146"></script>
+<script src="aviso-mudanza.js?v=148"></script>
 </body>
 </html>
