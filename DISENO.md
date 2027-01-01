@@ -1132,7 +1132,7 @@ Pedido de Sergio: al tocar a un gran maestro, saber quién es y qué logró, «c
 - **Se abre** desde la hoja de la lección («Para recordar»; en el celular, el botón «Ficha» junto a la videoclase), al terminar la videoclase («Ver la ficha para recordar») y en
   Tu día («Tus fichas»). Las flechas pasan por las de las videoclases ya vistas o empezadas.
 - **«Ponte a prueba»** tapa los pasos: se dicen de memoria y se destapan, en orden o tocando uno. No da puntos ni medallas. **«Volver a oírlo»** abre la videoclase y ofrece seguir en ese tramo.
-- **Nunca sale durante un reto ni un examen**. Se comprueba al abrir y al terminar de cargar, incluso desde Refuerzo, «Tus fichas» y el final del video.
+- **Nunca sale durante un reto ni un examen**. En el examen no se abre; con un reto a medias, pregunta si lo dejas («¿Dejar el reto?») y lo cierra antes de enseñarla. Se comprueba al abrir y al terminar de cargar, incluso desde Refuerzo, «Tus fichas» y el final del video.
 - Datos en `fichas.json`; el formato está en `estudio/fichas.py`. Cada paso lleva una a tres palabras (las usa también el video) y un detalle de 62 letras como mucho. De dos a cinco pasos por lista.
 - **Toda videoclase nueva lleva su ficha** antes de publicarse: se escribe en `fichas.json` y se corre `python3 estudio/fichas.py` (falla si falta una, si el tramo ya no existe o si no cabe),
   también al volver a grabar una. Las pantallas las revisa el tramo `fichas` de la auditoría.

@@ -17,7 +17,7 @@ const entorno = {
   cmGet: () => structuredClone(datos), cmPut: c => datos = c, exData: () => ({ pn: [] }), cmExToma: () => [1,"a"],
   preguntar: () => { avisos++; return acepta; }, cmCierra: () => CM.run = null,
   cmMeta: () => ["",1], MDN: [], setTimeout: () => esperas++,
-  openCam: assert.fail, cmData: assert.fail, toast: m => { if (CM.run?.ex) { assert.match(m, /^La ficha se abre al terminar/); negadas++; } }
+  openCam: assert.fail, cmData: assert.fail, toast: m => { if (CM.run?.ex) { if (/^Primero termina la prueba/.test(m)) return; assert.match(m, /^La ficha se abre al terminar/); negadas++; } }
 };
 function aparato() {
   const local = {}, store = { get: (k,d) => local[k] ?? d, set: (k,v) => local[k] = v };
