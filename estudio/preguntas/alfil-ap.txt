@@ -33,7 +33,7 @@ pasos B | Entran en f2 | Rompen con d5 | Te clavan
 
 = Caballo g4 | f5 | B1 | Quiere entrar en f2. ¿Te defiendes o sigues?
 - f5 | Sigues: abres el camino de tu dama hacia h5.
-- Nh3 | Cuida f2, pero dama h4 es jaque.
+? Nh3 | Cuida f2, pero dama h4 es jaque.
 - Qf3 | Parece que cuida f2, pero el alfil de c5 apoya la entrada.
 - fxe5 | Tomas el peón, pero le das tiempo de sacar el caballo a c6.
 - d4 | Quieres cerrar la diagonal, pero el alfil toma tu peón.
@@ -42,8 +42,8 @@ pasos B | Entran en f2 | Rompen con d5 | Te clavan
 - Qh5 | A su rey: amenazas mate en f7.
 - Qf3 | La salvas, pero cae la torre y tu ataque llega tarde.
 - Qe2 | La salvas, pero cae la torre y no amenazas nada grande.
-- Bxf7+ | El rey toma, y pierdes la pieza que apuntaba a f7.
-- Nf3 | Desarrollas, y te toman la dama.
+- Bb5+ | Un jaque, pero él tapa con peón c6 y tu dama sigue atacada.
+- Qd2 | La salvas, pero cae la torre y estorbas a tu alfil.
 
 = La pieza que cuidaba | Bxf6 | A3 | La dama se fue a d7. ¿Qué dejó de cuidar?
 - Bxf6 | El caballo de f6. Tomas y le rompes el enroque.
@@ -57,7 +57,7 @@ pasos B | Entran en f2 | Rompen con d5 | Te clavan
 - h3 | Buena: le preguntas al alfil, y él cambia en f3.
 - Bb5 | Buena: ahora tú clavas su caballo de c6.
 - f5 | Ganas espacio, pero caballo d4 ataca a tu caballo clavado.
-- Qe2 | Sigues clavado, y caballo d4 ataca también a la dama.
+- Qd2 | Te sales de la clavada, pero caballo h5 ataca tu peón de f4.
 
 = Cambia el plan | Nf3 | B2 | Rompió el centro. ¿Cuál es tu nuevo blanco?
 - Nf3 | El peón de e5. Lo atacas y desarrollas.
@@ -68,14 +68,14 @@ pasos B | Entran en f2 | Rompen con d5 | Te clavan
 
 = Si no cuenta | Nxe5 | B2 | Cuenta en e5: ¿quién ataca y quién defiende?
 - Nxe5 | Dos atacan y uno defiende: un peón limpio.
-- Rxe5 | El peón correcto con la pieza equivocada: das torre por caballo.
+? Rxe5 | El peón correcto con la pieza equivocada: das torre por caballo.
 - h3 | Buena y prudente, pero había un peón gratis.
 - Nbd2 | Desarrollas, y dejas el peón en e5.
 - Bxd5 | Cambias tu alfil, y su dama queda fuerte en el centro.
 
 = Si te clava | h3 | B3 | Te clavan el caballo. ¿Qué le dices al alfil?
 - h3 | Le preguntas: o cambia, o se va.
-- Nxe5 | Tu caballo está clavado: cae tu dama.
+? Nxe5 | Tu caballo está clavado: cae tu dama.
 - Nc3 | Buena: desarrollas y atacas el caballo de d5.
 - Nbd2 | Buena: apoyas al caballo clavado.
 - Qe2 | Te mueves, pero la clavada sigue en la misma diagonal.
@@ -84,14 +84,14 @@ pasos B | Entran en f2 | Rompen con d5 | Te clavan
 - Ng5 | Junto con el alfil, otra vez contra f7.
 - Nxe5 | Dama a5 es jaque, y cae tu caballo.
 - dxe4 | Recuperas el peón, pero se cambian las damas y se enfría todo.
-- Bxf7+ | Un jaque que cuesta el alfil, y tu caballo sigue atacado.
-- O-O | Te enrocas, y te toman el caballo.
+? Bxf7+ | Un jaque que cuesta el alfil, y tu caballo sigue atacado.
+- Nfd2 | Salvas el caballo, pero él se queda con un peón de más.
 
 = Si toma en e4 | Nxf7 | A3 | No vio tu amenaza. ¿Cómo la cobras?
 - Nxf7 | Tenedor: dama y torre a la vez.
 - Bxf7+ | Jaque y un peón, pero el tenedor era mucho mejor.
-- Nxe4 | Recuperas el peón y dejas pasar el golpe.
-- dxe4 | Recuperas el peón, pero él se enroca y cuida f7.
+? Nxe4 | Recuperas el peón y dejas pasar el golpe.
+- Nc3 | Desarrollas y atacas e4, pero él se enroca y cuida f7.
 - O-O | Te enrocas, él también, y adiós al golpe.
 
 = Persigue al alfil | Nge2 | A1 | Va por tu alfil. ¿Qué haces?
