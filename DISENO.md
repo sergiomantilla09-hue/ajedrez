@@ -72,6 +72,23 @@ Publicar una versión es:
 - Lo pesado que ya estaba (Dora, su modelo y las tres primeras videoclases, unos 250 MB) sigue en GitHub. Sacarlo, o reescribir la historia
   para que pese menos, solo con permiso de Sergio.
 
+### 0.3 Quién hace qué: Claude y Codex (regla de Sergio, 1-ene-2027)
+Codex está para lo que hace mejor o más rápido, o para no gastar cupo de Claude sin necesidad. Antes de empezar una tarea se mira esta tabla.
+
+| Tarea | La hace | La revisa |
+|---|---|---|
+| Ilustraciones y escenas | Codex | Claude |
+| Buscar fallos en el código antes de publicar | Codex | Claude comprueba cada hallazgo |
+| Arreglos cerrados y trabajo repetitivo, con una prueba que diga si quedó bien | Codex, en copia aparte | Claude |
+| Plan, guiones, explicaciones de ajedrez, voz y estas reglas | Claude | Sergio |
+| Unir las piezas y preparar la publicación | Claude | Sergio decide |
+
+- **Lo corto lo hace quien ya está en eso**: si explicar el encargo cuesta más que hacerlo, no se pasa.
+- **Nadie repite el trabajo del otro.** Un encargo lleva qué se quiere, qué archivos toca y cómo se comprueba. Si Codex falla dos veces en lo mismo, lo toma Claude.
+- **Cupo de Codex**: se mira antes y después de cada encargo. Al llegar al 80 % de la semana se le avisa a Sergio. No se compran créditos. Cada imagen de más se pregunta.
+- **La tabla se corrige con lo que se mida.** Hasta hoy solo se ha probado con una imagen (3 minutos, 2 % del cupo de 5 horas); lo demás es el reparto de partida.
+- **Tableros en dibujos**: h1 es blanca y hay 8 por 8 casillas. Se cuentan las columnas y se mira la esquina ampliada antes de mostrar la imagen. Si la posición importa, va el tablero real, no el dibujado.
+
 ## 1. Pantallas: celular y computador
 
 ### 1.1 Nada se desliza y nada queda escondido
@@ -1432,6 +1449,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 1-ene-2027 (v146): cuatro pruebas más en el examen de cada nivel (planes, rival que se desvía, finales por ganar y por salvar) y la «Prueba del plan» como última práctica de cada lección (5.4p).
 - 1-ene-2027 (v149): «Cómo pensar», «Piezas seguras» y «Castiga errores» con preguntas, franja del orden de las jugadas y ritmo con calma (5.4w).
 - 1-ene-2027 (v143): fuera «Tu libro, página…» y los demás datos de origen; regla nueva (2.4a).
+- 1-ene-2027: reparto de trabajo entre Claude y Codex, y regla de los tableros dibujados (0.3). Solo reglas, la app no cambia.
 
 ## 9. Pendientes
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.
