@@ -1,0 +1,117 @@
+# Formato: ver castiga.txt y estudio/preguntas.py
+pasos A | Busca la suelta | Atácala | Toma
+pasos C | Tomar | Tapar | Defender | Mover
+pasos M | A un salto | Copia | Quieta | Trae al rey
+pasos E | Llego | Me voy | Su jaque | No ahogar
+
+= Quiere quedarse con el peón | Qf3 | A2 | Hay una torre sin defensa en la diagonal. ¿Cómo la atacas?
+- Qf3 | La dama mira toda la diagonal hasta a8.
+- b3 | Atacas la cadena de peones, pero la torre descansa.
+- Nc3 | Atacas el peón de b5, pero la torre descansa.
+- Bd2 | Sacas una pieza, pero la torre descansa.
+- Rxa7 | Él toma tu torre con la suya.
+
+= Te prepara una trampa | Rxa7 | A3 | Tu dama está encerrada. ¿Qué dejó él suelto? | 1
+- Rxa7 | Si toma tu dama, tu torre toma la suya.
+- Qxb7 | Recuperas un alfil, pero entregas la dama.
+- Qxa7 | Tomas un peón y sales, pero su dama también se salva.
+- Nc3 | Sacas una pieza, y él toma tu dama.
+- Qxb8+ | Jaque, pero su dama toma la tuya.
+
+= El alfil adelantado | Qa4 | A2 | Nadie cuida al alfil de b4. ¿Cómo lo aprovechas? | 2
+- Qa4+ | Jaque al rey y ataque al alfil, a la vez.
+- Bd2 | Te quitas la clavada, pero no ganas nada.
+- a3 | Le preguntas al alfil, y él cambia.
+- Nf3 | Sacas una pieza. Sirve, pero había un jaque.
+- Qb3 | Atacas al alfil, pero sin jaque él lo defiende.
+
+= Toma antes de tiempo | Qa4 | A2 | Tomó tu caballo en b1. ¿Recuperas ya o hay algo antes? | 1
+- Qa4+ | Primero el jaque. Después tomas el alfil.
+- Rxb1 | Recuperas la pieza, y él toma en d5.
+- Nf3 | Te olvidas de recuperar la pieza.
+- e4 | Él toma también ese peón, y sigues con una pieza de menos.
+- e3 | Abres tu alfil, pero sigues con una pieza de menos.
+
+= El alfil que se fue | Qb3 | A2 | El alfil dejó solo el peón de b7. ¿Cómo lo atacas?
+- Qb3 | Atacas b7 y también d5.
+- Bf4 | Sacas el alfil, pero dejas pasar la ocasión.
+- e3 | Preparas tu alfil, pero dejas pasar la ocasión.
+- Nh4 | Persigues al alfil, pero él solo se mueve.
+- Bg5 | Presionas el caballo, pero dejas pasar la ocasión.
+
+= Lo defiende con el peón | e4 | A2 | Jugó peón b6. ¿Cómo golpeas antes de que se acomode?
+- e4 | Atacas su alfil y abres el centro.
+- Bf4 | Sacas el alfil, pero él ya respira.
+- e3 | Preparas el alfil, pero él ya respira.
+- Nxd5 | Dos piezas suyas cuidan d5: pierdes el caballo.
+- Ne5 | Te plantas en el centro, sin abrirlo todavía.
+
+= Cambia las damas | Nxd5 | A3 | Su dama cuida b7. ¿Qué dejó de cuidar? | 1
+- Nxd5 | Solo el caballo cuidaba d5: ganas un peón limpio.
+- Qxb6 | Cambias damas y el peón de d5 se salva.
+- Qxd5 | Su caballo toma tu dama.
+- e3 | Tranquila, pero dejas pasar el peón.
+- Bf4 | Sacas el alfil, pero dejas pasar el peón.
+
+= Cambia las damas primero | Nxf6 | A3 | Tomó tu dama. ¿La recuperas ya? | 1
+- Nxf6+ | Primero el jaque: te llevas una pieza de paso.
+- axb3 | La recuperas, pero él toma tu caballo de d5.
+- Nc7+ | Jaque y ataque a la torre, pero no recuperas la dama.
+- Ne3 | Salvas el caballo y olvidas la dama.
+- Nc3 | Salvas el caballo y olvidas la dama.
+
+= Toma con la dama | Bd2 | A2 | La dama se fue a a5. ¿Cómo la pones en la mira de tu alfil?
+- Bd2 | Cuando tu caballo salte, el alfil atacará a la dama.
+- Nf3 | Sacas una pieza. Sirve, pero no la molestas.
+- e4 | Tu caballo de c3 está clavado, y él toma el peón.
+- a3 | Cuidas b4. Tranquila, pero no la molestas.
+- b4 | La atacas, pero ella toma el peón.
+
+= Lo que tocaba | e3 | C3 | El caballo de f6 está clavado contra su dama. ¿Qué juegas? | 1
+- e3 | Sigues sacando piezas y mantienes la clavada.
+- Nxd5 | La clavada no es contra el rey: toma, y luego alfil b4 con jaque.
+- Nf3 | Sacas una pieza y mantienes la clavada.
+- Bxf6 | Cambias tu buen alfil sin necesidad.
+- e4 | Abres el centro, y él toma el peón.
+
+= Un segundo antes | Nf3 | E3 | Su dama puede ir a a5. ¿Qué tienes suelto y cómo lo cuidas? | 1
+- Nf3 | Cuidas el alfil de g5 con una jugada natural.
+- e3 | Dama a5 con jaque, y pierdes el alfil.
+- Bxf6 | Cambias el alfil: seguro, pero regalas la pareja.
+- Nc3 | Tapas el jaque, pero el alfil sigue suelto.
+- Qd2 | Cuida al alfil, pero caballo e4 ataca a los dos.
+
+= La jugada tranquila | Nc3 | C3 | Su dama tomó en b2. ¿Qué cuidas primero? | 1
+- Nc3 | Tu dama cuida la torre, y amenazas encerrar la suya.
+- Bc3 | Alfil b4 clava al tuyo, y todo se cae.
+- Bc1 | Atacas a la dama, pero ella toma la torre de a1.
+- e4 | Dejas la torre de a1 suelta.
+- Qc1 | Le ofreces cambiar damas, y ella toma la torre.
+
+= La jugada tranquila | Nd5 | A2 | La dama se fue a a3. ¿Dónde pegas dos veces?
+- Nd5 | Atacas al alfil y el peón de c7.
+- Rb3 | Persigues a la dama, pero ella se mueve.
+- e3 | Abres tu alfil, pero él toma el caballo de c3.
+- e4 | Ocupas el centro, pero él toma el caballo de c3.
+- Nb5 | Atacas a la dama y c7, pero él cambia alfiles con jaque.
+
+= Las cuatro curas | Bd2 | C2 | Jaque, y tu alfil de f4 también está atacado. ¿Cuál cura? | 1
+- Bd2 | Tapas el jaque y salvas el alfil de una vez.
+- Nc3 | Tapas el jaque, pero el alfil de f4 sigue suelto.
+- Nbd2 | Tapas el jaque, pero el alfil de f4 sigue suelto.
+- Qd2 | Tapas con la dama y cuidas el alfil, pero entregas el peón de b2.
+- c3 | Tapas el jaque, pero la dama toma el alfil.
+
+= Trae a tu rey | Kb2 | M4 | Su rey está en el rincón. ¿Cómo sigues sin ahogarlo? | 1
+- Kb2 | La dama quieta y tu rey en camino.
+- Qg6 | Ahogado: no tiene jugada y no está en jaque. Tablas.
+- Qf6+ | Un jaque que no acerca a tu rey.
+- Qd8+ | Un jaque que lo deja salir del rincón.
+- Qe7 | Otra forma de encerrarlo, sin ahogar.
+
+= La correcta | Re8 | E4 | Su rey en h8 y el tuyo en h6. ¿Cómo terminas? | 1
+- Re8# | Jaque mate en la última fila.
+- Rg1 | Ahogado: no tiene jugada y no está en jaque. Tablas.
+- Re7 | Lo dejas salir a g8. Todavía ganas, pero sin mate.
+- Re6 | Una jugada de espera: había mate.
+- Kg6 | Acercas el rey, pero había mate.

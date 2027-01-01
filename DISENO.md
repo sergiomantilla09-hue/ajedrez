@@ -31,6 +31,7 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
 - **Los datos y los programas se piden siempre con la versión** (`DV("archivo.json")`, `src="x.js?v=N"`; `publicar.sh` la sube). El 1-ene-2027 a Sergio no le
   salió «Castiga errores» aunque estaba publicada: la página nueva se abría con la lista de videoclases guardada de la versión anterior, y como la página ya
   decía 140 tampoco avisaba. Un archivo nuevo de datos se pide con `DV`. Lo comprueba `pruebas/actualiza.py`.
+- **Solo un número cuenta como versión nueva**, y sin internet lo que no está guardado falla (`sw.js`): solo las páginas caen en `index.html`. Lo comprueba `pruebas/sin-internet.mjs`.
 - Después de subir, **se comprueba en la dirección pública** que `version.txt` ya diga el
   número nuevo; recién ahí se avisa que está listo.
 
@@ -839,7 +840,8 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   - **Oro**: sin un error. **Plata**: un error. **Bronce**: dos. **Sin medalla**: tres o más, o si vio la respuesta; ese ejercicio vuelve a salir al
     final. Cuenta cada jugada equivocada y cada pista (una vez por jugada). Las jugadas que "también son buenas" no cuentan como error.
   - Un ejercicio es: un camino del estudio, un ejercicio del tema, una cara de la trampa, una línea o un final (cada intento perdido es un error).
-    La partida comentada es uno solo: cuentan los errores que marca el entrenador.
+    La partida comentada es uno solo: cuentan los errores que marca el entrenador. Si se gana antes de las 20 jugadas
+    sin pasar el límite, se aprueba; unas tablas antes de 10 jugadas la cierran sin aprobar.
   - **El reto se aprueba cuando todos tienen medalla, y vale lo que el más flojo.** Una medalla ganada nunca baja, tampoco al fallar un repaso, y las
     de antes de la v103 se respetan (`cmG` las traduce).
   - **La ficha muestra un solo total** ("7 de 26 hechos", una casilla por ejercicio pintada con su medalla), nunca "x de 26" por cada medalla: Sergio
@@ -919,7 +921,7 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   tus jugadas buenas, los errores del rival de verdad, nada sin marcar) y `coherencia.py <id>` (que la voz nombre lo que se mueve y los rayos salgan de una pieza que llega; sus avisos se leen a mano) → `estudio.py <id>` (voz por capítulo, transcrita y comparada con el guion)
   → `casillas.py <id>` (vuelve a oír cada capítulo y compara las casillas dichas con el guion: así se halló un "efe cinco" por "e cinco")
   → `publicar.py AAAA-MM-DD <id>` → sus caminos en `estudio/lecciones.py` y `construir.py 17 <id>` → `probar.py` (390x760, 844x390 y una vez
-  `--entero`) y `probar-audio.py`. El motor es `animadas/motor.js`, a mano y sin librerías: no hay que juntar nada.
+  `--entero`) y `probar-audio.py` → sus preguntas (5.4w). El motor es `animadas/motor.js`, a mano y sin librerías: no hay que juntar nada.
 - **Archivos**: `animadas/indice.json`, `animadas/<id>-<resumen>.json` y `voz/lecciones/<id>-<resumen>.m4a` (56 kbps, unos 0,4 MB por minuto). El
   resumen cambia con el contenido: nunca se reusa un nombre. La base del audio está en una sola constante, `VOZ_LECC`, siempre relativa.
   El .m4a nuevo no va a GitHub: después de `publicar.py`, `sh nube/subir.sh voz/lecciones/<id>-<resumen>.m4a` (0.2).
@@ -927,6 +929,24 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - Guion, voz y dibujo propios: de los canales y del libro se toma el tema, no el material.
 - **Para otras partes de la app**: `LECCION.tiene(id)`, `lista()`, `vista(id)` y `abrir(id, alCerrar)`. Visto en `ajedrez-animadas`; por dónde iba, en
   `ajedrez-video`.
+
+### 5.4w Videoclases con preguntas, orden y calma (1-ene)
+Pedido de Sergio: los videos "a veces van muy rápido", falta "una guía del orden" y un espacio para pensar; quiere elegir entre cinco jugadas y luego escribirla. Aprobado con
+«Castiga errores» como modelo ("Sí, en todas"). **Toda videoclase, nueva o regrabada, lleva preguntas.**
+- **La clase se detiene antes de la frase que dice la jugada** y pregunta. Primero cinco segundos sin opciones («Ya la tengo» los salta); después se contesta. La voz no se regraba: el
+  motor dibuja según el segundo del audio.
+- **Tres niveles por lección**: elegir entre cinco jugadas, tocarla en el tablero y escribirla (R D T A C). Dos aciertos seguidos a la primera suben; un fallo baja uno. Sin castigo.
+- **Las cinco opciones son legales** y cada una tiene su comentario, que dice lo que de verdad pasa. Una jugada que pierde 5 puntos o menos de 100 «también sirve» y no cuenta como error. Si
+  falla, el tablero muestra la mejor respuesta del rival y se vuelve a intentar; «Ver la respuesta» siempre está.
+- **Franja del orden** sobre el tablero: las últimas jugadas del camino, numeradas, y la actual marcada. Cada pregunta enseña los **pasos** de la lección y en cuál va, con las palabras de su ficha cuando la tiene (5.4v).
+- **Ritmo** (paleta de la videoclase): «Normal» o «Con calma» (voz un poco más lenta y un respiro al final de cada variante). Las preguntas se pueden apagar ahí mismo.
+- Al final, cuántas acertó y «Repasar» solo las que falló.
+- **La pausa no mueve el audio** (5.4q): se detiene y sigue desde donde iba. Solo al volver a una posición por decisión de la persona cambia la hora.
+- **Hacerlas**: `estudio/preguntas/<id>.txt`, de 12 a 16 preguntas repartidas en toda la clase, de las jugadas que enseñan el plan → `python3 estudio/preguntas.py <id> --ver` (Stockfish mira todas
+  las jugadas; se lee que cada comentario coincida) → queda `animadas/preguntas-<id>.json` y `"pr":1` en el índice. **Siempre después de `publicar.py`**: al regrabar cambian las horas y la
+  videoclase queda sin preguntas hasta correrlo otra vez.
+- **En el guion, cada jugada clave va en su propia frase**: si la voz dice dos en la misma, no se puede preguntar por la segunda.
+- Se guarda en `ajedrez-video-preguntas` (pasa entre aparatos, `avances.js`) y `ajedrez-video-ritmo` (de cada aparato). Prueba: `node pruebas/videoclase-preguntas.mjs <id>`.
 
 ### 5.4f Video quieto: nada se mueve mientras pasa el video
 - **El tablero tampoco se acerca ni se aleja** (29-dic, lo pidió Sergio): en el golpe solo se oscurece
@@ -1043,6 +1063,17 @@ Pedido de Sergio: al tocar a un gran maestro, saber quién es y qué logró, «c
 - **Estudia su partida** (antes «Adivina la partida»; Sergio, 31-dic: «uno no adivina, uno está estudiando». Esa palabra no se usa en la app): hasta 20 jugadas de su partida real, desde su lado. 3 puntos si juega lo mismo, 2 si es otra buena según Stockfish, 1 al segundo intento y 0 si pide verla. Al terminarla, su lámina se vuelve dorada con el puntaje sobre 100 (`gmd-<id>`, se guarda el mejor). Las otras buenas vienen calculadas en `partidas.json` (`g`: primera jugada que se pregunta y la lista de cada una): una partida nueva las necesita.
 - **El domingo no hay videoclase** (regla de Sergio): la voz de ese día es para el Maestro.
 
+### 5.4v Para recordar: la ficha de cada lección (1-ene-2027)
+- Pedido de Sergio: las videoclases enseñan pasos («cuando te atacan algo hay cuatro curas») y después se olvidan. Cada lección con videoclase tiene su **ficha**: de una a tres
+  listas cortas y numeradas, con las palabras de la clase, una posición del video con flechas y una nota.
+- **Se abre** desde la hoja de la lección («Para recordar»; en el celular, el botón «Ficha» junto a la videoclase), al terminar la videoclase («Ver la ficha para recordar») y en
+  Tu día («Tus fichas»). Las flechas pasan por las de las videoclases ya vistas o empezadas.
+- **«Ponte a prueba»** tapa los pasos: se dicen de memoria y se destapan, en orden o tocando uno. No da puntos ni medallas. **«Volver a oírlo»** abre la videoclase y ofrece seguir en ese tramo.
+- **Nunca sale durante un reto ni un examen**: sería una pista.
+- Datos en `fichas.json`; el formato está en `estudio/fichas.py`. Cada paso lleva una a tres palabras (las usa también el video) y un detalle de 62 letras como mucho. De dos a cinco pasos por lista.
+- **Toda videoclase nueva lleva su ficha** antes de publicarse: se escribe en `fichas.json` y se corre `python3 estudio/fichas.py` (falla si falta una, si el tramo ya no existe o si no cabe),
+  también al volver a grabar una. Las pantallas las revisa el tramo `fichas` de la auditoría.
+
 ### 5.5 Jugar con la voz
 - Español de Latinoamérica: "y cuatro" = e4, "be larga", "se" = c, "reina", "se la come",
   "me enroco", "de una", "hágale"…
@@ -1107,7 +1138,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 
 ### 5c.4 Tus errores como ejercicios
 - Las jugadas malas de tus partidas analizadas (y las preguntas de video que fallaste) se vuelven
-  ejercicios: "De tu partida contra Pedro: jugaste Cc3". No cambian tu nivel.
+  ejercicios: "De tu partida contra Pedro: jugaste Cc3". No cambian tu nivel. La jugada sale de la partida analizada, no de la que está en pantalla.
 - Se repasan con las mismas cajas (aciertas: se alejan; fallas: vuelven mañana).
 - Salen mezclados con los ejercicios normales (3 de cada 10 si hay pendientes) y con el botón
   "Practicar mis errores" en Mi progreso.
@@ -1194,6 +1225,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 5. Subir la versión del service worker (`sw.js`) para que el teléfono tome lo nuevo.
 6. `auditoria-horizontal.py` (844×390 y 667×375) de todas las secciones y de un video: todo `OK`
    (regla 1.9).
+6a. `node pruebas/sin-internet.mjs`: abre y vuelve a abrir sin internet (regla 0), la jugada de «Tus errores» y el final de la partida comentada.
 6b. Si se tocaron los videos: `prueba-video-quieto.py` en las cuatro medidas (regla 5.4f).
 7. Anotar el cambio en el "Registro de cambios".
 
@@ -1252,6 +1284,8 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
   miraba si uno ya estaba en otra parte. Ahora comprueba que siga siendo su línea, y la flecha de volver está siempre (1.12c).
 
 ---
+- **Sin internet la app abría y a los segundos se borraba sola.** A `version.txt` el service worker contestaba con la página de inicio, la app la
+  tomaba por una versión nueva, borraba lo guardado y se recargaba sin red. Una página de wifi habría hecho lo mismo. Ahora solo vale un número (regla 0).
 
 ## 8. Registro de cambios
 - **17-dic-2026** · Toda jugada mencionada se juega; computador aprovecha el espacio.
@@ -1379,7 +1413,10 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - **31-dic-2026** · El Álbum pasa a mosaico de 26 láminas con sobres que se abren; «Adivina» pasa a «Estudia su partida» (5.4u, v136).
 - **31-dic-2026** · El nombre de la cuenta y el menú + en la pantalla principal (1.8c, v135).
 - **31-dic-2026** · La app queda publicada en Cloudflare y se enciende el aviso para pasar el progreso (v133).
+- 1-ene-2027 (v148): la app vuelve a abrir sin internet (0); «Tus errores» recuerda la jugada correcta (5c.4) y la partida comentada se cierra aunque acabe pronto (5.4p).
+- 1-ene-2027 (v147): «Para recordar», la ficha con los pasos de cada lección (5.4v).
 - 1-ene-2027 (v146): cuatro pruebas más en el examen de cada nivel (planes, rival que se desvía, finales por ganar y por salvar) y la «Prueba del plan» como última práctica de cada lección (5.4p).
+- 1-ene-2027 (v149): «Cómo pensar», «Piezas seguras» y «Castiga errores» con preguntas, franja del orden de las jugadas y ritmo con calma (5.4w).
 - 1-ene-2027 (v143): fuera «Tu libro, página…» y los demás datos de origen; regla nueva (2.4a).
 
 ## 9. Pendientes

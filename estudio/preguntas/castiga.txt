@@ -1,0 +1,104 @@
+# Preguntas de la videoclase (DISENO 5.4w). Las arma estudio/preguntas.py: la clase se detiene justo antes de la frase que dice la jugada.
+# pasos X | el orden del plan, en una o dos palabras cada paso
+# = variante | jugada | paso (X1, X2…) | pregunta
+# - jugada | qué pasa si la eliges (la primera es la del plan). Cinco en total, todas posibles y con sentido
+pasos A | Defiende | Desarrolla atacando | Cobra
+pasos B | Mira su rey | Suelta peones | Ataca
+
+= La buena | Nc6 | A1 | La dama ataca tu peón de e5. ¿Cómo lo cuidas?
+- Nc6 | Defiendes el peón y sacas una pieza.
+- g6 | Echas a la dama, pero toma en e5 con jaque y cae la torre de h8.
+- Ke7 | Dama por e5 y es mate.
+- Nf6 | Entregas el peón de e5 a cambio de sacar piezas rápido.
+- d6 | Cuida el peón, aunque encierra a tu alfil de f8.
+
+= Ahora sí, peón g6 | g6 | A1 | Dama y alfil miran f7. ¿Cómo paras el mate?
+- g6 | Tapas y echas a la dama. Ahora sí: tu caballo cuida e5.
+- Nf6 | No tapa nada. Dama por f7 y es mate.
+- Qe7 | También cuida f7, aunque tu dama estorba al alfil de f8.
+- Qf6 | Cuida f7, pero tu dama ocupa la casilla del caballo.
+- Nh6 | Cuida f7, pero el caballo queda en el borde y lo pueden tomar.
+
+= Dama b3, otra vez contra f7 | Nd4 | A3 | La dama dejó de cuidar una casilla. ¿Por dónde cobras?
+- Nd4 | Atacas a la dama y también miras c2.
+- Qe7 | Cuida f7, pero dejas escapar el golpe.
+- Na5 | Atacas a la dama, pero antes toma en f7 con jaque.
+- Bc5 | Desarrollas, pero f7 queda sin defensa.
+- Nxe4 | Tomas un peón y él toma f7 con jaque.
+
+= Dama b3, otra vez contra f7 | b5 | A3 | Su alfil de f7 depende de la dama. ¿Cómo la echas?
+- b5 | La persigues con un peón, y su alfil se queda solo.
+- c5 | Cuida tu caballo, pero con peón a4 ya no puedes echar a la dama.
+- Nxc2+ | Ganas un peón, pero la dama toma tu caballo.
+- d6 | Sólida, pero le das tiempo de sacar el alfil.
+- Nxe4 | Tomas otro peón, pero el alfil escapa a d5 y ataca tu caballo.
+
+= Peón g4, para echar tu caballo | Nd4 | A3 | Quiere echar tu caballo de f6. ¿Qué contestas?
+- Nd4 | Una amenaza más grande: la dama y c2.
+- h6 | Frenas el peón, pero sin molestar a nadie.
+- Bg7 | Desarrollas, pero dejas pasar el golpe.
+- Nxg4 | Tu caballo tapaba f7: dama por f7 y es mate.
+- d6 | Peón g5 echa a tu caballo, y vuelve la amenaza en f7.
+
+= Primero el caballo | Nf6 | A2 | Ataca e5 con dos piezas. ¿Todavía tienes que tapar con g6?
+- Nf6 | No hay mate en f7, así que sacas pieza atacando a la dama.
+- g6 | Echas a la dama, pero no sacas ninguna pieza.
+- d6 | Cuida e5, sin molestar a la dama.
+- Qf6 | Cuida e5, pero tu dama le quita el sitio al caballo.
+- Bd6 | Cuida e5, pero el alfil estorba al peón de d7.
+
+= Si olvida la casilla | Nxe4 | A3 | Hay un golpe escondido en el centro. ¿Lo ves?
+- Nxe4 | Prestas el caballo: después, peón d5 ataca dos piezas.
+- Bc5 | Buena y natural, pero dejas pasar el golpe.
+- d6 | Tranquila. El golpe era más fuerte.
+- c6 | Preparas peón d5, pero vas un paso tarde.
+- h6 | Cuidas g5, pero dejas pasar el golpe.
+
+= La dama testaruda | Nxc2 | A3 | La dama se fue a g3. ¿Qué dejó sin cuidar?
+- Nxc2+ | Jaque al rey, y de paso atacas la torre de a1.
+- d6 | Cuidas e5, pero la casilla c2 era el premio.
+- Nh5 | Persigues a la dama, pero ella toma en e5 con jaque.
+- Qe7 | Cuidas e5, pero dejas pasar el golpe.
+- Bd6 | Cuidas e5, pero la dama toma el peón de g7.
+
+= Si te persigue | Ng4 | A2 | El peón ataca tu caballo. ¿Adónde va?
+- Ng4 | Atacas a la dama y al peón a la vez.
+- Nd5 | Va al centro, pero la dama lo ataca desde e4.
+- Ng8 | Vuelves a casa y pierdes dos jugadas.
+- Nh5 | Queda en el borde, y peón g4 lo persigue.
+- Qe7 | Parece que clavas el peón, pero él toma tu caballo.
+
+= Si se queda | h5 | B2 | Su alfil está en g3. ¿Cómo lo encierras?
+- h5 | Amenazas peón h4, y el alfil no tiene salida.
+- Bg4 | Clavas su caballo, pero el alfil gana tiempo para escapar.
+- Nd4 | Saltas al centro, pero el alfil sigue libre.
+- g4 | Echas al caballo, pero él lleva el suyo a h4.
+- a6 | Guardas tu alfil, pero el ataque espera.
+
+= Entrega el caballo enseguida | Rg8 | B3 | Su alfil te clava desde g5. ¿Cómo lo atacas?
+- Rg8 | Atacas al alfil, y la columna apunta a su rey.
+- Be6 | Desarrollas, pero el alfil sigue tranquilo.
+- Rh5 | Atacas al alfil, pero él toma tu caballo y después cae la torre.
+- Qe7 | Tu dama sale, pero sigues clavado.
+- Nd4 | Saltas al centro, pero el alfil sigue clavándote.
+
+= Toma después de peón h5 | h4 | B3 | Tomó en g5 y amenaza f7. ¿Te defiendes?
+- h4 | Encierras al alfil. Que tome: la columna será tuya.
+- O-O | Enrocas justo donde están abriendo líneas.
+- Rf8 | Cuidas f7, pero sacas la torre de la columna que ibas a abrir.
+- Rh7 | Cuidas f7 con una torre incómoda.
+- Qe7 | Cuidas f7, pero dejas vivir al alfil.
+
+= El golpe de los caballos | Bg4 | B3 | Te tomó la dama. ¿Recuperas, o atacas?
+- Bg4 | Ataca a su dama y quita casillas cerca del rey.
+- Nxd8 | Recuperas un caballo y se acaba el ataque.
+- Kxd8 | Recuperas un caballo y se acaba el ataque.
+- Nd4 | Buena idea, pero primero va el alfil.
+- gxf2+ | Un jaque, pero el rey se va al rincón y el cerco se afloja.
+
+= Si saca una pieza | Nf3 | B3 | Estás sin dama y con todo apuntando a su rey. ¿Cómo sigues?
+- Nf3+ | Jaque, y al tomar se abre el camino del alfil.
+- Ne2+ | También es jaque, pero ahora lo pueden tomar.
+- gxf2+ | Abre la columna de su torre, que ahora defiende.
+- Nxc2 | Tomas un peón, pero dejas escapar al rey.
+- Kxd8 | Recuperas una pieza y dejas ir el mate.
