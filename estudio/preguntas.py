@@ -1,0 +1,70 @@
+# Preguntas dentro de la videoclase (DISENO 5.4v), sin tocar la voz: la clase se detiene justo antes de la frase que dice la jugada.
+# Uso: python estudio/preguntas.py <id> -> animadas/preguntas-<id>.json   (--ver: lo que dice Stockfish de cada opción)
+# Textos: preguntas/<id>.txt. Stockfish mira TODAS las jugadas posibles: así la clase puede contestar a cualquiera que se toque o se escriba.
+#  j = {jugada: [nombre, puntos de 100 que pierde frente a la mejor, mejor respuesta del rival, su nombre]}
+import glob, json, math, os, sys, chess, chess.engine
+from concurrent.futures import ThreadPoolExecutor
+AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(AQUI); HONDO = 14; IGUAL = 5
+ESP = str.maketrans("KQRBN", "RDTAC"); esp = lambda s: s if s[0] == "O" else s.translate(ESP)
+gana = lambda v: 100 / (1 + math.exp(-0.00368208 * max(-1000, min(1000, v))))
+def lee(f):
+    P, Q = {}, []
+    for l in open(f, encoding="utf8"):
+        l = l.strip()
+        if not l or l[0] == "#": continue
+        if l.startswith("pasos "): k, *p = [x.strip() for x in l[6:].split("|")]; P[k] = p
+        elif l[0] == "=": n, m, p, t = [x.strip() for x in l[1:].split("|")]; Q.append({"n": n, "m": m, "p": p, "q": t, "o": []})
+        else: Q[-1]["o"].append([x.strip() for x in l[1:].split("|", 1)])
+    return P, Q
+def antes_de(i, D):
+    """Las jugadas que llevan a cada variante, del guion: así el hilo de jugadas empieza siempre en la primera."""
+    B, H = {}, []
+    for l in open(os.path.join(AQUI, "animadas", "guiones", i + ".txt"), encoding="utf8"):
+        l = l.strip()
+        if l.startswith("@base "): k, m = l[6:].split(":"); B[k.strip()] = m.split()
+        elif l.startswith("= "): x = (l[2:].split("|") + [""])[1].strip(); H.append(B.get(x) or x.split())
+    R = []; assert len(H) == len(D["seg"]), "el guion y la videoclase no tienen las mismas variantes"
+    for s, m in zip(D["seg"], H):
+        b = chess.Board(); L = []
+        for x in m: L.append(esp(b.san(b.parse_san(x)))); b.push_san(x)
+        R.append(L if b.board_fen() == chess.Board(s["fen"]).board_fen() else [])
+    return R
+def mira(x):
+    f, u = x; b = chess.Board(f); y = 1 if b.turn else -1; e = chess.engine.SimpleEngine.popen_uci(["node", os.path.join(RAIZ, "stockfish-19-lite-single.js")], timeout=60)
+    R = e.analyse(b, chess.engine.Limit(depth=HONDO), multipv=b.legal_moves.count()); e.quit(); V = {r["pv"][0]: (y * r["score"].white().score(mate_score=10000), r["pv"]) for r in R}; top = max(v for v, _ in V.values()); J = {}
+    for m, (v, pv) in V.items():
+        s = b.san(m); b.push(m); J[m.uci()] = [esp(s), round(gana(top) - gana(v)), pv[1].uci() if len(pv) > 1 else "", esp(b.san(pv[1])) if len(pv) > 1 else ""]; b.pop()
+    return J
+def main(i, ver):
+    P, Q = lee(os.path.join(AQUI, "preguntas", i + ".txt")); f = [x for x in glob.glob(os.path.join(RAIZ, "animadas", i + "-*.json"))]; D = json.load(open(f[0])); mal = []; S = []
+    for q in Q:
+        for s in [s for s in D["seg"] if s["n"] == q["n"]]:
+            b = chess.Board(s["fen"]); hay = False
+            for k, (t, u, *_) in enumerate(s["mov"]):
+                if b.san(chess.Move.from_uci(u)).rstrip("+#") == q["m"].rstrip("+#"):
+                    hay = True; break
+                b.push(chess.Move.from_uci(u))
+            if hay: break
+        else: mal.append(f"no encuentro {q['m']} en «{q['n']}»"); continue
+        ok = True
+        for o in q["o"]:
+            try: b.parse_san(o[0])
+            except ValueError as x: mal.append(f"{q['n']}: {x}"); ok = False
+        if not ok: continue
+        if len({b.parse_san(o[0]) for o in q["o"]}) != 5: mal.append(f"{q['n']}: deben ser cinco opciones distintas")
+        antes = s["mov"][k - 1][0] if k else s["t"]; c = max(v[0] for v in D["voz"] if v[0] <= t) - .04
+        if c < antes + .02: mal.append(f"{q['n']} {q['m']}: la voz dice esta jugada en la misma frase que la anterior; hay que elegir otra")
+        S.append({"t": round(c, 2), "u": u, "s": q["n"], "p": q["p"], "q": q["q"], "f": b.fen(), "o": [[b.parse_san(a).uci(), x] for a, x in q["o"]]})
+    F = os.path.join(RAIZ, "animadas", f"preguntas-{i}.json"); ya = {q["f"]: q["j"] for q in json.load(open(F))["q"]} if os.path.exists(F) else {}; falta = [(q["f"], q["u"]) for q in S if q["f"] not in ya] # solo se mira lo nuevo
+    with ThreadPoolExecutor(os.cpu_count() or 2) as p:
+        ya.update(zip([f for f, _ in falta], p.map(mira, falta)))
+    for q in S:
+            q["j"] = J = ya[q["f"]]; f0 = q["f"]; base = J[q["u"]][1]
+            if base > IGUAL: mal.append(f"{q['s']}: la jugada del plan {J[q['u']][0]} pierde {base}")
+            if ver: print(f"\n{q['t']:7.2f} {q['s']} · {f0}\n  mejores: " + ", ".join(f"{v[0]} {v[1]}" for v in sorted(J.values(), key=lambda v: v[1])[:5]))
+            for u, x in q["o"]:
+                if ver: print(f"  {J[u][0]:7} -{J[u][1]:3} {J[u][3]:7} | {x}")
+    S.sort(key=lambda q: q["t"])
+    if mal: print("\n".join(mal)); sys.exit(1)
+    json.dump({"pasos": P, "pre": antes_de(i, D), "q": S}, open(F, "w"), ensure_ascii=False, separators=(",", ":")); print(len(S), "preguntas")
+if __name__ == "__main__": main(sys.argv[1], "--ver" in sys.argv)
