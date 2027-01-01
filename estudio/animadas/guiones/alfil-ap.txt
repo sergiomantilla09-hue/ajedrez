@@ -1,0 +1,165 @@
+id: alfil-ap
+titulo: Apertura del Alfil
+lado: w
+intro: Alfil c4, peón d3 y el avance f4: un plan sencillo que apunta a f7, contra cada respuesta.
+patron: Ahora te toca a ti
+cierre: Juégalo en tu tablero. El rival elige, y tú ya tienes plan.
+@base N: e4 e5 Bc4 Nf6 d3
+@base C: e4 e5 Bc4 Nf6 d3 Bc5 Nc3
+@base G: e4 e5 Bc4 Nf6 d3 Bc5 Nc3 d6 f4
+@base V: e4 e5 Bc4 Nf6 d3 Bc5 Nc3 d6 f4 Ng4 f5
+@base K: e4 e5 Bc4 Nf6 d3 Bc5 Nc3 O-O f4 d6 Nf3
+@base D: e4 e5 Bc4 Nf6 d3 d5 exd5 Nxd5 Nf3
+@base R: e4 e5 Bc4 Nf6 d3 d5 exd5 Nxd5 Nf3 Nc6 O-O Be7 Re1
+@base S: e4 e5 Bc4 Nf6 d3 c6 Nf3 d5 Bb3
+@base T: e4 e5 Bc4 Nf6 d3 Nc6 Nc3
+
+# El alfil sale primero
+= La idea en cuatro jugadas |
+Hoy estrenas apertura con blancas. Es sencilla, tiene un plan claro, y a casi nadie le preparan una respuesta.
+Peón e4, peón e5, y sacas el alfil a c4. | e4 e5 Bc4
+Mira hacia dónde apunta. Ese punto, f7, solo lo cuida el rey. | | r:c4 f7 oro
+El caballo f6 es la respuesta más común. Y tú contestas peón d3, para sostener e4. | Nf6 d3 | r:d3 e4 cian
+¿Notas que falta alguien? El caballo de g1 sigue en casa. No es pereza: es para no taparle el paso al peón de al lado. | | l:f2 oro
+Porque el plan es este: caballo c3, y después peón f4. | | r:f2 f4 oro
+Si sale bien, abres la columna f, y todo tu equipo mira al mismo sitio. Como cuando en la mesa queda un solo pastel.
+= Si empieza por el otro caballo | e4 e5 Bc4
+¿Y si saca primero el caballo a c6? No cambia nada: peón d3, caballo f6, caballo c3. | Nc6 d3 Nf6 Nc3
+El plan no depende del orden. Por eso se aprende rápido.
+= La prisa | e4 e5 Bc4 Nf6
+Una advertencia. Con el caballo en f6, no busques el mate rápido. Dama h5. | Qh5??
+Caballo por h5. Así se pierde una dama antes de calentar. | Nxh5
+La presión sobre f7 es un plan, no una carrera.
+
+# Si se apura él
+= Peón f5 | e4 e5 Bc4
+Algunos rivales atacan primero. Peón f5. | f5?
+Tú, tranquilo: peón d3. Y si toma, peón por e4, le abrió la puerta a tu dama. | d3 fxe4?
+Dama h5, jaque. | Qh5+! | r:h5 e8 oro
+Tapa con peón g6, y dama por e5, jaque. Dos cosas a la vez: el rey y la torre de la esquina. | g6 Qxe5+ | r:e5 e8 oro, r:e5 h8 oro
+Dama e7, y dama por h8. Una torre completa. | Qe7 Qxh8
+= Si no toma | e4 e5 Bc4 f5
+Tú juegas peón d3, y lo sensato es caballo f6. | d3 Nf6
+Caballo f3, y te enrocas enseguida. Él abrió ventanas al lado de su rey, y tú no abriste ninguna. | Nf3
+= El caballo que salta sin mirar | C
+Otro apuro. Alfil c5, caballo c3, y el caballo salta a g4, para atacar f2. | Ng4?? | r:g4 f2 rojo
+Antes de asustarte, mira quién lo cuida. Nadie. Dama por g4. | Qxg4
+
+# El avance f4
+= La posición del plan | C
+Ahora sí, el plan. Alfil c5 y caballo c3. El rival pone peón d6, y tú avanzas: peón f4. | d6 f4
+Le preguntas por e5. Si toma, abres la columna. Si no toma, el peón puede seguir hasta f5. | | r:f4 e5 oro
+= Si toma | G
+Peón por f4, alfil por f4. | exf4 Bxf4
+Cuenta: dos alfiles activos, la columna f medio abierta, y te falta poco para enrocarte.
+= Si además se lanza | G
+Peón por f4, alfil por f4, y caballo g4, buscando f2. | exf4 Bxf4 Ng4?
+Peón d4. Le cierras la diagonal al alfil y ganas el centro. | d4! | r:d4 c5 oro
+Alfil b6, caballo f3. Su ataque era un alfil y un caballo. Ahora es un caballo perdido. | Bb6 Nf3
+= Si cambia en g1 | G
+¿Y alfil por g1? Torre por g1. | Bxg1 Rxg1
+No te enrocas corto, pero no importa: te dejó la pareja de alfiles, y tu rey puede ir al otro lado.
+
+# El susto en f2
+= Caballo g4 | G
+Ojo con esta, que a primera vista asusta. Caballo g4: quiere entrar en f2 y atacar a la dama y a la torre. | Ng4 | r:g4 f2 rojo, r:c5 f2 rojo
+No defiendas. Peón f5. | f5! | r:d1 h5 oro
+Abriste el camino de tu dama hacia h5, y encerraste a su alfil de c8. | | l:c8 rojo
+= Si entra | V
+Caballo f2. Ataca a tu dama y a tu torre. Y tú contestas dama h5. | Nf2? Qh5! | r:h5 f7 oro, r:c4 f7 oro
+Hay mate en f7. Peón g6, y la dama entra a h6. | g6 Qh6
+Toma la torre: caballo por h1. Y ahora alfil g5. | Nxh1? Bg5! | r:g5 d8 oro
+Ataca a su dama. Si tapa con peón f6, peón por g6. | f6 fxg6
+Peón por g5, y el tuyo sigue: peón g7. Entregaste una torre y un alfil, y ese peoncito va a cobrar por todos. | fxg5 g7 | r:g7 h8 oro
+= Si se enroca | V
+Caballo f2, dama h5, y se enroca. | Nf2? Qh5! O-O?
+Alfil g5. Atacas a la dama, y su propio caballo se quedó paseando lejos de casa. | Bg5
+Sí, te pueden tomar la torre. Pero cuenta quién ataca a su rey: tu dama, dos alfiles y un peón. La lista de los que lo defienden se lee rápido: casi nadie.
+= La respuesta buena | V
+Un buen rival no entra. Peón h5, para tapar a tu dama. | h5
+Caballo h3, y cuidas f2. Queda una partida complicada y pareja, con tu peón de f5 molestando. | Nh3 | r:h3 f2 cian
+
+# Si se enroca pronto
+= El peón que ahoga | K
+Alfil c5, caballo c3, se enroca, peón f4, peón d6, caballo f3. Él cree que su rey ya está blindado.
+Si pierde un tiempo, como peón a6, avanzas: peón f5. | a6 f5
+Ese peón hace dos trabajos: encierra a su alfil, y deja libre la casilla g5 para el tuyo. | | l:c8 rojo, r:c1 g5 oro
+Caballo c6, y alfil g5. Su caballo de f6 queda clavado, y no tiene quién lo suelte. | Nc6 Bg5 | r:g5 f6 oro
+= La pieza que cuidaba | K
+Caballo c6, peón f5, caballo e7, alfil g5. Ya ataca dos veces. | Nc6 f5 Ne7 Bg5
+Si mueve la dama a d7, olvida el caballo. Alfil por f6, peón por f6. | Qd7? Bxf6! gxf6
+Dama d2, y va para h6. Su rey se quedó sin paredes. | Qd2 | r:d2 h6 oro
+= El salto a g4 | K
+¿Y el susto en f2? Caballo g4. Aquí basta cuidarlo: dama e2. | Ng4 Qe2 | r:e2 f2 cian
+Alfil f2, jaque. Rey f1, y el que tiene un problema es su alfil. | Bf2+ Kf1
+Tu rey no está elegante, pero está bien. Él gastó cuatro jugadas en visitarte, y tú no le ofreciste ni café.
+= La respuesta buena | K
+Lo mejor para él es caballo c6, peón f5, y caballo a5, para cambiar tu alfil. | Nc6 f5 Na5
+Alfil b3, peón c6, alfil g5. Sigues con la clavada, y la partida está pareja. | Bb3 c6 Bg5
+
+# Si clava tu caballo
+= Alfil g4 | G
+Caballo c6, caballo f3, y alfil g4. Clava tu caballo. | Nc6 Nf3 Bg4 | r:g4 d1 rojo
+No te obsesiones con ese alfil. Busca al otro, al de c5, que es el que no te deja enrocar. | | r:c5 g1 rojo
+Caballo a4. | Na4! | r:a4 c5 oro
+Se enroca, y caballo por c5, peón por c5. | O-O Nxc5 dxc5
+Ahora te enrocas tú. Tienes la pareja de alfiles y la columna f esperándote. | O-O
+= Si lo guarda | G
+Caballo c6, caballo f3. Cuando puedas, hazle la misma pregunta: peón a6, y ya tiene dónde esconderlo. | Nc6 Nf3 a6
+Entonces no insistas. Caballo d5, al centro. | Nd5
+Caballo por d5, alfil por d5. Tu alfil sigue mirando a f7, desde más cerca. | Nxd5 Bxd5 | r:d5 f7 oro
+
+# Si rompe con d5
+= Cambia el plan | N
+Otro camino: peón d5. Peón por d5, caballo por d5. | d5 exd5 Nxd5
+Aquí el avance del peón f pierde fuerza. Hay que cambiar el chip: el nuevo blanco es e5. Caballo f3. | Nf3 | r:f3 e5 oro
+Él la cuida con caballo c6. Te enrocas, alfil e7, y torre e1. | Nc6 O-O Be7 Re1 | r:e1 e5 oro
+Dos atacan, uno defiende. Ya sabes contar.
+= Si no cuenta | R
+Si se enroca sin mirar, le cobras. | O-O?
+Caballo por e5. Caballo por e5, torre por e5. Un peón limpio. | Nxe5! Nxe5 Rxe5
+Y además tu torre ataca al caballo de d5. | | r:e5 d5 oro
+= Si te clava | R
+Alfil g4. Clava al caballo, que era uno de tus dos atacantes. | Bg4
+Peón h3. Si el alfil va a h5, peón g4. Ya no hay clavada. | h3 Bh5 g4
+Alfil g6, y caballo por e5. Caballo por e5, torre por e5. | Bg6 Nxe5! Nxe5 Rxe5
+Avanzaste peones junto a tu rey, sí. Hazlo solo cuando ganas algo a cambio, como aquí.
+= La respuesta buena | R
+La buena es peón f6, fea pero firme. | f6
+Peón h3, para que no te claven, y juegas contra esa diagonal abierta. | h3 | r:c4 g8 oro
+
+# La mejor defensa
+= Peón c6 | N
+La respuesta más seria es peón c6. Prepara peón d5, con apoyo. | c6 | r:c6 d5 cian
+Tú sacas el caballo a f3, y atacas e5. Peón d5, alfil b3. | Nf3 d5 Bb3
+Tu alfil dio un paso atrás, pero no soltó la diagonal. | | r:b3 d5 oro
+= Si toma en e4 | S
+Muchos toman: peón por e4. Y tú saltas: caballo g5. | dxe4? Ng5! | r:g5 f7 oro, r:b3 f7 oro
+Otra vez f7. Si no lo ve y juega alfil d6, caballo por f7. | Bd6?? Nxf7
+Atacas a la dama y a la torre. Eso se llama tenedor, y este viene servido. | | r:f7 d8 oro, r:f7 h8 oro
+= Si lo tapa | S
+Peón por e4, caballo g5, y la correcta es alfil e6. | dxe4? Ng5! Be6
+Alfil por e6, peón por e6, caballo por e4. | Bxe6 fxe6 Nxe4
+Recuperas el peón, y le dejas dos peones cojos en la columna e. | | l:e6 oro, l:e5 oro
+= Si sostiene | S
+Lo mejor es alfil d6. Peón por d5, peón por d5, y alfil g5. | Bd6 exd5 cxd5 Bg5 | r:g5 f6 oro
+Clavas al que cuida el centro. Está pareja, y es una posición fácil de jugar.
+
+# Las respuestas tranquilas
+= Persigue al alfil | T
+Caballo c6, caballo c3, y va por tu alfil: caballo a5. | Na5 | r:a5 c4 rojo
+Déjalo. Caballo de g1 a e2, caballo por c4, peón por c4. | Nge2 Nxc4 dxc4
+Movió tres veces el mismo caballo para cambiarlo. Alfil e7, te enrocas, y después viene peón f4. | Be7 O-O
+= Te clava en b4 | T
+Alfil b4. Otra vez, caballo de g1 a e2, que deshace la clavada. | Bb4 Ne2 | r:e2 c3 cian
+Peón d6, te enrocas. Y la casilla d5 espera a tu caballo. | d6 O-O | r:c3 d5 oro
+= Alfil e7 | N
+Con alfil e7, el plan sale solo. Peón f4. | Be7 f4
+Peón por f4, alfil por f4. Se enroca, caballo c3, peón d6, caballo f3. | exf4 Bxf4 O-O Nc3 d6 Nf3
+Dos alfiles abiertos y el enroque a un paso. Eso era todo lo que pedías.
+= Repaso | e4 e5 Bc4
+Repasemos. Alfil c4, peón d3, caballo c3, peón f4.
+Si entran en f2, no defiendas: busca f7 con la dama.
+Si rompen con peón d5, cambia el blanco: caballo f3, torre e1, y a contar en e5.
+Y si te clavan, busca el alfil que de verdad estorba.
+Un plan que cabe en una servilleta. Y eso es lo bueno: en plena partida te vas a acordar.
