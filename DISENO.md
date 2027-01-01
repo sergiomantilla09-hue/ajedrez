@@ -131,7 +131,7 @@ Nada de una columna de celular en el medio de la pantalla:
   (celular) o al lado (computador), nunca encima.
 - **La mesa** (31-dic, v139, pedido de Sergio: "toda la aplicación con esos estilos, desde el logo en adelante"): toda la app tiene la luz del inicio (1.8d).
   Detrás de cada pantalla va la misma mesa, desenfocada (`inicio/fondo-….webp`); encima, tarjetas y hojas de **cristal** con borde fino. Un solo acento, **ámbar**, para
-  lo activo y el avance; el botón principal es **claro** (oscuro en Día). El tablero lleva marco de madera y las piezas luz de madera torneada (`#gw`, `#gb`).
+  lo que sigue, lo activo y el avance (quién lleva el relleno y quién no: 1.5b). El tablero lleva marco de madera y las piezas luz de madera torneada (`#gw`, `#gb`).
   Todo sale de las variables de la capa "la mesa", al final de los estilos de index.html: `--acc`, `--sac`, `--pri`, `--spri`, `--hoja`, `--bor`, `--marco`, `--fondo`. Una
   pantalla nueva las usa y no escribe colores propios. El verde, el amarillo y el rojo quedan solo para calificar jugadas.
 - Cada menú arranca limpio; para retomar está "Seguir donde iba". "Jugar" arranca con el
@@ -144,6 +144,39 @@ Nada de una columna de celular en el medio de la pantalla:
   practicas una línea (en Aperturas y en Castígalos), para sacar otra línea al azar en cualquier
   momento.
 
+### 1.5b Jerarquía: qué se ve primero (pedido de Sergio, 1-ene-2027, v151)
+Pedido suyo, con la captura de un reto donde «Hacer el reto» y «Volver al estudio» se veían iguales: "el botón que más llama la atención, leyes de los colores".
+Reemplaza lo anterior (principal claro, y ámbar solo en Estudiar).
+
+**Los botones, de más a menos fuerza:**
+
+| Papel | Cómo se ve | Cómo se hace |
+|---|---|---|
+| **Lo que sigue** (Hacer el reto, Siguiente, Analizar) | Relleno ámbar | `btn`, o `btn k … main` |
+| Otra opción útil (Ver la videoclase, Pista) | Cristal con borde fino | `btn k k-…` |
+| Salir o dejarlo (Volver, Más tarde, Cancelar) | Solo texto, sin caja | `btn k … calla` |
+| Borrar, rendirse o salir de la cuenta, en la pregunta que lo confirma | Relleno rojo | `preguntar({k:"borrar"})` |
+
+- **Una sola acción llena por pantalla.** Nunca dos. Si dudas cuál es, es la que hace avanzar a quien estudia.
+- **Ninguna, si la acción está en el tablero o es elegir entre iguales**: mientras se resuelve un ejercicio, «Siguiente» va en cristal y se llena al terminarlo; las
+  respuestas de una pregunta se ven todas iguales, para no dar pistas.
+- Si la principal está apagada, el relleno pasa a la que sí sirve (reto cerrado: la videoclase).
+- En la ficha de un reto, la principal va primero: arriba en el celular, a la izquierda y más ancha en el computador. La de salir va de última.
+
+**Cada color dice una sola cosa:**
+- **Ámbar lleno**: tócame, esto sigue. **Ámbar en borde con tinte** (`--eleg`, `--elegb`): lo elegido o dónde vas (pestaña, filtro, jugada actual, lección en curso). **Ámbar en
+  letra o barra**: avance y premios.
+- **Rojo**: borrar, rendirse o error. **Verde, amarillo y rojo** en las jugadas: solo su calificación. Oro, plata y bronce: solo medallas.
+- Todo lo demás, en el color del texto: fuerte (`--ink`) lo que se lee, suave (`--soft`) lo que acompaña.
+- El relleno de Día es `--pri` (#b8500a), un poco más oscuro que su ámbar, para que la letra blanca se lea bien.
+
+**Lo que no se toca no parece botón**: reglas, notas y datos van sin borde, y si son texto corrido, sin caja. Los estados («Aprobada») no llevan relleno.
+
+**El texto, en cuatro pasos**: título de la ventana; qué vas a hacer (18, negrita); cómo se hace (15); notas (13 a 13,5, suave). Lo que va junto se pega y entre grupos se
+deja más aire. Una ventana con poco texto no se estira: la ficha de un reto mide 700 como máximo.
+
+Lo revisa la auditoría en cada pantalla: falla si hay dos rellenos o si destaca un botón de salir o una pestaña.
+
 ### 1.6 Botones e íconos: un solo sistema
 Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del tablero.
 - **Íconos siempre de línea**, del mismo juego (los `<symbol id="i-…">` al comienzo de index.html).
@@ -155,7 +188,7 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   1. *Herramienta*: solo el ícono (fila debajo del tablero, flechas).
   2. *Acción*: ícono arriba y nombre abajo (Foto, Editar, Guardar, Pista, Solución…). Si va sola a
      lo ancho, ícono a la izquierda y nombre a la derecha.
-  3. *Principal*: claro lleno (en Estudiar, ámbar), para lo que sigue (Siguiente, Jugar desde aquí, Muéstramelo).
+  3. *Principal*: ámbar lleno, una por pantalla, para lo que sigue (1.5b).
 - **La misma acción tiene el mismo ícono y el mismo color en todas las pantallas:**
 
 | Acción | Ícono | Clase |
@@ -265,7 +298,7 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 - **El caballo es tu avance**: 11 saltos legales, uno por nivel, y el último cae en la casilla del rey. La casilla en que estás va llena, las ganadas quedan
   encendidas, la siguiente con borde, y el arco se llena con lo que llevas del nivel. Las casillas salen de la cámara (`MESA` en index.html, con `puntos=`): si se
   cambia la cámara, se vuelven a sacar.
-- **Jerarquía**: arriba, el nombre del juego en letra pequeña y la lección; en la tarjeta, el anillo con el porcentaje del nivel y sus partes (la que sigue, en blanco lleno); abajo, las ocho entradas,
+- **Jerarquía**: arriba, el nombre del juego en letra pequeña y la lección; en la tarjeta, el anillo con el porcentaje del nivel y sus partes (la que sigue, en ámbar lleno); abajo, las ocho entradas,
   todas iguales, con ícono de línea de un solo color. Aquí no va un color por botón: esa regla (1.6) sigue en el resto de la app.
 - Nada de degradados decorativos, brillos que pasan, círculos en las esquinas ni piezas flotando.
 - Al abrir, el caballo salta, el anillo crece y el número corre, una vez. Con "reducir movimiento" aparece en su sitio.
@@ -1418,6 +1451,8 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 1-ene-2027 (v146): cuatro pruebas más en el examen de cada nivel (planes, rival que se desvía, finales por ganar y por salvar) y la «Prueba del plan» como última práctica de cada lección (5.4p).
 - 1-ene-2027 (v149): «Cómo pensar», «Piezas seguras» y «Castiga errores» con preguntas, franja del orden de las jugadas y ritmo con calma (5.4w).
 - 1-ene-2027 (v143): fuera «Tu libro, página…» y los demás datos de origen; regla nueva (2.4a).
+
+- 1-ene-2027 (v151): jerarquía de botones, colores y textos en toda la app (1.5b).
 
 ## 9. Pendientes
 Se revisa en cada sesión: lo que se termina pasa al registro de cambios.
