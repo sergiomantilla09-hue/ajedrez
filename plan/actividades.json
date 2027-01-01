@@ -1,0 +1,897 @@
+{
+"pensar": [
+[
+"pn",
+"pcaa200b9b3",
+"r1bqkb1r/pppp1ppp/2n5/4p3/2B1N3/5N2/PPPP1PPP/R1BQK2R b KQkq -",
+[
+"Recuperar la pieza con un ataque doble de peón",
+"Enrocar cuanto antes y olvidar la pieza",
+"Atacar e4 con la dama"
+],
+[
+"Poner a salvo una de las dos piezas que atacas",
+"Dar mate por la columna h",
+"Encerrar el centro con d4"
+],
+[
+"d5",
+"b5",
+"a5"
+],
+-13,
+"d7d5 c4d3 d5e4 d3e4 f8d6"
+],
+[
+"pn",
+"p82a23a9a47",
+"r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq -",
+[
+"Parar el mate y ganar tiempo sobre la dama",
+"Defender solo el peón de e5",
+"Avanzar los peones del flanco de dama"
+],
+[
+"Dar mate en f7 con la dama y el alfil",
+"Ganar el caballo de c6",
+"Cambiar damas en e5"
+],
+[
+"g6",
+"h6",
+"d6"
+],
+-32,
+"g7g6 h5f3 g8f6 g1e2 d7d6"
+],
+[
+"pn",
+"p3f6dc04d71",
+"rn1qkbnr/ppp2ppp/3p4/4p3/3PP1b1/5N2/PPP2PPP/RNBQKB1R w KQkq -",
+[
+"Abrir el centro y probar si esa clavada aguanta",
+"Echar al alfil con g4 y h4 enseguida",
+"Cerrar el centro con c4 y esperar"
+],
+[
+"Tomar en f3 para aflojar tu apoyo a d4",
+"Dar mate en h2",
+"Enrocar largo en la próxima jugada"
+],
+[
+"dxe5",
+"b4",
+"c4"
+],
+118,
+"d4e5 b8c6 e5d6 d8d6 d1d6"
+],
+[
+"fn",
+"gd9f47f0332",
+"3k4/2pr4/p1p3p1/6Pp/7P/P4P1R/1P6/4B1K1 w - -"
+]
+],
+"seguras": [
+[
+"pn",
+"pa672af96d8",
+"rnbqkbnr/p1p1pppp/8/1p6/P1pP4/4P3/1P3PPP/RNBQKBNR b KQkq -",
+[
+"Devolver el peón y no abrir la diagonal hacia a8",
+"Sostener b5 a toda costa",
+"Atacar al rey con g5 y h5"
+],
+[
+"Abrir el flanco y llevar la dama a f3",
+"Encerrar el juego con f4",
+"Dar mate en f7 con el alfil"
+],
+[
+"b4",
+"c6",
+"g5"
+],
+96,
+"b5b4 d1f3 c7c6 f1c4 g8f6"
+],
+[
+"pn",
+"p4d33e6c017",
+"r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq -",
+[
+"Echar a la dama y encerrar el alfil de b3",
+"Cambiar damas con Df6",
+"Defender f7 y enrocar"
+],
+[
+"Dar mate en f7 o tomar la torre desde d5",
+"Ganar el peón de h7",
+"Enrocar largo y avanzar los peones"
+],
+[
+"c5",
+"h6",
+"b4"
+],
+-339,
+"c7c5 d4c3 c5c4 a2a4 c4b3"
+],
+[
+"pn",
+"pfa63359c7c",
+"r1bqk2r/pppp1ppp/1bn2n2/8/2BPP3/5N2/PP3PPP/RNBQK2R w KQkq -",
+[
+"Avanzar en el centro y ganar tiempo sobre el caballo",
+"Atacar con los peones del enroque",
+"Cambiar el alfil de c4 por el caballo"
+],
+[
+"Tomar en e4 o golpear el centro con d5",
+"Coronar el peón de h",
+"Enrocar largo enseguida"
+],
+[
+"e5",
+"h4",
+"g4"
+],
+225,
+"e4e5 d7d5 e5f6 d5c4 d4d5"
+],
+[
+"fn",
+"g5a3211415a",
+"8/6p1/6kp/8/8/3K4/8/4Q3 w - -"
+]
+],
+"castiga": [
+[
+"pn",
+"p38ff09f4c1",
+"rnbqkbnr/ppp3pp/3p1p2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq -",
+[
+"Abrir el centro: f6 debilitó a su rey",
+"Cambiar todas las piezas pronto",
+"Cerrar el centro con d3 y c4"
+],
+[
+"Aguantar con los peones de d6 y f6",
+"Dar mate en h2",
+"Tomar el peón de e4 con el caballo"
+],
+[
+"d4",
+"g4",
+"b4"
+],
+166,
+"d2d4 b8c6 h2h3 a7a6 b1c3"
+],
+[
+"pn",
+"p597a585f84",
+"r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2PP1Q2/PP3PPP/RNB1KBNR b KQkq -",
+[
+"Tomar el centro mientras su dama estorba",
+"Perseguir a la dama solo con peones",
+"Cambiar damas en f6"
+],
+[
+"Traer el alfil a c4 y apuntar a f7",
+"Ganar la torre de a8",
+"Enrocar largo ahora mismo"
+],
+[
+"d5",
+"g5",
+"b6"
+],
+-92,
+"d7d5 f3e2 f8c5 g1f3 e8g8"
+],
+[
+"pn",
+"p502c4b1780",
+"r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/5Q2/PPPPNPPP/RNB1K2R b KQkq -",
+[
+"Desarrollar con calma: ya ganaste tiempos",
+"Atacar a la dama con g5 y h5",
+"Entregar el caballo en e4"
+],
+[
+"Sacar el otro caballo a c3 y buscar d5",
+"Doblar torres en la columna a",
+"Tomar en g6 con la dama"
+],
+[
+"d6",
+"g5",
+"b5"
+],
+-22,
+"d7d6 b1c3 f8g7 d2d3 e8g8"
+],
+[
+"dv",
+"dee29de26e3",
+"Contra la dama temprana",
+"b",
+"e2e4 e7e5 d1h5 b8c6 f1c4 g7g6 h5f3 g8f6"
+]
+],
+"alfil-ap": [
+[
+"pn",
+"pdc6db33df3",
+"rnbqk2r/ppp2ppp/3p1n2/2b1p3/2B1P3/2NP4/PPP2PPP/R1BQK1NR w KQkq -",
+[
+"Avanzar f4 y abrir la columna f",
+"Cambiar el alfil de c4 por el caballo",
+"Ganar espacio con b4 y a4"
+],
+[
+"Enrocar y apoyar el centro con c6",
+"Enrocar largo y avanzar h5",
+"Dar mate en f2 en dos jugadas"
+],
+[
+"f4",
+"g4",
+"b4"
+],
+-5,
+"f2f4 b8c6 g1f3 a7a6 f4f5"
+],
+[
+"pn",
+"p858045d5d8",
+"rnbqk2r/pp3ppp/2pb1n2/3pp3/4P3/1BPP1N2/PP3PPP/RNBQK2R w KQkq -",
+[
+"Golpear su centro antes de que lo asegure",
+"Atacar con g4 y h4 sin enrocar",
+"Cambiar el alfil de b3 por un caballo"
+],
+[
+"Sostener e5 y d5 y enrocar",
+"Ganar el peón de h2",
+"Encerrar el juego con f6 y g5"
+],
+[
+"d4",
+"h4",
+"g4"
+],
+-18,
+"d3d4 f6e4 d4e5 d6c7 c3c4"
+],
+[
+"pn",
+"p8d3bbf920c",
+"r1bqk2r/ppp1b1pp/2n2p2/3np3/2B5/3P1N2/PPP2PPP/RNBQR1K1 w kq -",
+[
+"Abrir el centro: su rey sigue sin enrocar",
+"Cerrar el centro con c4",
+"Cambiar las damas y las torres"
+],
+[
+"Poner su rey a salvo y sostener e5",
+"Atacarte ya con g5 y h5",
+"Ganar la torre de e1"
+],
+[
+"d4",
+"g4",
+"b4"
+],
+32,
+"d3d4 d5b6 c4b3 c6d4 f3d4"
+],
+[
+"dv",
+"da5dd0a5e68",
+"Apertura del Alfil",
+"w",
+"e2e4 e7e5 f1c4 b8c6"
+]
+],
+"analizar": [
+[
+"pn",
+"p5d4753e6fc",
+"r1bqkbnr/pppp1pp1/2n4p/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq -",
+[
+"Abrir el centro: el rival gastó una jugada en h6",
+"Contestar también con una jugada de borde",
+"Atacar h6 con los peones"
+],
+[
+"Evitar tu caballo en g5 y desarrollarse después",
+"Dar mate en h2",
+"Enrocar largo enseguida"
+],
+[
+"d4",
+"h4",
+"g4"
+],
+56,
+"d2d4 e5d4 f3d4 g8f6 d4c6"
+],
+[
+"pn",
+"p069e39593e",
+"rnbqkb1r/ppp1pppp/5n2/3p4/3P4/P6P/1PP1PPP1/RNBQKBNR b KQkq -",
+[
+"Tomar el centro: el rival perdió dos jugadas",
+"Copiar sus jugadas de borde",
+"Atacar h3 con los peones"
+],
+[
+"Ponerse al día con Cf3 y e3",
+"Atacarte ya en f7",
+"Ganar el peón de d5 con la torre"
+],
+[
+"c5",
+"g5",
+"h5"
+],
+-14,
+"c7c5 e2e3 e7e6 g1f3 d8c7"
+],
+[
+"pn",
+"p025aaf4001",
+"rnbqkbnr/pppppp1p/8/6p1/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -",
+[
+"Ocupar el centro: su flanco de rey quedó débil",
+"Bloquear el peón de g con g4",
+"Dar mate en dos con la dama"
+],
+[
+"Sacar el alfil a g7 y presionar el centro",
+"Coronar el peón de g",
+"Encerrar el centro con e5"
+],
+[
+"d4",
+"g4",
+"e5"
+],
+205,
+"d2d4 e7e6 b1c3 d7d5 f1b5"
+],
+[
+"fn",
+"g7abe59e2f5",
+"6k1/3r3p/8/1p1p1N2/pBp5/P7/2P3PK/5R2 w - -"
+]
+],
+"negras-e4": [
+[
+"pn",
+"pbbdf3a0d2a",
+"r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq -",
+[
+"Cortar la diagonal hacia f7, aunque cueste un peón",
+"Echar al caballo con h6",
+"Defender f7 con la dama"
+],
+[
+"Tomar en f7 y atacar la dama y la torre",
+"Cambiar el caballo de g5 por el tuyo",
+"Enrocar largo enseguida"
+],
+[
+"d5",
+"h6",
+"d6"
+],
+9,
+"d7d5 e4d5 c6a5 c4b5 c7c6"
+],
+[
+"pn",
+"p21c957ad1c",
+"r1bqkb1r/p4ppp/2p2n2/n3p1N1/8/8/PPPPBPPP/RNBQK2R b KQkq -",
+[
+"Echar al caballo y ganar tiempos con e4",
+"Recuperar el peón con la dama",
+"Cambiar damas y defender"
+],
+[
+"Desarrollarse y conservar el peón de más",
+"Dar mate en f7",
+"Atacar con h4 y g4"
+],
+[
+"h6",
+"h5",
+"a6"
+],
+-7,
+"h7h6 g5h3 g7g5 b1c3 c8e6"
+],
+[
+"pn",
+"p62208b7479",
+"r1bqkb1r/pppp1ppp/2n2n2/4P3/2Bp4/5N2/PPP2PPP/RNBQK2R b KQkq -",
+[
+"Contestar en el centro y no mover el caballo atacado",
+"Devolver el caballo a g8",
+"Echar al alfil con los peones de a y b"
+],
+[
+"Tomar tu caballo y abrir la columna e",
+"Cambiar damas en d4 ahora",
+"Encerrar tu alfil de c8"
+],
+[
+"d5",
+"h6",
+"a6"
+],
+21,
+"d7d5 c4b5 f6e4 f3d4 f8c5"
+],
+[
+"dv",
+"d31372f71bc",
+"Dos Caballos, ataque con Cg5",
+"b",
+"e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5 c6a5"
+]
+],
+"negras-d4": [
+[
+"pn",
+"p45b1e1a2ce",
+"rnbq1rk1/ppp1bpp1/4pn1p/3p4/2PP3B/2N1PN2/PP3PPP/R2QKB1R b KQ -",
+[
+"Sacar el alfil por b7 y después romper con c5",
+"Atacar con g5 y h5",
+"Ganar el peón de d4 con la dama"
+],
+[
+"Cambiar en d5 y presionar la columna c",
+"Dar mate en h7 en dos jugadas",
+"Encerrar el centro con f4 y e4"
+],
+[
+"b6",
+"g5",
+"e5"
+],
+20,
+"b7b6 h4f6 e7f6 c4d5 e6d5"
+],
+[
+"pn",
+"p3978cb60f9",
+"r1bqr1k1/pppnbppp/5n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R3K2R b KQ -",
+[
+"Sostener d5 y llevar el caballo de d7 a f8",
+"Ganar espacio con b5 y a5",
+"Entregar d5 a cambio de la columna e"
+],
+[
+"Enrocar y avanzar b4 y b5 contra c6",
+"Coronar el peón de e",
+"Ganar tu peón de h7 sin más"
+],
+[
+"c6",
+"b5",
+"h5"
+],
+40,
+"c7c6 e1g1 h7h6 g5f4 d7b6"
+],
+[
+"pn",
+"p96d8a7710e",
+"rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/2N1PN2/PPQ2PPP/R1B1KB1R b KQ -",
+[
+"Golpear d4 con c5 mientras desarrollas",
+"Atacar con g5 y h5",
+"Cambiar todas las piezas menores"
+],
+[
+"Cambiar en d5 y completar su desarrollo",
+"Dar mate en h7 ahora mismo",
+"Ganar tu alfil de e7"
+],
+[
+"c5",
+"g5",
+"b5"
+],
+10,
+"c7c5 d4c5 e7c5 h2h3 h7h6"
+],
+[
+"dv",
+"da60f578151",
+"Defensa Ortodoxa con Ag5",
+"b",
+"d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7"
+]
+],
+"convertir": [
+[
+"pn",
+"pb364950362",
+"3r2k1/6b1/4p1P1/pp6/2p3P1/4R3/5PK1/8 b - -",
+[
+"Empujar el peón pasado, que el alfil ya defiende",
+"Defender e6 y esperar",
+"Cambiar tu alfil por un peón"
+],
+[
+"Tomar en e6 y atacar tus peones",
+"Dar mate en la octava fila",
+"Coronar su peón de f"
+],
+[
+"c3",
+"e5",
+"a4"
+],
+-980,
+"c4c3 f2f4 b5b4 f4f5 c3c2"
+],
+[
+"pn",
+"pf36cf583bb",
+"1r3k2/8/B3p1pp/1p1P4/4P3/8/6PP/2R3K1 w - -",
+[
+"Avanzar el peón pasado y meter la torre en séptima",
+"Cambiar en e6 y quedarte sin peón pasado",
+"Proteger primero el flanco de rey"
+],
+[
+"Cambiar en d5 y avanzar su peón de b",
+"Dar mate en la primera fila ahora",
+"Ganar tu alfil con la torre"
+],
+[
+"d6",
+"g4",
+"h3"
+],
+608,
+"d5d6 b5b4 e4e5 b4b3 c1b1"
+],
+[
+"pn",
+"p8e96ee8f33",
+"2kr3r/pp3ppp/2p5/8/3P4/2PB1N2/P4PPP/R4RK1 w - -",
+[
+"Activar las torres y mantener firme el centro",
+"Entregar d4 para abrir líneas",
+"Atacar con los peones de tu enroque"
+],
+[
+"Ocupar la columna e con las torres",
+"Dar mate por la columna h",
+"Ganar tu caballo de f3 con un peón"
+],
+[
+"c4",
+"d5",
+"g4"
+],
+839,
+"c3c4 h8e8 f1b1 d8d6 b1b3"
+],
+[
+"fn",
+"ge0f0ecdb23",
+"1k6/2p2p2/p5p1/Pb4B1/1p2P2P/5PK1/1P6/2N5 w - -"
+]
+],
+"italiana": [
+[
+"pn",
+"pa547279a31",
+"r1bqr1k1/bpp2pp1/p1np1n1p/4p3/4P3/1BPP1N1P/PP1N1PP1/R1BQR1K1 w - -",
+[
+"Ganar espacio y llevar el caballo de d2 a f1 y g3",
+"Atacar ya con g4 y h4",
+"Cambiar damas y torres en la columna e"
+],
+[
+"Poner el alfil en e6 y buscar el avance d5",
+"Ganar el peón de h3 sin más",
+"Enrocar largo y avanzar g5"
+],
+[
+"a4",
+"g4",
+"h4"
+],
+9,
+"a2a4 c8e6 b3e6 e8e6 d1b3"
+],
+[
+"pn",
+"p8437b58d33",
+"r1bqk2r/pppp1ppp/2n2n2/2b5/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq -",
+[
+"Formar el centro ideal y ganar tiempo sobre el alfil",
+"Recuperar el peón con la dama",
+"Cambiar el alfil de c4 por el peón de f7"
+],
+[
+"Tomar en e4 o golpear con d5",
+"Dar mate en f2 en dos jugadas",
+"Encerrar tu alfil de c4"
+],
+[
+"cxd4",
+"h3",
+"a4"
+],
+5,
+"c3d4 c5b4 c1d2 b4d2 b1d2"
+],
+[
+"pn",
+"p2b83cd59b6",
+"r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq -",
+[
+"Abrir el centro: su rey está atrapado en medio",
+"Devolver el caballo a f3 y esperar",
+"Cambiar en d5 y jugar el final"
+],
+[
+"Cubrir f7 y poner su rey a salvo",
+"Atacarte con g5 y h5",
+"Ganar el peón de c2 con la torre"
+],
+[
+"d4",
+"h4",
+"a3"
+],
+96,
+"d2d4 c6d4 c2c3 b7b5 c4d3"
+],
+[
+"dv",
+"d0289cc9aef",
+"Italiana contra Dos Caballos",
+"w",
+"e2e4 e7e5 g1f3 b8c6 f1c4 g8f6"
+]
+],
+"colle": [
+[
+"pn",
+"pe403f8d38b",
+"r2qk2r/pb1n1ppp/1p1bpn2/2ppN3/3P4/1P1BP3/PBP2PPP/RN1Q1RK1 w kq -",
+[
+"Sostener el caballo de e5 y atacar al rey",
+"Cambiar los dos caballos y buscar tablas",
+"Retirar el caballo a f3"
+],
+[
+"Quitarte el caballo de e5",
+"Atacarte con g5 y h5",
+"Ganar el peón de a2"
+],
+[
+"f4",
+"h4",
+"g4"
+],
+5,
+"f2f4 e8g8 b1d2 c5d4 b2d4"
+],
+[
+"pn",
+"p196a07531e",
+"r1bq1rk1/pp2bppp/2n1pn2/3p4/3P4/1P1B1N2/PBP2PPP/RN1Q1RK1 w - -",
+[
+"Guardar el alfil de d3 y preparar Ce5",
+"Abrir el flanco de dama con b4",
+"Atacar con g4 sin más piezas"
+],
+[
+"Cambiar tu alfil de d3 con Cb4",
+"Ganar el peón de h2",
+"Dar mate por la columna c"
+],
+[
+"a3",
+"g4",
+"b4"
+],
+11,
+"a2a3 b7b6 c2c4 c8b7 b1d2"
+],
+[
+"pn",
+"pd61b0ff6c1",
+"r1bq1rk1/pp3ppp/2nbpn2/2pp4/3P4/1P1BPN2/PBP2PPP/RN1Q1RK1 w - -",
+[
+"Evitar Cb4 y seguir con Cbd2 y Ce5",
+"Abrir el centro ahora mismo con e4",
+"Cambiar el alfil de b2"
+],
+[
+"Molestar al alfil de d3 o avanzar e5",
+"Enrocar largo y avanzar h5",
+"Ganar tu torre de a1"
+],
+[
+"a3",
+"g4",
+"e4"
+],
+16,
+"a2a3 b7b6 f1e1 c8b7 b1d2"
+],
+[
+"dv",
+"d7f6967cf06",
+"Sistema Colle con b3",
+"w",
+"d2d4 d7d5 g1f3 g8f6 e2e3 e7e6 f1d3 c7c5 b2b3 b8c6"
+]
+],
+"petrov-e": [
+[
+"pn",
+"p08dae0d0bd",
+"r1bqkb1r/ppp2ppp/2p2n2/8/4P3/8/PPPP1PPP/RNBQKB1R w KQkq -",
+[
+"Defender e4 con calma y guardar el peón de más",
+"Avanzar los peones de a y b",
+"Sacar la dama para dar mate"
+],
+[
+"Sacar el alfil a c5 y apuntar a f2",
+"Recuperar el peón con la torre",
+"Enrocar largo y avanzar los peones"
+],
+[
+"d3",
+"b4",
+"h4"
+],
+178,
+"d2d3 d8e7 f1e2 c8e6 b1c3"
+],
+[
+"pn",
+"p3c232d84ee",
+"rnbq1rk1/ppp2ppp/3b4/3p4/3Pn3/3B1N2/PPP2PPP/RNBQ1RK1 w - -",
+[
+"Atacar d5, que sostiene al caballo de e4",
+"Atacar al caballo con g4",
+"Cambiar damas y esperar"
+],
+[
+"Reforzar el caballo de e4 y sacar el alfil",
+"Dar mate en h2 en dos jugadas",
+"Encerrar tu alfil de d3"
+],
+[
+"c4",
+"g4",
+"b4"
+],
+39,
+"c2c4 c7c6 f1e1 f8e8 d1b3"
+],
+[
+"pn",
+"p978d95a3da",
+"rnbqk2r/ppp2pbp/3p1np1/8/3NP3/2N1B3/PPP2PPP/R2QKB1R w KQkq -",
+[
+"Sostener e4, dama a d2 y enroque largo",
+"Atacar el flanco de dama con b4",
+"Cambiar el caballo de d4 en cuanto puedas"
+],
+[
+"Enrocar y abrir el centro con d5",
+"Dar mate en f2",
+"Ganar el peón de b2 con la torre"
+],
+[
+"f3",
+"g4",
+"b4"
+],
+85,
+"f2f3 e8g8 d1d2 d6d5 e4e5"
+],
+[
+"dv",
+"dd86b5b3d22",
+"Contra la Petrov",
+"w",
+"e2e4 e7e5 g1f3 g8f6 f3e5 d7d6 e5f3 f6e4"
+]
+],
+"rey-peon": [
+[
+"pn",
+"p4f031e669b",
+"7k/ppp5/8/PPP5/8/8/8/7K w - -",
+[
+"Entregar dos peones para que el tercero corone",
+"Acercar el rey antes de mover los peones",
+"Cambiar todos los peones y hacer tablas"
+],
+[
+"Detener la ruptura con su propio peón de b",
+"Coronar antes que tú",
+"Ganar tus peones con la dama"
+],
+[
+"b6",
+"c6",
+"a6"
+],
+668,
+"b5b6 a7b6 c5c6 b6a5 c6b7"
+],
+[
+"pn",
+"pf6d9199e47",
+"8/8/8/p1k5/7P/8/P7/K7 w - -",
+[
+"Correr con el peón: su rey no llega al cuadro",
+"Acercar el rey al peón de a",
+"Fijar antes el flanco de dama"
+],
+[
+"Meter el rey en el cuadro de tu peón",
+"Coronar el peón de a en tres jugadas",
+"Cambiar todos los peones y ganar"
+],
+[
+"h5",
+"a3",
+"a4"
+],
+1079,
+"h4h5 c5d4 h5h6 d4e5 h6h7"
+],
+[
+"pn",
+"p67c984dced",
+"8/p4p2/1p2k1p1/7p/2P1K2P/1P4P1/P7/8 w - -",
+[
+"Ganar espacio con b4 y limitar sus peones",
+"Cambiar todos los peones del flanco de rey",
+"Entregar el peón de c"
+],
+[
+"Jugar a5 y fijar tus peones",
+"Coronar el peón de h",
+"Atacar tu torre con el rey"
+],
+[
+"b4",
+"g4",
+"c5"
+],
+13,
+"b3b4 e6d6 c4c5 b6c5 b4c5"
+],
+[
+"fn",
+"gf12b641da0",
+"8/8/1p2p1K1/4P2p/P6P/6P1/2k5/8 w - -"
+],
+[
+"tb",
+"s7988328746",
+"8/3k4/8/8/3K4/3P4/8/8 b - -"
+]
+]
+}

@@ -95,6 +95,9 @@ for l in open(os.path.join(AQUI, "estudios.txt"), encoding="utf8"):
     for h in hijos: G.setdefault(h if datos(TODO[h]) else TODO[h]["practica"], []).append(h)
     EST.append({"t": int(t), "id": i, "ti": ti, "k": k, "pl": pl, "pag": pag, **({"lab": 1} if k.startswith("Laboratorio") else {}), "est": est, "p": [fila(TODO[g[0]], g[1:], None if len(g) == 1 else "Partida comentada" if c == "gui" else "Cálculo largo" if c == "long" else TEMA_N[c]) for c, g in G.items()]})
 assert not [t["l"][-1]["id"] for t in T if t["l"][-1]["id"] in usados], "el último de cada tramo es el examen y va suelto"
+ACT = json.load(open(os.path.join(AQUI, "actividades.json"), encoding="utf8")); sobra = set(ACT) - {e["id"] for e in EST}; assert not sobra, f"actividades de lecciones que no existen: {sobra}"
+for e in EST:  # la «Prueba del plan», última práctica de la lección (actividades.txt, la revisa examen.py)
+    if e["id"] in ACT: e["pa"] = ACT[e["id"]]
 SUELTOS = [x for x in TODO if x not in usados]
 json.dump([{**{k: t[k] for k in ("n", "elo", "nombre", "pa", "nz", "obj")}, "e": [{k: v for k, v in e.items() if k != "t"} for e in EST if e["t"] == t["n"]], "l": [fila(x) for x in t["l"] if x["id"] not in usados]} for t in T], open(os.path.join(RAIZ, "camino.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
 if "--lista" in sys.argv: json.dump([x for t in T for x in t["l"]], open(sys.argv[sys.argv.index("--lista") + 1], "w", encoding="utf8"), ensure_ascii=False, indent=1)

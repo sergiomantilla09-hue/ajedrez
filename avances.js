@@ -26,10 +26,12 @@
       for (const k of ["r", "t", "due"]) if (num(x[k]) !== num(y[k])) return num(x[k]) > num(y[k]) ? x : y; return fijo(b, x, y); };
     const W = cual(), o = { ...W }; o.f = max(0, x.f, y.f); if (g) o.g = g; if (x.v || y.v) o.v = lar(x.v, y.v, (p, q) => max(0, p, q));
     if (x.m || y.m) o.m = max(0, x.m, y.m); if (x.pl || y.pl) o.pl = max(0, x.pl, y.pl); return o; };
-  const examen = (b, x, y) => { if (!!x.ok !== !!y.ok) return x.ok ? x : y; const p = e => num(e.n) * 100 + num(e.pz) * 10 + arr(e.g).length; return p(x) > p(y) ? x : p(y) > p(x) ? y : fijo(b, x, y); };
+  // un examen: vale entero el del aparato que va más adelante (pruebas: pn planes, dv rival que se desvía, fn y tb finales, g partidas); u, lo que ya salió, se junta
+  const examen = (b, x, y) => { const p = e => num(e.n) * 1000 + num(e.pz) * 100 + ["pn", "dv", "fn", "tb", "g"].reduce((a, k) => a + arr(e[k]).length, 0), W = !!x.ok !== !!y.ok ? x.ok ? x : y : p(x) > p(y) ? x : p(y) > p(x) ? y : fijo(b, x, y);
+    if (!x.u && !y.u) return W; const O = W === x ? y : x; return { ...W, u: [...arr(O.u).filter(k => !arr(W.u).includes(k)), ...arr(W.u)] }; };
   const camino = v2 => (b, x, y) => { const N = c => c === undefined ? undefined : { ...c, p: obj(c.p), e: c.v ? obj(c.e) : v2(c.e), n: obj(c.n) }; b = N(b); x = N(x); y = N(y); const B = b || {}, de = (k, f) => tres(B[k], x[k], y[k], f), o = { v: 2 };
     o.p = mapa(reto)(b && B.p, x.p, y.p); o.e = mapa(examen)(b && B.e, x.e, y.e); o.n = mapa(mapa(suma))(b && B.n, x.n, y.n);
-    o.a = de("a", max); o.r = de("r", max); o.d = de("d", dia(["l", "j", "z"])); for (const k of ["a", "r", "d"]) if (o[k] === undefined) delete o[k]; return o; };
+    o.a = de("a", max); o.r = de("r", max); o.d = de("d", dia(["l", "j", "z"])); for (const k of ["a", "r", "d"]) if (o[k] === undefined) delete o[k]; if (x.q5 || y.q5) o.q5 = 1; return o; };
   const repaso = (b, x, y) => { const W = num(x.last) !== num(y.last) ? num(x.last) > num(y.last) ? x : y : num(x.box) !== num(y.box) ? num(x.box) > num(y.box) ? x : y : fijo(b, x, y);
     return { ...W, runs: suma(b && num(b.runs), x.runs, y.runs), ok: suma(b && num(b.ok), x.ok, y.ok), fails: mapa(suma)(b && obj(b.fails), x.fails, y.fails) }; };
   // el refuerzo: de cada tema vale lo último que se hizo; los puntos van por día y tema, así que el mismo no suma dos veces

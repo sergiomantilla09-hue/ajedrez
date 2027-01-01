@@ -350,7 +350,7 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   salida (30-dic). Lleva al menú de donde sale lo que se está jugando: el reto, a su ficha; una apertura, a Aperturas; una trampa,
   a Castígalos; un ejercicio, a Ejercicios; la línea guiada, a su apertura; el editor y el análisis, a la partida tal como
   estaba; jugar y el juego guiado, al inicio. Después, la equis sigue subiendo hasta el inicio, sin regresar al tablero.
-  Dejar una partida del examen pregunta antes, porque cuenta como perdida. Un modo nuevo se agrega en `atras()`.
+  Dejar una partida o una prueba del examen pregunta antes, porque cuenta como perdida. Un modo nuevo se agrega en `atras()`.
 - **La tecla Esc** (computador, 30-dic) sube un solo paso: hace lo mismo que la equis de lo que esté encima y, si no hay nada
   encima, que la flecha de volver. Repetida, siempre llega al inicio; en el inicio no hace nada. Con texto a medio escribir,
   el primer Esc suelta el cuadro (el buscador se limpia); coronando, cancela la coronación; con una pieza en la mano, la devuelve.
@@ -812,9 +812,28 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
   - Repasos a los 3, 10 y 30 días. Fallar uno reabre esa práctica. **Dominado** = pasó los dos primeros. Con 3 vencidos no hay retos nuevos.
   - Hay 2 estudios y 5 ejercicios abiertos a la vez; al aprobar uno se abre otro.
   - Examen por escalón: todos los estudios de base aprobados, 80 % de los ejercicios dominados, **la Rápida real de Chess.com en la meta** (la
-    escribe él, `r`), 15 de 20 ejercicios mezclados y las partidas de `CMX` a 15+10. Dejar una partida a medias la pierde. Se puede empezar el
+    escribe él, `r`), 15 de 20 ejercicios mezclados, las cuatro pruebas de abajo y las partidas de `CMX` a 15+10. Dejar algo a medias lo pierde. Se puede empezar el
     escalón siguiente, pero no el que viene después, sin aprobarlo.
-  - Del plan faltan en la app: explicar el plan en 5 posiciones nuevas, el rival que se desvía en 5 aperturas y los finales del examen.
+  - **Pruebas del examen** (pedidas por Sergio, 1-ene-2027: "hagamos esto"; `CMEP`, `cmExJuega`, `cmExPone`). Van en orden y por partes, en varios
+    días; cada una se cierra en cuanto alcanza, y si ya no alcanza se cae el examen entero y se vuelve a empezar **con otras posiciones** (`E.u`):
+    - **Planes, 4 de 5**: posición nueva; tu plan, el del rival y el avance de peón. Solo cuenta si las tres están bien. Stockfish se ve al final.
+    - **Rival que se desvía, 4 de 5**: la máquina del examen juega una jugada sana (pierde 1,1 como mucho) que no está en ninguna línea de la app
+      (`cmDesvia`). Se aprueba si en la jugada 15 no estás peor por más de un peón (`cmDvPaso`, profundidad 18).
+    - **Finales: ganar 4 de 5 y salvar 2 de 5** contra la máquina del nivel siguiente, con las reglas de los retos de finales.
+    - Sin pistas ni deshacer. Salir de una prueba empezada pregunta antes, porque cuenta como fallada.
+    - Datos: `examen.json`, que arma `plan/examen.py`. Los planes se escriben en `plan/examen.txt` y las aperturas, en la tabla `AP`. Con
+      `--comprobar`, Stockfish exige que el avance bueno pierda 0,35 como mucho y cada uno de los malos, al menos 0,36 más.
+    - Los finales salen de partidas entre niveles (`node plan/finales.js`: `busca`, `mide`, `reparte`). Cada uno se juega 12 veces, a 1300, 1700 y 2200,
+      y se reparten de fácil a difícil: del 92 % de aciertos en el nivel 1 al 33 % en el 11 al ganar, y del 88 % al 27 % al salvar.
+  - **Prueba del plan, última práctica de cada lección** (elegida por Sergio, 1-ene-2027: "Actividad 5 y también examen"; tipo `pa`, `cmPrueba`):
+    lo mismo del examen, en corto y **con posiciones del tema de esa lección**: tres planes y una o dos pruebas para jugar. Cada prueba es un ejercicio con su
+    medalla: en los planes, cada respuesta equivocada es un error; en las que se juegan, cada intento perdido. El rival es la máquina del examen de ese nivel.
+    - **Toda lección nueva la lleva.** Antes de publicar su videoclase se agrega su bloque a `plan/actividades.txt`: `== id`, tres líneas `plan |` y una o
+      dos entre `desvio |` (aperturas), `gana |` y `salva |` (lo demás), según su tema. Después, en orden: `python3 plan/examen.py --comprobar` y
+      `python3 plan/construir.py`. Ninguna posición se repite con el examen ni con otra lección; el programa se detiene si pasa.
+    - En teléfonos bajos, la ficha quita el cuadro del artista desde cuatro o cinco prácticas para que todas quepan (`.cmfe.n4` a `.n7`).
+    - Aparece en cuanto la lección tiene otra práctica. Ya están las nueve del nivel 1, Italiana, Colle y Petrov y Philidor.
+    - Quien ya había aprobado la lección antes de que existiera la prueba la conserva aprobada: queda abierta (`lib`), sin frenar ni bajar el trofeo.
 - **Medallas, ejercicio por ejercicio** (lógica aprobada por Sergio, v103; reemplaza los puntos de la v102): bronce (peón), plata (caballo), oro
   (dama) y platino (rey). La rapidez no cuenta.
   - **Oro**: sin un error. **Plata**: un error. **Bronce**: dos. **Sin medalla**: tres o más, o si vio la respuesta; ese ejercicio vuelve a salir al
@@ -1360,6 +1379,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - **31-dic-2026** · El Álbum pasa a mosaico de 26 láminas con sobres que se abren; «Adivina» pasa a «Estudia su partida» (5.4u, v136).
 - **31-dic-2026** · El nombre de la cuenta y el menú + en la pantalla principal (1.8c, v135).
 - **31-dic-2026** · La app queda publicada en Cloudflare y se enciende el aviso para pasar el progreso (v133).
+- 1-ene-2027 (v146): cuatro pruebas más en el examen de cada nivel (planes, rival que se desvía, finales por ganar y por salvar) y la «Prueba del plan» como última práctica de cada lección (5.4p).
 - 1-ene-2027 (v143): fuera «Tu libro, página…» y los demás datos de origen; regla nueva (2.4a).
 
 ## 9. Pendientes

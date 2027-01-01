@@ -287,7 +287,7 @@ async def t_atras(r):
     # un reto: a su ficha, al estudio, a El Ascenso y al inicio
     await r.js("()=>{__cm.reto('e-colle')}"); await r.hasta("#cmLec", 15000); await r.ver("atras-reto", "#bAtras"); await va("reto", "#cmSheet.on #cmReto", "#cmX", "#cmX", "#cmX")
     await r.js("()=>{__cm.reto('lucena')}"); await r.clic("#home .hcab"); await r.espera(500); await r.hasta("#cmLec", 15000); await va("reto-final", "#cmSheet.on #cmVuelve")
-    await r.js("()=>document.querySelector('#cmSheet').classList.remove('on')"); await r.js("()=>{__cm.reto('examen-1')}"); await r.hasta("#cmRinde", 15000); await va("examen-pregunta", "#prSheet.on #prSi"); await r.clic("#prNo"); await r.hasta("#cmRinde")
+    await r.js("()=>document.querySelector('#cmSheet').classList.remove('on')"); await r.js("()=>{const c=__cm.f.cmGet();c.e[1]={pz:1,pn:[1,1,1,1]};__cm.f.cmPut(c);return __cm.reto('examen-1')}"); await r.hasta("#cmRinde", 15000); await va("examen-pregunta", "#prSheet.on #prSi"); await r.clic("#prNo"); await r.hasta("#cmRinde")
     await va("examen", "#prSheet.on #prSi"); await r.clic("#prSi"); await r.hasta("#cmSheet.on #cmVuelve"); await r.js("()=>document.querySelector('#cmSheet').classList.remove('on')")
     # la tarjeta de una línea no se queda sobre un reto (30-dic)
     await r.js("()=>{__cm.suelta();document.querySelector('#bCas').click()}"); await r.clic('[data-cas="0"]'); await r.clic("#oDemo"); await r.hasta("#lpw.on", 90000)
@@ -558,7 +558,7 @@ async def t_ejercicios(r):
 async def t_camino(r):
     # el plan de estudio (DISENO.md 5.4p): estudios, refuerzo, tu día, fichas y cada clase de reto
     ya = time.time() * 1000; paso = lambda ok, r, d: {"ok": ok, "r": r, "f": 0 if ok else 2, "due": ya + d * DIA}
-    await r.abre({**RAPIDO, "ajedrez-camino": {"p": {"doble-caballo": paso(1, 2, 5), "clavada": paso(1, 1, 3), "descubierto": paso(1, 0, -1), "pasillo": paso(1, 3, 0), "mate-coz": paso(0, 0, 0)}, "e": {"1": {"pz": 1, "g": [1]}}}})
+    await r.abre({**RAPIDO, "ajedrez-camino": {"p": {"doble-caballo": paso(1, 2, 5), "clavada": paso(1, 1, 3), "descubierto": paso(1, 0, -1), "pasillo": paso(1, 3, 0), "mate-coz": paso(0, 0, 0)}, "e": {"1": {"pz": 1, "pn": [1, 1, 1, 1], "dv": [1, 1, 1, 1], "fn": [1, 1, 1, 1], "tb": [1, 1], "g": [1]}}}})
     await r.entra("bEst"); await r.ver("camino", "#cmSheet .cmgo"); 
     # las lecciones de cada nivel sí se deslizan (excepción de DISENO.md 1.1): se abren los once niveles y se miran el principio y el final
     baja = "()=>{for(const q of ['.cmesc','.cmcp'])document.querySelector(q).scrollTop=1e6}"
@@ -583,6 +583,56 @@ async def t_camino(r):
     await r.js("()=>document.querySelector('#cmSheet').classList.remove('on')")
     for i, nombre, debe in (("trampas-dama", "reto-trampa", "#pzHint"), ("lucena", "reto-final", "#cmRinde"), ("italiana-idea", "reto-linea", ".opb"), ("cuanto-pienso", "reto-guiada", "#cmLec"), ("e-ulvestad", "reto-caminos", "#cmLec"), ("e-colle", "reto-caminos-largo", "#cmLec"), ("examen-1", "examen-partida", "#cmRinde"), ("clavada", "reto-sin-internet", "#cmSheet .coach")):
         await r.js("i=>{__cm.reto(i)}", i); await r.ver(nombre, debe, 15000, 2600)
+async def t_examen(r):
+    # el examen de un nivel (DISENO.md 5.4p): planes, rival que se desvía, finales y partidas, de principio a fin
+    abre = {"v": 2, "p": {i: {"ok": 1, "r": 2, "f": 0, "t": 1, "due": 9e12} for i in "e-pensar primero-jaques que-amenaza candidatas e-seguras pieza-suelta ahogado e-castiga trampas-dama trampas-raras revisa e-ulvestad dos-caballos trampas-cg5 gd-idea trampas-gd en-ventaja dos-peones regla-cuadro oposicion rey-delante peon-torre peon-lejano rey-activo doble-caballo clavada descubierto pasillo mate-coz desviacion ensarte".split()}, "r": 1210, "e": {"1": {"pz": 1}}}
+    await r.abre({**RAPIDO, "ajedrez-camino": abre}); await r.entra("bEst"); await r.js("()=>__cm.open('examen-1')"); await r.ver("examen-abierto", "#cmReto:not([disabled])")
+    E = "()=>__cm.f.cmGet().e[1]"; pulsa = "()=>{document.querySelector('#cmReto').click()}"
+    async def plan(bien):
+        for k in range(3):
+            await r.hasta(f"[data-exop]"); await r.js("b=>document.querySelector(b?'[data-exop=\"0\"]':'[data-exop=\"1\"]').click()", bien); await r.espera(120)
+        await r.hasta("#exSig")
+    await r.js(pulsa); await r.ver("examen-plan", "[data-exop]"); await r.casilla("e2", "e4")
+    if await r.js("()=>!document.querySelector('[data-exop]')"): r.anota("examen-plan-tablero", ["el tablero se mueve mientras se contesta"])
+    await plan(True); await r.ver("examen-plan-bien", "#exSig"); await r.clic("#exSig"); await plan(False); await r.ver("examen-plan-mal", "#exSig"); await r.clic("#exSig")
+    await r.hasta("[data-exop]"); await r.clic("[data-exop]"); await r.hasta("[data-exop]"); await r.clic("[data-exop]"); await r.ver("examen-plan-avance", ".exop.tres")
+    await r.clic("#bAtras"); await r.ver("examen-pregunta-plan", "#prSheet.on #prSi"); await r.clic("#prNo"); await r.js("()=>__cm.exFin(true)"); await r.espera(3000); await r.js("()=>document.querySelector('#trSheet').classList.remove('on')"); await r.ver("examen-sigue", "#cmSheet.on #cmReto")
+    await r.js(pulsa)
+    for _ in range(2): await plan(True); await r.clic("#exSig"); await r.espera(500)
+    await r.hasta("#cmSheet.on .coach"); m = [] if (x := await r.js(E)).get("pn") == [1, 0, 1, 1, 1] else [f"planes mal anotados: {x}"]
+    for k, nombre, veces in (("dv", "examen-desvio", 4), ("fn", "examen-final", 4), ("tb", "examen-tablas", 2), ("g", "examen-partida-15", 2)):
+        for i in range(veces):
+            await r.hasta("#cmSheet.on #cmReto"); await r.js(pulsa); await r.hasta("#cmRinde", 15000)
+            if not i: await r.ver(nombre, "#cmRinde")
+            if (x := await r.js("()=>__cm.run().et")) != k: m.append(f"tocaba {k} y salió {x}")
+            await r.js("()=>__cm.exFin(true)"); await r.espera(2000)
+    x = await r.js(E)
+    if not x.get("ok"): m.append(f"el examen no se aprobó: {x}")
+    if len(set(x.get("u", []))) != 15: m.append(f"posiciones repetidas: {x.get('u')}")
+    await r.js("()=>{const c=__cm.f.cmGet();c.e[1]={pz:1,pn:[0],u:['viejo']};__cm.f.cmPut(c);document.querySelectorAll('.sheet.on').forEach(e=>e.classList.remove('on'));__cm.reto('examen-1')}"); await plan(False); await r.clic("#exSig"); await r.ver("examen-perdido", "#cmSheet.on .c-err")
+    x = await r.js(E)
+    if x.get("n") != 1 or x.get("pz") or len(x.get("u", [])) != 2: m.append(f"al perder no vuelve a empezar: {x}")
+    r.anota("examen-cuentas", m)
+async def t_prueba(r):
+    # la «Prueba del plan», última práctica de cada lección (DISENO.md 5.4p): una lección aprobada antes de que existiera sigue aprobada
+    ya = {i: {"ok": 1, "r": 0, "f": 0, "t": 1, "due": 9e12, "m": 3, "g": [3] * 30} for i in "e-pensar primero-jaques que-amenaza candidatas".split()}
+    await r.abre({**RAPIDO, "ajedrez-camino": {"v": 2, "p": ya}}); await r.entra("bEst"); await r.js("()=>__cm.open('pensar')"); await r.ver("prueba-leccion", "#cmSheet.on [data-cm=pa-pensar]")
+    P = "i=>__cm.f.cmGet().p[i]"; m = []
+    if not (await r.js(P, "pa-pensar") or {}).get("lib"): m.append("la lección ya aprobada no quedó libre")
+    if not await r.js("()=>__cm.f.cmAbiertos().some(s=>s.e==='castiga')"): m.append("la prueba nueva le quitó el paso a la lección siguiente")
+    await r.js("()=>__cm.open('pa-pensar')"); await r.ver("prueba-ficha", "#cmReto:not([disabled])"); await r.js("()=>document.querySelector('#cmReto').click()"); await r.ver("prueba-plan", "[data-exop]")
+    async def plan(mal=0):
+        for k in range(3): await r.hasta("[data-exop]"); await r.js("b=>document.querySelector(b?'[data-exop=\"1\"]':'[data-exop=\"0\"]').click()", k < mal); await r.espera(120)
+        await r.hasta("#exSig")
+    await plan(1); await r.ver("prueba-plan-plata", "#exSig"); await r.clic("#exSig"); await plan(); await r.clic("#exSig"); await plan(); await r.clic("#exSig")
+    await r.ver("prueba-final", "#cmRinde"); await r.clic("#cmRinde"); await r.espera(2200); await r.js("()=>__cm.duFin(true)"); await r.espera(2600); await r.js("()=>document.querySelector('#trSheet').classList.remove('on')"); await r.ver("prueba-hecha", "#cmSheet.on .c-best")
+    x = await r.js(P, "pa-pensar")
+    if x.get("g") != [2, 3, 3, 2] or not x.get("ok"): m.append(f"medallas mal puestas: {x}")
+    # una lección a la que le falta solo la prueba no está aprobada; la apertura se juega contra el rival que se desvía
+    await r.js("()=>{document.querySelector('#cmSheet').classList.remove('on');__cm.reto('pa-castiga')}"); await plan(); await r.clic("#exSig"); await plan(); await r.clic("#exSig"); await plan(); await r.clic("#exSig"); await r.ver("prueba-desvio", "#cmRinde")
+    if (k := await r.js("()=>__cm.run().k")) != "dv": m.append(f"tocaba el rival que se desvía y salió {k}")
+    await r.js("()=>__cm.open('rey-peon')"); await r.ver("prueba-siete", "#cmSheet.on [data-cm=pa-rey-peon]")
+    r.anota("prueba-cuentas", m)
 async def t_estudiar(r):
     await r.abre({**RAPIDO}); await r.entra("bReset"); await r.js("()=>__est.play('ulvestad')"); await r.espera(600); await r.clic("#esLs"); await r.ver("lecciones", "#esSheet [data-ver]")
     await r.clic("#esSheet [data-jug]"); await r.ver("leccion-jugar", "#esVer", 15000, 900); await r.clic("#esLs"); await r.clic("#esSheet [data-ver]"); await r.ver("leccion-video", "#vc.on #vcCap", 15000); await r.clic("#vcX"); await r.hasta("#esSheet.on #esX"); await r.clic("#esX")
