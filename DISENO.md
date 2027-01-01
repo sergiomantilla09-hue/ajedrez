@@ -118,7 +118,11 @@ Nada de una columna de celular en el medio de la pantalla:
 ### 1.5 Estilo general
 - El tablero siempre se ve completo: tarjetas, barras de voz y explicaciones van debajo
   (celular) o al lado (computador), nunca encima.
-- Botones con color propio para cada acción.
+- **La mesa** (31-dic, v139, pedido de Sergio: "toda la aplicación con esos estilos, desde el logo en adelante"): toda la app tiene la luz del inicio (1.8d).
+  Detrás de cada pantalla va la misma mesa, desenfocada (`inicio/fondo-….webp`); encima, tarjetas y hojas de **cristal** con borde fino. Un solo acento, **ámbar**, para
+  lo activo y el avance; el botón principal es **claro** (oscuro en Día). El tablero lleva marco de madera y las piezas luz de madera torneada (`#gw`, `#gb`).
+  Todo sale de las variables de la capa "la mesa", al final de los estilos de index.html: `--acc`, `--sac`, `--pri`, `--spri`, `--hoja`, `--bor`, `--marco`, `--fondo`. Una
+  pantalla nueva las usa y no escribe colores propios. El verde, el amarillo y el rojo quedan solo para calificar jugadas.
 - Cada menú arranca limpio; para retomar está "Seguir donde iba". "Jugar" arranca con el
   usuario moviendo las dos piezas.
 - "Sorpresa" no repite una opción hasta haberlas mostrado todas.
@@ -134,12 +138,13 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 - **Íconos siempre de línea**, del mismo juego (los `<symbol id="i-…">` al comienzo de index.html).
   **Nunca emojis ni dibujos realistas** (cámara, lupa, disquete, carpeta, dado…) en botones,
   títulos, listas o avisos.
-- **Fondo suave del color de la acción, borde fino del mismo color, ícono en ese color.**
+- **Un solo color** (desde la v139): ícono y nombre en el color del texto sobre cristal. Solo lo que borra o rinde va en rojo. Las clases `k-…` de la tabla se
+  siguen poniendo, porque dicen qué hace el botón; el color que nombra la tabla es el de antes.
 - Solo hay tres formas:
   1. *Herramienta*: solo el ícono (fila debajo del tablero, flechas).
   2. *Acción*: ícono arriba y nombre abajo (Foto, Editar, Guardar, Pista, Solución…). Si va sola a
      lo ancho, ícono a la izquierda y nombre a la derecha.
-  3. *Principal*: verde lleno, para lo que sigue (Siguiente, Jugar desde aquí, Muéstramelo).
+  3. *Principal*: claro lleno (en Estudiar, ámbar), para lo que sigue (Siguiente, Jugar desde aquí, Muéstramelo).
 - **La misma acción tiene el mismo ícono y el mismo color en todas las pantallas:**
 
 | Acción | Ícono | Clase |
@@ -196,8 +201,7 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   salto, y al caer **el aplastón**: golpe grave que cae, crujido de la pieza y golpe de
   madera pesado; luego un brillo de campanitas con las chispas. Solo suenan después del primer
   toque en la pantalla (regla del iPhone), con el Sonido encendido y en el inicio.
-- El ícono de la app (icon-180/192/512.png) es el mismo caballo marfil sobre fondo verde con
-  casillas abajo.
+- El ícono de la app (icon-180/192/512.png) es el caballo 3D de la mesa (1.12b).
 - La mascota no copia a nadie (ni Duolingo ni otras): es una pieza de caballo con cara.
 
 ### 1.6b Botones "a punto" (30-dic, v114)
@@ -218,7 +222,10 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
   todas de una vez.
 
 ### 1.8 Estilos de la app (botón "Estilo" en el inicio, y también en el menú +)
-- **Clásico**: el verde de siempre.
+- **Desde la v139 son las tres horas de la misma mesa: Tarde** (clásico; fondo #10150d, ámbar #ffbe6e), **Día** (suave; cristal claro, naranja quemado #c75a0c) y **Noche**
+  (noche; azul #080b18, ámbar claro #ffd08a). Por dentro conservan su nombre (`clasico`, `suave`, `noche`) para no perder lo elegido. El relieve y el morado de antes se retiraron:
+  lo que sigue sobre ellos, aquí y en 1.8b, es historia.
+- **Clásico** (antes): el verde de siempre.
 - En Suave las piezas llevan **contorno oscuro y nítido** (#24221f): el gris claro de antes se
   veía borroso sobre el tablero.
 - **Suave** (el del video de referencia, estilo "soft UI"): todo en un gris casi blanco
@@ -316,10 +323,9 @@ Referencia: la fila de Deshacer, Girar, Pista, Voz y Sonido que va debajo del ta
 - **Qué hace:** cierra lo que esté abierto (como si tocaras la equis) y va al inicio, sin perder la partida.
   Desde el inicio, regresa a donde ibas. Al tocarlo, el caballo da un saltico.
 - **Tamaño:** 46 px en el teléfono, 56 en el computador, 42 en las hojas y 38 en los videos. Nunca menos de 36.
-- **Cambia con el estilo** (variables `--cab-…`): *Clásico*, verde brillante con caballo marfil; *Suave*, morado
-  del acento, en relieve; *Noche*, oscuro con borde y brillo violeta y caballo lila. Un estilo nuevo define las suyas.
-- Es el mismo caballo Staunton de la mascota (`#i-cab`). En una pantalla nueva se pone con `${CAB}`; no se dibuja otro.
-- La auditoría falla si en alguna pantalla falta, queda tapado, se sale de su cuadro o no cambia con el estilo.
+- **Es el caballo 3D de la mesa** (v139): `mesa/logo.webp`, hecho con `mesa/trofeos.py`, igual en los tres estilos y en el ícono del teléfono. En una pantalla nueva se pone con
+  `${CAB}`; no se dibuja otro.
+- La auditoría falla si en alguna pantalla falta, queda tapado, o no tiene la imagen.
 
 ### 1.12c La equis: siempre al menú anterior (29-dic)
 - **Cerrar algo con la equis deja en la pantalla desde donde se abrió**, nunca en un tablero que no se estaba usando.
@@ -957,11 +963,11 @@ carpeta `sonidos/`), con pequeñas variaciones para que no suenen siempre igual:
 - **Vitrina en mosaico** (31-dic, v137, pedido de Sergio: que no haya que pasar páginas): Estudiar, pestaña Trofeos. Los 131 trofeos y las 11 copas en una sola
   pantalla, seguidos por nivel; cada nivel tiene su color y empieza con su copa numerada. 11 por fila en el teléfono, 24 en horizontal y 18 en el computador: si se agregan
   lecciones, revisar que sigan cabiendo. Los ganados brillan con el color de su medalla; los que van a medias llevan su barrita. No cabe el nombre: se ve al tocarlo. El trofeo también sale en la lista de El Ascenso y en la ficha de la lección.
-- **Miniatura propia** (31-dic, pedido de Sergio: "en cada uno haya como una miniatura bien interesante de ajedrez"): sobre la copa va un tablerito de 3x3 con la idea de su
-  lección, tabla `TRE` en index.html (piezas de la app, objetos y casillas encendidas), dibujado por `trEsc`. Ninguna se repite. Los colores del tablerito son del nivel (`TRB`).
-  Una lección nueva lleva su línea en `TRE`: sin reyes pegados ni dos alfiles iguales en el mismo color. Por debajo de 60 px (lista y ficha) queda solo la primera figura.
-- **Un gran maestro acompaña a algunos** (49 trofeos y las 11 copas, `TRGN`), de vez en cuando y donde tiene que ver con el tema: es el retrato de `grandes/`.
-- **Las piezas de los trofeos son Staunton torneadas** (`TRP`), con luz, sombra y collares, y la copa lleva asas, gallones y nudo: dibujo de verdad, no íconos planos. Por ganar, todo sale apagado.
+- **Trofeos de la mesa** (31-dic, v139): cada trofeo es una pieza 3D de bronce, plata, oro o platino, y la copa de nivel lleva su número (`mesa/`, 35 imágenes; se rehacen con
+  `mesa/trofeos.py`). Por ganar, la pieza sale oscura y se llena de metal desde abajo. La pieza es la primera figura de su miniatura.
+- **Miniatura propia** (pedido de Sergio: "en cada uno haya como una miniatura bien interesante de ajedrez"): al pie del trofeo grande va una plaquita de madera de 3x3 con la idea
+  de su lección (tabla `TRE`, dibujo `trEsc`), con los colores del nivel (`TRB`). Ninguna se repite. Una lección nueva lleva su línea en `TRE`. Por debajo de 90 px no sale.
+- **Un gran maestro acompaña a algunos** (49 trofeos y las 11 copas, `TRGN`): sale como botón debajo del trofeo y abre su ficha.
 - `ajedrez-trofeos` guarda lo ya celebrado y se junta entre aparatos (5b.4): **un trofeo nunca se pierde**. El tablero puesto (`ajedrez-tablero`) es gusto de cada aparato.
 - Un premio nuevo es una línea en `TRT`; sus ids no cambian. Lo revisa el tramo `trofeos`; las demás pruebas apagan la ceremonia de la entrada con `window.__sinTrofeos`.
 
@@ -1322,6 +1328,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 31-dic: "Tu cuenta": se entra con Google y el avance queda asociado al correo; reemplaza el código entre aparatos (5b.4).
 - 30-dic (v115): "Tus aparatos": los avances del computador y el celular se juntan (5b.4).
 - **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v114).
+- **31-dic-2026** · Toda la app con la estética de la mesa: logo e ícono 3D, trofeos 3D, cristal, madera y un solo acento (1.5, 1.6, 1.8, 1.12b, 5.4s, v139). El editor cabe completo en pantallas bajas.
 - **31-dic-2026** · Inicio nuevo: la mesa de juego en 3D, con el caballo que avanza por niveles (1.8d, v138).
 - **31-dic-2026** · El progreso es el del estudio (5c.2, 5c.5) y los trofeos se ven todos en un mosaico (5.4s). v137.
 - **31-dic-2026** · El Álbum pasa a mosaico de 26 láminas con sobres que se abren; «Adivina» pasa a «Estudia su partida» (5.4u, v136).
