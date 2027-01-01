@@ -358,7 +358,7 @@ async def t_aparatos(r):
         nube[c] = (v + 1, k.post_data); await q.fulfill(status=200, headers={**h, "x-version": str(v + 1)})
     config = lambda q: q.fulfill(content_type="text/javascript", body='window.CUENTA={nube:"https://nube.prueba",google:"prueba"}')
     async def aparato(x, datos):
-        await x.abre(datos); await x.ctx.route("https://nube.prueba/**", sirve); await x.ctx.route("https://accounts.google.com/**", lambda q: q.fulfill(content_type="text/html", body="Google")); await x.pg.unroute_all(); await x.pg.route("**/cuenta.js", config); await x.pg.reload(); await x.js(MIRA); await x.hasta("#home.on [data-go]", 15000)
+        await x.abre(datos); await x.ctx.route("https://nube.prueba/**", sirve); await x.ctx.route("https://accounts.google.com/**", lambda q: q.fulfill(content_type="text/html", body="Google")); await x.pg.unroute_all(); await x.pg.route("**/cuenta.js*", config); await x.pg.reload(); await x.js(MIRA); await x.hasta("#home.on [data-go]", 15000)
     async def credencial(correo, n):
         if real: return await asyncio.to_thread(lambda: urllib.request.build_opener(urllib.request.ProxyHandler({})).open(f"http://127.0.0.1:8798/firma?email={correo}&nonce={n}").read().decode())
         return "x." + base64.urlsafe_b64encode(json.dumps({"email": correo, "nonce": n}).encode()).decode().rstrip("=") + ".x"
@@ -368,7 +368,7 @@ async def t_aparatos(r):
         if u["response_type"] != ["id_token"] or not u["redirect_uri"][0].endswith("/entrar.html"): r.anota("aparatos-google", [f"dirección rara: {u}"])
         async with x.ctx.expect_page() as nueva: await x.clic("#nbG")
         await (await nueva.value).close(); await x.hasta("#nbVu"); num = await x.js("()=>document.querySelector('.nbc').textContent")
-        otro = x.ctx if propio else await x.nav.new_context(viewport={"width": x.W, "height": x.H}); pg = await otro.new_page(); await pg.route("**/cuenta.js", config); await pg.route("https://nube.prueba/**", sirve)
+        otro = x.ctx if propio else await x.nav.new_context(viewport={"width": x.W, "height": x.H}); pg = await otro.new_page(); await pg.route("**/cuenta.js*", config); await pg.route("https://nube.prueba/**", sirve)
         await pg.goto(f"http://localhost:{x.puerto}/entrar.html#id_token={await credencial(correo, n)}&state=x")
         if not propio: igual("numero", await pg.text_content(".n"), num); await pg.click("button:not(.no)")
         await pg.wait_for_function("()=>document.querySelector('#t').textContent==='Listo'", timeout=8000); igual("sin-credencial-en-la-direccion", "#" in pg.url, False)

@@ -96,7 +96,7 @@ button{transition:transform .12s ease,background-color .2s,color .2s,box-shadow 
 .dot{width:12px;height:12px;border-radius:50%;border:2px solid #161412;background:#fff}
 .dot.b{background:#2e2b28}
 </style>
-<script>try{const _e=JSON.parse(localStorage.getItem("ajedrez-estilo")||"\"clasico\"");if(_e==="suave")document.documentElement.classList.add("t-dia");if(_e==="noche")document.documentElement.classList.add("t-noche")}catch(e){}</script>
+<script>const APPV="141";/* los datos y programas se piden con la versión: así nunca se mezcla una página nueva con datos viejos (DISENO 0) */const DV=u=>u+"?v="+APPV;try{const _e=JSON.parse(localStorage.getItem("ajedrez-estilo")||"\"clasico\"");if(_e==="suave")document.documentElement.classList.add("t-dia");if(_e==="noche")document.documentElement.classList.add("t-noche")}catch(e){}</script>
 <header class="top"><button class="logo" type="button" data-cab aria-label="Ir al inicio"></button><button class="mbtn" id="bAtras" aria-label="Volver atrás"><svg class="i" aria-hidden="true"><use href="#i-atras"/></svg></button><h1 id="title">Ajedrez</h1><div class="pill" id="turn"><span class="dot" id="tdot"></span><span id="ttext" style="overflow:hidden;text-overflow:ellipsis">Juegan blancas</span></div><button class="mbtn" id="bMenu" aria-label="Menú"><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></button></header><div class="scrim" id="scrim"></div>
 
 <style>
@@ -1383,10 +1383,10 @@ select{background-color:var(--panel2)!important;color:var(--ink);box-shadow:inse
 <div class="home" id="home" aria-modal="true" role="dialog"><button class="logo hcab" type="button" data-cab aria-label="Volver a donde iba"></button><button class="hest" id="hEst" aria-label="Cambiar estilo" title="Cambiar estilo"><span class="hest-k"><svg class="i" aria-hidden="true"><use href="#i-ojo"/></svg></span><b id="hEstL">Estilo</b></button><button class="hcta" id="hCta" aria-label="Tu cuenta"><span class="hest-k" id="hCtaI"><svg class="i" aria-hidden="true"><use href="#i-aparatos"/></svg></span><b id="hCtaL">Tu cuenta</b></button><button class="hmas" id="hMenu" aria-label="Menú"><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></button><div class="mesa" aria-hidden="true"><svg class="cv" viewBox="0 0 390 904" preserveAspectRatio="xMidYMin slice"></svg><svg class="ca" viewBox="0 0 1760 990" preserveAspectRatio="xMidYMin slice"></svg></div>
 <div class="inm"><div class="inti" id="hTi"></div><div class="inc" id="hoy"></div>
   <div class="ing"><button data-go="bAna"><svg class="i" aria-hidden="true"><use href="#i-ana"/></svg><b>Analizar</b></button><button data-go="bReset"><svg class="i" aria-hidden="true"><use href="#i-peon"/></svg><b>Jugar</b></button><button data-go="bOp"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><b>Aperturas</b></button><button data-go="bEx"><svg class="i" aria-hidden="true"><use href="#i-puzzle"/></svg><b>Ejercicios</b></button><button data-go="cas"><svg class="i" aria-hidden="true"><use href="#i-diana"/></svg><b>Castígalos</b></button><button data-go="bEst"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><b>Estudiar</b></button><button data-go="bPlan"><svg class="i" aria-hidden="true"><use href="#i-voz"/></svg><b>Juego guiado</b></button><button id="hCont"><svg class="i" aria-hidden="true"><use href="#i-atras"/></svg><b>Donde iba</b></button></div><button id="hVoz" hidden style="display:none"><span id="hVozN">Voz</span></button></div></div>
-<script src="wintr.js"></script>
-<script src="avances.js"></script>
-<script src="cuenta.js"></script>
-<script src="rough.js"></script>
+<script src="wintr.js?v=141"></script>
+<script src="avances.js?v=141"></script>
+<script src="cuenta.js?v=141"></script>
+<script src="rough.js?v=141"></script>
 <script>
 {
 // ---------- motor ----------
@@ -1980,7 +1980,7 @@ addEventListener("resize",()=>requestAnimationFrame(cabe));if(document.fonts&&do
 // Se usa la cámara del propio teléfono (no la del navegador): así nunca pide permiso.
 const FO={to:"free",g:null,w:0,h:0,url:null,q:null,low:false,wk:null,cb:new Map(),n:0,tok:0};
 const foIs=()=>S.mode==="free"&&S.foto&&S.foto.go&&S.start===S.foto.go;
-const foAsk=(op,o={})=>new Promise((res,bad)=>{if(!FO.wk){try{FO.wk=new Worker("foto.js")}catch(e){return bad(e)}
+const foAsk=(op,o={})=>new Promise((res,bad)=>{if(!FO.wk){try{FO.wk=new Worker(DV("foto.js"))}catch(e){return bad(e)}
     FO.wk.onmessage=e=>{const c=FO.cb.get(e.data.id);if(!c)return;FO.cb.delete(e.data.id);clearTimeout(c.t);e.data.err?c.bad(new Error(e.data.err)):c.res(e.data.r)};
     FO.wk.onerror=()=>{FO.wk=null;FO.cb.forEach(c=>{clearTimeout(c.t);c.bad(new Error("lector"))});FO.cb.clear()}}
   const id=++FO.n,t=setTimeout(()=>{FO.cb.delete(id);bad(new Error("tiempo"))},25000);FO.cb.set(id,{res,bad,t});FO.wk.postMessage({id,op,g:FO.g,w:FO.w,h:FO.h,...o})});
@@ -2064,7 +2064,7 @@ function posMarks(){const A=S.ana,arr=$("arrows"),l=A.lines&&A.lines[A.sel||0],e
 // Ritmo de video corto: cada jugada con su rótulo, la voz la nombra y la pieza se mueve en ese momento. Nunca va más rápido que la voz.
 // Hay video para TODAS las aperturas: 40 curadas (con ideas) y las 149 familias de la base (hasta 20 variantes cada una).
 let VCD=null;const VC={on:false,tok:0,paused:false,steps:[],i:0,P:null,els:{},el:null,fam:null,mode:"auto",cnt:null};
-const vcData=()=>VCD?Promise.resolve(VCD):fetchT("videoclases.json?v=7",9000).then(r=>r.json()).then(d=>VCD=d);
+const vcData=()=>VCD?Promise.resolve(VCD):fetchT(DV("videoclases.json"),9000).then(r=>r.json()).then(d=>VCD=d);
 const vcHas=()=>true;
 const vcWait=ms=>new Promise(r=>setTimeout(r,ms/(VC&&VC.spd||1)));
 const VPN={P:"Peón",N:"Caballo",B:"Alfil",R:"Torre",Q:"Dama",K:"Rey"};
@@ -2378,7 +2378,7 @@ function vcCasOpen(i){if(T.on)tourStop();stopDemo();VC.el=VC.el||new Audio();VC.
 function vcCasBlock(a){const tok=++VC.tok;VC.mode="one";VC.paused=false;$("vcCard").classList.remove("on");VC.steps=vcCasSteps(a,1);VC.next=Math.min(a+1,CAS.length);
   VC.steps.push({k:"pick",seg:4,say:VC.next<CAS.length?`Toca «Continuar» para ver: ${CAS[VC.next][2]}.`:"Ya repasaste todas las trampas."});VC.i=0;vcBar();vcRun(tok)}
 // ---------- Estudiar (DISENO 5.4o): lección en video por patrones y, al terminar, la juegas; el rival elige al azar una variante de la lección ----------
-let ESD=null,esLoading=null;const estData=()=>ESD?Promise.resolve(ESD):esLoading||(esLoading=fetchT("estudios.json",9000).then(r=>r.json()).then(d=>ESD=d).finally(()=>esLoading=null));
+let ESD=null,esLoading=null;const estData=()=>ESD?Promise.resolve(ESD):esLoading||(esLoading=fetchT(DV("estudios.json"),9000).then(r=>r.json()).then(d=>ESD=d).finally(()=>esLoading=null));
 const estOf=id=>ESD&&ESD.find(x=>x.id===id),estFound=id=>store.get("ajedrez-estudio",{})[id]||[];
 const estSeq=(L,j)=>L.tr.split(" ").concat(L.l[j].m.split(" "));
 const estCap=(x,t)=>t?`${x.cap}: ${t}`:x.cap;
@@ -2461,14 +2461,14 @@ function estPanel(){const c=estCtx();if(!c){if(!ESD)estData().then(()=>{if(S.mod
 function estBind(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f},e=S.est;on("esLs",()=>{DE.esSheet=null;openEst()});if(!e)return;on("esSa",estSalta);on("esAz",()=>estPlay(e.id));on("esRe",()=>estPlay(e.id,e.j));on("esVer",()=>{DE.vc=null;estOpen(e.id)});
   on("esSeg",()=>{e.free=true;e.msg="";drawAll();setTimeout(auto,300)})}
 // ---- lecciones animadas (DISENO 5.4q): el motor se baja solo al abrir la primera ----
-const VOZ_LECC="voz/lecciones/";let LAS=null;const lecData=()=>LAS?Promise.resolve(LAS):fetchT("animadas/indice.json",9000).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>LAS=d);
+const VOZ_LECC="voz/lecciones/";let LAS=null;const lecData=()=>LAS?Promise.resolve(LAS):fetchT(DV("animadas/indice.json"),9000).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>LAS=d);
 // 2 = vista hasta el final. El motor de las videoclases guardaba 1 al terminar y por eso ninguna contaba como vista
 const vdNum=()=>+hoyKey().replace(/-/g,""); // el día en que se terminó cada videoclase: se anuncia una por día
 const lecVio=id=>store.get("ajedrez-animadas",{})[id]?2:0;
 let lecCorre=null;const LECCION=window.LECCION={tiene:id=>!!(LAS&&LAS.some(x=>x.id===id)),lista:lecData,vista:lecVio,motor:()=>lecCorre,cerrar(){if(lecCorre){try{lecCorre.cierra()}catch(e){}lecCorre=null}const c=$("l3");if(c)c.remove()},
   async abrir(id,al){try{await lecData()}catch(e){toast("No pude cargar la lección. Revisa la conexión.",2200);return false}const L=LAS.find(x=>x.id===id);if(!L)return false;
     LECCION.cerrar();if(T.on)tourStop();stopDemo();try{speechSynthesis.cancel()}catch(e){}const c=document.createElement("div");c.id="l3";c.className="on";c.setAttribute("role","dialog");c.setAttribute("aria-label",L.n);c.innerHTML=`${CAB}<p>Preparando el tablero…</p>${cerrar("l3X")}`;document.body.appendChild(c);const fuera=()=>{LECCION.cerrar();if(al)al(lecVio(id))},jugar=()=>{LECCION.cerrar();if($("home").classList.contains("on"))homeClose();$("esSheet").classList.remove("on");$("cmSheet").classList.remove("on");cmData().then(()=>cmDe("e-"+id)?cmReto("e-"+id):estPlay(id)).catch(()=>estPlay(id))};$("l3X").onclick=fuera;
-    try{const[m,d]=await Promise.all([import("./animadas/motor.js"),fetchT("animadas/"+id+"-"+L.h+".json",12000).then(r=>{if(!r.ok)throw 0;return r.json()})]);if(!c.isConnected)return false;const k=await m.abrir(c,d,{audio:VOZ_LECC+id+"-"+L.h+".m4a",cerrar:fuera,marca:CAB,piezas:{arte:ART,detalle:DET},estilo:store.get("ajedrez-video-estilo","clasico"),alEstilo:n=>store.set("ajedrez-video-estilo",n),...(L.e?{fin:[{t:"Practicar en el tablero",f:jugar}],desde:(store.get("ajedrez-video",{}))[id]||0,avance:t=>{const A=store.get("ajedrez-video",{});A[id]=Math.round(t);store.set("ajedrez-video",A)}}:{}),alTerminar:g=>{const A=store.get("ajedrez-animadas",{});if(!A[id]){const F=store.get("ajedrez-videofecha",{});F[id]=vdNum();store.set("ajedrez-videofecha",F)}A[id]=2;store.set("ajedrez-animadas",A)}});if(!c.isConnected){k.cierra();return false}lecCorre=k;c.querySelector("p").remove();$("l3X").remove();c.querySelector(":scope>.logo").remove();return true}
+    try{const[m,d]=await Promise.all([import(DV("./animadas/motor.js")),fetchT("animadas/"+id+"-"+L.h+".json",12000).then(r=>{if(!r.ok)throw 0;return r.json()})]);if(!c.isConnected)return false;const k=await m.abrir(c,d,{audio:VOZ_LECC+id+"-"+L.h+".m4a",cerrar:fuera,marca:CAB,piezas:{arte:ART,detalle:DET},estilo:store.get("ajedrez-video-estilo","clasico"),alEstilo:n=>store.set("ajedrez-video-estilo",n),...(L.e?{fin:[{t:"Practicar en el tablero",f:jugar}],desde:(store.get("ajedrez-video",{}))[id]||0,avance:t=>{const A=store.get("ajedrez-video",{});A[id]=Math.round(t);store.set("ajedrez-video",A)}}:{}),alTerminar:g=>{const A=store.get("ajedrez-animadas",{});if(!A[id]){const F=store.get("ajedrez-videofecha",{});F[id]=vdNum();store.set("ajedrez-videofecha",F)}A[id]=2;store.set("ajedrez-animadas",A)}});if(!c.isConnected){k.cierra();return false}lecCorre=k;c.querySelector("p").remove();$("l3X").remove();c.querySelector(":scope>.logo").remove();return true}
     catch(e){console.error(e);if(c.isConnected)c.querySelector("p").textContent="No pude abrir la lección. Revisa la conexión y prueba otra vez.";return false}}};
 lecData().catch(()=>{});
 async function openEst(){try{await estData()}catch(e){toast("No pude cargar las lecciones. Revisa la conexión.",2200);return}
@@ -2484,7 +2484,7 @@ window.__est={data:estData,juega:u=>estUser(legal(pos).find(x=>u?uci(x)===u:uci(
 // progreso en "ajedrez-camino": p[id]={ok, r (repasos pasados), due (próximo repaso), f (fallos), t} · en los caminos de un estudio, v[camino]=veces seguidas sin error · e[escalón]={pz, g:[1 ganada, 0 no], ok}
 let CMD=null,cmLoading=null;var CM={run:null,sec:"est",tab:"cam",pg:{},id:null,msg:null,pila:[],tope:null};
 // cada escalón: E = estudios (con sus prácticas en p) y l = todo lo que lleva reto (prácticas, ejercicios sueltos y, al final, el examen)
-const cmData=()=>CMD?Promise.resolve(CMD):cmLoading||(cmLoading=Promise.all([fetchT("camino.json",9000).then(r=>r.json()),estData().catch(()=>[])]).then(([d,es])=>{const de=(t,e)=>([id,ti,ap,te,pag,pr,nom,x,j])=>({id,ti,ap,te,pag,pr,nom,x,j:j||[],t:t.n,e});
+const cmData=()=>CMD?Promise.resolve(CMD):cmLoading||(cmLoading=Promise.all([fetchT(DV("camino.json"),9000).then(r=>r.json()),estData().catch(()=>[])]).then(([d,es])=>{const de=(t,e)=>([id,ti,ap,te,pag,pr,nom,x,j])=>({id,ti,ap,te,pag,pr,nom,x,j:j||[],t:t.n,e});
   d.forEach(t=>{let n=0;t.meta=+t.elo.split(" a ")[1];t.E=t.e;t.E.forEach(e=>{e.n=e.lab?0:++n;e.t=t.n;const L=es.find(x=>x.id===e.est);e.p=e.p.map(de(t,e.id));if(L)e.p.unshift({id:"e-"+L.id,ti:L.id===e.id?"Todos los caminos":L.t,ap:L.s,te:"estudio",pag:0,pr:"",nom:e.k,x:{es:L.id,n:L.l.length},j:[],t:t.n,e:e.id})});t.x=t.l.map(de(t,null));t.l=t.E.flatMap(e=>e.p).concat(t.x);t.ej=t.x.slice(0,-1)});
   d.all=d.flatMap(t=>t.l);d.E=d.flatMap(t=>t.E);
   // prácticas que antes iban separadas y hoy son una: lo aprobado se conserva
@@ -3026,7 +3026,7 @@ const gmOk=(k,c,v=trGet())=>!!v["gm-"+k],gmGa=(k,c,v)=>{const x=gmVa(k,c,v);retu
 const gmChip=k=>`<button class="gmch" data-gr="${k}"><img src="grandes/${k}.webp" alt="" width="26" height="31">${MGR[k].c}${IC.next}</button>`;
 const gmEl=k=>["polgar","menchik","hou","gaprindashvili"].includes(k)?"ella":"él";
 // ---- su partida y «Juega como él» (DISENO 5.4u): partidas reales en grandes/partidas.json (c: qué pasa en cada jugada clave; q: las que se preguntan, con las otras que Stockfish da por buenas)
-let GMP=null;const gmDatos=()=>GMP?Promise.resolve(GMP):fetchT("grandes/partidas.json",9000).then(r=>r.json()).then(d=>GMP=d);
+let GMP=null;const gmDatos=()=>GMP?Promise.resolve(GMP):fetchT(DV("grandes/partidas.json"),9000).then(r=>r.json()).then(d=>GMP=d);
 async function gmJuega(k,reto){let D;try{D=await gmDatos()}catch(e){return toast("No se pudo abrir la partida. Revisa el internet.",2400)}
   const p=D[k];trCola=[];["gmSheet","trSheet","vdSheet","cmSheet"].forEach(i=>$(i).classList.remove("on"));CM.run=null;br=null;
   const va=()=>{startStudy({n:p.t,v:p.r+" · "+p.d,m:p.m.split(" "),idea:"",id:"gm-"+k});Object.assign(S.study,{gm:k,fam:null,p,q:0,e:0,ok:0});S.flip=p.w==="b";fullDraw();if(reto==="ad")gmAd0();else if(reto)gmPide1(0);else{drawAll();panel()}};
@@ -4135,7 +4135,7 @@ const famEs=name=>{const i=name.indexOf(":"),f=i<0?name:name.slice(0,i);return(F
 let ODB=null,BOOK=null,BOOKN=null,odbP=null;
 const uMove=u=>({f:FILES.indexOf(u[0])+(8-+u[1])*8,t:FILES.indexOf(u[2])+(8-+u[3])*8,p:u[4]?u[4].toUpperCase():undefined});
 const bKey=P=>P.b+(P.w?"w":"b");
-const loadODB=()=>odbP||(odbP=fetch("openings.json").then(r=>r.json()).catch(()=>[]).then(d=>{ODB=d;BOOK=new Set();BOOKN=new Map();const S0=fromFen(START);
+const loadODB=()=>odbP||(odbP=fetch(DV("openings.json")).then(r=>r.json()).catch(()=>[]).then(d=>{ODB=d;BOOK=new Set();BOOKN=new Map();const S0=fromFen(START);
   const add=(ucis,name)=>{let P=S0;for(const u of ucis){P=play(P,uMove(u));BOOK.add(bKey(P))}if(name){const k=bKey(P),o=BOOKN.get(k);if(!o||o[1].length<name[1].length)BOOKN.set(k,name)}};
   ODB.forEach(r=>add(r[2].split(" "),[r[0],r[1]]));OPS.forEach(o=>add(o.m,null));return ODB}));
 loadODB();
@@ -4916,7 +4916,6 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 <script>
 // ---------- actualización: la app revisa si hay versión nueva y la aplica (DISENO.md 0.2) ----------
-const APPV="140";
 (()=>{let avisado=false;
   async function revisar(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==APPV&&!avisado){avisado=true;const reg=await navigator.serviceWorker?.getRegistration();try{await reg?.update()}catch(e){}
@@ -4927,6 +4926,6 @@ const APPV="140";
   async function aplicar(){try{const ks=await caches.keys();await Promise.all(ks.filter(k=>!k.startsWith("voz-")).map(k=>caches.delete(k)))}catch(e){}location.replace(location.pathname+"?v="+Date.now())}
   addEventListener("load",()=>setTimeout(revisar,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)revisar()});setInterval(revisar,5*60*1000)})();
 </script>
-<script src="aviso-mudanza.js"></script>
+<script src="aviso-mudanza.js?v=141"></script>
 </body>
 </html>

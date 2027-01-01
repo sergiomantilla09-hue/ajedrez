@@ -21,6 +21,9 @@ Así no hace falta volver a revisar todas las pantallas a mano: las reglas dicen
   la barra "Hay una versión nueva · Toca para actualizar".
 - El service worker pide la página **sin la caché del navegador** (GitHub Pages la guarda 10
   min y antes llegaba la versión vieja aunque ya estuviera subida la nueva).
+- **Los datos y los programas se piden siempre con la versión** (`DV("archivo.json")`, `src="x.js?v=N"`; `publicar.sh` la sube). El 1-ene-2027 a Sergio no le
+  salió «Castiga errores» aunque estaba publicada: la página nueva se abría con la lista de videoclases guardada de la versión anterior, y como la página ya
+  decía 140 tampoco avisaba. Un archivo nuevo de datos se pide con `DV`. Lo comprueba `pruebas/actualiza.py`.
 - Después de subir, **se comprueba en la dirección pública** que `version.txt` ya diga el
   número nuevo; recién ahí se avisa que está listo.
 
@@ -1330,6 +1333,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 31-dic: "Tu cuenta": se entra con Google y el avance queda asociado al correo; reemplaza el código entre aparatos (5b.4).
 - 30-dic (v115): "Tus aparatos": los avances del computador y el celular se juntan (5b.4).
 - **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v114).
+- **1-ene-2027** · Lo nuevo llega en la primera entrada: los datos se piden con la versión (sección 0, v141).
 - **1-ene-2027** · Videoclase «Castiga los errores de apertura», con negras: 10 capítulos y 18 ejercicios (v140). Los domingos no hay videoclase nueva. En la lista de capítulos se lee el número del que se está viendo.
 - **31-dic-2026** · Toda la app con la estética de la mesa: logo e ícono 3D, trofeos 3D, cristal, madera y un solo acento (1.5, 1.6, 1.8, 1.12b, 5.4s, v139). El editor cabe completo en pantallas bajas.
 - **31-dic-2026** · Inicio nuevo: la mesa de juego en 3D, con el caballo que avanza por niveles (1.8d, v138).
