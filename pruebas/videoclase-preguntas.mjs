@@ -17,9 +17,16 @@ try {
   const nivel = () => p.evaluate(id => (JSON.parse(localStorage.getItem('ajedrez-video-preguntas')) || {})[id]?.n || 0, id);
   // respira entre frases, sin estirar ni mover la voz
   await p.evaluate(() => { const A = HTMLMediaElement.prototype.pause; window.__p = []; HTMLMediaElement.prototype.pause = function () { window.__p.push([this.currentTime, performance.now()]); return A.call(this); }; });
-  const aire = JSON.parse(readFileSync(`${R}/animadas/preguntas-${id}.json`)).aire, a0 = aire.find(a => a[0] > 20 && !Q.some(q => q.t > a[0] - 4 && q.t < a[0] + 14))[0]; await irA(a0 - 1.5); await p.waitForTimeout(600); await p.evaluate(() => { window.__p = []; window.__t0 = [LECCION.motor().estado().t, performance.now()]; }); await p.waitForTimeout(9000);
+  const aire = JSON.parse(readFileSync(`${R}/animadas/preguntas-${id}.json`)).aire;
+  if (D.calma) { // los silencios van dentro de la voz: el reproductor no se detiene y ninguna pieza vuela en un silencio
+    const V = D.voz, M = D.seg.flatMap(s => s.mov.map(m => m[0])), S = V.slice(1).map((v, i) => [V[i][1], v[0]]).filter(x => x[1] - x[0] > .8), T = S.findIndex(x => x[0] > 20 && !Q.some(q => q.t > x[0] - 3 && q.t < x[0] + 11)); ve('sin pausas del reproductor', !aire.length);
+    ve('respira dentro de la voz', S.length > dur / 8, S.length); const aireMal = M.filter(m => S.some(x => m > x[0] + .6 && m - .5 < x[1] - .02)); ve('piezas quietas en los silencios', !aireMal.length, aireMal.join(' ')); ve('la pregunta sale antes de mover', Q.every(q => !M.some(m => m > q.t && m - .5 < q.t - .02)));
+    await irA(S[T][0] - 1); await p.waitForTimeout(600); const a = await p.evaluate(() => { window.__p = []; return [LECCION.motor().estado().t, performance.now()]; }); await p.waitForTimeout(8000); const z = await p.evaluate(() => [LECCION.motor().estado().t, performance.now(), window.__p.length]); ve('la clase corre sin detenerse', !z[2] && Math.abs((z[1] - a[1]) / 1000 - (z[0] - a[0])) < .5, JSON.stringify([a, z]));
+  } else {
+  const a0 = aire.find(a => a[0] > 20 && !Q.some(q => q.t > a[0] - 4 && q.t < a[0] + 14))[0]; await irA(a0 - 1.5); await p.waitForTimeout(600); await p.evaluate(() => { window.__p = []; window.__t0 = [LECCION.motor().estado().t, performance.now()]; }); await p.waitForTimeout(9000);
   const m = await p.evaluate(() => ({ p: window.__p, t0: window.__t0, t: LECCION.motor().estado().t, n: performance.now() })), van = aire.filter(a => a[0] > m.t0[0] && a[0] < m.t - .2), pausa = van.reduce((s, a) => s + a[1], 0);
   ve('respira entre frases', m.p.length >= 2 && van.every(a => m.p.some(x => Math.abs(x[0] - a[0]) < .15)), JSON.stringify([van, m.p])); ve('la voz va a su velocidad', Math.abs((m.n - m.t0[1]) / 1000 - pausa - (m.t - m.t0[0])) < 1.3, JSON.stringify([m.t - m.t0[0], pausa])); console.log('pausas', m.p.length, 'atraso medio de cada una', (m.p.reduce((s, x) => s + Math.min(...aire.map(a => Math.abs(a[0] - x[0]))), 0) / m.p.length).toFixed(3));
+  }
   await p.click('#l3 [data-a=estilo]'); await p.waitForTimeout(200); ve('los ajustes caben', await p.evaluate(() => [...document.querySelectorAll('.ct-aj,.ct-aj button')].every(e => e.scrollWidth <= e.clientWidth + 1 && e.getBoundingClientRect().right <= innerWidth))); await foto('ajustes'); await p.click('#l3 [data-a=estilo]');
   let lugar = -1;
   for (const [i, q] of Q.entries()) {
