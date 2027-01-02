@@ -10,7 +10,7 @@ pasos B | Entran en f2 | Rompen con d5 | Te clavan
 - Bxg8 | Cambias tu mejor alfil y dejas pasar el golpe.
 - Nh3 | Sacas una pieza, pero él se cubre con caballo f6.
 
-= El caballo que salta sin mirar | Qxg4 | B1 | El caballo ataca f2. ¿Qué haces?
+= El caballo que salta sin mirar | Qxg4 | B1 | El caballo ataca f2. ¿Qué haces? | 2
 - Qxg4 | Nadie lo cuidaba: una pieza de más.
 - Qf3 | Cuidas f2, pero el caballo se podía tomar gratis.
 - Nh3 | Cuidas f2, y el caballo se va sin castigo.
@@ -31,7 +31,7 @@ pasos B | Entran en f2 | Rompen con d5 | Te clavan
 - Qf3 | Cuida f2, pero él se enroca tranquilo.
 - Bg3 | Cuida f2, pero mueves otra vez el mismo alfil.
 
-= Caballo g4 | f5 | B1 | Quiere entrar en f2. ¿Te defiendes o sigues?
+= Caballo g4 | f5 | B1 | Quiere entrar en f2. ¿Te defiendes o sigues? | 1
 - f5 | Sigues: abres el camino de tu dama hacia h5.
 ? Nh3 | Cuida f2, pero dama h4 es jaque.
 - Qf3 | Parece que cuida f2, pero el alfil de c5 apoya la entrada.
@@ -45,22 +45,22 @@ pasos B | Entran en f2 | Rompen con d5 | Te clavan
 - Bb5+ | Un jaque, pero él tapa con peón c6 y tu dama sigue atacada.
 - Qd2 | La salvas, pero cae la torre y estorbas a tu alfil.
 
-= La pieza que cuidaba | Bxf6 | A3 | La dama se fue a d7. ¿Qué dejó de cuidar?
-- Bxf6 | El caballo de f6. Tomas y le rompes el enroque.
+= La pieza que cuidaba | Bxf6 | A3 | La dama se fue a d7 y olvidó f6. ¿Qué haces?
+- Bxf6 | Tomas el caballo y le rompes el enroque.
 - Qd2 | Vas hacia h6, pero el caballo se retira a e8.
 - Rf1 | Ayudas al ataque, pero el caballo se retira a e8.
 - a3 | Tranquila: le das tiempo de retirar el caballo.
 - Nh4 | Saltas hacia su rey, pero él rompe con peón d5.
 
-= Alfil g4 | Na4 | B3 | Te clavan el caballo. ¿Qué pieza estorba de verdad? | 1
+= Alfil g4 | Na4 | B3 | Te clavan el caballo. ¿Qué pieza estorba de verdad? | 3
 - Na4 | El alfil de c5: sin él, ya puedes enrocarte.
 - h3 | Buena: le preguntas al alfil, y él cambia en f3.
 - Bb5 | Buena: ahora tú clavas su caballo de c6.
 - f5 | Ganas espacio, pero caballo d4 ataca a tu caballo clavado.
 - Qd2 | Te sales de la clavada, pero caballo h5 ataca tu peón de f4.
 
-= Cambia el plan | Nf3 | B2 | Rompió el centro. ¿Cuál es tu nuevo blanco?
-- Nf3 | El peón de e5. Lo atacas y desarrollas.
+= Cambia el plan | Nf3 | B2 | El blanco ahora es e5. ¿Cómo lo atacas?
+- Nf3 | Lo atacas y desarrollas a la vez.
 - f4 | El plan de antes ya no sirve: el caballo toma en f4.
 - Qf3 | Buena: miras d5 y f7, aunque él se cubre con caballo f6.
 - Qe2 | Buena: también mira e5, aunque la dama sale temprano.
