@@ -592,7 +592,8 @@ async def t_camino(r):
         await r.js("i=>{__cm.reto(i)}", i); await r.ver(nombre, debe, 15000, 2600)
 async def t_examen(r):
     # el examen de un nivel (DISENO.md 5.4p): planes, rival que se desvía, finales y partidas, de principio a fin
-    abre = {"v": 2, "p": {i: {"ok": 1, "r": 2, "f": 0, "t": 1, "due": 9e12} for i in "e-pensar primero-jaques que-amenaza candidatas e-seguras pieza-suelta ahogado e-castiga trampas-dama trampas-raras revisa e-ulvestad dos-caballos trampas-cg5 gd-idea trampas-gd en-ventaja dos-peones regla-cuadro oposicion rey-delante peon-torre peon-lejano rey-activo doble-caballo clavada descubierto pasillo mate-coz desviacion ensarte".split()}, "r": 1210, "e": {"1": {"pz": 1}}}
+    NIVEL1 = ["e-" + e["id"] for e in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "camino.json"), encoding="utf8"))[0]["e"]]  # cada videoclase nueva suma su reto: aquí ya van todos
+    abre = {"v": 2, "p": {i: {"ok": 1, "r": 2, "f": 0, "t": 1, "due": 9e12} for i in "e-pensar primero-jaques que-amenaza candidatas e-seguras pieza-suelta ahogado e-castiga trampas-dama trampas-raras revisa e-ulvestad dos-caballos trampas-cg5 gd-idea trampas-gd en-ventaja dos-peones regla-cuadro oposicion rey-delante peon-torre peon-lejano rey-activo doble-caballo clavada descubierto pasillo mate-coz desviacion ensarte".split() + NIVEL1}, "r": 1210, "e": {"1": {"pz": 1}}}
     await r.abre({**RAPIDO, "ajedrez-camino": abre}); await r.entra("bEst"); await r.js("()=>__cm.open('examen-1')"); await r.ver("examen-abierto", "#cmReto:not([disabled])")
     E = "()=>__cm.f.cmGet().e[1]"; pulsa = "()=>{document.querySelector('#cmReto').click()}"
     donde = []  # en qué lugar sale la correcta en cada pregunta: cinco opciones y nunca dos veces seguidas en el mismo (DISENO.md 5.4p)
