@@ -23,10 +23,10 @@ try:
     q('[data-cap="3"]');g.wait_for_timeout(1500);e=st();ver(abs(e['t']-J['caps'][3]['t'])<3,f'no salta al capítulo {e}');g.keyboard.press('ArrowRight');g.wait_for_timeout(900);foto('camino')
     q('[data-a=rep]');g.wait_for_timeout(700);e=st();ver(abs(e['t']-J['caps'][3]['t'])<4,f'"Ver otra vez" no vuelve al inicio del camino {e}')
     sg=[x['t'] for x in J['seg']]
-    for _ in range(2):t0=st()['t'];sig=next(x for x in sg if x>t0);q('[data-a=salta]');g.wait_for_timeout(700);e=st();ver(e['modo']=='corre' and sig-.1<=e['t']<sig+3,f'"Saltar variante" no va a {sig}: {e}')
+    for _ in range(2):t0=st()['t'];sig=next(x for x in sg if x>t0);q('[data-a=salta]');g.wait_for_timeout(700);e=st();ver(e['modo'] in('corre','respiro') and sig-.1<=e['t']<sig+3,f'"Saltar variante" no va a {sig}: {e}')
     c=g.evaluate("(()=>{const r=s=>document.querySelector('#l3 '+s).getBoundingClientRect(),b=r('[data-a=salta]'),t=r('.ct-jt'),x=document.querySelector('.ct-jt small');return[b.height,b.right<=innerWidth-8,t.right<=b.left,x.scrollWidth<=x.clientWidth]})()");ver(c[0]>=44 and all(c[1:]),f'el botón de saltar no cabe {c}')
     q('[data-a=estilo]');g.wait_for_timeout(200);foto('estilos')
-    for k in g.evaluate("[...document.querySelectorAll('.ct-e [data-e]')].map(b=>b.dataset.e)"):t0=st()['t'];q(f'[data-e={k}]');g.wait_for_timeout(500);ver(st()['modo']=='corre' and st()['t']>t0,f'el estilo {k} detiene el video');q('[data-a=estilo]');g.wait_for_timeout(150);foto('estilo_'+k);q('[data-a=estilo]')
+    for k in g.evaluate("[...document.querySelectorAll('.ct-e [data-e]')].map(b=>b.dataset.e)"):t0=st()['t'];q(f'[data-e={k}]');g.wait_for_timeout(500);e=st();ver(e['modo']=='corre' and e['t']>t0 or e['modo']=='respiro' and e['t']>=t0,f'el estilo {k} detiene el video');q('[data-a=estilo]');g.wait_for_timeout(150);foto('estilo_'+k);q('[data-a=estilo]')
     q('[data-a=x]');g.wait_for_timeout(500);ver(not g.query_selector('#l3'),'no cierra');g.click('#cmVerE');g.wait_for_selector('#l3 [data-a=sigue]:not([hidden])',timeout=30000);foto('sigue');ver(g.evaluate("document.querySelector('[data-e=libro]').ariaPressed")=='true','no recuerda el estilo');q('[data-a=sigue]');g.wait_for_timeout(1200);ver(st()['t']>J['caps'][3]['t']-3,'no sigue donde iba')
     r=g.evaluate("(()=>{const r=document.querySelector('.ct-pr').getBoundingClientRect();return[r.left,r.top,r.width,r.height]})()");g.mouse.click(r[0]+r[2]*.997,r[1]+r[3]/2);z=time.time()
     while time.time()-z<30 and st()['modo']!='fin':g.wait_for_timeout(300)

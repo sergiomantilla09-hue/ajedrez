@@ -34,7 +34,7 @@ La presión sobre f7 es un plan, no una carrera.
 # Si se apura él
 = Peón f5 | e4 e5 Bc4
 Algunos rivales atacan primero. Peón f5. | f5?
-Tú, tranquilo: peón d3. Y si toma, peón por e4, le abrió la puerta a tu dama. | d3 fxe4?
+Tú, tranquilo: peón d3. Y si toma, peón por e4, dejó una puerta abierta. | d3 fxe4?
 Dama h5, jaque. | Qh5+! | r:h5 e8 oro
 Tapa con peón g6, y dama por e5, jaque. Dos cosas a la vez: el rey y la torre de la esquina. | g6 Qxe5+ | r:e5 e8 oro, r:e5 h8 oro
 Dama e7, y dama por h8. Una torre completa. | Qe7 Qxh8
@@ -47,7 +47,8 @@ Antes de asustarte, mira quién lo cuida. Nadie. Dama por g4. | Qxg4
 
 # El avance f4
 = La posición del plan | C
-Ahora sí, el plan. Alfil c5 y caballo c3. El rival pone peón d6, y tú avanzas: peón f4. | d6 f4
+Ahora sí, el plan. Alfil c5 y caballo c3. El rival pone peón d6. | d6
+Y tú avanzas: peón f4. | f4
 Le preguntas por e5. Si toma, abres la columna. Si no toma, el peón puede seguir hasta f5. | | r:f4 e5 oro
 = Si toma | G
 Peón por f4, alfil por f4. | exf4 Bxf4
@@ -66,7 +67,8 @@ Ojo con esta, que a primera vista asusta. Caballo g4: quiere entrar en f2 y atac
 No defiendas. Peón f5. | f5! | r:d1 h5 oro
 Abriste el camino de tu dama hacia h5, y encerraste a su alfil de c8. | | l:c8 rojo
 = Si entra | V
-Caballo f2. Ataca a tu dama y a tu torre. Y tú contestas dama h5. | Nf2? Qh5! | r:h5 f7 oro, r:c4 f7 oro
+Caballo f2. Ataca a tu dama y a tu torre. | Nf2?
+Y tú contestas dama h5. | Qh5! | r:h5 f7 oro, r:c4 f7 oro
 Hay mate en f7. Peón g6, y la dama entra a h6. | g6 Qh6
 Toma la torre: caballo por h1. Y ahora alfil g5. | Nxh1? Bg5! | r:g5 d8 oro
 Ataca a su dama. Si tapa con peón f6, peón por g6. | f6 fxg6
@@ -87,7 +89,8 @@ Ese peón hace dos trabajos: encierra a su alfil, y deja libre la casilla g5 par
 Caballo c6, y alfil g5. Su caballo de f6 queda clavado, y no tiene quién lo suelte. | Nc6 Bg5 | r:g5 f6 oro
 = La pieza que cuidaba | K
 Caballo c6, peón f5, caballo e7, alfil g5. Ya ataca dos veces. | Nc6 f5 Ne7 Bg5
-Si mueve la dama a d7, olvida el caballo. Alfil por f6, peón por f6. | Qd7? Bxf6! gxf6
+Si mueve la dama a d7, olvida el caballo. | Qd7?
+Alfil por f6, peón por f6. | Bxf6! gxf6
 Dama d2, y va para h6. Su rey se quedó sin paredes. | Qd2 | r:d2 h6 oro
 = El salto a g4 | K
 ¿Y el susto en f2? Caballo g4. Aquí basta cuidarlo: dama e2. | Ng4 Qe2 | r:e2 f2 cian
@@ -134,8 +137,10 @@ La respuesta más seria es peón c6. Prepara peón d5, con apoyo. | c6 | r:c6 d5
 Tú sacas el caballo a f3, y atacas e5. Peón d5, alfil b3. | Nf3 d5 Bb3
 Tu alfil dio un paso atrás, pero no soltó la diagonal. | | r:b3 d5 oro
 = Si toma en e4 | S
-Muchos toman: peón por e4. Y tú saltas: caballo g5. | dxe4? Ng5! | r:g5 f7 oro, r:b3 f7 oro
-Otra vez f7. Si no lo ve y juega alfil d6, caballo por f7. | Bd6?? Nxf7
+Muchos toman: peón por e4. | dxe4?
+Y tú saltas: caballo g5. | Ng5! | r:g5 f7 oro, r:b3 f7 oro
+Otra vez f7. Si no lo ve, juega alfil d6. | Bd6??
+Caballo por f7. | Nxf7
 Atacas a la dama y a la torre. Eso se llama tenedor, y este viene servido. | | r:f7 d8 oro, r:f7 h8 oro
 = Si lo tapa | S
 Peón por e4, caballo g5, y la correcta es alfil e6. | dxe4? Ng5! Be6

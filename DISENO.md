@@ -1488,6 +1488,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 31-dic: "Tu cuenta": se entra con Google y el avance queda asociado al correo; reemplaza el código entre aparatos (5b.4).
 - 30-dic (v115): "Tus aparatos": los avances del computador y el celular se juntan (5b.4).
 - **30-dic-2026** · Botones "a punto" al pasar el mouse o poner el dedo, con el color de cada estilo (1.6b, v114).
+- **2-ene-2027** · Videoclase «Apertura del Alfil», con blancas: 9 capítulos, 14 preguntas y 20 ejercicios (v152).
 - **1-ene-2027** · En el computador la videoclase sigue sonando al cambiar de ventana o de pestaña (5.4q, v145).
 - **1-ene-2027** · El juego pasa a llamarse «Reto 2200» (sección «El nombre», v142).
 - **1-ene-2027** · Lo nuevo llega en la primera entrada: los datos se piden con la versión (sección 0, v141).
