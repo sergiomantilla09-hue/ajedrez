@@ -1017,6 +1017,8 @@ Pedido de Sergio: los videos "a veces van muy rápido", falta "una guía del ord
   `estudio.py` separa cada toma en oraciones completas por sus silencios reales, las vuelve a oír contra el guion («REVISAR» = oírla a mano) y las junta con aire: 1 s entre oraciones, 1,4 s después
   de una jugada, 1,7 s después de una pregunta y 2,2 s al cambiar de variante (`RESPIRO`). El corte cae dentro del silencio, sin comerse el final de ninguna palabra. Las jugadas se calculan sobre ese
   audio: la pieza llega a su casilla mientras la voz la nombra, antes del silencio. El reproductor no se detiene nunca por su cuenta, salvo en las preguntas. Estas clases llevan `"calma":1`.
+- **Nada se oye que no esté en el guion** (Sergio, 2-ene: en «Cómo pensar» se coló «calma, slow…», la indicación de ritmo que la voz leyó en alto al comienzo de dos tomas; esa clase se queda así por ahora). `estudio.py` quita
+  esos trozos del comienzo y lo dice. **Antes de publicar toda clase**: `oir.py <id>` transcribe el audio terminado y lo compara con el guion. Ningún «REVISAR» ni diferencia se deja pasar sin oír ese trozo.
 - **Rehacer una clase sin gastar voz**: copiar sus tomas a `$TRABAJO/voces` → `estudio.py --armar <id>` → `casillas.py`, `publicar.py`, `preguntas.py`, `subir.sh` y la prueba.
 - Lista: «Cómo pensar». Faltan «Piezas seguras», «Castiga errores» y «Apertura del Alfil», que aún se detienen con `aire` (lo mide `preguntas.py`) y por eso conservan «Ritmo: Con pausas / Seguido» en la
   paleta. En las demás esa opción no sale. Las preguntas se pueden apagar en todas.

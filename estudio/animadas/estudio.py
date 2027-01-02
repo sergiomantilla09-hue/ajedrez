@@ -94,7 +94,7 @@ def legales(G):   # lo mismo que tramo, sin motor: para volver a armar un guion 
 def oraciones(base,L,seg):   # PRIMERO LA VOZ (regla de Sergio, 2-ene): la toma se separa en oraciones completas por sus silencios reales
     x,sr,T=H.trozos(base+'.wav');f=base+'-oido.json';O=json.load(open(f)) if os.path.exists(f) else None;q=lambda a,b:difflib.SequenceMatcher(None,a,b,autojunk=False).ratio()
     if not O or len(O)!=len(T):O=H.oido(x,sr,T);json.dump(O,open(f,'w'),ensure_ascii=False)
-    O=[H.plano(o) for o in O];i0=next(i for i,t in enumerate(T) if t[1]>seg[0][0]+.02);V=[(E,v) for E in L for v in re.findall(r'[^.?!]+[.?!]*\s*',E['v'])];P=[H.plano(H.habla(v)) for _,v in V];n=len(P);hab=sum(b-a for a,b in T[i0:])/sum(map(len,P));C={(0,i0):0};B={}
+    O=[H.plano(o) for o in O];i0=next(i for i,t in enumerate(T) if t[1]>seg[0][0]+.02);V=[(E,v) for E in L for v in re.findall(r'[^.?!]+[.?!]*\s*',E['v'])];P=[H.plano(H.habla(v)) for _,v in V];n=len(P);hab=sum(b-a for a,b in T[i0:])/sum(map(len,P));C={(0,i0+j):.15*j for j in range(7)};B={}   # la voz a veces lee en alto la indicación del comienzo («calma, slow…»): esos trozos sueltos se saltan
     # el oído a veces corre la lista un puesto: además del texto cuentan cuánto debe durar cada oración y qué tan largo es el silencio que la sigue
     for k in range(1,n+1):
         for j in range(i0+k,len(T)+1):
@@ -105,6 +105,7 @@ def oraciones(base,L,seg):   # PRIMERO LA VOZ (regla de Sergio, 2-ene): la toma 
     j=len(T);R=[]
     for k in range(n,0,-1):i=B[k,j];R.append((i,j));j=i
     R=R[::-1]
+    if j>i0:print('  se quita del comienzo:',O[i0:j])
     for E in L:E['o']=[]
     G=[]
     for k,((E,v),(i,j)) in enumerate(zip(V,R)):
