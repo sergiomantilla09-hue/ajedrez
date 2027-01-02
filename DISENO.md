@@ -1012,9 +1012,14 @@ Pedido de Sergio: los videos "a veces van muy rápido", falta "una guía del ord
 - **El lugar de la correcta cambia al azar cada vez** y nunca se repite dos veces seguidas (Sergio: "siento que estás poniendo siempre la a").
 - **Franja del orden** sobre el tablero: las últimas jugadas del camino, numeradas, y la actual marcada. Cada pregunta enseña los **pasos** de la lección y en cuál va, con las palabras de su ficha cuando la tiene (5.4v).
 - **La voz va a su velocidad normal y la calma viene del silencio** (REGLA de Sergio, 1-ene: más lenta "termina sonando muy robótico... la voz puede ir normal, pero respirando"). Nunca se estira ni se
-  cambia `playbackRate`. Entre una frase y otra la clase respira: cerca de 1 s, 1,4 s después de una jugada, 1,7 s después de una pregunta y 2,2 s al cambiar de variante. `estudio/preguntas.py` busca el
-  silencio real en el audio y guarda los momentos (`aire`); no se graba nada de nuevo. Nunca se detiene con una pieza en movimiento.
-- **Ritmo** (paleta de la videoclase): «Con pausas» (así empieza) o «Seguido». Las preguntas se pueden apagar ahí mismo.
+  cambia `playbackRate`.
+- **Primero la voz con sus silencios, después el video** (REGLA de Sergio, 2-ene: con el reproductor detenido "se ve mal que la torre quede moviéndose en el aire" y la voz "queda media cortada").
+  `estudio.py` separa cada toma en oraciones completas por sus silencios reales, las vuelve a oír contra el guion («REVISAR» = oírla a mano) y las junta con aire: 1 s entre oraciones, 1,4 s después
+  de una jugada, 1,7 s después de una pregunta y 2,2 s al cambiar de variante (`RESPIRO`). El corte cae dentro del silencio, sin comerse el final de ninguna palabra. Las jugadas se calculan sobre ese
+  audio: la pieza llega a su casilla mientras la voz la nombra, antes del silencio. El reproductor no se detiene nunca por su cuenta, salvo en las preguntas. Estas clases llevan `"calma":1`.
+- **Rehacer una clase sin gastar voz**: copiar sus tomas a `$TRABAJO/voces` → `estudio.py --armar <id>` → `casillas.py`, `publicar.py`, `preguntas.py`, `subir.sh` y la prueba.
+- Lista: «Cómo pensar». Faltan «Piezas seguras», «Castiga errores» y «Apertura del Alfil», que aún se detienen con `aire` (lo mide `preguntas.py`) y por eso conservan «Ritmo: Con pausas / Seguido» en la
+  paleta. En las demás esa opción no sale. Las preguntas se pueden apagar en todas.
 - Al final, cuántas acertó y «Repasar» solo las que falló. «Seguir» recupera las respuestas de esa vuelta. Empezar desde el principio limpia el resumen y conserva el nivel. Volver a un tramo conserva la vuelta.
 - **La pausa no mueve el audio** (5.4q): se detiene y sigue desde donde iba. Solo al volver a una posición por decisión de la persona cambia la hora.
 - **Hacerlas**: `estudio/preguntas/<id>.txt`, de 12 a 16 preguntas repartidas en toda la clase, de las jugadas que enseñan el plan → `python3 estudio/preguntas.py <id> --ver` (Stockfish mira todas
@@ -1503,6 +1508,8 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 1-ene-2027 (v148): la app vuelve a abrir sin internet (0); «Tus errores» recuerda la jugada correcta (5c.4) y la partida comentada se cierra aunque acabe pronto (5.4p).
 - 1-ene-2027 (v147): «Para recordar», la ficha con los pasos de cada lección (5.4v).
 - 1-ene-2027 (v146): cuatro pruebas más en el examen de cada nivel (planes, rival que se desvía, finales por ganar y por salvar) y la «Prueba del plan» como última práctica de cada lección (5.4p).
+- 2-ene-2027 (v153): «Cómo pensar» con las pausas dentro de la voz y las jugadas calculadas sobre ella; el tablero ya no se congela (5.4w).
+  La auditoría de pantallas da por bueno el audio que solo vive en R2 si está anotado en `materiales.txt`.
 - 1-ene-2027 (v149): «Cómo pensar», «Piezas seguras» y «Castiga errores» con preguntas, franja del orden de las jugadas y ritmo con calma (5.4w).
 - 1-ene-2027 (v151): las preguntas de «Planes» del examen y de la prueba del plan, rehechas: cinco opciones de verdad medidas con Stockfish y Lozza, y la correcta nunca dos veces seguidas en el mismo lugar (5.4p).
 - 1-ene-2027 (v151): las preguntas de las videoclases, sin opciones absurdas: cada una cotejada con Stockfish y Lozza, y la correcta cambia de lugar al azar (5.4w).

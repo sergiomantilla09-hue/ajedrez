@@ -20,6 +20,7 @@ def lee(f):
     return P, Q
 def aire(i, D):
     """Dónde respira la clase (DISENO 5.4w): [segundo, pausa que se agrega]. La voz va a su velocidad; la clase se detiene dentro del silencio real del audio, entre una frase y la siguiente."""
+    if D.get("calma"): return [] # los silencios ya van dentro de la voz (estudio.py): el reproductor no se detiene
     import numpy as np
     f = glob.glob(os.path.join(RAIZ, "voz", "lecciones", i + "-??????????.m4a"))
     if not f: return None # el audio ya solo está en Cloudflare: se conserva lo medido antes
