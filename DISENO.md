@@ -1509,6 +1509,7 @@ Todo se guarda en el teléfono y entra en la copia de seguridad (claves `ajedrez
 - 1-ene-2027 (v147): «Para recordar», la ficha con los pasos de cada lección (5.4v).
 - 1-ene-2027 (v146): cuatro pruebas más en el examen de cada nivel (planes, rival que se desvía, finales por ganar y por salvar) y la «Prueba del plan» como última práctica de cada lección (5.4p).
 - 2-ene-2027 (v153): «Cómo pensar» con las pausas dentro de la voz y las jugadas calculadas sobre ella; el tablero ya no se congela (5.4w).
+  La auditoría de pantallas da por bueno el audio que solo vive en R2 si está anotado en `materiales.txt`.
 - 1-ene-2027 (v149): «Cómo pensar», «Piezas seguras» y «Castiga errores» con preguntas, franja del orden de las jugadas y ritmo con calma (5.4w).
 - 1-ene-2027 (v151): las preguntas de «Planes» del examen y de la prueba del plan, rehechas: cinco opciones de verdad medidas con Stockfish y Lozza, y la correcta nunca dos veces seguidas en el mismo lugar (5.4p).
 - 1-ene-2027 (v151): las preguntas de las videoclases, sin opciones absurdas: cada una cotejada con Stockfish y Lozza, y la correcta cambia de lugar al azar (5.4w).

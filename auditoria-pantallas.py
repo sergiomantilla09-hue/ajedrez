@@ -13,6 +13,7 @@ from playwright.async_api import async_playwright
 AQUI = os.path.dirname(os.path.abspath(__file__))
 # (ancho, alto, borde de arriba, borde de abajo): la app instalada usa toda la pantalla y respeta esos bordes
 TAM = {"chrome": (390, 674, 0, 0), "iphone": (390, 844, 47, 34), "se": (375, 667, 20, 0), "mini": (375, 812, 50, 34), "max": (430, 932, 59, 34), "pc": (1440, 900, 0, 0)}
+NUBE = {l.split()[2] for l in open(os.path.join(AQUI, "materiales.txt")) if len(l.split()) == 3}
 FUENTE = os.environ.get("MANROPE")  # .woff2 de Manrope si no hay internet (sin ella los anchos no son los reales)
 PGN = '[White "Sergio"]\n[Black "Rival con nombre largo"]\n[WhiteElo "1180"]\n[BlackElo "1204"]\n[Result "0-1"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 4. Nxe5 Qg5 5. Nxf7 Qxg2 6. Rf1 Qxe4+ 7. Be2 Nf3# 0-1'
 REVISA = r"""()=>{
@@ -108,6 +109,10 @@ class Rec:
         async def chess(r):
             await r.fulfill(json={"archives": ["https://api.chess.com/pub/player/x/games/2026/12"]} if r.request.url.endswith("archives") else {"games": [juego] * 12})
         await pg.route("**/api.chess.com/**", chess)
+        async def nube(q): # el audio que vive en R2 no está en GitHub: se da por bueno si materiales.txt lo tiene anotado (este navegador no toca m4a)
+            n = q.request.url.split("?")[0].split(f":{s.puerto}/")[-1]
+            await (q.fulfill(body=b"\0" * 4000, content_type="audio/mp4") if n in NUBE and not os.path.exists(os.path.join(AQUI, n)) else q.fallback())
+        await pg.route("**/voz/lecciones/*.m4a*", nube)
         pg.on("dialog", lambda d: asyncio.ensure_future(d.accept(d.default_value or "")))
         await pg.add_init_script(PREPARA)
         if s.tema == "claro": await pg.add_init_script("if(!localStorage['ajedrez-estilo'])localStorage.setItem('ajedrez-estilo','\"suave\"')")  # claro: el estilo de día; oscuro: el de tarde
